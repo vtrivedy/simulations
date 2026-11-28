@@ -9,7 +9,6 @@
   ],
   "scripts": {
     "test:engine": "node --test packages/engine/test/*.test.ts",
-    "test:engine:bun": "bun test packages/engine/test",
     "sim:run": "node packages/engine/src/cli.ts run",
     "sim:sweep": "node packages/engine/src/cli.ts sweep"
   },

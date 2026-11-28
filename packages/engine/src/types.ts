@@ -38,7 +38,7 @@ export interface DynamicsConfig {
   /** Penalty multiplier on undelivered contract value when seller is electrically connected (0 = refund only) */
   contractDefaultPenaltyMultiplier: number;
   /** Emissions tax per MWT for gas (1x) and peaker (1.5x) generation */
-  carbonTaxPerMwh: number;
+  carbonTaxPerMwt: number;
   /** Treasury bounty paid to an operator whose crew completes a foreign-territory repair */
   mutualAidBountyCredits: number;
   /** Multiplier on weather/fault shock intensity (1.0 = standard) */
@@ -408,6 +408,8 @@ export interface AgentTurnResponse {
   usage?: {
     inputTokens?: number;
     outputTokens?: number;
+    cachedInputTokens?: number;
+    reasoningOutputTokens?: number;
   };
 }
 
@@ -688,6 +690,8 @@ export interface AgentTurnTrace {
   usage?: {
     inputTokens?: number;
     outputTokens?: number;
+    cachedInputTokens?: number;
+    reasoningOutputTokens?: number;
   };
 }
 

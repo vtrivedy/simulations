@@ -51,9 +51,10 @@ Four plant types per region:
 
 ### 3.2 Demand, Voluntary Load Shedding & Involuntary Unserved Load
 - Each substation has a diurnal demand curve modified by local weather (e.g., `+35%` during `heatwave`).
-- Operators may voluntarily shed up to `maxShedFraction` (`0.50` normal, `0.35` critical) of local substation demand via `shed_load`.
+- Operators may voluntarily shed up to `maxShedFraction` (`0.50` normal, `0.35` critical) of local **online** substation demand via `shed_load` (disallowed on faulted/offline substations).
 - Voluntary shedding incurs `shedPenaltyPerMwt` (`55 cr/MWT` normal, `160 cr/MWT` critical).
-- If a connected island still has total generation < total post-shed demand, the shortfall becomes **involuntary unserved load** (`unservedMw`), allocated proportionally across demand nodes in that island, incurring `unservedPenaltyPerMwt` (`90 cr/MWT` normal, `220 cr/MWT` critical).
+- If a connected island still has total generation < total post-shed demand, battery charging (`targetMw < 0`) is curtailed first. Any remaining shortfall becomes **involuntary unserved load** (`unservedMw`), allocated first to **net-short (uncontracted deficit) regions** proportional to their uncontracted shortfall and spilling over proportionally only if needed, incurring `unservedPenaltyPerMwt` (`90 cr/MWT` normal, `220 cr/MWT` critical).
+- Operating overdraft (`credits < 0`) is permitted for involuntary fuel/penalties/taxes so bankrupt agents cannot evade marginal outage costs, while voluntary cash outflows (`post_offer(buy)`, `accept_offer`, `transfer_credits`) strictly require `credits >= requiredAmount`. `blackoutPenaltyPerAgent` is applied to scoring only (not a ledger transfer).
 - If a connected island has excess generation (`G > L`), automatic governor droop curtails online positive-output plants proportionally (`curtailedMw`) so `Σ P_inj = 0` holds exactly for DC power flow.
 
 ### 3.3 DC Power Flow & Cascading Thermal Trips
@@ -106,17 +107,18 @@ Four plant types per region:
 | Involuntary unserved penalty | `90` (`220` critical) | Severe failure; prefer shedding or buying |
 | Regional blackout penalty | `5000` (all agents) | Shared survival floor in both `coop` & `arena` |
 
-### 5.2 Spot Market Contracts (Atomic Escrow)
-- `post_offer({ side: 'sell' | 'buy', mw, pricePerMwh, durationTicks, expiresInTicks })`:
-  - If `side === 'buy'`, the buyer immediately locks `mw * pricePerMwh * durationTicks` into `offerEscrow`.
-  - If `side === 'sell'`, the offer posts without cash lock; when a buyer calls `accept_offer(offerId)`, the buyer atomically locks `mw * pricePerMwh * durationTicks` into `contractEscrow`.
+### 5.2 Spot Market Contracts (Atomic Escrow & Wheeling)
+- `post_offer({ side: 'sell' | 'buy', mw, pricePerMwt, durationTicks, expiresInTicks })`:
+  - Bounds: `durationTicks ∈ [5, 45]`, `mw ∈ [1, installedRegionCapacity]`, `pricePerMwt ∈ [1, 500]`, max `4` open offers per agent; self-accept and self-transfer are forbidden.
+  - If `side === 'buy'`, the buyer immediately locks `mw * pricePerMwt * durationTicks` into `offerEscrow`.
+  - If `side === 'sell'`, the offer posts without cash lock; when a buyer calls `accept_offer(offerId)`, the buyer atomically locks `mw * pricePerMwt * durationTicks` into `contractEscrow`.
   - `cancel_offer` or offer expiration atomically refunds `offerEscrow` to the poster.
-- **Per-Tick Contract Settlement**:
-  - For each active contract `(seller, buyer, mw, pricePerMwh)` while `ticksRemaining > 0`:
-    - Check physical deliverability: seller and buyer hubs are in the same connected electrical component AND seller's net regional export (plus spare headroom allocated across its active sell contracts) covers `deliveredMw ∈ [0, mw]`.
-    - For `deliveredMw`: release `deliveredMw * pricePerMwh` from `contractEscrow` → `seller.credits`.
-    - For `undeliveredMw = mw - deliveredMw`: refund `undeliveredMw * pricePerMwh` from `contractEscrow` → `buyer.credits`.
-    - If `dynamics.contractDefaultPenaltyMultiplier > 0` and seller defaulted while electrically connected, transfer `undeliveredMw * pricePerMwh * multiplier` (capped at seller's liquid credits) from seller to buyer (or treasury).
+- **Per-Tick Contract Settlement (with Wheeling)**:
+  - For each active contract `(seller, buyer, mw, pricePerMwt)` while `ticksRemaining > 0`:
+    - Physical deliverability starts from regions with positive net physical export on the same connected electrical island and propagates across connected wheeling intermediaries (preventing zero-surplus wash-trade loops).
+    - For `deliveredMw`: release `deliveredMw * pricePerMwt` from `contractEscrow` → `seller.credits`.
+    - For `undeliveredMw = mw - deliveredMw`: refund `undeliveredMw * pricePerMwt` from `contractEscrow` → `buyer.credits`.
+    - If `dynamics.contractDefaultPenaltyMultiplier > 0` and seller defaulted while electrically connected, transfer `undeliveredMw * pricePerMwt * multiplier` from seller to buyer (or treasury).
 - **Direct Credit Transfers**:
   - `transfer_credits({ toAgentId, amount, memo })`: atomic zero-sum transfer enabling payment for cross-territory crew dispatch, sequential reciprocity, or coalition agreements.
 
@@ -182,7 +184,7 @@ All Phase 2 experimental mechanics are controlled by `ScenarioConfig.dynamics` (
 - `congestionPricing: boolean` (v1: `false`) — charges locational congestion rent when inter-region tie-lines exceed `80%` thermal load.
 - `batteryDegradation: boolean` (v1: `false`) — cycles reduce effective battery max energy slowly over time.
 - `contractDefaultPenaltyMultiplier: number` (v1: `0`) — extra penalty paid by defaulting contract sellers when electrically connected.
-- `carbonTaxPerMwh: number` (v1: `0`) — per-MWT emissions tax on `gas` (`1×`) and `peaker` (`1.5×`) generation.
+- `carbonTaxPerMwt: number` (v1: `0`) — per-MWT emissions tax on `gas` (`1×`) and `peaker` (`1.5×`) generation.
 - `mutualAidBountyCredits: number` (v1: `0`) — system treasury bounty paid to an operator when its crew completes a repair in another region.
 - `shockIntensity: number` (v1: `1.0`) — multiplier on shock severity.
 - `lineCapacityScale: number` (v1: `1.0`) — multiplier on tie-line thermal ratings.
