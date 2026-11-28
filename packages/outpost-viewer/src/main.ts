@@ -153,15 +153,31 @@ class OutpostViewerApp {
   private async checkUrlTraceParam(): Promise<void> {
     const params = new URLSearchParams(window.location.search);
     const traceUrl = params.get('trace');
-    if (!traceUrl) return;
+    if (traceUrl) {
+      try {
+        const resp = await fetch(traceUrl);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const text = await resp.text();
+        const name = traceUrl.split('/').pop() || 'Loaded Trace';
+        this.loadJsonlText(text, name);
+      } catch (err) {
+        console.error('Failed to load ?trace= parameter:', err);
+      }
+      return;
+    }
+
+    // Load bundled real 180-tick Modal GPT-6-Luna replay out-of-the-box as option 0
     try {
-      const resp = await fetch(traceUrl);
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const resp = await fetch('./replays/luna-expT-coop-seed7.jsonl');
+      if (!resp.ok) return;
       const text = await resp.text();
-      const name = traceUrl.split('/').pop() || 'Loaded Trace';
-      this.loadJsonlText(text, name);
-    } catch (err) {
-      console.error('Failed to load ?trace= parameter:', err);
+      const parsed = parseOutpostJsonl(text, 'GPT-6-Luna: Exp T Co-op (180t)');
+      parsed.title = 'GPT-6-Luna: Exp T Co-op (180t)';
+      this.episodes.unshift(parsed);
+      this.populateTraceSelect();
+      this.selectEpisode(0);
+    } catch {
+      // Gracefully keep embedded demos if bundled replay is unavailable
     }
   }
 

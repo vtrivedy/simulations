@@ -29,7 +29,10 @@ export function drawShuttleAndCrew(
   const manifestShuttleId = dockedShuttle?.id ?? nearApproaching?.id ?? null;
 
   for (const shuttle of frame.shuttles) {
-    if (shuttle.phase === 'departed' && shuttle.y < -80) continue;
+    if (shuttle.phase === 'departed') {
+      const sinceDep = frame.tick - shuttle.departureTick;
+      if (sinceDep < 0 || sinceDep > 8) continue;
+    }
     // Wait until pad is clear before showing an approaching shuttle descending cleanly onto Pad-01
     if (shuttle.phase === 'approaching' && (dockedShuttle || shuttle.ticksRemaining > 14)) continue;
 
@@ -42,7 +45,11 @@ export function drawShuttleAndCrew(
           }
         : shuttle.phase === 'docked'
         ? { ...shuttle, x: 920, y: 358 }
-        : shuttle;
+        : {
+            ...shuttle,
+            x: 920,
+            y: 358 - Math.max(0, frame.tick - shuttle.departureTick) * 48,
+          };
 
     const showCard = shuttle.id === manifestShuttleId;
     const cardRect = drawOrbitalShuttle(ctx, renderShuttle, timeSec, showCard);

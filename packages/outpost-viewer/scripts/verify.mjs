@@ -97,7 +97,7 @@ async function main() {
     const targetUrl = tracePath ? `${baseUrl}?trace=/trace.jsonl` : baseUrl;
 
     await page.goto(targetUrl, { waitUntil: 'networkidle' });
-    await page.waitForTimeout(550);
+    await page.waitForTimeout(750);
 
     const stats = await page.evaluate(() => {
       const canvas = document.querySelector('#outpost-canvas');
@@ -108,9 +108,12 @@ async function main() {
       for (let i = 0; i < data.length; i += 32) {
         if (data[i] + data[i + 1] + data[i + 2] > 140) warmColorfulPixels++;
       }
+      const sel = document.querySelector('#trace-select');
+      const selectedTitle = sel && sel.selectedOptions?.[0]?.textContent?.trim();
       return {
         ok: warmColorfulPixels > 500,
         warmColorfulPixels,
+        selectedTitle,
         tickText: document.querySelector('#hud-tick')?.textContent?.trim(),
         weatherText: document.querySelector('#hud-weather')?.textContent?.trim(),
         powerText: document.querySelector('#hud-power-val')?.textContent?.trim(),
@@ -139,49 +142,48 @@ async function main() {
       await page.screenshot({ path: mktPath });
       console.log('Saved screenshot:', mktPath);
     } else {
-      // Shot 1: Sunlit Martian Colony Cutaway + Docked Orbital Shuttle (Co-op Demo, T=46)
-      const shot1 = path.join(outDir, 'outpost-sunlit-cutaway.png');
-      await page.screenshot({ path: shot1 });
-      console.log('Saved screenshot:', shot1);
-
-      // Shot 2: Peak Crisis — Hull Breach + Sealed Bulkhead + Dust Storm (Co-op Demo, T=92)
+      // Shot 1: Default Out-of-the-Box Real 180-tick Modal GPT-6-Luna Replay (Peak Crisis)
       await page.click('#btn-jump-event');
       await page.waitForTimeout(350);
-      const shot2 = path.join(outDir, 'outpost-breach-storm.png');
-      await page.screenshot({ path: shot2 });
-      console.log('Saved screenshot:', shot2);
+      const shotLuna1 = path.join(outDir, 'outpost-luna-default.png');
+      await page.screenshot({ path: shotLuna1 });
+      console.log('Saved screenshot:', shotLuna1);
 
-      // Shot 3: Dust Storm Betrayal Arena + Market & Promises Drawer
-      await page.selectOption('#trace-select', '1');
-      await page.waitForTimeout(250);
+      // Shot 2: Default GPT-6-Luna Replay Market & Promises Tab
       await page.click('.tab-btn[data-tab="market"]');
-      await page.waitForTimeout(350);
-      const shot3 = path.join(outDir, 'outpost-betrayal-promises.png');
-      await page.screenshot({ path: shot3 });
-      console.log('Saved screenshot:', shot3);
+      await page.waitForTimeout(300);
+      const shotLuna2 = path.join(outDir, 'outpost-luna-promises.png');
+      await page.screenshot({ path: shotLuna2 });
+      console.log('Saved screenshot:', shotLuna2);
 
-      // Shot 4: Fullscreen 100% Cutaway Living World (Collapsed Drawer, Co-op Sunlit)
-      await page.selectOption('#trace-select', '0');
-      await page.waitForTimeout(200);
-      await page.click('#btn-drawer-close');
-      await page.waitForTimeout(350);
-      const shot4 = path.join(outDir, 'outpost-fullscreen-world.png');
-      await page.screenshot({ path: shot4 });
-      console.log('Saved screenshot:', shot4);
-
-      // Verify playback advances ticks smoothly
-      await page.click('#btn-drawer-toggle');
-      await page.waitForTimeout(150);
+      // Verify playback advances ticks smoothly on the bundled 180-tick GPT-6-Luna replay
+      await page.click('.tab-btn[data-tab="comms"]');
       const beforeTick = await page.textContent('#hud-tick');
       await page.click('.speed-btn[data-speed="16"]');
       await page.click('#btn-play');
       await page.waitForTimeout(420);
       await page.click('#btn-play');
       const afterTick = await page.textContent('#hud-tick');
-      console.log(`Playback check: ${beforeTick} -> ${afterTick}`);
+      console.log(`Playback check (Luna replay): ${beforeTick} -> ${afterTick}`);
       if (beforeTick === afterTick) {
         throw new Error('Playback did not advance tick counter');
       }
+
+      // Shot 3: Embedded Sunlit Cutaway Demo (Co-op, T=46)
+      await page.selectOption('#trace-select', '1');
+      await page.waitForTimeout(300);
+      const shot3 = path.join(outDir, 'outpost-sunlit-cutaway.png');
+      await page.screenshot({ path: shot3 });
+      console.log('Saved screenshot:', shot3);
+
+      // Shot 4: Embedded Arena Betrayal Demo + Fullscreen Collapsed Drawer
+      await page.selectOption('#trace-select', '2');
+      await page.waitForTimeout(250);
+      await page.click('.tab-btn[data-tab="market"]');
+      await page.waitForTimeout(300);
+      const shot4 = path.join(outDir, 'outpost-betrayal-promises.png');
+      await page.screenshot({ path: shot4 });
+      console.log('Saved screenshot:', shot4);
     }
 
     if (consoleErrors.length > 0 || pageErrors.length > 0) {
