@@ -236,8 +236,8 @@ function drawArticulatedArm(
   // Compact nameplate tag sitting cleanly in the gantry lane (never clipping bench headers!)
   const tagText =
     status === 'error' || status === 'blocked'
-      ? `⚠ ${name.slice(0, 11)}: ERR`
-      : `⚙ ${name.slice(0, 14)}: ${status.toUpperCase()}`;
+      ? `⚠ ${name.slice(0, 14)}: ERR`
+      : `⚙ ${name.slice(0, 18)}: ${status.toUpperCase()}`;
   ctx.font = '800 8.5px "JetBrains Mono", monospace';
   const tw = ctx.measureText(tagText).width + 12;
   const tagY = by - 25;

@@ -583,9 +583,16 @@ export function parseAlchemyJsonl(rawText: string, fallbackTitle = 'Loaded alche
     });
   }
 
+  const prettyTitle =
+    fallbackTitle === 'trace' || !fallbackTitle
+      ? header?.runId
+        ? `${header.runId}`
+        : `alchemy.v1 (${agentLabel})`
+      : `${fallbackTitle} (Seed ${seed})`;
+
   return {
     id: header?.runId ?? `trace-${seed}`,
-    title: `${fallbackTitle} (Seed ${seed})`,
+    title: prettyTitle,
     mode,
     seed,
     maxTicks,
