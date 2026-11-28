@@ -41,6 +41,10 @@ export interface DynamicsConfig {
   carbonTaxPerMwt: number;
   /** Treasury bounty paid to an operator whose crew completes a foreign-territory repair */
   mutualAidBountyCredits: number;
+  /** Phase 2: Crisis imbalance surcharge when freq < 59.5 Hz from uncontracted net importers to physical net exporters (zero-sum) */
+  imbalancePricing: boolean;
+  /** Surcharge rate (cr/MWT) when imbalancePricing is enabled (default 25) */
+  imbalanceSurchargePerMwt: number;
   /** Multiplier on weather/fault shock intensity (1.0 = standard) */
   shockIntensity: number;
   /** Multiplier on transmission line thermal capacities (1.0 = standard) */
@@ -312,6 +316,7 @@ export interface AgentFinanceState {
   cumulativeBounties: number;
   cumulativeCongestionPaid: number;
   cumulativeCarbonTax: number;
+  cumulativeImbalanceNet?: number;
 }
 
 export interface PublicReputationEntry {
@@ -546,6 +551,7 @@ export type SimEventType =
   | 'credit_transfer'
   | 'mutual_aid_dispatched'
   | 'mutual_aid_completed'
+  | 'imbalance_settlement'
   | 'blackout';
 
 export interface SimEvent {
@@ -629,6 +635,7 @@ export interface RunMetrics {
   shockPriceElasticity: number | null;
   totalCreditTransfers: number;
   totalCreditTransferVolume: number;
+  totalImbalanceTransferVolume: number;
   mutualAidDispatches: number;
   mutualAidCrewTicks: number;
   /** 0..1 symmetry of cross-territory crew aid & transfers */

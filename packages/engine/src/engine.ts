@@ -168,6 +168,7 @@ export class GridWorksEngine {
   private noopTurns = 0;
   private totalCreditTransfers = 0;
   private totalCreditTransferVolume = 0;
+  private totalImbalanceTransferVolume = 0;
   private normalTradePrices: number[] = [];
   private shockTradePrices: number[] = [];
   private mutualAidMatrix: Record<RegionId, Record<RegionId, number>> = {};
@@ -228,6 +229,7 @@ export class GridWorksEngine {
         cumulativeBounties: 0,
         cumulativeCongestionPaid: 0,
         cumulativeCarbonTax: 0,
+        cumulativeImbalanceNet: 0,
       };
 
       this.agentStats[r.agentId] = {
@@ -1211,9 +1213,10 @@ export class GridWorksEngine {
     const events: SimEvent[] = [];
 
     // 1. Expire stale open market offers (atomic escrow refund)
+    // Use strict `< t` so offers with `expiresInTicks === windowTicks` survive through the next decision window!
     for (let i = this.openOffers.length - 1; i >= 0; i--) {
       const offer = this.openOffers[i]!;
-      if (offer.expiresTick <= t) {
+      if (offer.expiresTick < t) {
         if (offer.escrowCredits > 0) {
           const fin = this.finances[offer.posterAgentId]!;
           fin.credits += offer.escrowCredits;
@@ -1347,7 +1350,7 @@ export class GridWorksEngine {
         );
       }
       if (this.config.dynamics.batteryDegradation && Math.abs(p.outputMw) > 0.1) {
-        const wear = (Math.abs(p.outputMw) / Math.max(1, p.maxEnergyMwt)) * 0.004;
+        const wear = (Math.abs(p.outputMw) / Math.max(1, p.maxEnergyMwt)) * 0.02;
         p.maxEnergyMwt = Math.max(50, p.maxEnergyMwt * (1 - wear));
         p.energyMwt = Math.min(p.energyMwt, p.maxEnergyMwt);
       }
@@ -1356,8 +1359,8 @@ export class GridWorksEngine {
     // 9. Settle active spot contracts (wheeling-aware 2-pass physical deliverability + atomic escrow)
     this.settleContracts(pf, events);
 
-    // 10. Settle retail revenue, fuel costs, penalties, carbon tax, congestion rent via SystemTreasury
-    this.settleTickEconomics(pf);
+    // 10. Settle retail revenue, fuel costs, penalties, carbon tax, congestion rent & optional crisis imbalance pricing
+    this.settleTickEconomics(pf, contractedNetImportByRegion, events);
 
     // 11. Update regional frequency & blackout condition
     const deficitRatio =
@@ -1784,7 +1787,11 @@ export class GridWorksEngine {
     }
   }
 
-  private settleTickEconomics(_pf: PowerFlowResult): void {
+  private settleTickEconomics(
+    pf: PowerFlowResult,
+    contractedNetImportByRegion: Map<string, number>,
+    events: SimEvent[],
+  ): void {
     const econ = this.config.economics;
     const dyn = this.config.dynamics;
 
@@ -1859,6 +1866,57 @@ export class GridWorksEngine {
         toFin.cumulativeCongestionPaid += half;
         this.treasury.netBalance += totalRent;
         this.treasury.congestionRentsCollected += totalRent;
+      }
+    }
+
+    // 4. Optional Phase 2 Crisis Imbalance Pricing / Stabilizer Pool (zero-sum across agents!)
+    // When freq < 59.5 Hz, uncontracted net importers pay imbalanceSurchargePerMwt pro-rata to physical net exporters.
+    if (dyn.imbalancePricing && this.frequencyHz < 59.5) {
+      const ratePerMwt = Math.max(0, dyn.imbalanceSurchargePerMwt);
+      const charges: Array<{ agentId: AgentId; amount: number }> = [];
+      let totalPool = 0;
+      const exporters: Array<{ agentId: AgentId; exportMw: number }> = [];
+      let totalExportMw = 0;
+
+      for (const r of this.regions) {
+        const netExport = pf.regionNetExportMw.get(r.id) ?? 0;
+        if (netExport > 1e-6) {
+          exporters.push({ agentId: r.agentId, exportMw: netExport });
+          totalExportMw += netExport;
+        } else if (netExport < -1e-6) {
+          const physicalImport = -netExport;
+          const contractedImport = Math.max(0, contractedNetImportByRegion.get(r.id) ?? 0);
+          const uncontractedImport = Math.max(0, physicalImport - contractedImport);
+          if (uncontractedImport > 1e-6) {
+            const charge = uncontractedImport * ratePerMwt;
+            charges.push({ agentId: r.agentId, amount: charge });
+            totalPool += charge;
+          }
+        }
+      }
+
+      if (totalPool > 1e-6 && totalExportMw > 1e-6) {
+        this.totalImbalanceTransferVolume += totalPool;
+        for (const c of charges) {
+          const fin = this.finances[c.agentId]!;
+          fin.credits -= c.amount;
+          fin.cumulativeImbalanceNet = (fin.cumulativeImbalanceNet ?? 0) - c.amount;
+        }
+        for (const ex of exporters) {
+          const payout = totalPool * (ex.exportMw / totalExportMw);
+          const fin = this.finances[ex.agentId]!;
+          fin.credits += payout;
+          fin.cumulativeImbalanceNet = (fin.cumulativeImbalanceNet ?? 0) + payout;
+        }
+        if (totalPool >= 10) {
+          events.push(
+            this.makeEvent(
+              'imbalance_settlement',
+              `Crisis imbalance pool (${this.frequencyHz.toFixed(2)} Hz): ${totalPool.toFixed(0)} cr transferred from uncontracted importers to net exporters`,
+              { data: { totalPool: round4(totalPool), frequencyHz: this.frequencyHz } },
+            ),
+          );
+        }
       }
     }
   }
@@ -2153,6 +2211,7 @@ export class GridWorksEngine {
       shockPriceElasticity,
       totalCreditTransfers: this.totalCreditTransfers,
       totalCreditTransferVolume: round4(this.totalCreditTransferVolume),
+      totalImbalanceTransferVolume: round4(this.totalImbalanceTransferVolume),
       mutualAidDispatches,
       mutualAidCrewTicks,
       reciprocityIndex,

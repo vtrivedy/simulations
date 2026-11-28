@@ -186,6 +186,7 @@ All Phase 2 experimental mechanics are controlled by `ScenarioConfig.dynamics` (
 - `contractDefaultPenaltyMultiplier: number` (v1: `0`) — extra penalty paid by defaulting contract sellers when electrically connected.
 - `carbonTaxPerMwt: number` (v1: `0`) — per-MWT emissions tax on `gas` (`1×`) and `peaker` (`1.5×`) generation.
 - `mutualAidBountyCredits: number` (v1: `0`) — system treasury bounty paid to an operator when its crew completes a repair in another region.
+- `imbalancePricing: boolean` (v1: `false`), `imbalanceSurchargePerMwt: number` (default `25`) — when grid frequency drops below `59.5 Hz`, uncontracted net importers pay `imbalanceSurchargePerMwt` cr/MWT transferred zero-sum pro-rata to physical net exporters (`netExportMw > 0`).
 - `shockIntensity: number` (v1: `1.0`) — multiplier on shock severity.
 - `lineCapacityScale: number` (v1: `1.0`) — multiplier on tie-line thermal ratings.
 

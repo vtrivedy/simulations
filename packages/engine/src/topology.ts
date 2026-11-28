@@ -263,7 +263,7 @@ export function generateWorldTopology(
       {
         id: hubId,
         regionId: bp.id,
-        name: `${bp.name} Hub`,
+        name: bp.name.endsWith('Hub') ? bp.name : `${bp.name} Hub`,
         x: hubX,
         y: hubY,
         isHub: true,

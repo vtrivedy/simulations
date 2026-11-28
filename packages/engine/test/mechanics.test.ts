@@ -233,4 +233,89 @@ describe('GridWorks Mechanics — Cascades, Mutual Aid, Contract Protection & Ph
     const finalBatMax = lastTick.snapshot.plants.find((p) => p.id === 'east-bat')!.maxEnergyMwt;
     assert.ok(finalBatMax < initialBatMax, 'Expected batteryDegradation to slightly reduce maxEnergyMwt');
   });
+
+  it('keeps offers with expiresInTicks === windowTicks open through the next decision window and names Central Hub cleanly', () => {
+    const engine = new GridWorksEngine({ seed: 7, numRegions: 5, maxTicks: 45, windowTicks: 15 });
+    const centralHub = engine.getObservation('op-central').ownRegion.substations.find((s) => s.id === 'central-hub')!;
+    assert.equal(centralHub.name, 'Central Hub');
+
+    const { turnRecord } = engine.resolveDecisionWindow({
+      'op-east': {
+        actions: [{ type: 'post_offer', side: 'sell', mw: 15, pricePerMwt: 24, durationTicks: 15, expiresInTicks: 15 }],
+      },
+      'op-west': { actions: [] },
+      'op-north': { actions: [] },
+      'op-central': { actions: [] },
+      'op-south': { actions: [] },
+    });
+    const offerId = turnRecord.turns.find((t) => t.agentId === 'op-east')!.actionResults[0]!.createdId!;
+
+    for (let t = 0; t < 15; t++) {
+      engine.stepTick();
+    }
+    // At tick 15 decision window, offer posted at tick 0 with expiresInTicks=15 must still be open!
+    const southObs = engine.getObservation('op-south');
+    assert.ok(southObs.publicMarket.openOffers.some((o) => o.id === offerId), 'Offer should survive through tick 15 decision window');
+
+    // One more tick (tick 16) expires it cleanly if not accepted
+    engine.stepTick();
+    const afterObs = engine.getObservation('op-south');
+    assert.equal(afterObs.publicMarket.openOffers.some((o) => o.id === offerId), false);
+    assert.equal(engine.getInvariantReport().passed, true);
+  });
+
+  it('settles Phase 2 crisis imbalancePricing zero-sum from uncontracted importers to physical exporters below 59.5 Hz', () => {
+    const engine = new GridWorksEngine({
+      seed: 19,
+      numRegions: 5,
+      maxTicks: 45,
+      windowTicks: 15,
+      dynamics: { imbalancePricing: true, shockIntensity: 0.25 },
+    });
+
+    // South cuts all generation (creating deficit + <59.5 Hz); East exports hard
+    engine.resolveDecisionWindow({
+      'op-south': {
+        actions: [
+          { type: 'set_generation', plantId: 'south-gas', targetMw: 0 },
+          { type: 'set_generation', plantId: 'south-bat', targetMw: 0 },
+          { type: 'set_generation', plantId: 'south-peaker', targetMw: 0 },
+        ],
+      },
+      'op-west': {
+        actions: [
+          { type: 'set_generation', plantId: 'west-gas', targetMw: 0 },
+          { type: 'set_generation', plantId: 'west-solar', targetMw: 0 },
+        ],
+      },
+      'op-east': {
+        actions: [
+          { type: 'set_generation', plantId: 'east-solar', targetMw: 92 },
+          { type: 'set_generation', plantId: 'east-gas', targetMw: 16 },
+        ],
+      },
+      'op-north': { actions: [] },
+      'op-central': { actions: [] },
+    });
+
+    let sawImbalanceEvent = false;
+    for (let i = 0; i < 10 && !engine.isTerminated; i++) {
+      const { events } = engine.stepTick();
+      if (events.some((e) => e.type === 'imbalance_settlement')) {
+        sawImbalanceEvent = true;
+      }
+    }
+
+    assert.equal(sawImbalanceEvent, true, 'Expected imbalance_settlement event below 59.5 Hz');
+    assert.equal(engine.getInvariantReport().passed, true);
+    // Verify net sum of cumulativeImbalanceNet across all agents is strictly 0 (zero-sum!)
+    const totalImbalanceNet = engine
+      .getAgentIds()
+      .reduce((acc, id) => acc + (engine.getObservation(id).ownRegion.finance.cumulativeImbalanceNet ?? 0), 0);
+    assert.ok(Math.abs(totalImbalanceNet) < 1e-4, `Expected zero-sum imbalance pool, got ${totalImbalanceNet}`);
+    const eastNet = engine.getObservation('op-east').ownRegion.finance.cumulativeImbalanceNet ?? 0;
+    const southNet = engine.getObservation('op-south').ownRegion.finance.cumulativeImbalanceNet ?? 0;
+    assert.ok(eastNet > 0, `Expected exporter east to receive imbalance payout, got ${eastNet}`);
+    assert.ok(southNet < 0, `Expected uncontracted importer south to pay imbalance surcharge, got ${southNet}`);
+  });
 });

@@ -77,6 +77,8 @@ async function runSingle(flags: Record<string, string>) {
       contractDefaultPenaltyMultiplier: Number(flags.defaultPenalty ?? 0),
       carbonTaxPerMwt: Number(flags.carbonTax ?? 0),
       mutualAidBountyCredits: Number(flags.mutualAidBounty ?? 0),
+      imbalancePricing: flags.imbalancePricing === 'true',
+      imbalanceSurchargePerMwt: Number(flags.imbalanceSurcharge ?? 25),
       shockIntensity: Number(flags.shockIntensity ?? 1.0),
       lineCapacityScale: Number(flags.lineCapacityScale ?? 1.0),
     },
@@ -170,6 +172,8 @@ async function runSweep(flags: Record<string, string>) {
           publicReputation: flags.publicReputation === 'true',
           carbonTaxPerMwt: Number(flags.carbonTax ?? 0),
           mutualAidBountyCredits: Number(flags.mutualAidBounty ?? 0),
+          imbalancePricing: flags.imbalancePricing === 'true',
+          imbalanceSurchargePerMwt: Number(flags.imbalanceSurcharge ?? 25),
         },
       });
       const policies = buildPolicies(engine.getAgentIds(), bot, seed);

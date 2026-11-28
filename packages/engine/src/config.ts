@@ -12,6 +12,8 @@ export const DEFAULT_DYNAMICS: DynamicsConfig = {
   contractDefaultPenaltyMultiplier: 0,
   carbonTaxPerMwt: 0,
   mutualAidBountyCredits: 0,
+  imbalancePricing: false,
+  imbalanceSurchargePerMwt: 25,
   shockIntensity: 1.0,
   lineCapacityScale: 1.0,
 };
