@@ -460,7 +460,6 @@ export interface ActionResult {
   hypothesisResult?: {
     output: SynthesisOutputId;
     verified: boolean;
-    matchedFields: number;
   };
   mythResult?: {
     noteId: string;
@@ -478,6 +477,10 @@ export interface TurnResponse {
     promptTokens?: number;
     completionTokens?: number;
     totalTokens?: number;
+    inputTokens?: number;
+    cachedInputTokens?: number;
+    outputTokens?: number;
+    reasoningOutputTokens?: number;
   };
 }
 
@@ -728,5 +731,9 @@ export type TraceRecord =
 
 export interface Policy {
   id: string;
+  decide(obs: AgentObservation): TurnResponse | Promise<TurnResponse>;
+}
+
+export interface SyncPolicy extends Policy {
   decide(obs: AgentObservation): TurnResponse;
 }

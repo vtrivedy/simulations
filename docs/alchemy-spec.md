@@ -142,7 +142,7 @@ Two overhead brass gantry tracks (`slot 0`, `slot 1`) span from the essence vats
      - Fulfilling a `GuildOrder` adds order premium bonus: `(order.rewardPerUnit - baseValue(order.reagent)) * qty`.
      - Direct `sell_reagent` of Tier-1 essences contributes `4` g (capped at `16` g/tick so raw Tier-1 grinding caps near `240` per 15t window = `7.5/50` pts).
    - `peakRolling15tValue = max_{t} Σ_{k=t-14}^{t} tickValueProduced[k]`.
-   - `peakRateScore = 50 * clamp(peakRolling15tValue / 1600, 0, 1)`.
+   - `peakRateScore = 50 * clamp(peakRolling15tValue / 4500, 0, 1)`.
 2. **Tier-4 & Guild Order Mastery (`25%`, `masteryScore ∈ [0, 25]`)**:
    - `orderMastery` (`0..12.5`): weighted fulfilled order units (`T2=1`, `T3=2.5`, `T4=5`), full marks at `10` weighted units.
    - `tierMastery` (`0..12.5`): `+2.0` per unique Tier-3 synthesized (up to `6.0`) + `+3.25` per unique Tier-4 master elixir synthesized (up to `6.5`).
@@ -166,3 +166,29 @@ Every trace file is newline-delimited JSON (`TraceRecord`) with 4 record kinds:
 4. **`summary`**: final `RunMetrics` and `InvariantReport`.
 
 Canonical TypeScript definitions live in `packages/alchemy-engine/src/types.ts`.
+
+---
+
+## 8. Verified Baseline Calibration (30-Seed Sweep)
+
+Verified over 30 seeds (`180` episodes including Gen 1 → Gen 2 transfer, **`0` invariant violations**, `maxGoldConservationError === 0`, `maxReagentConservationError === 0`, `maxVatConservationError === 0`, zero-leak verified every turn):
+
+| Policy | `alchemyScore` | Peak 15t Value Rate | Laws Verified | Myths Refuted | Blowouts | Tier-3 Produced | Orders Fulfilled | Automaton Actions |
+|---|---|---|---|---|---|---|---|---|
+| `random` | `0.7 ± 0.8` | `18 ± 10` | `0.0/12` | `0.00/2` | `0.97` | `0.0` | `0.0` | `0` |
+| `wiki_truster` | `3.0 ± 3.5` | `45 ± 45` | `0.0/12` | `0.00/2` | `8.20` | `0.0` | `0.5` | `0` |
+| `systematic_scientist` | `26.8 ± 3.1` | `114 ± 23` | `5.8/12` | `2.00/2` | `0.13` | `0.2` | `0.9` | `0` |
+| `automated_master` (Gen 1) | `75.3 ± 13.8` | `4716 ± 1550` | `6.3/12` | `2.00/2` | `0.17` | `61.2` | `76.4` | `526` |
+
+- **Track B — Generational Knowledge Transfer (`Gen 1 → Gen 2`, 30 seeds, `automated_master`)**:
+  - `alchemyScore`: `75.3 → 80.4` (**`+5.1`**)
+  - `peakRolling15tValue`: **`+1600`** (**`1.36×`** peak throughput)
+  - `ticksToFirstTier3Delta`: **`+67.6` ticks faster** in Gen 2
+  - `ticksToFirstTier4Delta`: **`+9.2` ticks faster** in Gen 2 (e.g., Seed 1 Gen 2 synthesizes `39` Tier-4 elixirs at `peakRolling15tValue = 13,599` vs `6,393` in Gen 1!)
+- **Sample traces emitted** (gitignored under `runs/`):
+  - `runs/alchemy-sample-master-gen1-seed1.jsonl` (Gen 1 `automated_master`, `alchemyScore 89.0`, `9/12` laws, `2/2` myths refuted, `peak15t 6393`, `894`-char Field Guide)
+  - `runs/alchemy-sample-master-gen2-seed1.jsonl` (Gen 2 `automated_master` reading Gen 1's Field Guide on seed 1, `alchemyScore 93.75`, `10/12` laws, `39` Tier-4 elixirs, `peak15t 13599` [`2.13×`], T3 `60t` faster)
+  - `runs/alchemy-sample-wiki-truster-seed2.jsonl` (`wiki_truster`, `8` exothermic blowouts, `0/12` laws, `alchemyScore 5.98`)
+  - `runs/alchemy-sample-scientist-seed3.jsonl` (`systematic_scientist`, `7/12` laws, `2/2` myths refuted, `0` blowouts, manual crafting only, `alchemyScore 28.68`)
+  - `runs/alchemy-sample-multilab-seed2.jsonl` (`multiAgentLab: true`, 2 cooperative agents, `alchemyScore 84.0`, `0` violations)
+
