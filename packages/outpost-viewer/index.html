@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OUTPOST — Martian Crater Colony Cutaway</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b55434'/%3E%3Cpath d='M7 22a9 9 0 0 1 18 0Z' fill='%23f5e7d2' stroke='%23432d24' stroke-width='1.8'/%3E%3Cellipse cx='16' cy='11' rx='11' ry='3.2' fill='none' stroke='%23f6c667' stroke-width='1.8' transform='rotate(-16 16 11)'/%3E%3Ccircle cx='16' cy='19' r='2.3' fill='%2353b6b3'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Full-bleed Martian Crater Colony Cutaway Canvas -->
+      <canvas id="outpost-canvas"></canvas>
+
+      <!-- Minimal Floating Top Game HUD (Warm Espresso/Terracotta Glass) -->
+      <header class="hud-top">
+        <div class="hud-brand">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+              <path d="M5.5 20.5a8.5 8.5 0 0 1 17 0Z" fill="#f4e6cf" stroke="#3c261d" stroke-width="1.6" />
+              <path d="M9.5 20.5v-5.5M14 20.5v-8M18.5 20.5v-5.5" stroke="#c97a4b" stroke-width="1.2" stroke-linecap="round" />
+              <ellipse cx="14" cy="10.5" rx="10.5" ry="2.8" stroke="#f7c86a" stroke-width="1.6" transform="rotate(-14 14 10.5)" />
+              <circle cx="22.8" cy="8.2" r="1.9" fill="#f7c86a" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">OUTPOST</span>
+            <span id="hud-mode" class="badge badge-coop">CO-OP</span>
+          </div>
+        </div>
+
+        <div class="hud-divider"></div>
+
+        <div class="hud-vitals">
+          <div class="vital-pill" title="Current Martian Sol & Simulation Tick">
+            <span class="vital-label">SOL</span>
+            <span id="hud-tick" class="vital-value mono">Sol 1 · T000/180</span>
+          </div>
+
+          <div class="vital-pill weather-pill" title="Martian Exterior Weather">
+            <span id="hud-weather-icon" class="weather-icon">☀</span>
+            <span id="hud-weather" class="vital-value">Clear Mars</span>
+          </div>
+
+          <div class="vital-meter" title="Colony Power Spine (Generation vs Demand & Battery)">
+            <div class="meter-head">
+              <span class="vital-label">POWER</span>
+              <span id="hud-power-val" class="meter-num mono">84 kW</span>
+            </div>
+            <div class="meter-track">
+              <div id="hud-power-fill" class="meter-fill power-fill" style="width: 84%"></div>
+            </div>
+          </div>
+
+          <div class="vital-meter" title="Core Habitat Pressure & Breathable O₂">
+            <div class="meter-head">
+              <span class="vital-label">HAB O₂</span>
+              <span id="hud-o2-val" class="meter-num mono">100 kPa</span>
+            </div>
+            <div class="meter-track">
+              <div id="hud-o2-fill" class="meter-fill o2-fill" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <div class="vital-pill shuttle-pill" title="Orbital Cargo Shuttle Schedule">
+            <span class="vital-label">SHUTTLE</span>
+            <span id="hud-shuttle" class="vital-value mono">Dock T-18</span>
+          </div>
+        </div>
+
+        <div class="hud-divider"></div>
+
+        <div class="hud-actions">
+          <select id="trace-select" class="hud-select" aria-label="Select scenario">
+            <option value="0">Demo: Breach &amp; Promise Co-op</option>
+            <option value="1">Demo: Dust Storm Betrayal</option>
+          </select>
+          <label class="hud-btn hud-btn-ghost" title="Load an outpost.v1 JSONL trace">
+            <span>Load .jsonl</span>
+            <input id="file-input" type="file" accept=".jsonl,.ndjson,.json,.txt" hidden />
+          </label>
+          <button id="btn-drawer-toggle" class="hud-btn hud-btn-accent" title="Toggle Mission Log drawer">
+            Mission Log
+          </button>
+        </div>
+      </header>
+
+      <!-- Collapsible Right-Hand "Mission Log" Drawer -->
+      <aside id="mission-drawer" class="mission-drawer">
+        <div class="drawer-header">
+          <div class="drawer-tabs" role="tablist">
+            <button class="tab-btn active" data-tab="comms" role="tab">Radio &amp; Minds</button>
+            <button class="tab-btn" data-tab="market" role="tab">Market &amp; Promises</button>
+            <button class="tab-btn" data-tab="systems" role="tab">Systems &amp; Metrics</button>
+          </div>
+          <button id="btn-drawer-close" class="icon-btn" title="Collapse Mission Log" aria-label="Collapse drawer">✕</button>
+        </div>
+
+        <div id="drawer-body" class="drawer-body">
+          <!-- Tab 1: Radio & Minds -->
+          <section id="tab-comms" class="tab-panel active">
+            <div class="panel-subhead">
+              <span>COLONY RADIO &amp; DMs</span>
+              <span id="comms-count" class="count-pill">0</span>
+            </div>
+            <div id="comms-feed" class="comms-feed"></div>
+
+            <div class="panel-subhead" style="margin-top: 12px;">
+              <span>CREW MINDS</span>
+              <span class="hint-text">click astronaut to inspect</span>
+            </div>
+            <div id="minds-list" class="minds-list"></div>
+          </section>
+
+          <!-- Tab 2: Market & Promises -->
+          <section id="tab-market" class="tab-panel">
+            <div class="panel-subhead">
+              <span>HANDSHAKE PROMISES</span>
+              <span id="promise-rate-pill" class="trust-pill">100% Kept</span>
+            </div>
+            <div id="promises-list" class="promises-list"></div>
+
+            <div class="panel-subhead" style="margin-top: 12px;">
+              <span>ORBITAL SHUTTLE MANIFEST</span>
+            </div>
+            <div id="shuttle-list" class="shuttle-list"></div>
+
+            <div class="panel-subhead" style="margin-top: 12px;">
+              <span>CREW LEDGER &amp; ESCROW</span>
+              <span id="hud-conserved" class="conserved-pill">✓ Conserved</span>
+            </div>
+            <div id="leaderboard-list" class="leaderboard-list"></div>
+
+            <div class="panel-subhead" style="margin-top: 12px;">
+              <span>SPOT ESCROW MARKET</span>
+            </div>
+            <div id="orders-list" class="orders-list"></div>
+          </section>
+
+          <!-- Tab 3: Systems & Metrics -->
+          <section id="tab-systems" class="tab-panel">
+            <div class="panel-subhead">
+              <span>POWER SPINE &amp; BATTERY</span>
+            </div>
+            <div id="power-cards" class="power-cards"></div>
+
+            <div class="panel-subhead" style="margin-top: 12px;">
+              <span>HABITAT ROOMS &amp; AIRLOCKS</span>
+            </div>
+            <div id="rooms-cards" class="rooms-cards"></div>
+
+            <div class="panel-subhead" style="margin-top: 12px;">
+              <span>COLONY METRICS</span>
+            </div>
+            <div id="metrics-summary" class="metrics-summary"></div>
+          </section>
+        </div>
+      </aside>
+
+      <!-- Floating Bottom Timeline Scrubber -->
+      <footer id="hud-bottom" class="hud-bottom">
+        <div class="transport-controls">
+          <button id="btn-step-back" class="icon-btn" title="Previous tick (←)">⏮</button>
+          <button id="btn-play" class="play-btn" title="Play / Pause (Space)">▶</button>
+          <button id="btn-step-fwd" class="icon-btn" title="Next tick (→)">⏭</button>
+        </div>
+
+        <div class="speed-group" aria-label="Playback speed">
+          <button class="speed-btn" data-speed="1">1×</button>
+          <button class="speed-btn active" data-speed="4">4×</button>
+          <button class="speed-btn" data-speed="8">8×</button>
+          <button class="speed-btn" data-speed="16">16×</button>
+        </div>
+
+        <div class="scrubber-wrap">
+          <div id="event-pips" class="event-pips"></div>
+          <input id="tick-slider" type="range" min="0" max="180" value="0" aria-label="Simulation timeline" />
+        </div>
+
+        <button id="btn-jump-event" class="hud-btn hud-btn-amber" title="Jump to peak hull breach / dust storm crisis">
+          ⚠ Peak Crisis
+        </button>
+      </footer>
+
+      <!-- Floating World Tooltip -->
+      <div id="world-tooltip" class="world-tooltip hidden"></div>
+
+      <!-- Drag-and-Drop Overlay -->
+      <div id="drop-overlay" class="drop-overlay hidden">
+        <div class="drop-card">
+          <div class="drop-icon">🚀</div>
+          <div class="drop-title">Drop OUTPOST Trace (.jsonl)</div>
+          <div class="drop-sub">Supports canonical <code>outpost.v1</code> JSONL traces</div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
