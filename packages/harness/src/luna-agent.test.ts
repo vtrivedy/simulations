@@ -317,6 +317,9 @@ describe("schema & prompt & luna-agent", () => {
     expect(prompt).toContain("CARBON TAX ACTIVE: +8 cr/MWT");
     expect(prompt).toContain("MUTUAL AID BOUNTY ACTIVE: Treasury pays +300");
     expect(prompt).toContain("west-gas-1");
+    expect(prompt).toContain("expiresInTicks >= 30");
+    expect(prompt).toContain("leave solar targetMw at capacityMw");
+    expect(prompt).toContain("avoid charging during <59.5 Hz dips");
   });
 
   test("CodexLunaAgent uses fallback noop cleanly when codex fails", async () => {
