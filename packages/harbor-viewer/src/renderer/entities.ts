@@ -251,15 +251,15 @@ export function drawMerchantShips(
 
 function drawShipOrderCard(ctx: CanvasRenderingContext2D, ship: MerchantShip, tick: number): void {
   const items = ship.manifest;
-  const itemW = 50;
+  const itemW = 54;
   ctx.save();
   ctx.font = '800 9.5px "Nunito", sans-serif';
   const nameWidth = ctx.measureText(ship.name).width;
   const payoutText = `+${ship.payout}c`;
   ctx.font = '800 9.5px "JetBrains Mono", monospace';
   const payoutWidth = ctx.measureText(payoutText).width;
-  const headerMinW = nameWidth + payoutWidth + 54;
-  const cardW = Math.max(124, headerMinW, items.length * itemW + 42);
+  const headerMinW = nameWidth + payoutWidth + 56;
+  const cardW = Math.max(128, headerMinW, items.length * itemW + 42);
   const cardH = 44;
   // Position neatly above the ship, clamped inside world bounds
   const cx = Math.min(WORLD_WIDTH - cardW * 0.5 - 8, ship.x + 2);
@@ -492,23 +492,44 @@ export function drawCaptains(
     ctx.restore();
   }
 
-  // Draw floating comic speech bubbles ABOVE all captains so they never get covered
-  drawSpeechBubbles(ctx, sorted);
+  // Draw floating comic speech bubbles ABOVE all captains (at most 3 non-crowded bubbles so map stays crisp)
+  drawSpeechBubbles(ctx, sorted, selectedCaptainId);
 }
 
-function drawSpeechBubbles(ctx: CanvasRenderingContext2D, captains: CaptainState[]): void {
+function drawSpeechBubbles(
+  ctx: CanvasRenderingContext2D,
+  captains: CaptainState[],
+  selectedCaptainId: string | null
+): void {
   const placedBoxes: Array<{ x: number; y: number; w: number; h: number }> = [];
 
-  for (const cap of captains) {
+  // Prioritize selected captain, then newest radio messages, capping at 3 simultaneous on-map bubbles
+  const speakers = captains
+    .filter((c) => c.speech && c.speech.text)
+    .sort((a, b) => {
+      if (a.id === selectedCaptainId) return -1;
+      if (b.id === selectedCaptainId) return 1;
+      return (b.speech?.tick ?? 0) - (a.speech?.tick ?? 0);
+    });
+
+  const shown: CaptainState[] = [];
+  for (const sp of speakers) {
+    if (shown.length >= 3) break;
+    // Skip duplicate identical text from another bot on the same tick to keep the map uncluttered
+    if (shown.some((s) => s.speech?.text === sp.speech?.text)) continue;
+    shown.push(sp);
+  }
+
+  for (const cap of shown) {
     if (!cap.speech || !cap.speech.text) continue;
     const isDm = cap.speech.channel === 'dm';
     const prefix = isDm ? `🔒 ` : '';
     const rawText = `${prefix}${cap.speech.text}`;
 
     ctx.save();
-    ctx.font = '700 10.5px "Nunito", sans-serif';
+    ctx.font = '700 10.2px "Nunito", sans-serif';
     const padX = 11;
-    const maxBubbleW = 248;
+    const maxBubbleW = 216;
     const maxTextW = maxBubbleW - padX * 2;
     let text = rawText;
     while (text.length > 6 && ctx.measureText(text).width > maxTextW) {
@@ -516,7 +537,7 @@ function drawSpeechBubbles(ctx: CanvasRenderingContext2D, captains: CaptainState
     }
     const textW = ctx.measureText(text).width;
     const bw = Math.min(maxBubbleW, Math.max(76, textW + padX * 2));
-    const bh = 25;
+    const bh = 24;
 
     let bx = Math.max(12, Math.min(WORLD_WIDTH - bw - 12, cap.x - bw * 0.5));
     let by = Math.max(14, cap.y - 46);

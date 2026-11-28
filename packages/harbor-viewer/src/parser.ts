@@ -61,10 +61,11 @@ function formatActionLabel(activity: string, carried: string | null): string {
 }
 
 function estimateSeawallAngle(x: number, y: number): number {
-  // Orient outer eastern ramparts naturally along the harbor curve
-  if (y < 210) return x > 740 ? 0.52 : 0.36;
-  if (y > 430) return x > 730 ? 2.18 : 2.65;
-  return 1.56;
+  // Orient outer eastern ramparts naturally along the harbor breakwater curve
+  if (y < 230) return x > 740 ? 0.52 : 0.36;
+  if (y < 345) return 1.18;
+  if (y > 465) return x > 820 ? 2.12 : 2.65;
+  return 1.57;
 }
 
 /**

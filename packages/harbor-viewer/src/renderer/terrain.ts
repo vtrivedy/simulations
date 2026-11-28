@@ -265,10 +265,22 @@ export function drawArchipelagoTerrain(
         drawIslandPath(ctx, a, b);
       }
     }
-    // Draw piers from topology nodes
+    // Draw sheltered turquoise water slips + wooden piers from topology nodes
     const pierNodes = topology.nodes.filter((n) => n.kind === 'pier');
     pierNodes.forEach((pn, idx) => {
-      drawMerchantPier(ctx, pn.x - 16, pn.x + 62, pn.y, idx);
+      // Sheltered harbor water basin slip so docked merchant ships visibly float in water!
+      ctx.save();
+      const basinCol = lerpColor(PALETTE.oceanLightDay, PALETTE.oceanLightStorm, storm);
+      ctx.fillStyle = basinCol;
+      ctx.beginPath();
+      ctx.roundRect(pn.x + 8, pn.y - 24, 92, 48, 18);
+      ctx.fill();
+      ctx.strokeStyle = rgba(PALETTE.foamCream, 0.35);
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+
+      drawMerchantPier(ctx, pn.x - 16, pn.x + 42, pn.y, idx);
     });
     // Draw fish shoals around each fishery node
     for (const fn of fisheries) {
@@ -278,21 +290,43 @@ export function drawArchipelagoTerrain(
     for (const fr of forests) {
       drawForestClusterAt(ctx, fr.x, fr.y, fr.stock / Math.max(1, fr.capacity), fr.collapsed, animTime, fr.id.length * 13);
     }
-    // Draw dockyard buildings & quarry details near their topology nodes
+    // Draw dockyard village details around market & workshop nodes
     const dockMarket = topology.nodes.find((n) => n.kind === 'market');
     const dockWorkshop = topology.nodes.find((n) => n.kind === 'workshop');
     if (dockMarket && dockWorkshop) {
-      drawBuilding(ctx, dockWorkshop.x - 12, dockWorkshop.y - 16, 34, 24, PALETTE.terracotta, PALETTE.creamWall, -0.08);
-      drawBuilding(ctx, dockMarket.x + 14, dockMarket.y - 14, 34, 24, '#c95b42', PALETTE.creamWall, 0.06);
-      drawMarketAwning(ctx, dockMarket.x + 8, dockMarket.y + 18, 26, 13, '#c95b42', '#faf0dc');
+      const mx = (dockMarket.x + dockWorkshop.x) * 0.5;
+      const my = (dockMarket.y + dockWorkshop.y) * 0.5;
+      ctx.save();
+      ctx.fillStyle = '#ddd0b7';
+      ctx.beginPath();
+      ctx.ellipse(mx, my, 54, 40, 0.08, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(130, 108, 82, 0.28)';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+      ctx.restore();
+      drawBuilding(ctx, dockWorkshop.x + 8, dockWorkshop.y - 24, 34, 22, PALETTE.terracotta, PALETTE.creamWall, -0.06);
+      drawBuilding(ctx, dockMarket.x - 10, dockMarket.y - 22, 34, 22, '#c95b42', PALETTE.creamWall, 0.08);
+      drawMarketAwning(ctx, dockMarket.x - 4, dockMarket.y + 18, 26, 13, '#c95b42', '#faf0dc');
+      drawMarketAwning(ctx, dockWorkshop.x - 8, dockWorkshop.y + 22, 24, 12, '#3b7bb8', '#faf0dc');
     }
+    // Quarry ledges & derrick crane at quarry node
     const quarryNode = topology.nodes.find((n) => n.kind === 'quarry');
     if (quarryNode) {
-      drawBuilding(ctx, quarryNode.x - 28, quarryNode.y + 16, 22, 16, PALETTE.slateRoof, '#dcd7c9', -0.15);
+      ctx.save();
+      ctx.fillStyle = '#cfd5d7';
+      ctx.strokeStyle = '#6e777a';
+      ctx.lineWidth = 1;
+      ctx.fillRect(quarryNode.x - 24, quarryNode.y - 26, 36, 15);
+      ctx.strokeRect(quarryNode.x - 24, quarryNode.y - 26, 36, 15);
+      ctx.fillRect(quarryNode.x + 16, quarryNode.y - 16, 30, 16);
+      ctx.strokeRect(quarryNode.x + 16, quarryNode.y - 16, 30, 16);
+      ctx.restore();
+      drawBuilding(ctx, quarryNode.x - 38, quarryNode.y + 8, 22, 16, PALETTE.slateRoof, '#dcd7c9', -0.15);
     }
     const swIsland = activeIslands.find((i) => i.id === 'seawall');
     if (swIsland) {
-      drawLighthouse(ctx, swIsland.center.x - 6, Math.min(540, swIsland.center.y + 150), storm, animTime);
+      drawLighthouse(ctx, swIsland.center.x - 10, Math.min(532, swIsland.center.y + 126), storm, animTime);
     }
   } else {
     for (const b of BRIDGES) {
