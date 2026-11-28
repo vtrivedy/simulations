@@ -836,11 +836,11 @@ class GridWorksViewerApp {
         <div class="kpi-tile">
           <div class="kpi-label">Hospital Uptime</div>
           <div class="kpi-val" style="color:${t.criticalUptimePct >= 99 ? '#34d399' : '#fbbf24'}">${t.criticalUptimePct.toFixed(1)}%</div>
-          <div class="kpi-sub">${t.totalUnservedMwh.toFixed(1)} MWh shed</div>
+          <div class="kpi-sub">${t.totalUnservedMwh.toFixed(1)} MWT unserved</div>
         </div>
         <div class="kpi-tile">
           <div class="kpi-label">Trade Volume</div>
-          <div class="kpi-val" style="color:#38bdf8">${Math.round(t.crossBorderTradeMwh)}</div>
+          <div class="kpi-val" style="color:#38bdf8">${Math.round(t.crossBorderTradeMwh)} <span style="font-size:10px;font-weight:500;color:var(--text-secondary)">MWT</span></div>
           <div class="kpi-sub">${this.session.allTrades.length} cleared</div>
         </div>
       </div>

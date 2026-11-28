@@ -102,13 +102,14 @@ function buildTerritoryPolygon(points: Array<[number, number]>): {
     maxY = Math.max(maxY, y);
   }
   const padX = Math.max(0.072, (maxX - minX) * 0.36);
-  const padTop = Math.max(0.098, (maxY - minY) * 0.42);
-  const padBottom = Math.max(0.068, (maxY - minY) * 0.32);
+  const placeLabelAtBottom = minY > 0.6;
+  const padTop = placeLabelAtBottom ? Math.max(0.056, (maxY - minY) * 0.28) : Math.max(0.095, (maxY - minY) * 0.4);
+  const padBottom = placeLabelAtBottom ? Math.max(0.095, (maxY - minY) * 0.42) : Math.max(0.062, (maxY - minY) * 0.3);
 
   const x0 = Math.max(0.02, minX - padX);
   const x1 = Math.min(0.98, maxX + padX);
   const y0 = Math.max(0.02, minY - padTop);
-  const y1 = Math.min(0.97, maxY + padBottom);
+  const y1 = Math.min(0.975, maxY + padBottom);
   const cut = 0.02;
 
   return {
@@ -122,7 +123,10 @@ function buildTerritoryPolygon(points: Array<[number, number]>): {
       [x0, y1 - cut],
       [x0, y0 + cut]
     ],
-    labelPos: [(x0 + x1) / 2, Math.max(0.04, y0 + 0.026)]
+    labelPos: [
+      (x0 + x1) / 2,
+      placeLabelAtBottom ? Math.min(0.955, y1 - 0.024) : Math.max(0.04, y0 + 0.026)
+    ]
   };
 }
 
@@ -488,9 +492,10 @@ function parseGridWorksV1(events: AnyObj[], sourceName: string): ReplaySession {
       }
     }
 
-    // Aggregate plants per substation & per region
+    // Aggregate plants per substation & per region (track both gross positive gen and signed net output incl. battery charging)
     const snapPlants = asArr<AnyObj>(snap.plants);
     const subGenMap = new Map<string, number>();
+    const subSignedGenMap = new Map<string, number>();
     const subBattEnergy = new Map<string, { e: number; max: number }>();
     const subPlantFault = new Map<string, boolean>();
     const regionBreakdown = new Map<string, Partial<Record<PlantType, number>>>();
@@ -502,6 +507,7 @@ function parseGridWorksV1(events: AnyObj[], sourceName: string): ReplaySession {
       const out = asNum(p.outputMw, 0);
       const ptype = asStr(p.type) as PlantType;
       subGenMap.set(sid, (subGenMap.get(sid) ?? 0) + Math.max(0, out));
+      subSignedGenMap.set(sid, (subSignedGenMap.get(sid) ?? 0) + out);
       if (asStr(p.status) === 'faulted') subPlantFault.set(sid, true);
       if (asNum(p.maxEnergyMwt) > 0) {
         const cur = subBattEnergy.get(sid) ?? { e: 0, max: 0 };
@@ -540,7 +546,7 @@ function parseGridWorksV1(events: AnyObj[], sourceName: string): ReplaySession {
       };
     }
 
-    // Lines -> LineState
+    // Lines -> LineState (in gridworks.v1, loadPct is always a ratio, e.g. 1.25 = 125%)
     const lineStates: Record<string, LineState> = {};
     for (const l of asArr<AnyObj>(snap.lines)) {
       const lid = asStr(l.id);
@@ -549,7 +555,7 @@ function parseGridWorksV1(events: AnyObj[], sourceName: string): ReplaySession {
       lineStates[lid] = {
         id: lid,
         flowMw: tripped ? 0 : round1(asNum(l.flowMw)),
-        thermalPct: tripped ? 0 : round1(asNum(l.loadPct) * (asNum(l.loadPct) <= 2.5 ? 100 : 1)),
+        thermalPct: tripped ? 0 : round1(asNum(l.loadPct) * 100),
         tripped,
         overloadTicks: asNum(l.overloadTicks, 0),
         faulted: tripped
@@ -641,6 +647,7 @@ function parseGridWorksV1(events: AnyObj[], sourceName: string): ReplaySession {
       const fin = asObj(finances[op.id]) ?? {};
       const opNodes = nodes.filter((n) => n.operatorId === op.id);
       const gen = round1(opNodes.reduce((a, n) => a + (nodeStates[n.id]?.generationMw ?? 0), 0));
+      const signedGen = round1(opNodes.reduce((a, n) => a + (subSignedGenMap.get(n.id) ?? 0), 0));
       const dem = round1(opNodes.reduce((a, n) => a + (nodeStates[n.id]?.demandMw ?? 0), 0));
       const srv = round1(opNodes.reduce((a, n) => a + (nodeStates[n.id]?.servedMw ?? 0), 0));
       const shd = round1(opNodes.reduce((a, n) => a + (nodeStates[n.id]?.shedMw ?? 0), 0));
@@ -653,7 +660,7 @@ function parseGridWorksV1(events: AnyObj[], sourceName: string): ReplaySession {
         demandMw: dem,
         servedMw: srv,
         shedMw: shd,
-        netExportMw: round1(gen - srv),
+        netExportMw: round1(signedGen - srv),
         batterySocPct: rbatt && rbatt.max > 0 ? round1((rbatt.e / rbatt.max) * 100) : 100,
         credits: round1(asNum(fin.credits, 0)),
         profitDelta: round1(asNum(fin.netProfit, 0)),

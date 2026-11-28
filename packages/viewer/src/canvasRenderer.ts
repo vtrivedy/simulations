@@ -387,6 +387,7 @@ export class GridCanvasRenderer {
   }
 
   private drawWeatherLabels(ctx: CanvasRenderingContext2D, frame: TickFrame): void {
+    const nodePositions = Array.from(this.nodeScreenPos.values());
     for (const wx of frame.weather) {
       const center = this.toScreen(wx.x, wx.y);
       const rad = wx.radius * Math.min(this.width, this.height) * this.zoom * 0.92;
@@ -397,19 +398,53 @@ export class GridCanvasRenderer {
       ctx.save();
       ctx.font = '700 9.5px "JetBrains Mono", monospace';
       const tw = ctx.measureText(wx.label).width + 14;
-      const px = Math.max(12, Math.min(this.width - tw - 12, center.x - tw / 2));
-      const py = Math.max(54, center.y - rad * 0.86);
+      const th = 18;
+
+      // Pick candidate banner position around the storm rim with maximum clearance from nodes
+      const candidates: Array<[number, number]> = [
+        [center.x - tw / 2, center.y - rad * 0.92],
+        [center.x + rad * 0.52, center.y - rad * 0.56],
+        [center.x - rad * 0.52 - tw, center.y - rad * 0.56],
+        [center.x + rad * 0.45, center.y + rad * 0.52],
+        [center.x - tw / 2, center.y + rad * 0.84]
+      ];
+
+      let bestX = Math.max(12, Math.min(this.width - tw - 12, candidates[0][0]));
+      let bestY = Math.max(54, Math.min(this.height - 96, candidates[0][1]));
+      let bestMinDist = -1;
+
+      for (const [cx0, cy0] of candidates) {
+        const px = Math.max(12, Math.min(this.width - tw - 12, cx0));
+        const py = Math.max(54, Math.min(this.height - 96, cy0));
+        const bx = px + tw / 2;
+        const by = py + th / 2;
+        let minDist = Infinity;
+        for (const np of nodePositions) {
+          // Account for node caption below node (+24px)
+          const d = Math.min(
+            Math.hypot(bx - np.x, by - np.y),
+            Math.hypot(bx - np.x, by - (np.y + 22))
+          );
+          if (d < minDist) minDist = d;
+        }
+        if (minDist > bestMinDist) {
+          bestMinDist = minDist;
+          bestX = px;
+          bestY = py;
+        }
+      }
+
       ctx.fillStyle = isHeat ? 'rgba(124, 45, 18, 0.92)' : 'rgba(12, 22, 42, 0.92)';
       ctx.strokeStyle = `rgba(${rgb}, 0.72)`;
       ctx.lineWidth = 1;
-      this.roundRect(ctx, px, py, tw, 18, 4);
+      this.roundRect(ctx, bestX, bestY, tw, th, 4);
       ctx.fill();
       ctx.stroke();
 
       ctx.fillStyle = isHeat ? '#fed7aa' : '#bae6fd';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(wx.label, px + tw / 2, py + 9);
+      ctx.fillText(wx.label, bestX + tw / 2, bestY + th / 2);
       ctx.restore();
     }
   }

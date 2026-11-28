@@ -1,5 +1,6 @@
 import http from 'node:http';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { chromium } from 'playwright-core';
 
@@ -9,7 +10,7 @@ function getArg(name, fallback = '') {
   return idx >= 0 && args[idx + 1] ? args[idx + 1] : fallback;
 }
 
-const outDir = getArg('--out', process.cwd());
+const outDir = getArg('--out', path.join(os.tmpdir(), 'gridworks-viewer-verify'));
 const tracePath = getArg('--trace', '');
 const distDir = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../dist');
 
