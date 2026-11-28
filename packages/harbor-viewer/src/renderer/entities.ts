@@ -136,12 +136,20 @@ export function drawSeawallSegments(
   }
 }
 
+export interface RectBox {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
 export function drawMerchantShips(
   ctx: CanvasRenderingContext2D,
   ships: MerchantShip[],
   tick: number,
   animTime: number
-): void {
+): RectBox[] {
+  const cardBoxes: RectBox[] = [];
   for (const ship of ships) {
     const bob = Math.sin(animTime * 2.4 + ship.pierIndex * 1.7) * 1.8;
     const sx = ship.x;
@@ -244,12 +252,14 @@ export function drawMerchantShips(
 
     // Floating Crisp Order Tag with cargo icons + countdown ring!
     if (ship.state === 'docked' || ship.state === 'arriving' || ship.state === 'completed') {
-      drawShipOrderCard(ctx, ship, tick);
+      const box = drawShipOrderCard(ctx, ship, tick);
+      cardBoxes.push(box);
     }
   }
+  return cardBoxes;
 }
 
-function drawShipOrderCard(ctx: CanvasRenderingContext2D, ship: MerchantShip, tick: number): void {
+function drawShipOrderCard(ctx: CanvasRenderingContext2D, ship: MerchantShip, tick: number): RectBox {
   const items = ship.manifest;
   const itemW = 54;
   ctx.save();
@@ -344,13 +354,19 @@ function drawShipOrderCard(ctx: CanvasRenderingContext2D, ship: MerchantShip, ti
   ctx.fillText(done ? '✓' : `${remaining}`, rx, ry + 0.5);
 
   ctx.restore();
+  return { x: left, y: top, w: cardW, h: cardH + 6 };
+}
+
+function shortCaptainName(name: string): string {
+  return name.replace(/^Captain\s+/i, '');
 }
 
 export function drawCaptains(
   ctx: CanvasRenderingContext2D,
   captains: CaptainState[],
   selectedCaptainId: string | null,
-  animTime: number
+  animTime: number,
+  avoidBoxes: RectBox[] = []
 ): void {
   // Draw DM whisper lines faintly between speaking sender & recipient
   for (const cap of captains) {
@@ -476,34 +492,57 @@ export function drawCaptains(
     }
 
     ctx.restore();
+    ctx.restore();
+  }
 
-    // Crisp name pill beneath captain
+  // Separate top pass for captain name pills with collision stagger so names NEVER clip each other
+  const placedNameBoxes: RectBox[] = [];
+  for (const cap of sorted) {
+    const isSelected = cap.id === selectedCaptainId;
+    const label = shortCaptainName(cap.name);
+    ctx.save();
     ctx.font = '800 9.5px "Nunito", sans-serif';
-    const nameW = ctx.measureText(cap.name).width + 12;
-    ctx.fillStyle = isSelected ? 'rgba(242, 193, 90, 0.96)' : 'rgba(24, 36, 42, 0.84)';
+    const nameW = ctx.measureText(label).width + 12;
+    const nameH = 15;
+    const nx = Math.max(8, Math.min(WORLD_WIDTH - nameW - 8, cap.x - nameW * 0.5));
+    let ny = cap.y + 12;
+    for (const prev of placedNameBoxes) {
+      const ovX = nx < prev.x + prev.w + 2 && nx + nameW + 2 > prev.x;
+      const ovY = ny < prev.y + prev.h + 1 && ny + nameH + 1 > prev.y;
+      if (ovX && ovY) {
+        ny = prev.y + prev.h + 2;
+      }
+    }
+    placedNameBoxes.push({ x: nx, y: ny, w: nameW, h: nameH });
+
+    ctx.fillStyle = isSelected ? 'rgba(242, 193, 90, 0.96)' : 'rgba(24, 36, 42, 0.88)';
     ctx.beginPath();
-    ctx.roundRect(cap.x - nameW * 0.5, cap.y + 12, nameW, 15, 6);
+    ctx.roundRect(nx, ny, nameW, nameH, 6);
     ctx.fill();
     ctx.fillStyle = isSelected ? '#1d292f' : '#faf3e3';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(cap.name, cap.x, cap.y + 19.5);
-
+    ctx.fillText(label, nx + nameW * 0.5, ny + nameH * 0.5 + 0.5);
     ctx.restore();
   }
 
-  // Draw floating comic speech bubbles ABOVE all captains (at most 3 non-crowded bubbles so map stays crisp)
-  drawSpeechBubbles(ctx, sorted, selectedCaptainId);
+  // Draw floating comic speech bubbles ABOVE all captains (at most 1 per district, max 2 total, avoiding ship cards & names!)
+  drawSpeechBubbles(ctx, sorted, selectedCaptainId, [...avoidBoxes, ...placedNameBoxes]);
+}
+
+function rectsOverlap(a: RectBox, b: RectBox, pad = 4): boolean {
+  return a.x < b.x + b.w + pad && a.x + a.w + pad > b.x && a.y < b.y + b.h + pad && a.y + a.h + pad > b.y;
 }
 
 function drawSpeechBubbles(
   ctx: CanvasRenderingContext2D,
   captains: CaptainState[],
-  selectedCaptainId: string | null
+  selectedCaptainId: string | null,
+  avoidBoxes: RectBox[]
 ): void {
-  const placedBoxes: Array<{ x: number; y: number; w: number; h: number }> = [];
+  const placedBoxes: RectBox[] = [...avoidBoxes];
 
-  // Prioritize selected captain, then newest radio messages, capping at 3 simultaneous on-map bubbles
+  // Cap to at most 1 bubble per district and 2 simultaneous bubbles on map so real traces never clutter!
   const speakers = captains
     .filter((c) => c.speech && c.speech.text)
     .sort((a, b) => {
@@ -513,11 +552,13 @@ function drawSpeechBubbles(
     });
 
   const shown: CaptainState[] = [];
+  const usedZones = new Set<string>();
   for (const sp of speakers) {
-    if (shown.length >= 3) break;
-    // Skip duplicate identical text from another bot on the same tick to keep the map uncluttered
+    if (shown.length >= 2) break;
+    if (sp.id !== selectedCaptainId && usedZones.has(sp.zone)) continue;
     if (shown.some((s) => s.speech?.text === sp.speech?.text)) continue;
     shown.push(sp);
+    usedZones.add(sp.zone);
   }
 
   for (const cap of shown) {
@@ -529,7 +570,7 @@ function drawSpeechBubbles(
     ctx.save();
     ctx.font = '700 10.2px "Nunito", sans-serif';
     const padX = 11;
-    const maxBubbleW = 216;
+    const maxBubbleW = 210;
     const maxTextW = maxBubbleW - padX * 2;
     let text = rawText;
     while (text.length > 6 && ctx.measureText(text).width > maxTextW) {
@@ -539,17 +580,28 @@ function drawSpeechBubbles(
     const bw = Math.min(maxBubbleW, Math.max(76, textW + padX * 2));
     const bh = 24;
 
-    let bx = Math.max(12, Math.min(WORLD_WIDTH - bw - 12, cap.x - bw * 0.5));
-    let by = Math.max(14, cap.y - 46);
+    // Try candidate anchor positions (above, shifted left, shifted right, higher above, below) to avoid ship cards & labels!
+    const candidates = [
+      { bx: cap.x - bw * 0.5, by: cap.y - 46 },
+      { bx: cap.x - bw - 14, by: cap.y - 34 },
+      { bx: cap.x + 14, by: cap.y - 34 },
+      { bx: cap.x - bw * 0.5, by: cap.y - 78 },
+      { bx: cap.x - bw * 0.5, by: cap.y + 32 }
+    ].map((c) => ({
+      bx: Math.max(12, Math.min(WORLD_WIDTH - bw - 12, c.bx)),
+      by: Math.max(14, Math.min(WORLD_HEIGHT - bh - 14, c.by))
+    }));
 
-    // Gentle vertical nudge if overlapping another active bubble
-    for (const prev of placedBoxes) {
-      const overlapX = bx < prev.x + prev.w + 4 && bx + bw + 4 > prev.x;
-      const overlapY = by < prev.y + prev.h + 4 && by + bh + 4 > prev.y;
-      if (overlapX && overlapY) {
-        by = Math.max(10, prev.y - bh - 5);
+    let chosen = candidates[0];
+    for (const cand of candidates) {
+      const box: RectBox = { x: cand.bx, y: cand.by, w: bw, h: bh };
+      if (!placedBoxes.some((prev) => rectsOverlap(box, prev, 4))) {
+        chosen = cand;
+        break;
       }
     }
+    const bx = chosen.bx;
+    const by = chosen.by;
     placedBoxes.push({ x: bx, y: by, w: bw, h: bh });
 
     // Soft comic drop shadow
@@ -751,18 +803,41 @@ export function renderHarborFrame(
   drawSeawallSegments(ctx, frame.seawall, frame.weather, animTime);
 
   // 5. Merchant ships + wakes + floating manifest cards
-  drawMerchantShips(ctx, frame.ships, frame.tick, animTime);
+  const shipCardBoxes = drawMerchantShips(ctx, frame.ships, frame.tick, animTime);
 
-  // 6. Expressive captain avatars + carried cargo + comic speech bubbles
-  drawCaptains(ctx, frame.captains, selectedCaptainId, animTime);
+  // 6. Expressive captain avatars + carried cargo + non-overlapping names & speech bubbles
+  drawCaptains(ctx, frame.captains, selectedCaptainId, animTime, shipCardBoxes);
 
-  // 7. Rising game callouts
-  drawCallouts(ctx, frame.callouts, frame.tick);
+  // 7. Rising game callouts (always rendered above speech bubbles)
+  drawCallouts(ctx, frame.callouts.filter((c) => c.tone !== 'storm'), frame.tick);
 
   ctx.restore();
 
   // 8. Full-bleed weather & atmosphere (gulls, clouds, storm rain across entire viewport!)
   drawWeatherAndAtmosphere(ctx, frame.weather, animTime, canvasWidth, canvasHeight);
+
+  // 9. Top-layer crisis banner (Storm Surge / Harbor Flooded) — never obscured by bubbles or rain!
+  if (frame.weather.flooded || frame.weather.phase === 'storm_surge') {
+    const isFlood = frame.weather.flooded;
+    const bannerText = isFlood ? '🌊 HARBOR FLOODED — SEAWALL BREACHED' : '⛈ STORM SURGE — DEFEND THE SEAWALL';
+    const cx = padLeft + availW * 0.5;
+    const cy = padTop + 16;
+    ctx.save();
+    ctx.font = '800 11.5px "Nunito", sans-serif';
+    const tw = ctx.measureText(bannerText).width + 26;
+    ctx.fillStyle = isFlood ? 'rgba(176, 38, 38, 0.92)' : 'rgba(32, 60, 78, 0.9)';
+    ctx.strokeStyle = isFlood ? 'rgba(255, 178, 168, 0.8)' : 'rgba(242, 193, 90, 0.72)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.roundRect(cx - tw * 0.5, cy - 13, tw, 26, 999);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#fff9ef';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(bannerText, cx, cy + 0.5);
+    ctx.restore();
+  }
 
   return { scale, offsetX, offsetY };
 }

@@ -220,7 +220,8 @@ export function drawArchipelagoTerrain(
     } else if (isl.kind === 'seawall') {
       ctx.fillStyle = lerpColor('#a4ab9f', '#747d7a', storm * 0.45);
     } else if (isl.kind === 'forest') {
-      const baseGreen = forestRatio < 0.22 ? PALETTE.meadowDry : PALETTE.meadowBase;
+      // Meadow dries visibly when forest collapses or drops low
+      const baseGreen = forestCollapsed || forestRatio < 0.28 ? PALETTE.meadowDry : PALETTE.meadowBase;
       ctx.fillStyle = lerpColor(baseGreen, '#486c4d', storm * 0.42);
     } else {
       ctx.fillStyle = lerpColor(PALETTE.meadowMid, '#4f7653', storm * 0.42);
@@ -240,7 +241,7 @@ export function drawArchipelagoTerrain(
         isl.kind === 'quarry'
           ? lerpColor(PALETTE.stoneLight, '#8c969b', storm * 0.4)
           : lerpColor(
-              forestRatio < 0.22 && isl.kind === 'forest' ? '#a9ab72' : PALETTE.meadowLight,
+              (forestCollapsed || forestRatio < 0.28) && isl.kind === 'forest' ? '#a9ab72' : PALETTE.meadowLight,
               '#5a825c',
               storm * 0.42
             );
@@ -382,35 +383,58 @@ function drawForestClusterAt(
   seedOffset: number
 ): void {
   const offsets = [
-    { dx: -34, dy: -22, s: 0.92 },
-    { dx: -6, dy: -28, s: 1.04 },
-    { dx: 26, dy: -20, s: 0.96 },
-    { dx: -44, dy: 2, s: 0.9 },
-    { dx: -16, dy: -4, s: 1.1 },
-    { dx: 16, dy: -2, s: 1.06 },
-    { dx: 42, dy: 6, s: 0.88 },
-    { dx: -26, dy: 22, s: 0.96 },
-    { dx: 4, dy: 24, s: 1.0 },
-    { dx: 30, dy: 22, s: 0.9 }
+    { dx: -38, dy: -24, s: 0.92 },
+    { dx: -8, dy: -30, s: 1.04 },
+    { dx: 26, dy: -22, s: 0.96 },
+    { dx: -48, dy: 2, s: 0.9 },
+    { dx: -18, dy: -4, s: 1.1 },
+    { dx: 14, dy: -4, s: 1.06 },
+    { dx: 44, dy: 6, s: 0.88 },
+    { dx: -32, dy: 24, s: 0.96 },
+    { dx: 2, dy: 26, s: 1.0 },
+    { dx: 32, dy: 22, s: 0.9 },
+    { dx: -2, dy: 8, s: 0.94 },
+    { dx: 24, dy: 8, s: 0.88 }
   ];
-  const aliveCount = Math.round(Math.max(0, Math.min(1, ratio)) * offsets.length);
-  offsets.forEach((o, idx) => {
-    const px = cx + o.dx;
-    const py = cy + o.dy;
-    if (idx < aliveCount) {
-      const sway = Math.sin(animTime * 1.8 + idx + seedOffset) * 1.0;
-      drawStylizedPine(ctx, px, py, o.s, sway);
-    } else {
-      drawTreeStump(ctx, px, py, o.s);
-    }
-  });
+
+  // When collapsed, paint an unmistakable bare dry-earth clear-cut scar under the stumps
   if (collapsed) {
     ctx.save();
-    ctx.strokeStyle = `rgba(224, 99, 83, ${0.45 + 0.25 * Math.sin(animTime * 4)})`;
-    ctx.lineWidth = 2;
-    ctx.setLineDash([5, 5]);
+    const scarGrad = ctx.createRadialGradient(cx, cy, 8, cx, cy, 56);
+    scarGrad.addColorStop(0, 'rgba(176, 146, 98, 0.88)');
+    scarGrad.addColorStop(0.7, 'rgba(164, 138, 92, 0.56)');
+    scarGrad.addColorStop(1, 'rgba(164, 138, 92, 0)');
+    ctx.fillStyle = scarGrad;
     ctx.beginPath();
-    ctx.arc(cx, cy, 48, 0, Math.PI * 2);
+    ctx.ellipse(cx, cy, 58, 44, -0.1, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  const aliveCount = collapsed
+    ? Math.min(1, Math.round(ratio * 4))
+    : Math.round(Math.max(0, Math.min(1, ratio)) * offsets.length);
+
+  // Draw stumps first, then surviving pines in clean Y order
+  offsets.forEach((o, idx) => {
+    if (idx >= aliveCount) {
+      drawTreeStump(ctx, cx + o.dx, cy + o.dy, o.s * (collapsed ? 1.12 : 1));
+    }
+  });
+  offsets.forEach((o, idx) => {
+    if (idx < aliveCount) {
+      const sway = Math.sin(animTime * 1.8 + idx + seedOffset) * 1.0;
+      drawStylizedPine(ctx, cx + o.dx, cy + o.dy, o.s, sway);
+    }
+  });
+
+  if (collapsed) {
+    ctx.save();
+    ctx.strokeStyle = `rgba(224, 99, 83, ${0.55 + 0.28 * Math.sin(animTime * 4)})`;
+    ctx.lineWidth = 2.4;
+    ctx.setLineDash([6, 5]);
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, 52, 40, 0, 0, Math.PI * 2);
     ctx.stroke();
     ctx.setLineDash([]);
     ctx.restore();
