@@ -1,0 +1,19 @@
+{
+  "name": "gridworks-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "GridWorks: deterministic multi-agent regional power-grid & emergency-dispatch simulation benchmark",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "test:engine": "node --test packages/engine/test/*.test.ts",
+    "test:engine:bun": "bun test packages/engine/test",
+    "sim:run": "node packages/engine/src/cli.ts run",
+    "sim:sweep": "node packages/engine/src/cli.ts sweep"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
