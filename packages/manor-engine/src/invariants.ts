@@ -178,6 +178,29 @@ export function verifyObservationInvariants(
     }
   }
 
+  // 4b. Simultaneous voting invariant: during meeting_vote, no prior votes/tally may be visible!
+  if (obs.phase === 'meeting_vote' && obs.activeMeeting) {
+    if (Object.keys(obs.activeMeeting.tally).length > 0) {
+      violations.push({
+        tick,
+        code: 'ANONYMOUS_VOTE_LEAK',
+        agentId: agent.agentId,
+        message: `Voter ${agent.agentId} observed non-empty tally during simultaneous meeting_vote`,
+      });
+    }
+    if (
+      obs.activeMeeting.votesByVoter !== undefined &&
+      Object.keys(obs.activeMeeting.votesByVoter).length > 0
+    ) {
+      violations.push({
+        tick,
+        code: 'ANONYMOUS_VOTE_LEAK',
+        agentId: agent.agentId,
+        message: `Voter ${agent.agentId} observed partial votesByVoter during simultaneous meeting_vote`,
+      });
+    }
+  }
+
   // 5. Vision & Lights Out masking checks
   const lightsOut = snapshot.sabotage.active === 'lights_out' && snapshot.sabotage.lightsOutRemaining > 0;
   if (agent.role === 'guest' && lightsOut) {

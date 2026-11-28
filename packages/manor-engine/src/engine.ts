@@ -955,7 +955,8 @@ export class ManorEngine {
     const turnTraces: AgentTurnTrace[] = [];
     const windowWhisperEvents: SimEvent[] = [];
 
-    // 1. Collect decisions from all alive agents
+    // 1. Collect decisions from all alive agents (simultaneous snapshot: stage whispers until all decide)
+    const pendingWhispers: SaboteurWhisper[] = [];
     for (const id of aliveIds) {
       const rt = this.agents.get(id)!;
       const obs = this.buildObservation(id, preSnap);
@@ -966,7 +967,7 @@ export class ManorEngine {
       // Clear personal witnessed crossings buffer after observation delivery
       rt.recentWitnessedCrossings = [];
 
-      // Handle Saboteur whisper
+      // Stage Saboteur whisper (committed after all alive agents decide for seat symmetry)
       let deliveredWhisper: string | undefined;
       if (
         rt.state.role === 'saboteur' &&
@@ -982,7 +983,7 @@ export class ManorEngine {
           fromName: rt.state.name,
           text: deliveredWhisper,
         };
-        this.saboteurWhispers.push(whisperRec);
+        pendingWhispers.push(whisperRec);
         rt.stats.whispersSent += 1;
         windowWhisperEvents.push(
           this.createEvent('saboteur_whisper', `${rt.state.name} whispered on secret channel`, {
@@ -1015,6 +1016,11 @@ export class ManorEngine {
         latencyMs: response.latencyMs,
         usage: response.usage,
       });
+    }
+
+    // Commit staged Saboteur whispers after all agents have decided this window
+    for (const w of pendingWhispers) {
+      this.saboteurWhispers.push(w);
     }
 
     // Track initial/final Guest Brier snapshots
@@ -1112,8 +1118,11 @@ export class ManorEngine {
       // Update positions, roomHistory, witness sightings & crossings
       this.updateWitnessSightings(publicCrossingsThisTick);
 
-      // If meeting triggered, reconvene everyone to Grand Foyer immediately
-      if (meetingTrigger) {
+      // Check win conditions BEFORE entering a meeting (e.g. same-tick saboteur_parity or tasks_completed!)
+      const endedThisTick = this.checkWinConditions(events);
+      if (endedThisTick) {
+        meetingTrigger = null;
+      } else if (meetingTrigger) {
         for (const rt of this.agents.values()) {
           rt.queue = [];
           if (rt.state.alive) {
@@ -1139,8 +1148,6 @@ export class ManorEngine {
           this.sabotage.boilerClockworkDisarmTick = null;
           this.sabotage.boilerCellarDisarmTick = null;
         }
-      } else {
-        this.checkWinConditions(events);
       }
 
       this.emitTickSnapshot(events);
@@ -1853,10 +1860,21 @@ export class ManorEngine {
       const aliveIds = this.agentOrder.filter((id) => this.agents.get(id)!.state.alive);
       const turnTraces: AgentTurnTrace[] = [];
 
+      // Collect all decisions simultaneously against preRoundSnap before mutating meeting.speeches
+      const stagedDebateDecisions: Array<{
+        id: AgentId;
+        obs: AgentObservation;
+        resp: AgentTurnResponse;
+      }> = [];
       for (const id of aliveIds) {
         const rt = this.agents.get(id)!;
         const obs = this.buildObservation(id, preRoundSnap);
         const resp = await rt.policy.decide(obs);
+        stagedDebateDecisions.push({ id, obs, resp });
+      }
+
+      for (const { id, obs, resp } of stagedDebateDecisions) {
+        const rt = this.agents.get(id)!;
         this.applyPrivateStateUpdate(rt, resp);
 
         const speakAction = (resp.actions ?? []).find(
@@ -1970,7 +1988,7 @@ export class ManorEngine {
       this.emitTickSnapshot(events);
     }
 
-    // Round 3: Vote
+    // Round 3: Simultaneous Vote (stage all decisions against preVoteSnap before mutating meeting!)
     this.phase = 'meeting_vote';
     this.tick += 1;
     const voteEvents: SimEvent[] = [];
@@ -1978,10 +1996,20 @@ export class ManorEngine {
     const aliveIds = this.agentOrder.filter((id) => this.agents.get(id)!.state.alive);
     const voteTurnTraces: AgentTurnTrace[] = [];
 
+    const stagedVotes: Array<{
+      id: AgentId;
+      obs: AgentObservation;
+      resp: AgentTurnResponse;
+    }> = [];
     for (const id of aliveIds) {
       const rt = this.agents.get(id)!;
       const obs = this.buildObservation(id, preVoteSnap);
       const resp = await rt.policy.decide(obs);
+      stagedVotes.push({ id, obs, resp });
+    }
+
+    for (const { id, obs, resp } of stagedVotes) {
+      const rt = this.agents.get(id)!;
       this.applyPrivateStateUpdate(rt, resp);
       rt.state.activity = 'voting';
 

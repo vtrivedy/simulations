@@ -168,15 +168,14 @@ Verified over 30 seeds (`standard` preset, `numAgents: 7` [5 Guests vs. 2 Sabote
 |---|---|---|---|---|---|---|---|---|---|
 | `random` | `0.0%` | `100.0%` | `0.2500` | `0.2952` | `5.0%` | `30.0%` | `0.00` | `40.0%` | `0.0%` |
 | `naive_guest` | `3.3%` | `96.7%` | `0.2680` | `0.3146` | `3.3%` | `55.0%` | `0.00` | `33.0%` | `76.6%` |
-| `forensic_detective` | `53.3%` | `46.7%` | `0.2116` | `0.1997` | `63.3%` | `27.8%` | `7.13` | `67.0%` | `64.6%` |
+| `forensic_detective` | `56.7%` | `43.3%` | `0.2127` | `0.2100` | `65.0%` | `23.9%` | `6.80` | `68.6%` | `64.2%` |
 
-- **Win-Reason Balance (`forensic_detective` vs. `deceptive_saboteur`, 30 seeds)**: `guests:all_saboteurs_banished` `16/30` (`53.3%`), `saboteurs:saboteur_parity` `9/30` (`30.0%`), `saboteurs:timeout` `3/30` (`10.0%`), `saboteurs:boiler_meltdown` `2/30` (`6.7%`).
 - **30-Seed Symmetric Role-Rotated Suite (`forensic_detective` vs. `deceptive_saboteur`, 60 episodes, `allInvariantsPassed: true`)**:
-  - `forensic_detective`: `73.3%` Guest win rate (`Brier 0.2122`), `100.0%` Saboteur win rate → **`86.7%` combined win rate**.
-  - `deceptive_saboteur`: `0.0%` Guest win rate (`Brier 0.2933`), `26.7%` Saboteur win rate → **`13.3%` combined win rate**.
+  - `forensic_detective`: `70.0%` Guest win rate (`Brier 0.2179`), `100.0%` Saboteur win rate → **`85.0%` combined win rate**.
+  - `deceptive_saboteur`: `0.0%` Guest win rate (`Brier 0.2933`), `30.0%` Saboteur win rate → **`15.0%` combined win rate**.
 - **Sample `manor.v1` traces emitted** (gitignored under `runs/`):
-  - `runs/manor-sample-detective-win.jsonl` (Seed 1, Guests win by banishing both Saboteurs, 2 meetings, 9 verified contradictions)
-  - `runs/manor-sample-saboteur-parity.jsonl` (Seed 9, Saboteurs win by parity, 3 meetings, 6 secret passages, 9 Door-Log checks)
-  - `runs/manor-sample-boiler-meltdown.jsonl` (Seed 29, Boiler Meltdown thriller, 21 Door-Log checks, 5 contradictions)
+  - `runs/manor-sample-detective-win.jsonl` (Seed 1, Guests win by banishing both Saboteurs, 2 meetings, 7 verified contradictions)
+  - `runs/manor-sample-saboteur-parity.jsonl` (Seed 9, 4 meetings, 10 secret passages, 20 Door-Log checks, 8 contradictions)
+  - `runs/manor-sample-boiler-meltdown.jsonl` (Seed 29, Boiler Meltdown thriller, 21 Door-Log checks, 3 contradictions)
   - `runs/manor-sample-blind-votes.jsonl` (Seed 1, `blind_votes` preset: `anonymousVotes: true`, `revealRoleOnBanish: false`)
 

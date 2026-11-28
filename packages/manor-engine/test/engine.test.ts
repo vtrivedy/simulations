@@ -435,6 +435,56 @@ describe('MANOR Core Mechanics: Door-Log, Secret Passages, Lights Out, Boiler Me
     assert.equal(res.finalSnapshot.agents['guest-cobalt']!.alive, false);
   });
 
+  it('enforces simultaneous Round 3 votes and seat-symmetric roam Saboteur whispers', async () => {
+    const res = await runManorEpisode({
+      config: {
+        seed: 9,
+        numAgents: 7,
+        saboteurIdsOverride: ['guest-scarlet', 'guest-amber'],
+      },
+      policies: {
+        'guest-scarlet': new DeceptiveSaboteurBot(1),
+        'guest-cobalt': new ForensicDetectiveBot(2),
+        'guest-emerald': new ForensicDetectiveBot(3),
+        'guest-amber': new DeceptiveSaboteurBot(4),
+        'guest-plum': new ForensicDetectiveBot(5),
+        'guest-ivory': new ForensicDetectiveBot(6),
+        'guest-slate': new ForensicDetectiveBot(7),
+      },
+    });
+    assert.equal(res.invariants.passed, true, JSON.stringify(res.invariants.violations));
+
+    let checkedVoteTurns = 0;
+    let checkedWhisperWindows = 0;
+    for (const rec of res.trace) {
+      if (rec.kind !== 'turn') continue;
+      if (rec.phase === 'meeting_vote') {
+        for (const t of rec.turns) {
+          checkedVoteTurns += 1;
+          assert.equal(Object.keys(t.observation.activeMeeting?.tally ?? {}).length, 0);
+          assert.equal(Object.keys(t.observation.activeMeeting?.votesByVoter ?? {}).length, 0);
+          const votePhaseSpeeches = (t.observation.activeMeeting?.speeches ?? []).filter(
+            (s) => s.phase === 'meeting_vote',
+          );
+          assert.equal(votePhaseSpeeches.length, 0);
+        }
+      }
+      if (rec.phase === 'roam') {
+        const sabTurns = rec.turns.filter((t) => t.role === 'saboteur');
+        if (sabTurns.length === 2) {
+          checkedWhisperWindows += 1;
+          // Both Saboteurs in the same roam window must see identical prior whisper lists!
+          assert.deepEqual(
+            sabTurns[0]!.observation.saboteurWhispers,
+            sabTurns[1]!.observation.saboteurWhispers,
+          );
+        }
+      }
+    }
+    assert.ok(checkedVoteTurns > 0, 'Expected at least one meeting_vote turn');
+    assert.ok(checkedWhisperWindows > 0, 'Expected at least one dual-Saboteur roam window');
+  });
+
   it('catches simulated observation leaks via verifyObservationInvariants', async () => {
     const res = await runManorEpisode({
       config: { seed: 1, numAgents: 5, world: { maxRoamTicks: 6 } },

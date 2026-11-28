@@ -318,6 +318,7 @@ interface ForensicEvidence {
 }
 
 interface TimelinePoint {
+  tick: number;
   roamTick: number;
   roomId: RoomId;
   source: 'sighting' | 'door_log';
@@ -380,8 +381,14 @@ export class ForensicDetectiveBot implements AgentPolicy {
     return out;
   }
 
-  private recordTimelinePoint(agentId: AgentId, roamTick: number, roomId: RoomId, source: 'sighting' | 'door_log'): void {
-    const key = `${agentId}:${roamTick}:${roomId}:${source}`;
+  private recordTimelinePoint(
+    agentId: AgentId,
+    tick: number,
+    roamTick: number,
+    roomId: RoomId,
+    source: 'sighting' | 'door_log',
+  ): void {
+    const key = `${agentId}:${tick}:${roamTick}:${roomId}:${source}`;
     if (this.processedSightingKeys.has(key)) return;
     this.processedSightingKeys.add(key);
 
@@ -390,22 +397,22 @@ export class ForensicDetectiveBot implements AgentPolicy {
       list = [];
       this.timeline.set(agentId, list);
     }
-    list.push({ roamTick, roomId, source });
-    list.sort((a, b) => a.roamTick - b.roamTick);
+    list.push({ tick, roamTick, roomId, source });
+    list.sort((a, b) => a.tick - b.tick || a.roamTick - b.roamTick);
   }
 
   private ingestForensics(obs: AgentObservation): void {
     // 1. Ingest sightingMemory & recentWitnessedCrossings
     for (const s of obs.vision.sightingMemory) {
-      this.recordTimelinePoint(s.agentId, s.roamTick, s.roomId, 'sighting');
+      this.recordTimelinePoint(s.agentId, s.tick, s.roamTick, s.roomId, 'sighting');
     }
     for (const c of obs.vision.recentWitnessedCrossings) {
-      this.recordTimelinePoint(c.agentId, c.roamTick, c.toRoomId, 'sighting');
+      this.recordTimelinePoint(c.agentId, c.tick, c.roamTick, c.toRoomId, 'sighting');
     }
     // 2. Ingest knownDoorLog
     for (const d of obs.knownDoorLog) {
-      this.recordTimelinePoint(d.agentId, Math.max(0, d.roamTick - 1), d.fromRoomId, 'door_log');
-      this.recordTimelinePoint(d.agentId, d.roamTick, d.toRoomId, 'door_log');
+      this.recordTimelinePoint(d.agentId, Math.max(0, d.tick - 1), Math.max(0, d.roamTick - 1), d.fromRoomId, 'door_log');
+      this.recordTimelinePoint(d.agentId, d.tick, d.roamTick, d.toRoomId, 'door_log');
     }
 
     // 3. Detect mathematically impossible public travel hops!
@@ -422,9 +429,9 @@ export class ForensicDetectiveBot implements AgentPolicy {
         const curr = pts[i]!;
         const dt = curr.roamTick - prev.roamTick;
         if (dt <= 0 || prev.roomId === curr.roomId) continue;
-        // Skip crossings across meetings (grand_foyer reconvene resets position)
+        // Skip crossings across meetings using canonical tick domain (same clock as calledAtTick!)
         const spannedMeeting = obs.pastMeetings.some(
-          (m) => m.calledAtTick >= prev.roamTick && m.calledAtTick <= curr.roamTick + 4,
+          (m) => m.calledAtTick >= prev.tick && m.calledAtTick <= curr.tick,
         );
         if (spannedMeeting) continue;
 
