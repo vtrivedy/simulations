@@ -626,6 +626,7 @@ def main(
     dynamics_json: str = "",
     roster_json: str = "",
     out_dir: str = "",
+    max_containers: int = 10,
 ) -> None:
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
@@ -737,7 +738,7 @@ def main(
             }
             for s in seed_list
         ]
-        fn = run_agent_eval_seed.with_options(secrets=[secret])
+        fn = run_agent_eval_seed.with_options(secrets=[secret], max_containers=max_containers)
         results = list(fn.map(jobs))
         target_dir = Path(out_dir) if out_dir else REPO_ROOT / "runs" / f"eval_{model}_{mode}_{scenario}_{stamp}"
         report_file = _save_batch_outputs(

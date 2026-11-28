@@ -36,27 +36,34 @@ def _launch(cmd: list[str], out_dir: Path):
 
 def cmd_run(a) -> int:
     arms = [x for x in a.only.split(",") if x] or list(ARMS)
-    jobs = []
+    specs: list[tuple[str, list[str], Path]] = []
     for arm in arms:
         dyn = ["--dynamics-json", json.dumps(ARMS[arm])] if ARMS[arm] else []
         for kind in [k for k in a.kinds.split(",") if k]:
             for mode in MODES:
                 out = ROOT / arm / f"{kind}_{mode}"
+                existing = _load(out / "summary.json")
+                if existing and existing.get("allOk") and existing.get("allInvariantsPassed"):
+                    print(f"SKIP    {arm}/{kind}_{mode} (already OK)")
+                    continue
                 cmd = ["modal", "run", APP, "--task", kind, "--mode", mode, "--out-dir", str(out), *dyn]
                 if kind == "sweep":
                     cmd += ["--policy", SWEEP_POLICIES, "--num-seeds", str(a.sweep_seeds)]
                 else:
-                    cmd += ["--policy", "luna", "--model", "gpt-6-luna", "--reasoning-effort", a.effort, "--seeds", a.luna_seeds]
-                p, log = _launch(cmd, out)
-                jobs.append((f"{arm}/{kind}_{mode}", p, log))
+                    cmd += ["--policy", "luna", "--model", "gpt-6-luna", "--reasoning-effort", a.effort, "--seeds", a.luna_seeds, "--max-containers", str(a.max_containers)]
+                specs.append((f"{arm}/{kind}_{mode}", cmd, out))
     ids, failed = {}, 0
-    for name, p, log in jobs:
-        rc = p.wait()
-        m = re.search(r"modal\.com/apps/\S+/(ap-[A-Za-z0-9]+)", log.read_text(errors="replace"))
-        if m:
-            ids[name] = m.group(1)
-        failed += rc != 0
-        print(("OK      " if rc == 0 else f"EXIT {rc} "), name)
+    batch = max(1, a.max_parallel)
+    for i in range(0, len(specs), batch):
+        chunk = specs[i : i + batch]
+        active = [(name, *_launch(cmd, out)) for name, cmd, out in chunk]
+        for name, p, log in active:
+            rc = p.wait()
+            m = re.search(r"modal\.com/apps/\S+/(ap-[A-Za-z0-9]+)", log.read_text(errors="replace"))
+            if m:
+                ids[name] = m.group(1)
+            failed += rc != 0
+            print(("OK      " if rc == 0 else f"EXIT {rc} "), name, flush=True)
     ROOT.mkdir(parents=True, exist_ok=True)
     f = ROOT / "app_ids.json"
     old = json.loads(f.read_text()) if f.exists() else {}
@@ -158,6 +165,8 @@ def main() -> int:
     r.add_argument("--effort", default="medium")
     r.add_argument("--only", default="")
     r.add_argument("--kinds", default="sweep,eval")
+    r.add_argument("--max-parallel", type=int, default=2)
+    r.add_argument("--max-containers", type=int, default=8)
     sub.add_parser("report")
     a = ap.parse_args()
     return cmd_run(a) if a.cmd == "run" else cmd_report()

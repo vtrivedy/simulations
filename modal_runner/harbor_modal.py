@@ -258,6 +258,7 @@ def main(
     dynamics_json: str = "",
     roster_json: str = "",
     out_dir: str = "",
+    max_containers: int = 10,
 ) -> None:
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
@@ -302,7 +303,7 @@ def main(
         pol = "luna" if policy in ("", "sustainable_coop", "coop", "coordinated") else policy
         jobs = [{**common, "seed": s, "policy": pol, "model": model, "reasoning_effort": reasoning_effort, "roster_json": roster_json}
                 for s in seed_list]
-        results = list(run_eval_seed.with_options(secrets=[secret]).map(jobs))
+        results = list(run_eval_seed.with_options(secrets=[secret], max_containers=max_containers).map(jobs))
         target = Path(out_dir) if out_dir else REPO_ROOT / "runs" / f"harbor_eval_{model}_{mode}_{scenario}_{stamp}"
         path = _save_batch(target, {"task": "eval", "game": "harbor", "policy": pol, "model": model, "reasoningEffort": reasoning_effort,
                                     "seeds": seed_list, "dynamicsJson": dynamics_json or None, "rosterJson": roster_json or None,

@@ -68,7 +68,7 @@ def _launch(name: str, kind: str, mode: str, dyn: dict, args) -> tuple[subproces
     if kind == "sweep":
         cmd += ["--policy", SWEEP_POLICIES, "--num-seeds", str(args.sweep_seeds), "--seed-start", "1"]
     else:
-        cmd += ["--model", "gpt-6-luna", "--reasoning-effort", args.effort, "--seeds", args.luna_seeds]
+        cmd += ["--model", "gpt-6-luna", "--reasoning-effort", args.effort, "--seeds", args.luna_seeds, "--max-containers", str(args.max_containers)]
     log = open(log_path, "w")
     proc = subprocess.Popen(cmd, cwd=REPO, stdout=log, stderr=subprocess.STDOUT)
     return proc, log_path, out_dir
@@ -77,13 +77,35 @@ def _launch(name: str, kind: str, mode: str, dyn: dict, args) -> tuple[subproces
 def cmd_run(args) -> int:
     only = [s for s in args.only.split(",") if s] or list(EXPERIMENTS)
     kinds = [k for k in args.kinds.split(",") if k]
-    jobs = []
+    todo: list[tuple[str, str, str, dict]] = []
     for name in only:
         for kind in kinds:
             for mode in MODES:
-                proc, log_path, out_dir = _launch(name, kind, mode, EXPERIMENTS[name], args)
-                jobs.append((name, kind, mode, proc, log_path, out_dir))
-                print(f"launched {name}/{kind}_{mode}")
+                out_dir = EXP_ROOT / name / f"{kind}_{mode}"
+                existing = _load(out_dir / "summary.json")
+                if existing and existing.get("allOk") and existing.get("allInvariantsPassed"):
+                    print(f"SKIP    {name}/{kind}_{mode} (already OK)")
+                    continue
+                todo.append((name, kind, mode, EXPERIMENTS[name]))
+    app_ids: dict[str, str] = {}
+    failed = 0
+    batch = max(1, args.max_parallel)
+    for i in range(0, len(todo), batch):
+        jobs = []
+        for name, kind, mode, dyn in todo[i : i + batch]:
+            proc, log_path, out_dir = _launch(name, kind, mode, dyn, args)
+            jobs.append((name, kind, mode, proc, log_path, out_dir))
+            print(f"launched {name}/{kind}_{mode}", flush=True)
+        for name, kind, mode, proc, log_path, out_dir in jobs:
+            rc = proc.wait()
+            text = log_path.read_text(errors="replace")
+            m = re.search(r"modal\.com/apps/\S+/(ap-[A-Za-z0-9]+)", text)
+            if m:
+                app_ids[f"{name}/{kind}_{mode}"] = m.group(1)
+            status = "OK" if rc == 0 else f"EXIT {rc}"
+            if rc != 0:
+                failed += 1
+            print(f"{status:8s} {name}/{kind}_{mode}", flush=True)
     if args.mixed_seeds:
         for name in only:
             for i, seed in enumerate(int(x) for x in args.mixed_seeds.split(",") if x):
@@ -93,24 +115,17 @@ def cmd_run(args) -> int:
                 log_path = out_dir / "modal.log"
                 cmd = ["modal", "run", APP, "--task", "eval", "--mode", "arena", "--scenario", "mixed",
                        "--model", "gpt-6-luna", "--reasoning-effort", args.effort, "--seeds", str(seed),
-                       "--roster-json", json.dumps(roster), "--out-dir", str(out_dir)]
+                       "--roster-json", json.dumps(roster), "--max-containers", str(args.max_containers), "--out-dir", str(out_dir)]
                 if EXPERIMENTS[name]:
                     cmd += ["--dynamics-json", json.dumps(EXPERIMENTS[name])]
                 proc = subprocess.Popen(cmd, cwd=REPO, stdout=open(log_path, "w"), stderr=subprocess.STDOUT)
-                jobs.append((name, "mixed", f"arena_seed{seed}", proc, log_path, out_dir))
-                print(f"launched {name}/mixed_arena_seed{seed} roster={roster}")
-    app_ids: dict[str, str] = {}
-    failed = 0
-    for name, kind, mode, proc, log_path, out_dir in jobs:
-        rc = proc.wait()
-        text = log_path.read_text(errors="replace")
-        m = re.search(r"modal\.com/apps/\S+/(ap-[A-Za-z0-9]+)", text)
-        if m:
-            app_ids[f"{name}/{kind}_{mode}"] = m.group(1)
-        status = "OK" if rc == 0 else f"EXIT {rc}"
-        if rc != 0:
-            failed += 1
-        print(f"{status:8s} {name}/{kind}_{mode}")
+                rc = proc.wait()
+                m = re.search(r"modal\.com/apps/\S+/(ap-[A-Za-z0-9]+)", log_path.read_text(errors="replace"))
+                if m:
+                    app_ids[f"{name}/mixed_arena_seed{seed}"] = m.group(1)
+                if rc != 0:
+                    failed += 1
+                print(f"{'OK' if rc == 0 else f'EXIT {rc}':8s} {name}/mixed_arena_seed{seed}", flush=True)
     EXP_ROOT.mkdir(parents=True, exist_ok=True)
     ids_path = EXP_ROOT / "app_ids.json"
     existing = json.loads(ids_path.read_text()) if ids_path.exists() else {}
@@ -282,6 +297,8 @@ def main() -> int:
     r.add_argument("--only", default="")
     r.add_argument("--kinds", default="sweep,eval")
     r.add_argument("--mixed-seeds", default="", help="comma seeds for seat-rotated 2xLuna+3xcoop-bot arena runs")
+    r.add_argument("--max-parallel", type=int, default=2)
+    r.add_argument("--max-containers", type=int, default=8)
     ap.add_argument("--root", default="", help="output root under runs/ (default runs/exp)")
     ap.add_argument("--out", default="", help="report path (default docs/experiments-report.md)")
     ap.add_argument("--title", default="")
