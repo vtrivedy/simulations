@@ -602,7 +602,7 @@ def _save_batch_outputs(
 def main(
     task: str = "smoke",
     suite: str = "all",
-    policy: str = "coordinated",
+    policy: str = "coop",
     model: str = LUNA_MODEL_SLUG,
     reasoning_effort: str = "low",
     mode: str = "coop",
@@ -645,10 +645,11 @@ def main(
 
     if task == "sweep":
         seed_list = _parse_seeds(seeds, seed_start, num_seeds)
+        policy_list = [p.strip() for p in policy.split(",") if p.strip()]
         jobs = [
             {
                 "seed": s,
-                "policy": policy,
+                "policy": p,
                 "mode": mode,
                 "scenario": scenario,
                 "regions": regions,
@@ -657,15 +658,27 @@ def main(
                 "save_trace": save_traces,
                 "dynamics_json": dynamics_json,
             }
+            for p in policy_list
             for s in seed_list
         ]
         results = list(run_baseline_sweep_seed.map(jobs))
-        target_dir = Path(out_dir) if out_dir else REPO_ROOT / "runs" / f"sweep_{policy}_{mode}_{scenario}_{stamp}"
+        policy_tag = "all" if len(policy_list) > 1 else policy_list[0]
+        target_dir = Path(out_dir) if out_dir else REPO_ROOT / "runs" / f"sweep_{policy_tag}_{mode}_{scenario}_{stamp}"
+        by_policy: dict[str, Any] = {}
+        for p in policy_list:
+            p_res = [r for r in results if r.get("policy") == p]
+            by_policy[p] = {
+                "allOk": all(r.get("ok") for r in p_res),
+                "allInvariantsPassed": all(
+                    bool((r.get("invariants") or {}).get("passed")) for r in p_res if r.get("ok")
+                ),
+                "aggregate": aggregate_run_metrics(p_res),
+            }
         report_file = _save_batch_outputs(
             target_dir,
             {
                 "task": "sweep",
-                "policy": policy,
+                "policies": policy_list,
                 "mode": mode,
                 "scenario": scenario,
                 "regions": regions,
@@ -674,11 +687,23 @@ def main(
                 "seeds": seed_list,
                 "dynamicsJson": dynamics_json or None,
                 "timestampUtc": stamp,
+                "byPolicy": by_policy,
             },
             results,
         )
         summary = json.loads(report_file.read_text(encoding="utf-8"))
-        print(json.dumps({"reportFile": str(report_file), "allOk": summary["allOk"], "allInvariantsPassed": summary["allInvariantsPassed"], "aggregate": summary["aggregate"]}, indent=2))
+        print(
+            json.dumps(
+                {
+                    "reportFile": str(report_file),
+                    "allOk": summary["allOk"],
+                    "allInvariantsPassed": summary["allInvariantsPassed"],
+                    "byPolicy": by_policy if len(policy_list) > 1 else None,
+                    "aggregate": summary["aggregate"] if len(policy_list) == 1 else None,
+                },
+                indent=2,
+            )
+        )
         if not summary["allOk"] or not summary["allInvariantsPassed"]:
             raise SystemExit(1)
         return
@@ -686,10 +711,11 @@ def main(
     if task == "eval":
         seed_list = _parse_seeds(seeds, seed_start, num_seeds if seeds else min(num_seeds, 3))
         secret = _make_codex_auth_secret()
+        eval_policy = "luna" if policy in ("", "coop", "coordinated") else policy
         jobs = [
             {
                 "seed": s,
-                "policy": policy if policy != "coordinated" else "luna",
+                "policy": eval_policy,
                 "model": model,
                 "reasoning_effort": reasoning_effort,
                 "mode": mode,
