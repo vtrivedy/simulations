@@ -165,6 +165,16 @@ function mapStressLevel(level: string, blackout: boolean): StabilityState {
   return 'nominal';
 }
 
+function describeRun(agents: AnyObj[], mode: string, seed: number): string {
+  const names = agents.map((a) => asStr(a.model) || asStr(a.policyName));
+  const luna = names.filter((n) => n.toLowerCase().includes('luna')).length;
+  let who = 'Scripted bots';
+  if (luna === names.length && luna > 0) who = 'GPT-6-Luna';
+  else if (luna > 0) who = `${luna}× Luna + ${names.length - luna} bots`;
+  else if (names.length > 0 && names.every((n) => n === names[0])) who = `${names[0]} bots`;
+  return `${who} · ${mode === 'coop' ? 'Cooperative' : 'Arena'} · seed ${seed}`;
+}
+
 /**
  * Exact, lossless parser for canonical `gridworks.v1` JSONL traces (`header` / `turn` / `tick` / `summary`).
  */
@@ -228,7 +238,7 @@ function parseGridWorksV1(events: AnyObj[], sourceName: string): ReplaySession {
   const spanX = Math.max(1, maxX - minX);
   const spanY = Math.max(1, maxY - minY);
   const normX = (x: number) => 0.1 + ((x - minX) / spanX) * 0.8;
-  const normY = (y: number) => 0.14 + ((y - minY) / spanY) * 0.72;
+  const normY = (y: number) => 0.11 + ((y - minY) / spanY) * 0.66;
 
   // Map regionId <-> agentId
   const regionToAgent = new Map<string, string>();
@@ -282,7 +292,8 @@ function parseGridWorksV1(events: AnyObj[], sourceName: string): ReplaySession {
       y: normY(asNum(s.y, 300)),
       capacityMw: Math.max(asNum(s.capacityMw, 80), totalPlantCap),
       baseDemandMw: asNum(s.baseDemandMw ?? s.demandMw, 30),
-      batteryCapacityMwh: battCap > 0 ? battCap : undefined
+      batteryCapacityMwh: battCap > 0 ? battCap : undefined,
+      plants: subPlants.map((pl) => ({ type: asStr(pl.type) as PlantType, capacityMw: asNum(pl.capacityMw) }))
     };
   });
 
@@ -523,6 +534,7 @@ function parseGridWorksV1(events: AnyObj[], sourceName: string): ReplaySession {
     const snapPlants = asArr<AnyObj>(snap.plants);
     const subGenMap = new Map<string, number>();
     const subSignedGenMap = new Map<string, number>();
+    const subPlantList = new Map<string, NonNullable<NodeState['plants']>>();
     const subBattEnergy = new Map<string, { e: number; max: number }>();
     const subPlantFault = new Map<string, boolean>();
     const regionBreakdown = new Map<string, Partial<Record<PlantType, number>>>();
@@ -536,6 +548,18 @@ function parseGridWorksV1(events: AnyObj[], sourceName: string): ReplaySession {
       subGenMap.set(sid, (subGenMap.get(sid) ?? 0) + Math.max(0, out));
       subSignedGenMap.set(sid, (subSignedGenMap.get(sid) ?? 0) + out);
       if (asStr(p.status) === 'faulted') subPlantFault.set(sid, true);
+      {
+        const list = subPlantList.get(sid) ?? [];
+        const maxE = asNum(p.maxEnergyMwt);
+        list.push({
+          type: ptype,
+          outputMw: out,
+          capacityMw: asNum(p.capacityMw),
+          status: asStr(p.status, 'online'),
+          socPct: maxE > 0 ? (asNum(p.energyMwt) / maxE) * 100 : undefined
+        });
+        subPlantList.set(sid, list);
+      }
       if (asNum(p.maxEnergyMwt) > 0) {
         const cur = subBattEnergy.get(sid) ?? { e: 0, max: 0 };
         cur.e += asNum(p.energyMwt);
@@ -569,7 +593,8 @@ function parseGridWorksV1(events: AnyObj[], sourceName: string): ReplaySession {
         batterySocPct: batt && batt.max > 0 ? round1((batt.e / batt.max) * 100) : undefined,
         faulted,
         repairProgressPct: status === 'repairing' ? Math.max(10, Math.min(95, 100 - rem * 12)) : undefined,
-        online: status !== 'faulted' && !isBlackout
+        online: status !== 'faulted' && !isBlackout,
+        plants: subPlantList.get(sid)
       };
     }
 
@@ -833,8 +858,8 @@ function parseGridWorksV1(events: AnyObj[], sourceName: string): ReplaySession {
 
   return {
     id: runId,
-    title: `${runId} (${scenarioType})`,
-    subtitle: `${operators.length} Regions · ${frames.length} ticks · gridworks.v1 · ${sourceName}`,
+    title: describeRun(rawAgents, scoringMode, seed),
+    subtitle: `${operators.length} regions · ${frames.length} ticks · ${scenarioType} scenario · ${runId}`,
     scenario: scenarioType,
     mode: scoringMode,
     seed,

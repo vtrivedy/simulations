@@ -21,6 +21,8 @@ export interface OperatorMeta {
   /** Normalized 0..1 polygon vertices outlining territory on the map */
   polygon: Array<[number, number]>;
   labelPos: [number, number];
+  /** Terrain biome assigned by the game palette (see theme.ts) */
+  biome?: 'coast' | 'hills' | 'plains' | 'desert' | 'metro' | 'port';
 }
 
 export interface NodeMeta {
@@ -36,6 +38,8 @@ export interface NodeMeta {
   capacityMw: number;
   baseDemandMw: number;
   batteryCapacityMwh?: number;
+  /** Individual generation assets housed at this site (drives the building sprites) */
+  plants?: Array<{ type: PlantType; capacityMw: number }>;
 }
 
 export interface LineMeta {
@@ -64,6 +68,7 @@ export interface NodeState {
   faultSeverity?: number;
   repairProgressPct?: number;
   online: boolean;
+  plants?: Array<{ type: PlantType; outputMw: number; capacityMw: number; status: string; socPct?: number }>;
 }
 
 export interface LineState {

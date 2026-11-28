@@ -1,6 +1,7 @@
 import './styles.css';
 import { GridCanvasRenderer, type OverlayOptions } from './canvasRenderer';
 import { SAMPLE_SESSIONS } from './sampleTrace';
+import { applyGamePalette } from './theme';
 import { drawFrequencySparkline, drawPriceSparkline } from './sparklines';
 import { parseGridWorksJsonl } from './traceAdapter';
 import type { CommMessage, OperatorMeta, ReplaySession, SelectedEntity } from './types';
@@ -38,7 +39,8 @@ class GridWorksViewerApp {
     showWeather: true,
     showRoads: true,
     showLabels: true,
-    showTerritories: true
+    showTerritories: true,
+    showBubbles: true
   };
 
   private renderer!: GridCanvasRenderer;
@@ -95,155 +97,146 @@ class GridWorksViewerApp {
     imbalanceBanner: HTMLElement;
     reputationPanel: HTMLElement;
     ledgerPanel: HTMLElement;
+    shell: HTMLElement;
+    gaugeNeedle: HTMLElement;
+    gaugeThresh: HTMLElement;
+    scrubArea: HTMLElement;
+    drawerTitle: HTMLElement;
+    drawerSub: HTMLElement;
   };
 
   constructor(root: HTMLElement) {
     this.root = root;
+    this.sessions.forEach(applyGamePalette);
     this.renderShell();
     this.bindEvents();
     this.renderer = new GridCanvasRenderer(this.els.canvas);
     this.loadSession(this.session, 32);
-    this.checkUrlTraceParam();
+    void this.loadDefaults();
     requestAnimationFrame((ts) => this.loopFrame(ts));
   }
 
   private renderShell(): void {
     this.root.innerHTML = `
-      <div class="gw-shell">
-        <header class="gw-hud">
-          <div class="hud-group">
-            <div class="brand-mark">
-              <div class="brand-dot"></div>
-              <div>
-                <div class="brand-title">GRIDWORKS</div>
-                <div class="brand-sub">SCADA // REPLAY</div>
-              </div>
-            </div>
-            <span id="hud-mode" class="hud-pill mode-arena">ARENA</span>
-            <span id="hud-seed" class="hud-pill">SEED 42</span>
-          </div>
+      <div id="shell" class="gw-shell">
+        <section class="gw-stage">
+          <div class="canvas-wrap">
+            <canvas id="grid-canvas"></canvas>
 
-          <div class="hud-metric-strip">
-            <div class="hud-metric">
-              <span class="hud-metric-label">Sim Tick</span>
-              <span id="hud-tick" class="hud-metric-val">032 / 079</span>
-            </div>
-            <div class="hud-metric">
-              <span class="hud-metric-label">Sync Window</span>
-              <span id="hud-window" class="hud-metric-val" style="color:var(--cyan)">W4 · 0/8</span>
-            </div>
-            <div class="hud-metric">
-              <span class="hud-metric-label">Grid Freq</span>
-              <span id="hud-freq" class="hud-metric-val nominal">60.00 Hz</span>
-            </div>
-            <span id="hud-stability" class="status-badge nominal">NOMINAL</span>
-            <div class="hud-metric">
-              <span class="hud-metric-label">Gen / Load / Net</span>
-              <span id="hud-genload" class="hud-metric-val" style="font-size:12px">620 / 618 / +2 MW</span>
-            </div>
-            <span id="hud-conserved" class="conservation-badge ok">✓ CONSERVED</span>
-          </div>
-
-          <div class="hud-group">
-            <select id="sample-select" class="hud-select" title="Select embedded or loaded trace"></select>
-            <button id="btn-load-file" class="hud-btn primary" title="Load a GridWorks .jsonl trace">
-              ↑ Load .jsonl
-            </button>
-            <input id="file-input" type="file" accept=".jsonl,.json,.txt" style="display:none" />
-          </div>
-        </header>
-
-        <main class="gw-main">
-          <section class="gw-stage">
-            <div class="canvas-wrap">
-              <canvas id="grid-canvas"></canvas>
-
-              <div class="canvas-overlay-tl">
-                <div class="overlay-toggles">
-                  <button class="toggle-chip active" data-overlay="showTerritories">TERRITORIES</button>
-                  <button class="toggle-chip active" data-overlay="showWeather">WEATHER</button>
-                  <button class="toggle-chip active" data-overlay="showRoads">ROADS</button>
-                  <button class="toggle-chip active" data-overlay="showLabels">MW LABELS</button>
-                  <button class="toggle-chip" id="btn-reset-view">RESET VIEW</button>
+            <div class="hud-top">
+              <div class="hud-left">
+                <div class="pill brand">
+                  <span class="brand-dot"></span>
+                  <span class="brand-title">GRIDWORKS</span>
+                  <span id="hud-mode" class="chip mode-arena">ARENA</span>
+                  <span id="hud-seed" class="chip">SEED 1</span>
                 </div>
-                <div class="canvas-legend">
-                  <span class="legend-item"><span class="legend-swatch" style="background:#10b981"></span>&lt;45%</span>
-                  <span class="legend-item"><span class="legend-swatch" style="background:#38bdf8"></span>45-72%</span>
-                  <span class="legend-item"><span class="legend-swatch" style="background:#f59e0b"></span>72-92%</span>
-                  <span class="legend-item"><span class="legend-swatch" style="background:#ef4444"></span>&gt;92%</span>
-                  <span class="legend-item"><span class="legend-swatch dashed"></span>TRIP</span>
-                  <span class="legend-item"><span style="color:#fda4af;font-weight:700">+</span> Hospital</span>
-                  <span class="legend-item"><span style="color:#67e8f9;font-weight:700">◆</span> Crew</span>
-                </div>
+                <div class="pill select-pill"><select id="sample-select" title="Select a replay"></select></div>
+                <button id="btn-load-file" class="pill" title="Load a GridWorks .jsonl trace (or drop one anywhere)">Open trace</button>
+                <input id="file-input" type="file" accept=".jsonl,.json,.txt" style="display:none" />
               </div>
-
-              <div id="blackout-banner" class="blackout-banner hidden">
-                ⚠ REGIONAL BLACKOUT — UNDER-FREQUENCY COLLAPSE
+              <div class="hud-right">
+                <button id="btn-drawer" class="pill icon" title="Toggle inspector (I)">&#9776;</button>
               </div>
-
-              <div id="imbalance-banner" class="imbalance-banner hidden"></div>
-
-              <div class="canvas-overlay-bl">
-                <div class="spark-header">
-                  <span class="spark-title">Frequency &amp; Load-Shed Timeline</span>
-                  <span id="freq-spark-readout" class="spark-readout">59.98 Hz</span>
-                </div>
-                <canvas id="freq-sparkline"></canvas>
-              </div>
-
-              <div id="entity-card" class="canvas-overlay-br hidden"></div>
-              <div id="canvas-tooltip" class="canvas-tooltip hidden"></div>
             </div>
 
-            <div class="timeline-dock">
-              <div class="timeline-controls">
+
+            <div class="hud-second">
+                <div class="pill status">
+                  <div class="stat"><span class="stat-label">TICK</span><span id="hud-tick" class="stat-val">000 / 179</span></div>
+                  <div class="stat"><span class="stat-label">WINDOW</span><span id="hud-window" class="stat-val">W0 · 0/15</span></div>
+                  <div class="freq-gauge">
+                    <div class="gauge-track"><div id="gauge-thresh" class="gauge-thresh"></div><div id="gauge-needle" class="gauge-needle"></div></div>
+                    <span id="hud-freq" class="freq-val nominal">60.00 Hz</span>
+                  </div>
+                  <span id="hud-stability" class="badge nominal">NOMINAL</span>
+                </div>
+            <div class="hud-layers">
+              <button class="toggle-chip active" data-overlay="showBubbles">BUBBLES</button>
+              <button class="toggle-chip active" data-overlay="showTerritories">REGIONS</button>
+              <button class="toggle-chip active" data-overlay="showWeather">WEATHER</button>
+              <button class="toggle-chip active" data-overlay="showRoads">ROADS</button>
+              <button class="toggle-chip active" data-overlay="showLabels">LABELS</button>
+              <button class="toggle-chip" id="btn-reset-view">RESET</button>
+            </div>
+            </div>
+
+            <div id="blackout-banner" class="blackout-banner hidden">⚠ REGIONAL BLACKOUT · FREQUENCY COLLAPSE</div>
+            <div id="imbalance-banner" class="imbalance-banner hidden"></div>
+
+            <div class="legend-pill">
+              <span class="legend-title">LINE LOAD</span>
+              <span class="legend-row"><span class="legend-swatch" style="background:#38b8a0"></span>&lt; 48%</span>
+              <span class="legend-row"><span class="legend-swatch" style="background:#f2c14a"></span>48 – 72%</span>
+              <span class="legend-row"><span class="legend-swatch" style="background:#f08a36"></span>72 – 92%</span>
+              <span class="legend-row"><span class="legend-swatch" style="background:#ef5448"></span>&gt; 92%</span>
+              <span class="legend-row"><span class="legend-swatch dashed"></span>tripped</span>
+            </div>
+
+            <div id="entity-card" class="entity-card hidden"></div>
+            <div id="canvas-tooltip" class="canvas-tooltip hidden"></div>
+
+            <div class="dock">
+              <div class="dock-controls">
                 <div class="ctrl-group">
                   <button id="btn-play" class="ctrl-btn play-btn" title="Space">▶ PLAY</button>
-                  <button id="btn-step-back" class="ctrl-btn" title="Left Arrow">◀ -1</button>
-                  <button id="btn-step-fwd" class="ctrl-btn" title="Right Arrow">+1 ▶</button>
+                  <button id="btn-step-back" class="ctrl-btn" title="Left arrow">◀</button>
+                  <button id="btn-step-fwd" class="ctrl-btn" title="Right arrow">▶</button>
                   <button class="ctrl-btn speed-btn active" data-speed="1">1×</button>
                   <button class="ctrl-btn speed-btn" data-speed="4">4×</button>
                   <button class="ctrl-btn speed-btn" data-speed="16">16×</button>
-                  <button id="btn-loop" class="ctrl-btn active" title="Toggle loop">↻</button>
+                  <button id="btn-loop" class="ctrl-btn active" title="Loop">↻</button>
                 </div>
                 <div class="ctrl-group">
-                  <button id="btn-prev-event" class="ctrl-btn">⏮ Event</button>
-                  <button id="btn-next-fault" class="ctrl-btn jump-fault">⚡ Next Fault</button>
-                  <button id="btn-next-trade" class="ctrl-btn jump-trade">$ Next Trade</button>
-                  <button id="btn-jump-crisis" class="ctrl-btn jump-fault">⚠ Crisis / Min Hz</button>
+                  <button id="btn-prev-event" class="ctrl-btn" title="Previous event">⏮</button>
+                  <button id="btn-next-fault" class="ctrl-btn jump-fault">⚡ Fault</button>
+                  <button id="btn-next-trade" class="ctrl-btn jump-trade">$ Trade</button>
+                  <button id="btn-jump-crisis" class="ctrl-btn jump-fault">⚠ Crisis</button>
                 </div>
               </div>
 
-              <div class="scrubber-track-wrap">
-                <div id="scrubber-markers" class="scrubber-markers"></div>
-                <div id="scrubber-rail" class="scrubber-rail">
-                  <div id="scrubber-fill" class="scrubber-fill"></div>
-                  <div id="scrubber-thumb" class="scrubber-thumb"></div>
+              <div id="scrub-area" class="scrub-area">
+                <canvas id="freq-sparkline"></canvas>
+                <div class="scrubber-track-wrap">
+                  <div id="scrubber-markers" class="scrubber-markers"></div>
+                  <div id="scrubber-rail" class="scrubber-rail">
+                    <div id="scrubber-fill" class="scrubber-fill"></div>
+                    <div id="scrubber-thumb" class="scrubber-thumb"></div>
+                  </div>
                 </div>
-                <div class="scrubber-meta">
-                  <span id="scrubber-left">T=0</span>
-                  <span id="scrubber-mid">Winter Squall &amp; Peaker Squeeze</span>
-                  <span id="scrubber-right">T=79</span>
-                </div>
+              </div>
+              <div class="scrubber-meta">
+                <span id="scrubber-left">T=0</span>
+                <span id="scrubber-mid"></span>
+                <span class="dock-readout">
+                  <span id="freq-spark-readout"></span>
+                  <span id="hud-genload">0 / 0 / +0 MW</span>
+                  <span id="hud-conserved" class="conservation-badge ok">✓ CONSERVED</span>
+                </span>
+                <span id="scrubber-right">T=0</span>
               </div>
             </div>
-          </section>
+          </div>
+        </section>
 
-          <aside class="gw-sidebar">
+        <aside class="gw-drawer">
+          <div class="drawer-inner">
+            <div class="drawer-head">
+              <div id="drawer-title" class="drawer-title"></div>
+              <div id="drawer-sub" class="drawer-sub"></div>
+            </div>
             <div id="telemetry-card" class="telemetry-card"></div>
-
             <nav class="inspector-tabs">
               <button class="tab-btn active" data-tab="comms">
-                COMMS &amp; MIND <span id="tab-count-comms" class="tab-count">0</span>
+                COMMS <span id="tab-count-comms" class="tab-count">0</span>
               </button>
               <button class="tab-btn" data-tab="market">
-                SPOT MARKET <span id="tab-count-trades" class="tab-count">0</span>
+                MARKET <span id="tab-count-trades" class="tab-count">0</span>
               </button>
               <button class="tab-btn" data-tab="operators">
-                OPERATORS <span id="tab-count-ops" class="tab-count">0</span>
+                OPS <span id="tab-count-ops" class="tab-count">0</span>
               </button>
             </nav>
-
             <div class="inspector-body">
               <!-- TAB 1: COMMS & MIND -->
               <div class="tab-pane active" data-pane="comms">
@@ -252,22 +245,21 @@ class GridWorksViewerApp {
                   <button class="filter-pill" data-cfilter="public">PUBLIC RADIO</button>
                   <button class="filter-pill" data-cfilter="dm">PRIVATE DMs</button>
                   <button class="filter-pill" data-cfilter="notes">NOTES ONLY</button>
-                  <span style="width:1px;height:14px;background:var(--border-subtle);margin:0 2px"></span>
                   <div id="op-filter-bar" style="display:flex;gap:4px;flex-wrap:wrap"></div>
                 </div>
 
                 <div id="comms-split" class="comms-mind-split">
                   <div class="subpane">
                     <div class="subpane-head">
-                      <span>Comms Feed (Radio + 1-on-1 DMs)</span>
-                      <span>Click to jump tick</span>
+                      <span>Radio &amp; private DMs</span>
+                      <span>click = jump</span>
                     </div>
                     <div id="comms-list" class="subpane-scroll"></div>
                   </div>
                   <div class="subpane">
                     <div class="subpane-head">
-                      <span>Private Scratchpad Notes (Mind State)</span>
-                      <span style="color:var(--amber)">● Updated this tick</span>
+                      <span>Private scratchpads</span>
+                      <span style="color:var(--warn)">● updated now</span>
                     </div>
                     <div id="scratchpad-list" class="subpane-scroll scratchpad-grid"></div>
                   </div>
@@ -280,7 +272,7 @@ class GridWorksViewerApp {
                   <div class="panel-box">
                     <div class="panel-box-head">
                       <span class="section-kicker">Clearing Price Curve</span>
-                      <span id="price-spark-readout" class="mono" style="color:#34d399;font-weight:700">$48/MWT</span>
+                      <span id="price-spark-readout" class="mono" style="color:var(--good);font-weight:700">$48/MWT</span>
                     </div>
                     <canvas id="price-sparkline"></canvas>
                   </div>
@@ -349,8 +341,8 @@ class GridWorksViewerApp {
                 <div id="operators-list" class="market-scroll"></div>
               </div>
             </div>
-          </aside>
-        </main>
+          </div>
+        </aside>
       </div>
 
       <div id="drop-overlay" class="drop-overlay">
@@ -404,7 +396,13 @@ class GridWorksViewerApp {
       dropOverlay: this.q('#drop-overlay'),
       imbalanceBanner: this.q('#imbalance-banner'),
       reputationPanel: this.q('#reputation-panel'),
-      ledgerPanel: this.q('#ledger-panel')
+      ledgerPanel: this.q('#ledger-panel'),
+      shell: this.q('#shell'),
+      gaugeNeedle: this.q('#gauge-needle'),
+      gaugeThresh: this.q('#gauge-thresh'),
+      scrubArea: this.q('#scrub-area'),
+      drawerTitle: this.q('#drawer-title'),
+      drawerSub: this.q('#drawer-sub')
     };
 
     this.populateSampleSelect();
@@ -420,7 +418,7 @@ class GridWorksViewerApp {
     this.els.sampleSelect.innerHTML = this.sessions
       .map(
         (s, idx) =>
-          `<option value="${idx}">${escapeHtml(s.title)} (${s.mode.toUpperCase()})</option>`
+          `<option value="${idx}">${escapeHtml(s.title)}</option>`
       )
       .join('');
     const activeIdx = this.sessions.indexOf(this.session);
@@ -489,7 +487,7 @@ class GridWorksViewerApp {
     // Jump buttons
     this.q('#btn-prev-event').addEventListener('click', () => this.jumpToMarker('prev', null));
     this.q('#btn-next-fault').addEventListener('click', () =>
-      this.jumpToMarker('next', ['fault', 'trip', 'blackout'])
+      this.jumpToMarker('next', ['fault', 'trip', 'blackout', 'default'])
     );
     this.q('#btn-next-trade').addEventListener('click', () => this.jumpToMarker('next', ['trade']));
     this.q('#btn-jump-crisis').addEventListener('click', () => this.jumpToCrisis());
@@ -501,7 +499,7 @@ class GridWorksViewerApp {
       const nextIdx = Math.round(frac * (this.session.frames.length - 1));
       this.setFrame(nextIdx);
     };
-    this.els.scrubberRail.addEventListener('mousedown', (e) => {
+    this.els.scrubArea.addEventListener('mousedown', (e) => {
       this.isScrubbing = true;
       this.playing = false;
       this.syncPlayButton();
@@ -514,17 +512,9 @@ class GridWorksViewerApp {
       this.isScrubbing = false;
     });
 
-    // Frequency sparkline click-to-scrub
-    this.els.freqSpark.addEventListener('click', (e) => {
-      const rect = this.els.freqSpark.getBoundingClientRect();
-      const padL = 28;
-      const padR = 6;
-      const frac = Math.max(
-        0,
-        Math.min(1, (e.clientX - rect.left - padL) / Math.max(1, rect.width - padL - padR))
-      );
-      this.setFrame(Math.round(frac * (this.session.frames.length - 1)));
-    });
+    // Inspector drawer toggle
+    const toggleDrawer = () => this.els.shell.classList.toggle('drawer-closed');
+    this.q('#btn-drawer').addEventListener('click', toggleDrawer);
 
     // Overlay toggles
     this.root.querySelectorAll('.toggle-chip[data-overlay]').forEach((btn) => {
@@ -652,8 +642,36 @@ class GridWorksViewerApp {
       } else if (e.code === 'ArrowLeft') {
         e.preventDefault();
         this.stepFrame(-1);
+      } else if (e.code === 'KeyI') {
+        toggleDrawer();
       }
     });
+  }
+
+  /** Load the embedded real GPT-6-Luna replay (default) unless a ?trace= URL is supplied. */
+  private async loadDefaults(): Promise<void> {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('trace')) {
+      await this.checkUrlTraceParam();
+      return;
+    }
+    try {
+      const url = `${import.meta.env.BASE_URL}replays/luna-coop-seed1.jsonl`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const parsed = applyGamePalette(parseGridWorksJsonl(await res.text(), 'luna-coop-seed1.jsonl'));
+      this.sessions.unshift(parsed);
+      this.loadSession(parsed, this.suggestStartFrame(parsed));
+    } catch (err) {
+      console.warn('Embedded Luna replay unavailable, staying on illustrative sample:', err);
+    }
+  }
+
+  private suggestStartFrame(session: ReplaySession): number {
+    const m = session.markers.filter((x) => x.kind === 'fault' || x.kind === 'trip').sort((a, b) => a.tick - b.tick)[0];
+    if (!m) return 0;
+    const idx = session.frames.findIndex((f) => f.tick >= m.tick + 2);
+    return idx >= 0 ? idx : 0;
   }
 
   private async checkUrlTraceParam(): Promise<void> {
@@ -664,10 +682,10 @@ class GridWorksViewerApp {
       const res = await fetch(traceUrl);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const txt = await res.text();
-      const parsed = parseGridWorksJsonl(txt, traceUrl.split('/').pop() || 'remote.jsonl');
+      const parsed = applyGamePalette(parseGridWorksJsonl(txt, traceUrl.split('/').pop() || 'remote.jsonl'));
       this.sessions.unshift(parsed);
       this.populateSampleSelect();
-      this.loadSession(parsed, 0);
+      this.loadSession(parsed, this.suggestStartFrame(parsed));
     } catch (err) {
       console.error('Failed to load ?trace URL:', err);
     }
@@ -676,10 +694,10 @@ class GridWorksViewerApp {
   private async loadJsonlFile(file: File): Promise<void> {
     try {
       const txt = await file.text();
-      const parsed = parseGridWorksJsonl(txt, file.name);
+      const parsed = applyGamePalette(parseGridWorksJsonl(txt, file.name));
       this.sessions.unshift(parsed);
       this.populateSampleSelect();
-      this.loadSession(parsed, 0);
+      this.loadSession(parsed, this.suggestStartFrame(parsed));
     } catch (err) {
       alert(`Could not parse ${file.name}: ${(err as Error).message}`);
     }
@@ -697,10 +715,12 @@ class GridWorksViewerApp {
 
     // Update HUD static pills
     this.els.modePill.textContent = session.mode.toUpperCase();
-    this.els.modePill.className = `hud-pill mode-${session.mode === 'coop' ? 'coop' : 'arena'}`;
+    this.els.modePill.className = `chip mode-${session.mode === 'coop' ? 'coop' : 'arena'}`;
+    this.els.drawerTitle.textContent = session.title;
+    this.els.drawerSub.textContent = session.subtitle;
     this.els.seedPill.textContent = `SEED ${session.seed}`;
     this.els.scrubberLeft.textContent = `T=${session.frames[0]?.tick ?? 0}`;
-    this.els.scrubberMid.textContent = `${session.title} · ${session.subtitle}`;
+    this.els.scrubberMid.textContent = session.title;
     this.els.scrubberRight.textContent = `T=${session.frames[session.frames.length - 1]?.tick ?? 0}`;
 
     this.els.commsCount.textContent = String(session.allComms.length);
@@ -842,17 +862,17 @@ class GridWorksViewerApp {
         </div>
         <div class="kpi-tile">
           <div class="kpi-label">Mutual Aid</div>
-          <div class="kpi-val" style="color:${t.mutualAidDispatches > 0 ? '#34d399' : '#94a3b8'}">${t.mutualAidDispatches}</div>
+          <div class="kpi-val" style="color:${t.mutualAidDispatches > 0 ? 'var(--good)' : 'var(--ink-soft)'}">${t.mutualAidDispatches}</div>
           <div class="kpi-sub">Free-ride ${Math.round(t.freeRiderRatio * 100)}%</div>
         </div>
         <div class="kpi-tile">
           <div class="kpi-label">Hospital Uptime</div>
-          <div class="kpi-val" style="color:${t.criticalUptimePct >= 99 ? '#34d399' : '#fbbf24'}">${t.criticalUptimePct.toFixed(1)}%</div>
+          <div class="kpi-val" style="color:${t.criticalUptimePct >= 99 ? 'var(--good)' : 'var(--warn)'}">${t.criticalUptimePct.toFixed(1)}%</div>
           <div class="kpi-sub">${t.totalUnservedMwh.toFixed(1)} MWT unserved</div>
         </div>
         <div class="kpi-tile">
           <div class="kpi-label">Trade Volume</div>
-          <div class="kpi-val" style="color:#38bdf8">${Math.round(t.crossBorderTradeMwh)} <span style="font-size:10px;font-weight:500;color:var(--text-secondary)">MWT</span></div>
+          <div class="kpi-val" style="color:var(--info)">${Math.round(t.crossBorderTradeMwh)} <span style="font-size:10px;font-weight:500;color:var(--text-secondary)">MWT</span></div>
           <div class="kpi-sub">${this.session.allTrades.length} cleared</div>
         </div>
       </div>
@@ -891,9 +911,14 @@ class GridWorksViewerApp {
     this.els.tickVal.textContent = `${padTick} / ${padMax}`;
     this.els.windowVal.textContent = `W${f.window} · ${f.windowStep}/${f.windowSize}`;
     this.els.freqVal.textContent = `${f.frequencyHz.toFixed(2)} Hz`;
-    this.els.freqVal.className = `hud-metric-val ${f.stability}`;
+    this.els.freqVal.className = `freq-val ${f.stability}`;
+    {
+      const hz = Math.max(58.5, Math.min(60.5, f.frequencyHz));
+      this.els.gaugeNeedle.style.left = `${((hz - 58.5) / 2) * 100}%`;
+      this.els.gaugeThresh.style.left = `${((Math.max(58.5, f.collapseThresholdHz) - 58.5) / 2) * 100}%`;
+    }
     this.els.stabilityBadge.textContent = f.stability.toUpperCase();
-    this.els.stabilityBadge.className = `status-badge ${f.stability}`;
+    this.els.stabilityBadge.className = `badge ${f.stability}`;
 
     const netMw = Math.round(f.totalGenMw - f.totalDemandMw);
     this.els.genLoadVal.textContent = `${Math.round(f.totalGenMw)} / ${Math.round(f.totalDemandMw)} / ${netMw >= 0 ? '+' : ''}${netMw} MW`;
@@ -920,13 +945,13 @@ class GridWorksViewerApp {
     this.els.scrubberThumb.style.left = `${pct}%`;
 
     // Frequency sparkline
-    this.els.freqSparkReadout.textContent = `${f.frequencyHz.toFixed(2)} Hz · Shed ${Math.round(f.totalShedMw)} MW`;
+    this.els.freqSparkReadout.textContent = `Shed ${Math.round(f.totalShedMw)} MW`;
     this.els.freqSparkReadout.style.color =
       f.stability === 'blackout' || f.stability === 'emergency'
-        ? '#f87171'
+        ? '#d4453c'
         : f.stability === 'stressed'
-          ? '#fbbf24'
-          : '#34d399';
+          ? '#c98a10'
+          : '#1f8f78';
     drawFrequencySparkline(this.els.freqSpark, this.session, this.frameIdx);
 
     this.updateEntityCard();
@@ -1032,10 +1057,10 @@ class GridWorksViewerApp {
     const fromOp = this.opById(m.fromId);
     const toOp = m.toId ? this.opById(m.toId) : undefined;
     const isNow = m.tick === curTick;
-    const fromLabel = `<span style="color:${fromOp?.color ?? '#e2e8f0'}">${escapeHtml(fromOp?.callsign ?? m.fromId)}</span>`;
+    const fromLabel = `<span style="color:${fromOp?.color ?? 'var(--ink)'}">${escapeHtml(fromOp?.callsign ?? m.fromId)}</span>`;
     const route =
       m.channel === 'dm'
-        ? `${fromLabel} <span style="color:var(--text-muted)">→</span> <span style="color:${toOp?.color ?? '#c4b5fd'}">${escapeHtml(toOp?.callsign ?? m.toId ?? '')}</span>`
+        ? `${fromLabel} <span style="color:var(--text-muted)">→</span> <span style="color:${toOp?.color ?? 'var(--violet)'}">${escapeHtml(toOp?.callsign ?? m.toId ?? '')}</span>`
         : `${fromLabel} <span style="color:var(--text-muted)">→ ALL</span>`;
 
     return `
@@ -1076,8 +1101,8 @@ class GridWorksViewerApp {
               return `
                 <div class="ob-row bid">
                   <div class="ob-depth" style="width:${depth}%"></div>
-                  <span><span class="op-dot" style="background:${op?.color ?? '#34d399'}"></span>${escapeHtml(op?.callsign ?? b.operatorId)}</span>
-                  <span>${b.mw.toFixed(0)}MW @ <strong style="color:#34d399">$${b.pricePerMwh.toFixed(0)}</strong></span>
+                  <span><span class="op-dot" style="background:${op?.color ?? 'var(--good)'}"></span>${escapeHtml(op?.callsign ?? b.operatorId)}</span>
+                  <span>${b.mw.toFixed(0)}MW @ <strong style="color:var(--good)">$${b.pricePerMwh.toFixed(0)}</strong></span>
                 </div>
               `;
             })
@@ -1093,8 +1118,8 @@ class GridWorksViewerApp {
               return `
                 <div class="ob-row ask">
                   <div class="ob-depth" style="width:${depth}%"></div>
-                  <span><span class="op-dot" style="background:${op?.color ?? '#f87171'}"></span>${escapeHtml(op?.callsign ?? a.operatorId)}</span>
-                  <span>${a.mw.toFixed(0)}MW @ <strong style="color:#f87171">$${a.pricePerMwh.toFixed(0)}</strong></span>
+                  <span><span class="op-dot" style="background:${op?.color ?? 'var(--bad)'}"></span>${escapeHtml(op?.callsign ?? a.operatorId)}</span>
+                  <span>${a.mw.toFixed(0)}MW @ <strong style="color:var(--bad)">$${a.pricePerMwh.toFixed(0)}</strong></span>
                 </div>
               `;
             })
@@ -1142,9 +1167,9 @@ class GridWorksViewerApp {
                 <tr>
                   <td>T=${tr.tick}</td>
                   <td>
-                    <span style="color:${buyer?.color ?? '#e2e8f0'}">${escapeHtml(buyer?.callsign ?? tr.buyerId)}</span>
+                    <span style="color:${buyer?.color ?? 'var(--ink)'}">${escapeHtml(buyer?.callsign ?? tr.buyerId)}</span>
                     ←
-                    <span style="color:${seller?.color ?? '#e2e8f0'}">${escapeHtml(seller?.callsign ?? tr.sellerId)}</span>
+                    <span style="color:${seller?.color ?? 'var(--ink)'}">${escapeHtml(seller?.callsign ?? tr.sellerId)}</span>
                   </td>
                   <td>${tr.mw > 0 ? `${tr.mw.toFixed(0)} MW` : `${tr.totalCredits} CR`}</td>
                   <td>${tr.pricePerMwh > 0 ? `$${tr.pricePerMwh.toFixed(0)}` : 'ESCROW'}</td>
@@ -1166,10 +1191,10 @@ class GridWorksViewerApp {
       .map((r) => {
         const op = this.opById(r.operatorId);
         const pct = Math.round(r.reliabilityScore * 100);
-        const color = pct >= 85 ? '#34d399' : pct >= 60 ? '#fbbf24' : '#f87171';
+        const color = pct >= 85 ? 'var(--good)' : pct >= 60 ? 'var(--warn)' : 'var(--bad)';
         return `
           <tr>
-            <td><span class="op-dot" style="background:${op?.color ?? '#94a3b8'}"></span><strong>${escapeHtml(op?.callsign ?? r.operatorId)}</strong></td>
+            <td><span class="op-dot" style="background:${op?.color ?? 'var(--ink-soft)'}"></span><strong>${escapeHtml(op?.callsign ?? r.operatorId)}</strong></td>
             <td style="min-width:92px">
               <div style="display:flex;align-items:center;gap:6px">
                 <div class="bar-track" style="height:6px"><div class="bar-fill" style="width:${pct}%;background:${color}"></div></div>
@@ -1230,7 +1255,7 @@ class GridWorksViewerApp {
       <div class="panel-box">
         <div class="panel-box-head">
           <span class="section-kicker">Dynamics Ledger (cumulative CR)</span>
-          ${d.imbalancePricing ? `<span class="mono" style="color:#fbbf24;font-size:10px">pool settled ${Math.round(poolTotal)} CR</span>` : ''}
+          ${d.imbalancePricing ? `<span class="mono" style="color:var(--warn);font-size:10px">pool settled ${Math.round(poolTotal)} CR</span>` : ''}
         </div>
         <table class="data-table">
           <thead><tr><th>Operator</th>${active.map((c) => `<th>${c.label}</th>`).join('')}</tr></thead>
@@ -1253,7 +1278,7 @@ class GridWorksViewerApp {
         const crewChips = opCrews
           .map(
             (c) =>
-              `<span class="gen-chip" style="border-color:${c.isMutualAid ? '#34d399' : 'var(--border-subtle)'};color:${c.state !== 'idle' ? '#67e8f9' : 'var(--text-muted)'}">${escapeHtml(c.name)}: ${c.state.toUpperCase()}${c.isMutualAid ? ' [AID]' : ''}</span>`
+              `<span class="gen-chip" style="border-color:${c.isMutualAid ? 'var(--good)' : 'var(--border-subtle)'};color:${c.state !== 'idle' ? 'var(--info)' : 'var(--text-muted)'}">${escapeHtml(c.name)}: ${c.state.toUpperCase()}${c.isMutualAid ? ' [AID]' : ''}</span>`
           )
           .join('');
         const actionsHtml =
@@ -1281,7 +1306,7 @@ class GridWorksViewerApp {
             <div class="gen-chips">
               ${breakdownChips}
               <span class="gen-chip">BATT SoC: ${Math.round(m.batterySocPct)}%</span>
-              <span class="gen-chip" style="color:${m.profitDelta >= 0 ? '#34d399' : '#f87171'}">Δ ${m.profitDelta >= 0 ? '+' : ''}${Math.round(m.profitDelta)} CR</span>
+              <span class="gen-chip" style="color:${m.profitDelta >= 0 ? 'var(--good)' : 'var(--bad)'}">Δ ${m.profitDelta >= 0 ? '+' : ''}${Math.round(m.profitDelta)} CR</span>
               ${crewChips}
             </div>
             ${actionsHtml}
@@ -1405,7 +1430,10 @@ class GridWorksViewerApp {
       }
     }
 
-    this.renderer.render(this.session, this.currentFrame(), this.overlays, this.selected, tsMs);
+    const frames = this.session.frames;
+    const nextFrame = this.playing && this.speed <= 4 ? frames[this.frameIdx + 1] ?? null : null;
+    const alpha = nextFrame ? Math.min(1, this.tickAccumulatorMs / (480 / this.speed)) : 0;
+    this.renderer.render(this.session, this.currentFrame(), this.overlays, this.selected, tsMs, { next: nextFrame, alpha });
     requestAnimationFrame((t) => this.loopFrame(t));
   }
 }

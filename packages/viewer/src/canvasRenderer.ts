@@ -1,18 +1,44 @@
 import type {
+  CommMessage,
   CrewStateSnapshot,
   LineMeta,
   NodeMeta,
+  NodeState,
   OperatorMeta,
+  PlantType,
   ReplaySession,
   SelectedEntity,
-  TickFrame
+  TickFrame,
+  WeatherCell
 } from './types';
+import { CREAM, CREAM_EDGE, INK, INK_SOFT, hashString, hexToRgba, mixHex, thermalColor } from './theme';
+import { buildTerrain, type TerrainResult } from './terrain';
+import {
+  drawBattery,
+  drawCloud,
+  drawGasPlant,
+  drawHospital,
+  drawHouse,
+  drawHydro,
+  drawPeaker,
+  drawPylon,
+  drawSailboat,
+  drawSolar,
+  drawSteam,
+  drawTruck,
+  drawWind,
+  drawWrench,
+  roundRectPath,
+  shadowEllipse,
+  type PlantDrawState
+} from './sprites';
 
 export interface OverlayOptions {
   showWeather: boolean;
   showRoads: boolean;
   showLabels: boolean;
   showTerritories: boolean;
+  showBubbles: boolean;
 }
 
 export interface HoverResult {
@@ -22,48 +48,62 @@ export interface HoverResult {
   html: string;
 }
 
-function thermalColor(pct: number, tripped: boolean): string {
-  if (tripped) return '#ef4444';
-  if (pct >= 92) return '#ef4444';
-  if (pct >= 72) return '#f59e0b';
-  if (pct >= 45) return '#38bdf8';
-  return '#10b981';
+export interface InterpFrame {
+  next: TickFrame | null;
+  alpha: number;
 }
 
-function distToSegment(
-  px: number,
-  py: number,
-  x1: number,
-  y1: number,
-  x2: number,
-  y2: number
-): number {
-  const dx = x2 - x1;
-  const dy = y2 - y1;
-  const lenSq = dx * dx + dy * dy;
-  if (lenSq === 0) return Math.hypot(px - x1, py - y1);
-  let t = ((px - x1) * dx + (py - y1) * dy) / lenSq;
-  t = Math.max(0, Math.min(1, t));
-  return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+interface Pt {
+  x: number;
+  y: number;
 }
 
-function plantShortTag(plantType?: string): string {
-  switch (plantType) {
-    case 'solar':
-      return 'SOL';
-    case 'gas':
-      return 'GAS';
-    case 'battery':
-      return 'BAT';
-    case 'peaker':
-      return 'PKR';
-    case 'hydro':
-      return 'HYD';
-    case 'wind':
-      return 'WND';
-    default:
-      return 'SUB';
+interface LineGeom {
+  meta: LineMeta;
+  a: Pt;
+  b: Pt;
+  c: Pt;
+  len: number;
+}
+
+interface Callout {
+  text: string;
+  x: number;
+  y: number;
+  born: number;
+  color: string;
+  bg: string;
+}
+
+type Badge = { x: number; y: number; kind: 'fault' | 'shed' | 'repair'; text: string };
+
+const FONT_UI = '"Nunito", "Inter", system-ui, sans-serif';
+const FONT_MONO = '"JetBrains Mono", ui-monospace, Menlo, monospace';
+
+function bez(a: Pt, c: Pt, b: Pt, t: number): Pt {
+  const u = 1 - t;
+  return { x: u * u * a.x + 2 * u * t * c.x + t * t * b.x, y: u * u * a.y + 2 * u * t * c.y + t * t * b.y };
+}
+
+function lerp(a: number, b: number, t: number): number {
+  return a + (b - a) * t;
+}
+
+function clamp(v: number, lo: number, hi: number): number {
+  return Math.max(lo, Math.min(hi, v));
+}
+
+function pr(i: number, salt: number): number {
+  const x = Math.sin(i * 127.1 + salt * 311.7) * 43758.5453;
+  return x - Math.floor(x);
+}
+
+function shortNodeName(node: NodeMeta, op: OperatorMeta | undefined): string {
+  let name = node.name;
+  if (op && name.startsWith(op.name + ' ') && name.length > op.name.length + 1) {
+    name = name.slice(op.name.length + 1);
   }
+  return name.length > 22 ? name.slice(0, 21) + '…' : name;
 }
 
 export class GridCanvasRenderer {
@@ -73,13 +113,22 @@ export class GridCanvasRenderer {
   private height = 1;
   private dpr = 1;
 
-  // Camera transform
   public panX = 0;
   public panY = 0;
   public zoom = 1;
 
-  private nodeScreenPos = new Map<string, { x: number; y: number }>();
-  private crewScreenPos = new Map<string, { x: number; y: number }>();
+  private terrain: TerrainResult | null = null;
+  private lastSizeChange = 0;
+  private lastW = 0;
+  private lastH = 0;
+
+  private nodeWorld = new Map<string, Pt>();
+  private lineGeoms: LineGeom[] = [];
+  private crewWorldPos = new Map<string, Pt>();
+  private unit = 1;
+
+  private lastFrame: TickFrame | null = null;
+  private callouts: Callout[] = [];
 
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
@@ -109,883 +158,1392 @@ export class GridCanvasRenderer {
   }
 
   public zoomAt(screenX: number, screenY: number, factor: number): void {
-    const nextZoom = Math.max(0.65, Math.min(2.8, this.zoom * factor));
+    const nextZoom = clamp(this.zoom * factor, 0.7, 3.2);
     const ratio = nextZoom / this.zoom;
     this.panX = screenX - (screenX - this.panX) * ratio;
     this.panY = screenY - (screenY - this.panY) * ratio;
     this.zoom = nextZoom;
   }
 
-  /** Convert normalized [0..1, 0..1] map coordinates to canvas screen coordinates */
-  private toScreen(nx: number, ny: number): { x: number; y: number } {
-    const padX = 48;
-    const padTop = 44;
-    const padBottom = 86;
-    const usableW = Math.max(120, this.width - padX * 2);
-    const usableH = Math.max(120, this.height - padTop - padBottom);
-    const baseX = padX + nx * usableW;
-    const baseY = padTop + ny * usableH;
-    return {
-      x: baseX * this.zoom + this.panX,
-      y: baseY * this.zoom + this.panY
-    };
+  /** Map-space margins that leave room for the floating HUD (top status pill, bottom dock). */
+  private worldPos(nx: number, ny: number): Pt {
+    const L = 72;
+    const R = 72;
+    const T = 124;
+    const B = 150;
+    const uw = Math.max(160, this.width - L - R);
+    const uh = Math.max(160, this.height - T - B);
+    return { x: L + nx * uw, y: T + ny * uh };
   }
 
-  private getCrewScreenPos(
-    crew: CrewStateSnapshot,
-    nodeMap: Map<string, NodeMeta>
-  ): { x: number; y: number } {
-    if (typeof crew.x === 'number' && typeof crew.y === 'number') {
-      return this.toScreen(crew.x, crew.y);
-    }
-    const fromN = nodeMap.get(crew.fromNodeId);
-    const toN = nodeMap.get(crew.toNodeId);
-    if (fromN && toN) {
-      const nx = fromN.x + (toN.x - fromN.x) * crew.progress;
-      const ny = fromN.y + (toN.y - fromN.y) * crew.progress;
-      return this.toScreen(nx, ny);
-    }
-    if (fromN) return this.toScreen(fromN.x, fromN.y);
-    return this.toScreen(0.5, 0.5);
+  private toScreen(p: Pt): Pt {
+    return { x: p.x * this.zoom + this.panX, y: p.y * this.zoom + this.panY };
   }
+
+  private toWorldFromScreen(sx: number, sy: number): Pt {
+    return { x: (sx - this.panX) / this.zoom, y: (sy - this.panY) / this.zoom };
+  }
+
+  // -------------------------------------------------------------------------
+  // Geometry cache
+  // -------------------------------------------------------------------------
+
+  private buildGeometry(session: ReplaySession): void {
+    this.unit = clamp(Math.min(this.width, this.height) / 760, 0.8, 1.3);
+    this.nodeWorld.clear();
+    for (const n of session.nodes) this.nodeWorld.set(n.id, this.worldPos(n.x, n.y));
+
+    this.lineGeoms = [];
+    for (const l of session.lines) {
+      const a = this.nodeWorld.get(l.from);
+      const b = this.nodeWorld.get(l.to);
+      if (!a || !b) continue;
+      const len = Math.hypot(b.x - a.x, b.y - a.y);
+      const nx = -(b.y - a.y) / (len || 1);
+      const ny = (b.x - a.x) / (len || 1);
+      const sign = hashString(l.id) % 2 === 0 ? 1 : -1;
+      const bend = l.isIntertie ? len * 0.07 * sign : 0;
+      this.lineGeoms.push({
+        meta: l,
+        a,
+        b,
+        c: { x: (a.x + b.x) / 2 + nx * bend, y: (a.y + b.y) / 2 + ny * bend },
+        len
+      });
+    }
+  }
+
+  private roadOffset(from: string, to: string): Pt {
+    const a = this.nodeWorld.get(from);
+    const b = this.nodeWorld.get(to);
+    if (!a || !b) return { x: 0, y: 0 };
+    const flip = from > to;
+    const ax = flip ? b.x : a.x;
+    const ay = flip ? b.y : a.y;
+    const bx = flip ? a.x : b.x;
+    const by = flip ? a.y : b.y;
+    const len = Math.hypot(bx - ax, by - ay) || 1;
+    return { x: (-(by - ay) / len) * 8 * this.unit, y: ((bx - ax) / len) * 8 * this.unit };
+  }
+
+  private ensureTerrain(session: ReplaySession, now: number): void {
+    const key = `${session.id}|${Math.round(this.width)}x${Math.round(this.height)}`;
+    if (this.width !== this.lastW || this.height !== this.lastH) {
+      this.lastSizeChange = now;
+      this.lastW = this.width;
+      this.lastH = this.height;
+    }
+    if (this.terrain && this.terrain.key === key) return;
+    // while the layout is animating (drawer open/close) keep the stale bitmap, rebuild once it settles
+    if (this.terrain && this.terrain.key.startsWith(session.id + '|') && now - this.lastSizeChange < 180) return;
+    this.buildGeometry(session);
+    const segments: Array<[number, number, number, number]> = [];
+    for (const g of this.lineGeoms) segments.push([g.a.x, g.a.y, g.b.x, g.b.y]);
+    for (const r of session.roads) {
+      const a = this.nodeWorld.get(r.from);
+      const b = this.nodeWorld.get(r.to);
+      if (a && b) segments.push([a.x, a.y, b.x, b.y]);
+    }
+    this.terrain = buildTerrain({
+      session,
+      w: Math.round(this.width),
+      h: Math.round(this.height),
+      dpr: this.dpr,
+      nodePos: new Map(this.nodeWorld),
+      segments
+    });
+  }
+
+  // -------------------------------------------------------------------------
+  // Main render
+  // -------------------------------------------------------------------------
 
   public render(
     session: ReplaySession,
     frame: TickFrame,
     overlays: OverlayOptions,
     selected: SelectedEntity,
-    animTimeMs: number
+    t: number,
+    interp?: InterpFrame
   ): void {
     this.resize();
+    this.ensureTerrain(session, t);
+    this.buildGeometry(session);
     const ctx = this.ctx;
-    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-
-    // 1. Deep Obsidian Tactical Background + Subtle Engineering Grid
-    ctx.fillStyle = '#060a12';
-    ctx.fillRect(0, 0, this.width, this.height);
-    this.drawTacticalGrid(ctx);
-
+    const u = this.unit;
     const opMap = new Map<string, OperatorMeta>(session.operators.map((o) => [o.id, o]));
-    const nodeMap = new Map<string, NodeMeta>(session.nodes.map((n) => [n.id, n]));
+    const next = interp?.next ?? null;
+    const alpha = interp?.alpha ?? 0;
 
-    this.nodeScreenPos.clear();
-    for (const n of session.nodes) {
-      this.nodeScreenPos.set(n.id, this.toScreen(n.x, n.y));
+    this.detectCallouts(session, frame, t);
+
+    // ---- background + terrain (camera applied) ----
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.fillStyle = '#285f80';
+    ctx.fillRect(0, 0, this.width, this.height);
+
+    ctx.setTransform(this.dpr * this.zoom, 0, 0, this.dpr * this.zoom, this.dpr * this.panX, this.dpr * this.panY);
+    if (this.terrain) {
+      ctx.drawImage(this.terrain.canvas, 0, 0, this.terrain.w, this.terrain.h);
+      this.drawWaterLife(ctx, t, u);
     }
 
-    // 2. Territorial Regions with Local Gen/Load Gauges
-    if (overlays.showTerritories) {
-      this.drawTerritories(ctx, session, frame, selected);
+    const weather = this.interpWeather(frame, next, alpha);
+    if (overlays.showWeather) this.drawWeatherGround(ctx, weather, t);
+
+    if (overlays.showRoads) this.drawRoads(ctx, session, frame);
+
+    this.drawLines(ctx, frame, overlays, selected, t);
+
+    const badges: Badge[] = [];
+    const sorted = session.nodes.slice().sort((a, b) => (this.nodeWorld.get(a.id)?.y ?? 0) - (this.nodeWorld.get(b.id)?.y ?? 0));
+    for (const node of sorted) {
+      const p = this.nodeWorld.get(node.id);
+      if (!p) continue;
+      this.drawSite(ctx, node, frame.nodes[node.id], opMap.get(node.operatorId), p, selected, frame, overlays, t, badges);
     }
 
-    // 3. Weather Overlays (Storm / Heatwave / Ice)
-    if (overlays.showWeather && frame.weather.length > 0) {
-      this.drawWeatherCells(ctx, frame, animTimeMs);
-    }
+    this.drawCrews(ctx, frame, next, alpha, opMap, selected, t);
 
-    // 4. Road Corridors (under transmission lines)
-    if (overlays.showRoads) {
-      this.drawRoadLinks(ctx, session, frame);
-    }
+    if (overlays.showWeather) this.drawWeatherCanopy(ctx, weather, t, u);
 
-    // 5. Transmission Tie-Lines (Thermal Glow + Animated Power Flow)
-    this.drawTransmissionLines(ctx, session, frame, overlays, selected, animTimeMs);
+    // screen-space grading (blackout / emergency) sits under the labels so banners stay readable
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    this.drawGrading(ctx, frame, t);
+    ctx.setTransform(this.dpr * this.zoom, 0, 0, this.dpr * this.zoom, this.dpr * this.panX, this.dpr * this.panY);
 
-    // 6. Substations, Generation Plants, Hospitals & Fault Halos
-    this.drawNodes(ctx, session, frame, opMap, overlays, selected, animTimeMs);
+    const chipRects = overlays.showTerritories
+      ? this.drawRegionChips(ctx, session, frame)
+      : new Map<string, { x: number; y: number; w: number; h: number }>();
 
-    // 7. Animated Moving Repair Crews
-    this.drawCrews(ctx, frame, opMap, nodeMap, selected, animTimeMs);
+    this.drawBadges(ctx, badges, t, u);
 
-    // 7b. Weather Banner Pills (drawn above nodes so never occluded)
-    if (overlays.showWeather && frame.weather.length > 0) {
-      this.drawWeatherLabels(ctx, frame);
-    }
+    if (overlays.showBubbles) this.drawBubbles(ctx, session, frame, opMap, chipRects, u);
 
-    // 8. Blackout subtle red vignette when collapsed
-    if (frame.stability === 'blackout') {
-      const grad = ctx.createRadialGradient(
-        this.width / 2,
-        this.height / 2,
-        Math.min(this.width, this.height) * 0.25,
-        this.width / 2,
-        this.height / 2,
-        Math.max(this.width, this.height) * 0.72
-      );
-      grad.addColorStop(0, 'rgba(0,0,0,0)');
-      grad.addColorStop(1, 'rgba(185, 28, 28, 0.28)');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, this.width, this.height);
-    }
+    this.drawCallouts(ctx, t, u);
+
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
   }
 
-  private drawTacticalGrid(ctx: CanvasRenderingContext2D): void {
-    const spacing = Math.max(24, 44 * this.zoom);
-    const ox = ((this.panX % spacing) + spacing) % spacing;
-    const oy = ((this.panY % spacing) + spacing) % spacing;
+  // -------------------------------------------------------------------------
+  // Water life
+  // -------------------------------------------------------------------------
 
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.045)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    for (let x = ox; x < this.width; x += spacing) {
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, this.height);
-    }
-    for (let y = oy; y < this.height; y += spacing) {
-      ctx.moveTo(0, y);
-      ctx.lineTo(this.width, y);
-    }
-    ctx.stroke();
-
-    // Fine crosshair dots at intersections
-    ctx.fillStyle = 'rgba(148, 163, 184, 0.14)';
-    for (let x = ox; x < this.width; x += spacing * 2) {
-      for (let y = oy; y < this.height; y += spacing * 2) {
-        ctx.fillRect(x - 1, y - 1, 2, 2);
-      }
-    }
-  }
-
-  private drawTerritories(
-    ctx: CanvasRenderingContext2D,
-    session: ReplaySession,
-    frame: TickFrame,
-    selected: SelectedEntity
-  ): void {
-    for (const op of session.operators) {
-      if (op.polygon.length < 3) continue;
-      const pts = op.polygon.map(([nx, ny]) => this.toScreen(nx, ny));
-      const isSel = selected?.kind === 'operator' && selected.id === op.id;
-
-      ctx.save();
+  private drawWaterLife(ctx: CanvasRenderingContext2D, t: number, u: number): void {
+    if (!this.terrain) return;
+    const spots = this.terrain.waterSpots;
+    ctx.save();
+    ctx.lineCap = 'round';
+    for (let i = 0; i < spots.length; i++) {
+      const s = spots[i];
+      const a = 0.5 + 0.5 * Math.sin(t * 0.0011 + s.phase * 3);
+      if (a < 0.15) continue;
+      ctx.strokeStyle = `rgba(255,255,255,${0.32 * a})`;
+      ctx.lineWidth = 1.1;
+      const x = s.x + Math.sin(t * 0.0004 + s.phase) * 3;
       ctx.beginPath();
-      ctx.moveTo(pts[0].x, pts[0].y);
-      for (let i = 1; i < pts.length; i++) {
-        ctx.lineTo(pts[i].x, pts[i].y);
-      }
-      ctx.closePath();
-
-      ctx.fillStyle = op.territoryColor;
-      ctx.fill();
-
-      ctx.strokeStyle = isSel ? op.color : `${op.color}55`;
-      ctx.lineWidth = isSel ? 2 : 1.1;
-      ctx.setLineDash(isSel ? [] : [5, 5]);
+      ctx.moveTo(x - 5 * u, s.y);
+      ctx.quadraticCurveTo(x - 2.5 * u, s.y - 2 * u, x, s.y);
+      ctx.quadraticCurveTo(x + 2.5 * u, s.y + 2 * u, x + 5 * u, s.y);
       ctx.stroke();
-      ctx.restore();
-
-      // Territory header tag + compact Gen/Load mini-gauge
-      const lp = this.toScreen(op.labelPos[0], op.labelPos[1]);
-      const metrics = frame.operators[op.id];
-      if (!metrics) continue;
-
-      const boxW = 148;
-      const boxH = 32;
-      const bx = lp.x - boxW / 2;
-      const by = lp.y - boxH / 2;
-
-      ctx.save();
-      ctx.fillStyle = 'rgba(8, 13, 23, 0.84)';
-      ctx.strokeStyle = `${op.color}70`;
-      ctx.lineWidth = 1;
-      this.roundRect(ctx, bx, by, boxW, boxH, 5);
-      ctx.fill();
-      ctx.stroke();
-
-      // Color bar on left edge
-      ctx.fillStyle = op.color;
-      this.roundRect(ctx, bx + 1, by + 3, 3, boxH - 6, 1.5);
-      ctx.fill();
-
-      // Callsign & Net export
-      ctx.font = '700 10px "JetBrains Mono", monospace';
-      ctx.fillStyle = '#f1f5f9';
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'top';
-      ctx.fillText(op.callsign, bx + 9, by + 4);
-
-      const rep = frame.reputation?.find((r) => r.operatorId === op.id);
-      if (rep) {
-        const csW = ctx.measureText(op.callsign).width;
-        const pct = Math.round(rep.reliabilityScore * 100);
-        ctx.font = '600 8.5px "JetBrains Mono", monospace';
-        ctx.fillStyle = pct >= 85 ? '#34d399' : pct >= 60 ? '#fbbf24' : '#f87171';
-        ctx.fillText(`★${pct}`, bx + 9 + csW + 6, by + 5);
-        ctx.font = '700 10px "JetBrains Mono", monospace';
-      }
-
-      const netSign = metrics.netExportMw >= 0 ? '+' : '';
-      ctx.font = '600 9.5px "JetBrains Mono", monospace';
-      ctx.fillStyle = metrics.netExportMw >= 0 ? '#34d399' : '#fbbf24';
-      ctx.textAlign = 'right';
-      ctx.fillText(`${netSign}${Math.round(metrics.netExportMw)} MW`, bx + boxW - 7, by + 4);
-
-      // Gen vs Demand mini dual bar
-      const barX = bx + 9;
-      const barY = by + 20;
-      const barW = boxW - 16;
-      const maxRef = Math.max(metrics.generationMw, metrics.demandMw, 60);
-      ctx.fillStyle = 'rgba(148, 163, 184, 0.16)';
-      ctx.fillRect(barX, barY, barW, 5);
-
-      const genW = Math.min(barW, (metrics.generationMw / maxRef) * barW);
-      ctx.fillStyle = op.color;
-      ctx.fillRect(barX, barY, genW, 5);
-
-      // Demand target tick marker
-      const demX = barX + Math.min(barW, (metrics.demandMw / maxRef) * barW);
-      ctx.fillStyle = '#f8fafc';
-      ctx.fillRect(demX - 1, barY - 2, 2, 9);
-
-      ctx.restore();
+    }
+    ctx.restore();
+    const nb = Math.min(5, Math.floor(spots.length / 12));
+    for (let i = 0; i < nb; i++) {
+      const s = spots[(i * 11 + 3) % spots.length];
+      const drift = ((t * 0.006 * (0.5 + (i % 3) * 0.3) + s.phase * 40) % 80) - 40;
+      drawSailboat(ctx, s.x + drift * 0.6, s.y + Math.sin((drift + i) * 0.05) * 4, u * 0.95, t, s.phase);
     }
   }
 
-  private drawWeatherCells(
-    ctx: CanvasRenderingContext2D,
-    frame: TickFrame,
-    animTimeMs: number
-  ): void {
-    const t = animTimeMs * 0.001;
-    for (const wx of frame.weather) {
-      const center = this.toScreen(wx.x, wx.y);
-      const rad = wx.radius * Math.min(this.width, this.height) * this.zoom * 0.92;
-      const isHeat = wx.kind === 'heatwave';
-      const isIce = wx.kind === 'ice';
+  // -------------------------------------------------------------------------
+  // Roads & lines
+  // -------------------------------------------------------------------------
 
-      const rgb = isHeat ? '249, 115, 22' : isIce ? '245, 158, 11' : '56, 189, 248';
-      const coreRgb = isHeat ? '239, 68, 68' : isIce ? '217, 119, 6' : '99, 102, 241';
-
-      ctx.save();
-      const grad = ctx.createRadialGradient(center.x, center.y, rad * 0.08, center.x, center.y, rad);
-      grad.addColorStop(0, `rgba(${coreRgb}, ${0.22 * wx.intensity})`);
-      grad.addColorStop(0.55, `rgba(${rgb}, ${0.13 * wx.intensity})`);
-      grad.addColorStop(1, `rgba(${rgb}, 0)`);
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(center.x, center.y, rad, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Animated contour rings
-      ctx.strokeStyle = `rgba(${rgb}, ${0.32 * wx.intensity})`;
-      ctx.lineWidth = 1.2;
-      ctx.setLineDash([8, 6]);
-      ctx.lineDashOffset = -t * 18;
-      ctx.beginPath();
-      ctx.arc(center.x, center.y, rad * 0.74, 0, Math.PI * 2);
-      ctx.stroke();
-
-      // Subtle animated rain/wind streaks for storms
-      if (!isHeat) {
-        ctx.setLineDash([]);
-        ctx.strokeStyle = `rgba(186, 230, 253, ${0.24 * wx.intensity})`;
-        ctx.lineWidth = 1;
-        for (let i = 0; i < 10; i++) {
-          const ang = (i / 10) * Math.PI * 2 + t * 0.35;
-          const rOff = rad * (0.25 + ((i * 0.17 + t * 0.12) % 0.52));
-          const sx = center.x + Math.cos(ang) * rOff;
-          const sy = center.y + Math.sin(ang) * rOff;
-          ctx.beginPath();
-          ctx.moveTo(sx, sy);
-          ctx.lineTo(sx - 9, sy + 11);
-          ctx.stroke();
-        }
-      }
-
-      ctx.restore();
-    }
-  }
-
-  private drawWeatherLabels(ctx: CanvasRenderingContext2D, frame: TickFrame): void {
-    const nodePositions = Array.from(this.nodeScreenPos.values());
-    for (const wx of frame.weather) {
-      const center = this.toScreen(wx.x, wx.y);
-      const rad = wx.radius * Math.min(this.width, this.height) * this.zoom * 0.92;
-      const isHeat = wx.kind === 'heatwave';
-      const isIce = wx.kind === 'ice';
-      const rgb = isHeat ? '249, 115, 22' : isIce ? '245, 158, 11' : '56, 189, 248';
-
-      ctx.save();
-      ctx.font = '700 9.5px "JetBrains Mono", monospace';
-      const tw = ctx.measureText(wx.label).width + 14;
-      const th = 18;
-
-      // Pick candidate banner position around the storm rim with maximum clearance from nodes
-      const candidates: Array<[number, number]> = [
-        [center.x - tw / 2, center.y - rad * 0.92],
-        [center.x + rad * 0.52, center.y - rad * 0.56],
-        [center.x - rad * 0.52 - tw, center.y - rad * 0.56],
-        [center.x + rad * 0.45, center.y + rad * 0.52],
-        [center.x - tw / 2, center.y + rad * 0.84]
-      ];
-
-      let bestX = Math.max(12, Math.min(this.width - tw - 12, candidates[0][0]));
-      let bestY = Math.max(54, Math.min(this.height - 96, candidates[0][1]));
-      let bestMinDist = -1;
-
-      for (const [cx0, cy0] of candidates) {
-        const px = Math.max(12, Math.min(this.width - tw - 12, cx0));
-        const py = Math.max(54, Math.min(this.height - 96, cy0));
-        const bx = px + tw / 2;
-        const by = py + th / 2;
-        let minDist = Infinity;
-        for (const np of nodePositions) {
-          // Account for node caption below node (+24px)
-          const d = Math.min(
-            Math.hypot(bx - np.x, by - np.y),
-            Math.hypot(bx - np.x, by - (np.y + 22))
-          );
-          if (d < minDist) minDist = d;
-        }
-        if (minDist > bestMinDist) {
-          bestMinDist = minDist;
-          bestX = px;
-          bestY = py;
-        }
-      }
-
-      ctx.fillStyle = isHeat ? 'rgba(124, 45, 18, 0.92)' : 'rgba(12, 22, 42, 0.92)';
-      ctx.strokeStyle = `rgba(${rgb}, 0.72)`;
-      ctx.lineWidth = 1;
-      this.roundRect(ctx, bestX, bestY, tw, th, 4);
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.fillStyle = isHeat ? '#fed7aa' : '#bae6fd';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(wx.label, bestX + tw / 2, bestY + th / 2);
-      ctx.restore();
-    }
-  }
-
-  private drawRoadLinks(
-    ctx: CanvasRenderingContext2D,
-    session: ReplaySession,
-    frame: TickFrame
-  ): void {
-    const activeEdges = new Set<string>();
+  private activeRoadKeys(frame: TickFrame): Set<string> {
+    const set = new Set<string>();
     for (const c of frame.crews) {
       if (c.state === 'en_route' || c.state === 'returning') {
-        activeEdges.add(`${c.fromNodeId}|${c.toNodeId}`);
-        activeEdges.add(`${c.toNodeId}|${c.fromNodeId}`);
+        set.add(`${c.fromNodeId}|${c.toNodeId}`);
+        set.add(`${c.toNodeId}|${c.fromNodeId}`);
       }
     }
+    return set;
+  }
 
+  private drawRoads(ctx: CanvasRenderingContext2D, session: ReplaySession, frame: TickFrame): void {
+    const active = this.activeRoadKeys(frame);
+    const u = this.unit;
     ctx.save();
+    ctx.lineCap = 'round';
     for (const road of session.roads) {
-      const a = this.nodeScreenPos.get(road.from);
-      const b = this.nodeScreenPos.get(road.to);
+      const a = this.nodeWorld.get(road.from);
+      const b = this.nodeWorld.get(road.to);
       if (!a || !b) continue;
-      // Offset road slightly perpendicular to transmission line so both remain legible
-      const dx = b.x - a.x;
-      const dy = b.y - a.y;
-      const len = Math.hypot(dx, dy) || 1;
-      const ox = (-dy / len) * 6;
-      const oy = (dx / len) * 6;
-
-      const isActive = activeEdges.has(`${road.from}|${road.to}`);
+      const off = this.roadOffset(road.from, road.to);
+      const ax = a.x + off.x;
+      const ay = a.y + off.y;
+      const bx = b.x + off.x;
+      const by = b.y + off.y;
+      const isActive = active.has(`${road.from}|${road.to}`);
+      ctx.strokeStyle = 'rgba(120, 100, 70, 0.28)';
+      ctx.lineWidth = 7.2 * u;
       ctx.beginPath();
-      ctx.moveTo(a.x + ox, a.y + oy);
-      ctx.lineTo(b.x + ox, b.y + oy);
-      ctx.strokeStyle = isActive ? 'rgba(103, 232, 249, 0.45)' : 'rgba(100, 116, 139, 0.22)';
-      ctx.lineWidth = isActive ? 2 : 1.1;
-      ctx.setLineDash([3, 4]);
+      ctx.moveTo(ax, ay + 1.2);
+      ctx.lineTo(bx, by + 1.2);
       ctx.stroke();
+      ctx.strokeStyle = isActive ? '#f6e7b4' : '#ece2c8';
+      ctx.lineWidth = 5.6 * u;
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(bx, by);
+      ctx.stroke();
+      ctx.strokeStyle = isActive ? 'rgba(224, 160, 40, 0.85)' : 'rgba(150, 128, 92, 0.55)';
+      ctx.lineWidth = 0.9;
+      ctx.setLineDash([3.5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(bx, by);
+      ctx.stroke();
+      ctx.setLineDash([]);
     }
     ctx.restore();
   }
 
-  private drawTransmissionLines(
+  private drawLines(
     ctx: CanvasRenderingContext2D,
-    session: ReplaySession,
     frame: TickFrame,
     overlays: OverlayOptions,
     selected: SelectedEntity,
-    animTimeMs: number
+    t: number
   ): void {
-    const pulse = 0.5 + 0.5 * Math.sin(animTimeMs * 0.0085);
-    const tSec = animTimeMs * 0.001;
+    const u = this.unit;
+    const tSec = t * 0.001;
+    const labels: Array<{ g: LineGeom; txt: string; crit: boolean; color: string; sel: boolean }> = [];
 
-    for (const line of session.lines) {
-      const a = this.nodeScreenPos.get(line.from);
-      const b = this.nodeScreenPos.get(line.to);
-      if (!a || !b) continue;
-
-      const st = frame.lines[line.id];
-      const flowMw = st?.flowMw ?? 0;
-      const thermalPct = st?.thermalPct ?? 0;
+    for (const g of this.lineGeoms) {
+      const st = frame.lines[g.meta.id];
+      const flow = st?.flowMw ?? 0;
+      const pct = st?.thermalPct ?? 0;
       const tripped = st?.tripped ?? false;
-      const isSelected = selected?.kind === 'line' && selected.id === line.id;
-      const color = thermalColor(thermalPct, tripped);
+      const sel = selected?.kind === 'line' && selected.id === g.meta.id;
+      const color = thermalColor(pct);
+      const crit = pct >= 92;
+      const width = (g.meta.isIntertie ? 4.4 : 3.2) * u;
 
       ctx.save();
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = 'rgba(40, 30, 20, 0.2)';
+      ctx.lineWidth = width + 2;
+      ctx.beginPath();
+      ctx.moveTo(g.a.x, g.a.y + 3.5);
+      ctx.quadraticCurveTo(g.c.x, g.c.y + 3.5, g.b.x, g.b.y + 3.5);
+      ctx.stroke();
+
       if (tripped) {
-        // Tripped dashed crimson corridor + X badge
-        ctx.strokeStyle = 'rgba(239, 68, 68, 0.65)';
-        ctx.lineWidth = isSelected ? 3.5 : 2.2;
-        ctx.setLineDash([7, 6]);
+        ctx.strokeStyle = 'rgba(95, 84, 72, 0.75)';
+        ctx.lineWidth = width;
+        ctx.setLineDash([5 * u, 6 * u]);
         ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
+        ctx.moveTo(g.a.x, g.a.y);
+        ctx.quadraticCurveTo(g.c.x, g.c.y, g.b.x, g.b.y);
         ctx.stroke();
         ctx.setLineDash([]);
+        const m = bez(g.a, g.c, g.b, 0.5);
+        const k = Math.floor(t / 110);
+        ctx.strokeStyle = `rgba(255, 214, 90, ${0.55 + 0.45 * pr(k, 1)})`;
+        ctx.lineWidth = 1.5;
+        for (let i = 0; i < 3; i++) {
+          const ang = pr(k + i, 2) * Math.PI * 2;
+          const rr = (4 + pr(k + i, 3) * 6) * u;
+          ctx.beginPath();
+          ctx.moveTo(m.x, m.y);
+          ctx.lineTo(m.x + Math.cos(ang) * rr, m.y + Math.sin(ang) * rr);
+          ctx.stroke();
+        }
+        ctx.restore();
+        labels.push({ g, txt: '', crit: true, color: '#ef5448', sel });
+        continue;
+      }
 
-        const mx = (a.x + b.x) / 2;
-        const my = (a.y + b.y) / 2;
-        ctx.fillStyle = 'rgba(127, 29, 29, 0.94)';
-        ctx.strokeStyle = '#ef4444';
-        ctx.lineWidth = 1.2;
-        this.roundRect(ctx, mx - 24, my - 9, 48, 18, 4);
+      ctx.strokeStyle = hexToRgba(color, crit ? 0.34 + 0.2 * Math.sin(t * 0.012) : 0.22);
+      ctx.lineWidth = width + 7 * u;
+      ctx.beginPath();
+      ctx.moveTo(g.a.x, g.a.y);
+      ctx.quadraticCurveTo(g.c.x, g.c.y, g.b.x, g.b.y);
+      ctx.stroke();
+      ctx.strokeStyle = sel ? '#ffffff' : 'rgba(255, 252, 240, 0.9)';
+      ctx.lineWidth = width + 2.2;
+      ctx.beginPath();
+      ctx.moveTo(g.a.x, g.a.y);
+      ctx.quadraticCurveTo(g.c.x, g.c.y, g.b.x, g.b.y);
+      ctx.stroke();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      ctx.moveTo(g.a.x, g.a.y);
+      ctx.quadraticCurveTo(g.c.x, g.c.y, g.b.x, g.b.y);
+      ctx.stroke();
+
+      if (g.meta.isIntertie && g.len > 150 * u) {
+        for (const tt of [0.3, 0.7]) {
+          const p = bez(g.a, g.c, g.b, tt);
+          drawPylon(ctx, p.x, p.y + 4 * u, u * 0.62);
+        }
+      }
+
+      const absFlow = Math.abs(flow);
+      if (absFlow > 1) {
+        const load = clamp(pct / 100, 0, 1.4);
+        const count = clamp(Math.floor(g.len / (34 * u)), 2, 10);
+        const speed = 0.1 + Math.min(0.55, (absFlow / Math.max(20, g.meta.capacityMw)) * 0.9);
+        const dir = flow >= 0 ? 1 : -1;
+        for (let i = 0; i < count; i++) {
+          let p = (i / count + tSec * speed * dir) % 1;
+          if (p < 0) p += 1;
+          const pt = bez(g.a, g.c, g.b, p);
+          const rr = (3.2 + load * 3.2) * u;
+          const grad = ctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, rr * 2.2);
+          grad.addColorStop(0, 'rgba(255,255,255,0.95)');
+          grad.addColorStop(0.32, hexToRgba(color, 0.9));
+          grad.addColorStop(1, hexToRgba(color, 0));
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, rr * 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      if (crit) {
+        const k = Math.floor(t / 90);
+        ctx.strokeStyle = 'rgba(255, 244, 170, 0.95)';
+        ctx.lineWidth = 1.3;
+        for (let i = 0; i < 3; i++) {
+          const tt = 0.15 + pr(k + i * 7, 4) * 0.7;
+          const p = bez(g.a, g.c, g.b, tt);
+          ctx.beginPath();
+          let x = p.x;
+          let y = p.y;
+          ctx.moveTo(x, y);
+          for (let s = 0; s < 3; s++) {
+            x += (pr(k + i + s, 5) - 0.5) * 12 * u;
+            y += (pr(k + i + s, 6) - 0.5) * 12 * u;
+            ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+
+      if (overlays.showLabels && (g.meta.isIntertie || pct >= 75 || sel)) {
+        labels.push({ g, txt: `${Math.round(absFlow)} MW · ${Math.round(pct)}%`, crit, color, sel });
+      }
+    }
+
+    for (const lb of labels) {
+      const pos = this.pickLineLabelPos(lb.g);
+      if (!lb.sel && pos.clearance < 3) continue;
+      ctx.save();
+      if (lb.txt === '') {
+        ctx.font = `800 ${9 * u}px ${FONT_UI}`;
+        const tw = ctx.measureText('⚠ TRIPPED').width + 14 * u;
+        ctx.fillStyle = '#fff1ee';
+        ctx.strokeStyle = '#ef5448';
+        ctx.lineWidth = 1.4;
+        roundRectPath(ctx, pos.x - tw / 2, pos.y - 8 * u, tw, 16 * u, 8 * u);
         ctx.fill();
         ctx.stroke();
-
-        ctx.fillStyle = '#fecaca';
-        ctx.font = '700 9px "JetBrains Mono", monospace';
+        ctx.fillStyle = '#c93a30';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('✕ TRIP', mx, my + 0.5);
+        ctx.fillText('⚠ TRIPPED', pos.x, pos.y + 0.5);
       } else {
-        const isCritical = thermalPct >= 92;
-        const baseWidth = line.isIntertie ? 3.0 : 2.1;
-
-        // Outer SCADA thermal bloom
-        ctx.strokeStyle = color;
-        ctx.globalAlpha = isCritical ? 0.25 + pulse * 0.35 : 0.22;
-        ctx.lineWidth = baseWidth + (isCritical ? 6.5 : 4.2) + (isSelected ? 2 : 0);
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
+        ctx.font = `700 ${9 * u}px ${FONT_MONO}`;
+        const tw = ctx.measureText(lb.txt).width + 12 * u;
+        ctx.fillStyle = 'rgba(251, 244, 228, 0.94)';
+        ctx.strokeStyle = lb.crit ? '#ef5448' : hexToRgba(lb.color, 0.9);
+        ctx.lineWidth = lb.crit ? 1.6 : 1.2;
+        roundRectPath(ctx, pos.x - tw / 2, pos.y - 8 * u, tw, 16 * u, 8 * u);
+        ctx.fill();
         ctx.stroke();
-
-        // Crisp inner core
-        ctx.globalAlpha = isSelected ? 1 : 0.92;
-        ctx.strokeStyle = isSelected ? '#f8fafc' : color;
-        ctx.lineWidth = isSelected ? baseWidth + 1.1 : baseWidth;
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
-        ctx.stroke();
-
-        // Animated directional power-flow particles
-        const absFlow = Math.abs(flowMw);
-        if (absFlow > 1.5) {
-          const sx = flowMw >= 0 ? a.x : b.x;
-          const sy = flowMw >= 0 ? a.y : b.y;
-          const ex = flowMw >= 0 ? b.x : a.x;
-          const ey = flowMw >= 0 ? b.y : a.y;
-          const dist = Math.hypot(ex - sx, ey - sy);
-          const count = Math.max(2, Math.min(6, Math.floor(dist / 42)));
-          const speed = 0.25 + Math.min(1.4, (thermalPct / 100) * 1.1);
-
-          ctx.fillStyle = '#f8fafc';
-          ctx.globalAlpha = 0.85;
-          for (let i = 0; i < count; i++) {
-            const prog = (i / count + tSec * speed) % 1;
-            const px = sx + (ex - sx) * prog;
-            const py = sy + (ey - sy) * prog;
-            ctx.beginPath();
-            ctx.arc(px, py, isCritical ? 2.4 : 1.9, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-
-        // Flow & Thermal % label pill on interties or heavily loaded lines
-        const lblPos = overlays.showLabels ? this.pickLineLabelPos(a, b) : null;
-        // Short feeders squeezed between node captions would collide; suppress their label unless selected (tooltip still shows values)
-        if (lblPos && (isSelected || (lblPos.clearance >= 4 && (line.isIntertie || thermalPct >= 75)))) {
-          const lp = lblPos;
-          const mx = lp.x;
-          const my = lp.y;
-          const txt = `${Math.round(absFlow)}MW · ${Math.round(thermalPct)}%`;
-          ctx.globalAlpha = 1;
-          ctx.font = '600 9px "JetBrains Mono", monospace';
-          const tw = ctx.measureText(txt).width + 10;
-          ctx.fillStyle = 'rgba(7, 11, 20, 0.88)';
-          ctx.strokeStyle = isCritical ? '#ef4444' : `${color}77`;
-          ctx.lineWidth = 1;
-          this.roundRect(ctx, mx - tw / 2, my - 8, tw, 16, 3);
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.fillStyle = isCritical ? '#fca5a5' : '#e2e8f0';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.fillText(txt, mx, my + 0.5);
-        }
+        ctx.fillStyle = lb.crit ? '#c93a30' : INK;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(lb.txt, pos.x, pos.y + 0.5);
       }
       ctx.restore();
     }
   }
 
-  /** Choose a point along a line (near its midpoint) that stays clear of node bodies and their captions. */
-  private pickLineLabelPos(a: { x: number; y: number }, b: { x: number; y: number }): { x: number; y: number; clearance: number } {
-    const ts = [0.5, 0.42, 0.58, 0.34, 0.66, 0.28, 0.72];
-    let best = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, clearance: -Infinity };
+  private pickLineLabelPos(g: LineGeom): Pt & { clearance: number } {
+    const u = this.unit;
+    const ts = [0.5, 0.42, 0.58, 0.35, 0.65, 0.28, 0.72];
+    let best: Pt & { clearance: number } = { ...bez(g.a, g.c, g.b, 0.5), clearance: -Infinity };
     let bestScore = -Infinity;
-    for (const t of ts) {
-      const px = a.x + (b.x - a.x) * t;
-      const py = a.y + (b.y - a.y) * t;
+    for (const tt of ts) {
+      const p = bez(g.a, g.c, g.b, tt);
       let clearance = Infinity;
-      for (const np of this.nodeScreenPos.values()) {
-        const dBody = Math.hypot(px - np.x, py - np.y) - 22;
-        // caption block: ~100px wide, spanning 16..32px below node centre
-        const dx = Math.max(0, Math.abs(px - np.x) - 58 - 30);
-        const dy = Math.max(0, Math.max(np.y + 14 - py, py - (np.y + 34)) - 8);
-        const dCaption = Math.hypot(dx, dy);
-        clearance = Math.min(clearance, dBody, dCaption);
+      for (const np of this.nodeWorld.values()) {
+        const dBody = Math.hypot(p.x - np.x, (p.y - np.y) * 1.25) - 36 * u;
+        const dx = Math.max(0, Math.abs(p.x - np.x) - 52 * u - 28 * u);
+        const dy = Math.max(0, Math.max(np.y + 14 * u - p.y, p.y - (np.y + 52 * u)) - 8 * u);
+        clearance = Math.min(clearance, dBody, Math.hypot(dx, dy));
       }
-      const score = Math.min(clearance, 14) - Math.abs(t - 0.5) * 6;
+      const score = Math.min(clearance, 14) - Math.abs(tt - 0.5) * 6;
       if (score > bestScore) {
         bestScore = score;
-        best = { x: px, y: py, clearance };
+        best = { ...p, clearance };
       }
     }
     return best;
   }
 
-  private drawNodes(
+  // -------------------------------------------------------------------------
+  // Sites (substations / plants / hospitals / towns)
+  // -------------------------------------------------------------------------
+
+  private drawSite(
     ctx: CanvasRenderingContext2D,
-    session: ReplaySession,
-    frame: TickFrame,
-    opMap: Map<string, OperatorMeta>,
-    overlays: OverlayOptions,
+    node: NodeMeta,
+    st: NodeState | undefined,
+    op: OperatorMeta | undefined,
+    p: Pt,
     selected: SelectedEntity,
-    animTimeMs: number
+    frame: TickFrame,
+    overlays: OverlayOptions,
+    t: number,
+    badges: Badge[]
   ): void {
-    const pulse = 0.5 + 0.5 * Math.sin(animTimeMs * 0.009);
+    const u = this.unit;
+    const s = u;
+    const color = op?.color ?? '#2f7fc1';
+    const blackout = frame.stability === 'blackout';
+    const faulted = st?.faulted ?? false;
+    const dark = blackout || (st ? !st.online && !faulted : false);
+    const isSel = selected?.kind === 'node' && selected.id === node.id;
 
-    for (const node of session.nodes) {
-      const pos = this.nodeScreenPos.get(node.id);
-      if (!pos) continue;
-      const st = frame.nodes[node.id];
-      const op = opMap.get(node.operatorId);
-      const opColor = op?.color ?? '#38bdf8';
-      const isSelected = selected?.kind === 'node' && selected.id === node.id;
-      const radius = node.kind === 'hub' ? 16 : node.isCritical ? 15.5 : 14;
+    type PlantInfo = { type: PlantType; ratio: number; soc?: number; charging: boolean; status: string; idx: number };
+    const plants: PlantInfo[] = [];
+    const stPlants = st?.plants;
+    const socFallback = st?.batterySocPct !== undefined ? st.batterySocPct / 100 : undefined;
+    const aggRatio = clamp((st?.generationMw ?? 0) / Math.max(1, node.capacityMw), 0, 1);
+    if (stPlants && stPlants.length > 0) {
+      stPlants.forEach((pl, i) => {
+        plants.push({
+          type: pl.type,
+          ratio: pl.capacityMw > 0 ? clamp(pl.outputMw / pl.capacityMw, 0, 1) : 0,
+          soc: pl.socPct !== undefined ? pl.socPct / 100 : undefined,
+          charging: pl.outputMw < -0.5,
+          status: pl.status,
+          idx: i
+        });
+      });
+    } else if (node.plants && node.plants.length > 0) {
+      node.plants.forEach((pl, i) => plants.push({ type: pl.type, ratio: aggRatio, soc: socFallback, charging: false, status: 'online', idx: i }));
+    } else if (node.plantType) {
+      plants.push({ type: node.plantType, ratio: aggRatio, soc: socFallback, charging: false, status: 'online', idx: 0 });
+    }
 
+    const isHospital = node.isCritical === true;
+    const items = plants.length + (isHospital ? 1 : 0);
+    const padRx = (items >= 3 ? 40 : items === 2 ? 36 : 28) * s;
+    const padRy = padRx * 0.56;
+
+    // --- pad ---
+    ctx.save();
+    shadowEllipse(ctx, p.x + 4 * s, p.y + padRy * 0.35 + 4 * s, padRx + 2, padRy + 1, 0.22);
+    ctx.fillStyle = faulted ? '#e8c9c0' : mixHex(color, [255, 252, 240], 0.82);
+    ctx.beginPath();
+    ctx.ellipse(p.x, p.y, padRx, padRy, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = faulted ? '#c2564a' : mixHex(color, [255, 255, 255], 0.2);
+    ctx.lineWidth = 2.4 * s;
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,0.7)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.ellipse(p.x, p.y, padRx - 3.5 * s, padRy - 2.2 * s, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    if (st?.repairProgressPct !== undefined && st.repairProgressPct > 0) {
       ctx.save();
-
-      // Pulsing crimson fault halo
-      if (st?.faulted) {
-        ctx.beginPath();
-        ctx.arc(pos.x, pos.y, radius + 7 + pulse * 6, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(239, 68, 68, ${0.45 + pulse * 0.45})`;
-        ctx.lineWidth = 2.2;
-        ctx.stroke();
-      }
-
-      // Selection ring
-      if (isSelected) {
-        ctx.beginPath();
-        ctx.arc(pos.x, pos.y, radius + 6, 0, Math.PI * 2);
-        ctx.strokeStyle = '#f8fafc';
-        ctx.lineWidth = 1.6;
-        ctx.setLineDash([4, 3]);
-        ctx.stroke();
-        ctx.setLineDash([]);
-      }
-
-      // Node geometric body
+      ctx.strokeStyle = '#1aa7c4';
+      ctx.lineWidth = 3.4 * s;
+      ctx.lineCap = 'round';
       ctx.beginPath();
-      if (node.kind === 'hub') {
-        for (let i = 0; i < 6; i++) {
-          const ang = (Math.PI / 3) * i - Math.PI / 6;
-          const vx = pos.x + Math.cos(ang) * radius;
-          const vy = pos.y + Math.sin(ang) * radius;
-          if (i === 0) ctx.moveTo(vx, vy);
-          else ctx.lineTo(vx, vy);
-        }
-        ctx.closePath();
-      } else {
-        ctx.arc(pos.x, pos.y, radius, 0, Math.PI * 2);
-      }
-
-      ctx.fillStyle = st?.faulted
-        ? '#2b0d13'
-        : !st?.online
-          ? '#111827'
-          : '#0b1322';
-      ctx.fill();
-      ctx.strokeStyle = st?.faulted ? '#ef4444' : node.isCritical ? '#fb7185' : opColor;
-      ctx.lineWidth = isSelected ? 2.6 : 2;
+      ctx.ellipse(p.x, p.y, padRx + 6 * s, padRy + 4 * s, 0, -Math.PI / 2, -Math.PI / 2 + (st.repairProgressPct / 100) * Math.PI * 2);
       ctx.stroke();
-
-      // Load / Battery radial progress arc
-      const loadRatio =
-        st && node.capacityMw > 0 ? Math.min(1, st.generationMw / node.capacityMw) : 0;
-      if (loadRatio > 0.02) {
-        ctx.beginPath();
-        ctx.arc(
-          pos.x,
-          pos.y,
-          radius + 3,
-          -Math.PI / 2,
-          -Math.PI / 2 + Math.PI * 2 * loadRatio
-        );
-        ctx.strokeStyle = st?.faulted ? '#ef4444' : opColor;
-        ctx.lineWidth = 2.2;
-        ctx.stroke();
-      }
-
-      // Repair progress cyan ring
-      if (st?.repairProgressPct !== undefined && st.repairProgressPct > 0) {
-        ctx.beginPath();
-        ctx.arc(
-          pos.x,
-          pos.y,
-          radius + 6.5,
-          -Math.PI / 2,
-          -Math.PI / 2 + Math.PI * 2 * (st.repairProgressPct / 100)
-        );
-        ctx.strokeStyle = '#67e8f9';
-        ctx.lineWidth = 2.4;
-        ctx.stroke();
-      }
-
-      // Inner glyph: Hospital cross OR Plant tag
-      if (node.isCritical) {
-        ctx.fillStyle = st?.shedMw && st.shedMw > 0.5 ? '#ef4444' : '#fda4af';
-        ctx.fillRect(pos.x - 2, pos.y - 6, 4, 12);
-        ctx.fillRect(pos.x - 6, pos.y - 2, 12, 4);
-      } else {
-        ctx.fillStyle = st?.faulted ? '#fca5a5' : '#e2e8f0';
-        ctx.font = '700 8.5px "JetBrains Mono", monospace';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(plantShortTag(node.plantType), pos.x, pos.y + 0.5);
-      }
-
-      // Node caption + live Gen/Demand below node
-      if (overlays.showLabels) {
-        ctx.font = '600 9.5px "Inter", sans-serif';
-        ctx.fillStyle = '#e2e8f0';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'top';
-        ctx.fillText(node.name, pos.x, pos.y + radius + 5);
-
-        if (st) {
-          const statsTxt =
-            st.batterySocPct !== undefined
-              ? `G:${Math.round(st.generationMw)} L:${Math.round(st.demandMw)} · ${Math.round(st.batterySocPct)}%`
-              : `G:${Math.round(st.generationMw)} L:${Math.round(st.demandMw)}`;
-          ctx.font = '500 8.5px "JetBrains Mono", monospace';
-          ctx.fillStyle = '#94a3b8';
-          ctx.fillText(statsTxt, pos.x, pos.y + radius + 17);
-        }
-      }
-
-      // Shed or Fault floating pill above node
-      if (st?.faulted) {
-        const lbl =
-          st.repairProgressPct !== undefined ? `REPAIR ${st.repairProgressPct}%` : 'FAULT';
-        ctx.font = '700 8.5px "JetBrains Mono", monospace';
-        const tw = ctx.measureText(lbl).width + 8;
-        ctx.fillStyle = st.repairProgressPct !== undefined ? 'rgba(8, 51, 68, 0.92)' : 'rgba(127, 29, 29, 0.92)';
-        ctx.strokeStyle = st.repairProgressPct !== undefined ? '#38bdf8' : '#ef4444';
-        ctx.lineWidth = 1;
-        this.roundRect(ctx, pos.x - tw / 2, pos.y - radius - 20, tw, 15, 3);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = st.repairProgressPct !== undefined ? '#bae6fd' : '#fecaca';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(lbl, pos.x, pos.y - radius - 12.5);
-      } else if (st && st.shedMw > 1) {
-        const lbl = `-${Math.round(st.shedMw)}MW SHED`;
-        ctx.font = '700 8.5px "JetBrains Mono", monospace';
-        const tw = ctx.measureText(lbl).width + 8;
-        ctx.fillStyle = 'rgba(120, 53, 15, 0.92)';
-        ctx.strokeStyle = '#f59e0b';
-        ctx.lineWidth = 1;
-        this.roundRect(ctx, pos.x - tw / 2, pos.y - radius - 20, tw, 15, 3);
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = '#fde68a';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(lbl, pos.x, pos.y - radius - 12.5);
-      }
-
       ctx.restore();
     }
+
+    if (isSel) {
+      ctx.save();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2.2;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.ellipse(p.x, p.y, padRx + 9 * s, padRy + 6 * s, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    if (node.kind === 'hub') drawPylon(ctx, p.x + padRx - 4 * s, p.y - 1 * s, s * 0.95);
+
+    type Slot = { dx: number; dy: number };
+    const layouts: Record<number, Slot[]> = {
+      1: [{ dx: 0, dy: 5 }],
+      2: [
+        { dx: -11, dy: 7 },
+        { dx: 11, dy: 7 }
+      ],
+      3: [
+        { dx: 0, dy: -7 },
+        { dx: -16, dy: 9 },
+        { dx: 16, dy: 9 }
+      ],
+      4: [
+        { dx: -9, dy: -7 },
+        { dx: 11, dy: -7 },
+        { dx: -17, dy: 10 },
+        { dx: 17, dy: 10 }
+      ]
+    };
+    const slots = layouts[Math.max(1, Math.min(4, items))] ?? layouts[1];
+    const draws: Array<{ y: number; fn: () => void }> = [];
+    let slotIdx = 0;
+
+    if (isHospital) {
+      const sl = items === 1 ? { dx: 0, dy: 6 } : slots[0];
+      const x = p.x + sl.dx * s;
+      const y = p.y + sl.dy * s;
+      const shed = (st?.shedMw ?? 0) > 0.5;
+      draws.push({ y, fn: () => drawHospital(ctx, x, y, s * (items === 1 ? 1.05 : 0.8), t, shed, dark) });
+      slotIdx = 1;
+    }
+
+    for (const pl of plants) {
+      const sl = slots[Math.min(slotIdx, slots.length - 1)];
+      slotIdx++;
+      const x = p.x + sl.dx * s;
+      const y = p.y + sl.dy * s;
+      const pf = pl.status === 'faulted' || pl.status === 'repairing';
+      const ds: PlantDrawState = { ratio: pl.ratio, soc: pl.soc, charging: pl.charging, faulted: faulted || pf, dark };
+      const sc = s * (items >= 3 ? 0.78 : items === 2 ? 0.9 : 1.05);
+      const seed = (hashString(node.id) % 100) / 100 + pl.idx * 0.31;
+      draws.push({
+        y,
+        fn: () => {
+          switch (pl.type) {
+            case 'solar':
+              drawSolar(ctx, x, y, sc, t, ds);
+              break;
+            case 'gas':
+              drawGasPlant(ctx, x, y, sc, t, ds, seed);
+              break;
+            case 'battery':
+              drawBattery(ctx, x, y, sc, t, ds);
+              break;
+            case 'peaker':
+              drawPeaker(ctx, x, y, sc, t, ds, seed);
+              break;
+            case 'wind':
+              drawWind(ctx, x, y, sc, t, ds);
+              break;
+            case 'hydro':
+              drawHydro(ctx, x, y, sc, t, ds);
+              break;
+          }
+        }
+      });
+    }
+
+    if (items === 0) {
+      const houseCount = clamp(2 + Math.floor((st?.demandMw ?? node.baseDemandMw) / 30), 2, 4);
+      const spots = [
+        { dx: -13, dy: 3 },
+        { dx: 2, dy: -4 },
+        { dx: 14, dy: 4 },
+        { dx: -2, dy: 8 }
+      ];
+      for (let i = 0; i < houseCount; i++) {
+        const x = p.x + spots[i].dx * s;
+        const y = p.y + spots[i].dy * s;
+        const tone = hashString(node.id) + i;
+        draws.push({ y, fn: () => drawHouse(ctx, x, y, s * 1.15, tone, !dark) });
+      }
+    }
+
+    draws.sort((a, b) => a.y - b.y);
+    for (const d of draws) d.fn();
+
+    if (faulted) {
+      drawSteam(ctx, p.x - 4 * s, p.y - 10 * s, s * 1.2, t, 0.9, (hashString(node.id) % 50) / 50, '60,50,48');
+    }
+
+    if (overlays.showLabels && st) {
+      const name = shortNodeName(node, op);
+      const stat =
+        st.batterySocPct !== undefined
+          ? `${Math.round(st.generationMw)}↑ ${Math.round(st.demandMw)}↓ · ${Math.round(st.batterySocPct)}%`
+          : `${Math.round(st.generationMw)}↑ ${Math.round(st.demandMw)}↓`;
+      ctx.save();
+      ctx.font = `800 ${10 * u}px ${FONT_UI}`;
+      const w1 = ctx.measureText(name).width;
+      ctx.font = `600 ${8.6 * u}px ${FONT_MONO}`;
+      const w2 = ctx.measureText(stat).width;
+      const cw = Math.max(w1, w2) + 14 * u;
+      const ch = 25 * u;
+      const cx = p.x - cw / 2;
+      const cy = p.y + padRy + 7 * u;
+      ctx.fillStyle = 'rgba(251, 244, 228, 0.93)';
+      ctx.strokeStyle = CREAM_EDGE;
+      ctx.lineWidth = 1;
+      roundRectPath(ctx, cx, cy, cw, ch, 7 * u);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = INK;
+      ctx.font = `800 ${10 * u}px ${FONT_UI}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(name, p.x, cy + 8.2 * u);
+      ctx.fillStyle = INK_SOFT;
+      ctx.font = `600 ${8.6 * u}px ${FONT_MONO}`;
+      ctx.fillText(stat, p.x, cy + 18.2 * u);
+      ctx.restore();
+    }
+
+    const topY = p.y - padRy - 18 * s;
+    if (faulted) {
+      const repairing = st?.repairProgressPct !== undefined;
+      badges.push({ x: p.x + padRx * 0.5, y: topY, kind: repairing ? 'repair' : 'fault', text: repairing ? `REPAIR ${st?.repairProgressPct}%` : 'FAULT' });
+    } else if (st && st.shedMw > 1 && !blackout) {
+      badges.push({ x: p.x + padRx * 0.5, y: topY, kind: 'shed', text: `-${Math.round(st.shedMw)} MW` });
+    }
+  }
+
+  private drawBadges(ctx: CanvasRenderingContext2D, badges: Badge[], t: number, u: number): void {
+    for (const b of badges) {
+      const bob = Math.sin(t * 0.006 + b.x) * 1.6;
+      ctx.save();
+      ctx.font = `800 ${9 * u}px ${FONT_UI}`;
+      const tw = ctx.measureText(b.text).width + 24 * u;
+      const x = b.x - tw / 2;
+      const y = b.y - 8 * u + bob;
+      const bg = b.kind === 'fault' ? '#ef5448' : b.kind === 'repair' ? '#1aa7c4' : '#f2a63b';
+      ctx.fillStyle = 'rgba(40,30,20,0.2)';
+      roundRectPath(ctx, x, y + 2.5, tw, 17 * u, 8.5 * u);
+      ctx.fill();
+      ctx.fillStyle = bg;
+      roundRectPath(ctx, x, y, tw, 17 * u, 8.5 * u);
+      ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(b.text, x + 19 * u, y + 8.8 * u);
+      const ix = x + 10 * u;
+      const iy = y + 8.6 * u;
+      if (b.kind === 'repair') {
+        drawWrench(ctx, ix, iy, u * 0.75, -0.6);
+      } else if (b.kind === 'fault') {
+        ctx.fillStyle = '#fff';
+        ctx.beginPath();
+        ctx.moveTo(ix, iy - 5.2 * u);
+        ctx.lineTo(ix + 5 * u, iy + 4 * u);
+        ctx.lineTo(ix - 5 * u, iy + 4 * u);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = bg;
+        ctx.fillRect(ix - 0.6 * u, iy - 2.4 * u, 1.2 * u, 3.4 * u);
+        ctx.fillRect(ix - 0.6 * u, iy + 1.8 * u, 1.2 * u, 1.2 * u);
+      } else {
+        ctx.fillStyle = '#fff';
+        ctx.beginPath();
+        ctx.moveTo(ix + 1.4 * u, iy - 5 * u);
+        ctx.lineTo(ix - 3 * u, iy + 0.6 * u);
+        ctx.lineTo(ix - 0.2 * u, iy + 0.6 * u);
+        ctx.lineTo(ix - 1.4 * u, iy + 5 * u);
+        ctx.lineTo(ix + 3 * u, iy - 0.8 * u);
+        ctx.lineTo(ix + 0.2 * u, iy - 0.8 * u);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Crews
+  // -------------------------------------------------------------------------
+
+  private crewWorld(c: CrewStateSnapshot, next: CrewStateSnapshot | undefined, alpha: number): { p: Pt; heading: number; moving: boolean } {
+    const u = this.unit;
+    let nx = c.x;
+    let ny = c.y;
+    if (next && next.x !== undefined && next.y !== undefined && nx !== undefined && ny !== undefined && c.state !== 'idle') {
+      nx = lerp(nx, next.x, alpha);
+      ny = lerp(ny, next.y, alpha);
+    }
+    const a = this.nodeWorld.get(c.fromNodeId);
+    const b = this.nodeWorld.get(c.toNodeId);
+    const moving = c.state === 'en_route' || c.state === 'returning';
+    let p: Pt;
+    if (nx !== undefined && ny !== undefined) p = this.worldPos(nx, ny);
+    else if (a && b) p = { x: lerp(a.x, b.x, c.progress), y: lerp(a.y, b.y, c.progress) };
+    else p = a ?? { x: this.width / 2, y: this.height / 2 };
+
+    let heading = 0;
+    if (moving && a && b && (a.x !== b.x || a.y !== b.y)) {
+      heading = Math.atan2(b.y - a.y, b.x - a.x);
+      const off = this.roadOffset(c.fromNodeId, c.toNodeId);
+      p = { x: p.x + off.x, y: p.y + off.y };
+    } else if (c.state === 'repairing') {
+      p = { x: p.x - 36 * u, y: p.y + 14 * u };
+    } else {
+      p = { x: p.x + 34 * u, y: p.y + 13 * u };
+    }
+    return { p, heading, moving };
   }
 
   private drawCrews(
     ctx: CanvasRenderingContext2D,
     frame: TickFrame,
+    next: TickFrame | null,
+    alpha: number,
     opMap: Map<string, OperatorMeta>,
-    nodeMap: Map<string, NodeMeta>,
     selected: SelectedEntity,
-    animTimeMs: number
+    t: number
   ): void {
-    this.crewScreenPos.clear();
-    const pulse = 0.5 + 0.5 * Math.sin(animTimeMs * 0.01);
+    this.crewWorldPos.clear();
+    const u = this.unit;
+    for (const c of frame.crews) {
+      const nc = next?.crews.find((x) => x.id === c.id);
+      const { p, heading, moving } = this.crewWorld(c, nc, alpha);
+      this.crewWorldPos.set(c.id, p);
+      const op = opMap.get(c.operatorId);
+      const color = op?.color ?? '#2f7fc1';
+      const active = c.state !== 'idle';
+      const isSel = selected?.kind === 'crew' && selected.id === c.id;
 
-    for (const crew of frame.crews) {
-      const pos = this.getCrewScreenPos(crew, nodeMap);
-      // Slight offset when idle or repairing at a substation so crew marker never occludes FAULT pills
-      const cx =
-        crew.state === 'idle'
-          ? pos.x + 19
-          : crew.state === 'repairing'
-            ? pos.x + 24
-            : pos.x;
-      const cy =
-        crew.state === 'idle'
-          ? pos.y - 12
-          : crew.state === 'repairing'
-            ? pos.y + 8
-            : pos.y;
-      this.crewScreenPos.set(crew.id, { x: cx, y: cy });
-
-      const op = opMap.get(crew.operatorId);
-      const color = op?.color ?? '#67e8f9';
-      const isActive = crew.state !== 'idle';
-      const isSelected = selected?.kind === 'crew' && selected.id === crew.id;
-
-      ctx.save();
-
-      // Active beacon pulse ring
-      if (isActive) {
-        ctx.beginPath();
-        ctx.arc(cx, cy, 10 + pulse * 5, 0, Math.PI * 2);
-        ctx.strokeStyle = crew.isMutualAid
-          ? `rgba(16, 185, 129, ${0.4 + pulse * 0.5})`
-          : `rgba(103, 232, 249, ${0.35 + pulse * 0.5})`;
-        ctx.lineWidth = 1.8;
-        ctx.stroke();
+      if (moving && c.targetNodeId) {
+        const target = this.nodeWorld.get(c.targetNodeId);
+        if (target) {
+          ctx.save();
+          ctx.strokeStyle = c.isMutualAid ? 'rgba(47,158,107,0.7)' : 'rgba(224,150,30,0.65)';
+          ctx.lineWidth = 2.2;
+          ctx.setLineDash([2, 6]);
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(target.x, target.y);
+          ctx.stroke();
+          ctx.restore();
+        }
       }
+      if (isSel) {
+        ctx.save();
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 17 * u, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+      drawTruck(ctx, p.x, p.y, heading, u * 0.95, t, color, active, c.isMutualAid && active);
 
-      // Diamond repair-unit marker
-      const r = isActive ? 7.5 : 5.5;
-      ctx.beginPath();
-      ctx.moveTo(cx, cy - r);
-      ctx.lineTo(cx + r, cy);
-      ctx.lineTo(cx, cy + r);
-      ctx.lineTo(cx - r, cy);
-      ctx.closePath();
-
-      ctx.fillStyle = isActive ? '#0c4a6e' : '#0f172a';
-      ctx.fill();
-      ctx.strokeStyle = isSelected
-        ? '#f8fafc'
-        : crew.isMutualAid
-          ? '#34d399'
-          : isActive
-            ? '#67e8f9'
-            : color;
-      ctx.lineWidth = isSelected ? 2.4 : 1.7;
-      ctx.stroke();
-
-      // Inner owner dot
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.arc(cx, cy, 2.6, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Active crew callout tag
-      if (isActive || isSelected) {
-        const tag = crew.isMutualAid
-          ? `${crew.name} [AID${crew.etaTicks > 0 ? ` · ${crew.etaTicks}t` : ''}]`
-          : `${crew.name}${crew.etaTicks > 0 ? ` · ${crew.etaTicks}t` : ''}`;
-        ctx.font = '700 8.5px "JetBrains Mono", monospace';
-        const tw = ctx.measureText(tag).width + 8;
-        ctx.fillStyle = crew.isMutualAid ? 'rgba(6, 78, 59, 0.92)' : 'rgba(8, 47, 73, 0.92)';
-        ctx.strokeStyle = crew.isMutualAid ? '#34d399' : '#38bdf8';
-        ctx.lineWidth = 1;
-        this.roundRect(ctx, cx - tw / 2, cy - 22, tw, 14, 3);
+      if (active) {
+        const short = c.name.replace(/^CREW-/, '');
+        const tag = `${short}${c.etaTicks > 0 ? ` · ${c.etaTicks}t` : ''}`;
+        ctx.save();
+        ctx.font = `800 ${8.6 * u}px ${FONT_UI}`;
+        const tw = ctx.measureText(tag).width + 12 * u;
+        ctx.fillStyle = c.isMutualAid ? '#e2f4ea' : 'rgba(251,244,228,0.95)';
+        ctx.strokeStyle = c.isMutualAid ? '#2f9e6b' : color;
+        ctx.lineWidth = 1.2;
+        roundRectPath(ctx, p.x - tw / 2, p.y - 25 * u, tw, 14 * u, 7 * u);
         ctx.fill();
         ctx.stroke();
-
-        ctx.fillStyle = '#e0f2fe';
+        ctx.fillStyle = INK;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(tag, cx, cy - 15);
+        ctx.fillText(tag, p.x, p.y - 17.8 * u);
+        ctx.restore();
+      }
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Region banners
+  // -------------------------------------------------------------------------
+
+  private regionAnchor(session: ReplaySession, op: OperatorMeta): { cx: number; top: number; bottom: number; belowSide: boolean } | null {
+    const pts = session.nodes
+      .filter((n) => n.operatorId === op.id)
+      .map((n) => this.nodeWorld.get(n.id))
+      .filter((p): p is Pt => Boolean(p));
+    if (pts.length === 0) return null;
+    const cx = pts.reduce((a, p) => a + p.x, 0) / pts.length;
+    const top = Math.min(...pts.map((p) => p.y));
+    const bottom = Math.max(...pts.map((p) => p.y));
+    const cy = pts.reduce((a, p) => a + p.y, 0) / pts.length;
+    return { cx, top, bottom, belowSide: cy > this.height * 0.62 };
+  }
+
+  private drawRegionChips(
+    ctx: CanvasRenderingContext2D,
+    session: ReplaySession,
+    frame: TickFrame
+  ): Map<string, { x: number; y: number; w: number; h: number }> {
+    const rects = new Map<string, { x: number; y: number; w: number; h: number }>();
+    const u = this.unit;
+    for (const op of session.operators) {
+      const m = frame.operators[op.id];
+      const anchor = this.regionAnchor(session, op);
+      if (!m || !anchor) continue;
+      const w = 156 * u;
+      const h = 38 * u;
+      const x = anchor.cx - w / 2;
+      const y = anchor.belowSide ? anchor.bottom + 54 * u : anchor.top - 78 * u;
+
+      ctx.save();
+      ctx.fillStyle = 'rgba(40, 30, 20, 0.2)';
+      roundRectPath(ctx, x, y + 3, w, h, 11 * u);
+      ctx.fill();
+      ctx.fillStyle = CREAM;
+      ctx.strokeStyle = op.color;
+      ctx.lineWidth = 2;
+      roundRectPath(ctx, x, y, w, h, 11 * u);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = op.color;
+      roundRectPath(ctx, x + 6 * u, y + 7 * u, 4.5 * u, h - 14 * u, 2.2 * u);
+      ctx.fill();
+
+      const rep = frame.reputation?.find((r) => r.operatorId === op.id);
+      ctx.font = `800 ${11 * u}px ${FONT_UI}`;
+      ctx.fillStyle = INK;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      const nm = op.name.length > 15 ? op.name.slice(0, 14) + '…' : op.name;
+      ctx.fillText(nm, x + 16 * u, y + 12.5 * u);
+      if (rep) {
+        const pct = Math.round(rep.reliabilityScore * 100);
+        ctx.font = `800 ${8.6 * u}px ${FONT_UI}`;
+        ctx.fillStyle = pct >= 85 ? '#2f9e6b' : pct >= 60 ? '#c98a10' : '#d4453c';
+        ctx.textAlign = 'right';
+        ctx.fillText(`★${pct}`, x + w - 9 * u, y + 12.5 * u);
+      } else {
+        const net = Math.round(m.netExportMw);
+        ctx.font = `700 ${8.4 * u}px ${FONT_MONO}`;
+        ctx.fillStyle = net >= 0 ? '#2f9e6b' : '#c98a10';
+        ctx.textAlign = 'right';
+        ctx.fillText(`${net >= 0 ? '+' : ''}${net} MW`, x + w - 9 * u, y + 12.5 * u);
+      }
+      const bx = x + 16 * u;
+      const by = y + 24 * u;
+      const bw = w - 26 * u;
+      const maxRef = Math.max(m.generationMw, m.demandMw, 40);
+      ctx.fillStyle = 'rgba(120, 100, 70, 0.18)';
+      roundRectPath(ctx, bx, by, bw, 6 * u, 3 * u);
+      ctx.fill();
+      ctx.fillStyle = op.color;
+      roundRectPath(ctx, bx, by, Math.max(4, (Math.min(m.generationMw, maxRef) / maxRef) * bw), 6 * u, 3 * u);
+      ctx.fill();
+      const dx = bx + (Math.min(m.demandMw, maxRef) / maxRef) * bw;
+      ctx.fillStyle = INK;
+      ctx.fillRect(dx - 1, by - 2.5 * u, 2, 11 * u);
+      ctx.restore();
+      rects.set(op.id, { x, y, w, h });
+    }
+    return rects;
+  }
+
+  // -------------------------------------------------------------------------
+  // Speech bubbles
+  // -------------------------------------------------------------------------
+
+  private wrapText(ctx: CanvasRenderingContext2D, text: string, maxW: number, maxLines: number): string[] {
+    const clean = text.replace(/\s+/g, ' ').trim();
+    const words = clean.split(' ');
+    const lines: string[] = [];
+    let cur = '';
+    let used = 0;
+    for (let i = 0; i < words.length; i++) {
+      const w = words[i];
+      const test = cur ? `${cur} ${w}` : w;
+      if (ctx.measureText(test).width > maxW && cur) {
+        lines.push(cur);
+        cur = w;
+        if (lines.length === maxLines) {
+          used = i;
+          break;
+        }
+      } else cur = test;
+      used = i + 1;
+    }
+    if (lines.length < maxLines && cur) lines.push(cur);
+    if (used < words.length && lines.length > 0) {
+      let last = lines[lines.length - 1];
+      while (last.length > 3 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+      lines[lines.length - 1] = last.replace(/[ ,.;:]+$/, '') + '…';
+    }
+    return lines;
+  }
+
+  private drawBubbles(
+    ctx: CanvasRenderingContext2D,
+    session: ReplaySession,
+    frame: TickFrame,
+    opMap: Map<string, OperatorMeta>,
+    chipRects: Map<string, { x: number; y: number; w: number; h: number }>,
+    u: number
+  ): void {
+    const live: Array<{ msg: CommMessage; age: number }> = [];
+    for (const m of session.allComms) {
+      const age = frame.tick - m.tick;
+      if (age >= 0 && age <= 10) live.push({ msg: m, age });
+    }
+    if (live.length === 0) return;
+    const bySender = new Map<string, { msg: CommMessage; age: number }>();
+    for (const item of live.slice().reverse()) {
+      const cur = bySender.get(item.msg.fromId);
+      if (!cur || (cur.msg.channel === 'dm' && item.msg.channel === 'public')) bySender.set(item.msg.fromId, item);
+    }
+    const placed: Array<{ x: number; y: number; w: number; h: number }> = [];
+    const bubbleW = 176 * u;
+
+    for (const [fromId, item] of bySender) {
+      const op = opMap.get(fromId);
+      if (!op) continue;
+      const anchor = this.regionAnchor(session, op);
+      if (!anchor) continue;
+      const chip = chipRects.get(op.id);
+      const fade = item.age <= 7 ? 1 : clamp(1 - (item.age - 7) / 3.2, 0, 1);
+      if (fade <= 0) continue;
+      const isDm = item.msg.channel === 'dm';
+
+      ctx.save();
+      ctx.font = `700 ${10.6 * u}px ${FONT_UI}`;
+      const lines = this.wrapText(ctx, item.msg.text, bubbleW - 18 * u, 3);
+      const lh = 13 * u;
+      const bh = lines.length * lh + 24 * u;
+      const toOp = item.msg.toId ? opMap.get(item.msg.toId) : undefined;
+
+      let bx = clamp(anchor.cx - bubbleW / 2, 8, Math.max(8, this.width / this.zoom - bubbleW - 8));
+      let by = chip && !anchor.belowSide ? chip.y - bh - 12 * u : anchor.top - bh - 54 * u;
+      let tailDir: 'bottom' | 'left' = 'bottom';
+      // If placing above the region would collide with the top floating HUD bar, dock neatly to the right in open sky/ocean
+      if (by < 108 && chip) {
+        bx = clamp(chip.x + chip.w + 12 * u, 8, Math.max(8, this.width / this.zoom - bubbleW - 8));
+        by = Math.max(106, chip.y - 4 * u);
+        tailDir = 'left';
+      }
+      for (let k = 0; k < 8; k++) {
+        const hit = placed.find((r) => bx < r.x + r.w + 6 && bx + bubbleW > r.x - 6 && by < r.y + r.h + 6 && by + bh > r.y - 6);
+        if (!hit) break;
+        if (tailDir === 'left') by = hit.y + hit.h + 8;
+        else by = Math.max(106, hit.y - bh - 8);
+      }
+      by = Math.max(106, by);
+      placed.push({ x: bx, y: by, w: bubbleW, h: bh });
+
+      const fillCol = isDm ? '#f1ebfb' : '#fffaf0';
+      const strokeCol = isDm ? '#8a5cc7' : op.color;
+      ctx.globalAlpha = fade;
+      ctx.fillStyle = 'rgba(40,30,20,0.22)';
+      roundRectPath(ctx, bx, by + 3, bubbleW, bh, 12 * u);
+      ctx.fill();
+      ctx.fillStyle = fillCol;
+      ctx.strokeStyle = strokeCol;
+      ctx.lineWidth = 2;
+      if (isDm) ctx.setLineDash([5, 3]);
+      roundRectPath(ctx, bx, by, bubbleW, bh, 12 * u);
+      ctx.fill();
+      ctx.stroke();
+      ctx.setLineDash([]);
+      if (tailDir === 'left') {
+        const ty = clamp(chip ? chip.y + chip.h / 2 : by + 18 * u, by + 14 * u, by + bh - 14 * u);
+        ctx.fillStyle = fillCol;
+        ctx.beginPath();
+        ctx.moveTo(bx + 0.5, ty - 6 * u);
+        ctx.lineTo(bx - 9 * u, ty);
+        ctx.lineTo(bx + 0.5, ty + 6 * u);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = strokeCol;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(bx, ty - 6 * u);
+        ctx.lineTo(bx - 9 * u, ty);
+        ctx.lineTo(bx, ty + 6 * u);
+        ctx.stroke();
+        ctx.fillStyle = fillCol;
+        ctx.fillRect(bx - 1, ty - 5 * u, 4, 10 * u);
+      } else {
+        const tx = clamp(anchor.cx, bx + 16 * u, bx + bubbleW - 16 * u);
+        ctx.fillStyle = fillCol;
+        ctx.beginPath();
+        ctx.moveTo(tx - 7 * u, by + bh - 0.5);
+        ctx.lineTo(tx, by + bh + 9 * u);
+        ctx.lineTo(tx + 7 * u, by + bh - 0.5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = strokeCol;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(tx - 7 * u, by + bh);
+        ctx.lineTo(tx, by + bh + 9 * u);
+        ctx.lineTo(tx + 7 * u, by + bh);
+        ctx.stroke();
+        ctx.fillStyle = fillCol;
+        ctx.fillRect(tx - 6 * u, by + bh - 2.5, 12 * u, 4);
       }
 
+      ctx.fillStyle = op.color;
+      ctx.font = `800 ${8.6 * u}px ${FONT_UI}`;
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      const head = isDm ? `🔒 ${op.callsign} → ${toOp?.callsign ?? item.msg.toId ?? ''}` : `📻 ${op.callsign} · radio`;
+      ctx.fillText(head, bx + 9 * u, by + 9.5 * u);
+      ctx.fillStyle = INK;
+      ctx.font = `700 ${10.6 * u}px ${FONT_UI}`;
+      lines.forEach((ln, i) => ctx.fillText(ln, bx + 9 * u, by + 21.5 * u + i * lh));
       ctx.restore();
     }
   }
 
-  public hitTest(
-    screenX: number,
-    screenY: number,
-    session: ReplaySession,
-    frame: TickFrame
-  ): HoverResult | null {
-    // 1. Crews first (smallest targets)
+  // -------------------------------------------------------------------------
+  // Callouts
+  // -------------------------------------------------------------------------
+
+  private detectCallouts(session: ReplaySession, frame: TickFrame, t: number): void {
+    const prev = this.lastFrame;
+    this.lastFrame = frame;
+    if (!prev || prev === frame) return;
+    if (frame.tick !== prev.tick + 1) {
+      this.callouts = [];
+      return;
+    }
+    let batchIdx = 0;
+    const add = (text: string, p: Pt | undefined, color: string, bg: string) => {
+      if (!p || this.callouts.length > 16) return;
+      this.callouts.push({ text, x: p.x + ((batchIdx % 2) * 18 - 9), y: p.y - 40 - batchIdx * 22, born: t, color, bg });
+      batchIdx++;
+    };
+    for (const tr of frame.tradesAtTick) {
+      const sellerNode = session.nodes.find((n) => n.operatorId === tr.sellerId);
+      const total = Math.round(tr.totalCredits || tr.mw * tr.pricePerMwh);
+      if (total > 0) add(`+${total} CR`, sellerNode ? this.nodeWorld.get(sellerNode.id) : undefined, '#1d7a4d', '#e3f5ea');
+    }
+    for (const n of session.nodes) {
+      const a = frame.nodes[n.id];
+      const b = prev.nodes[n.id];
+      if (!a || !b) continue;
+      const p = this.nodeWorld.get(n.id);
+      if (a.shedMw > 1.5 && b.shedMw < 1) add(`⚡ SHED ${Math.round(a.shedMw)} MW`, p, '#a55f08', '#fff0d6');
+      if (a.faulted && !b.faulted) add('⚠ FAULT', p, '#b52f26', '#ffe4e0');
+      if (!a.faulted && b.faulted) add('✔ REPAIRED', p, '#1d7a4d', '#e3f5ea');
+    }
+    for (const g of this.lineGeoms) {
+      const a = frame.lines[g.meta.id];
+      const b = prev.lines[g.meta.id];
+      if (a?.tripped && b && !b.tripped) add('⚠ TRIP', bez(g.a, g.c, g.b, 0.5), '#b52f26', '#ffe4e0');
+    }
+  }
+
+  private drawCallouts(ctx: CanvasRenderingContext2D, t: number, u: number): void {
+    const life = 2400;
+    this.callouts = this.callouts.filter((c) => t - c.born < life);
+    for (const c of this.callouts) {
+      const k = (t - c.born) / life;
+      const rise = k * 38 * u;
+      const a = k < 0.12 ? k / 0.12 : k > 0.7 ? 1 - (k - 0.7) / 0.3 : 1;
+      const pop = k < 0.12 ? 0.8 + 0.2 * (k / 0.12) : 1;
+      ctx.save();
+      ctx.globalAlpha = clamp(a, 0, 1);
+      ctx.translate(c.x, c.y - rise);
+      ctx.scale(pop, pop);
+      ctx.font = `800 ${11 * u}px ${FONT_UI}`;
+      const tw = ctx.measureText(c.text).width + 16 * u;
+      ctx.fillStyle = 'rgba(40,30,20,0.2)';
+      roundRectPath(ctx, -tw / 2, -9 * u + 2.5, tw, 20 * u, 10 * u);
+      ctx.fill();
+      ctx.fillStyle = c.bg;
+      ctx.strokeStyle = c.color;
+      ctx.lineWidth = 1.6;
+      roundRectPath(ctx, -tw / 2, -9 * u, tw, 20 * u, 10 * u);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = c.color;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(c.text, 0, 1.5 * u);
+      ctx.restore();
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Weather
+  // -------------------------------------------------------------------------
+
+  private interpWeather(frame: TickFrame, next: TickFrame | null, alpha: number): WeatherCell[] {
+    if (!next || alpha <= 0) return frame.weather;
+    return frame.weather.map((w) => {
+      const nw = next.weather.find((x) => x.id === w.id);
+      if (!nw) return w;
+      return {
+        ...w,
+        x: lerp(w.x, nw.x, alpha),
+        y: lerp(w.y, nw.y, alpha),
+        radius: lerp(w.radius, nw.radius, alpha),
+        intensity: lerp(w.intensity, nw.intensity, alpha)
+      };
+    });
+  }
+
+  private weatherGeom(w: WeatherCell): { c: Pt; rad: number } {
+    return { c: this.worldPos(w.x, w.y), rad: w.radius * Math.min(this.width, this.height) * 0.95 };
+  }
+
+  private drawWeatherGround(ctx: CanvasRenderingContext2D, cells: WeatherCell[], t: number): void {
+    for (const w of cells) {
+      const { c, rad } = this.weatherGeom(w);
+      const heat = w.kind === 'heatwave';
+      const grad = ctx.createRadialGradient(c.x, c.y, rad * 0.1, c.x, c.y, rad * 1.05);
+      if (heat) {
+        grad.addColorStop(0, `rgba(255, 190, 70, ${0.34 * w.intensity})`);
+        grad.addColorStop(0.7, `rgba(255, 160, 60, ${0.16 * w.intensity})`);
+        grad.addColorStop(1, 'rgba(255, 160, 60, 0)');
+      } else if (w.kind === 'ice') {
+        grad.addColorStop(0, `rgba(150, 110, 60, ${0.3 * w.intensity})`);
+        grad.addColorStop(1, 'rgba(150, 110, 60, 0)');
+      } else {
+        grad.addColorStop(0, `rgba(20, 38, 70, ${0.34 * w.intensity})`);
+        grad.addColorStop(0.7, `rgba(25, 45, 80, ${0.18 * w.intensity})`);
+        grad.addColorStop(1, 'rgba(25, 45, 80, 0)');
+      }
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, rad * 1.05, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.save();
+      ctx.strokeStyle = heat ? 'rgba(255,200,90,0.5)' : 'rgba(210,225,245,0.45)';
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([7, 7]);
+      ctx.lineDashOffset = -t * 0.012;
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, rad * 0.86, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  private drawWeatherCanopy(ctx: CanvasRenderingContext2D, cells: WeatherCell[], t: number, u: number): void {
+    for (const w of cells) {
+      const { c, rad } = this.weatherGeom(w);
+      const heat = w.kind === 'heatwave';
+      const fuel = w.kind === 'ice';
+      const rdr = Math.min(1, 0.45 + w.intensity * 0.55);
+
+      if (heat) {
+        ctx.save();
+        ctx.strokeStyle = `rgba(255, 224, 140, ${0.5 * rdr})`;
+        ctx.lineWidth = 2;
+        ctx.lineCap = 'round';
+        for (let i = 0; i < 9; i++) {
+          const ang = (i / 9) * Math.PI * 2 + 0.4;
+          const rr = rad * (0.25 + pr(i, 8) * 0.55);
+          const bx = c.x + Math.cos(ang) * rr;
+          const by = c.y + Math.sin(ang) * rr * 0.8;
+          const ph = (t * 0.0005 + pr(i, 9)) % 1;
+          ctx.beginPath();
+          for (let k = 0; k <= 8; k++) {
+            const yy = by - k * 4.2 * u - ph * 10;
+            const xx = bx + Math.sin(k * 0.9 + t * 0.003 + i) * 3 * u;
+            if (k === 0) ctx.moveTo(xx, yy);
+            else ctx.lineTo(xx, yy);
+          }
+          ctx.stroke();
+        }
+        const sx = c.x + rad * 0.66;
+        const sy = c.y - rad * 0.62;
+        const pulse = 1 + 0.06 * Math.sin(t * 0.004);
+        ctx.fillStyle = `rgba(255, 214, 90, ${0.95 * rdr})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 13 * u * pulse, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = `rgba(255, 190, 60, ${0.9 * rdr})`;
+        ctx.lineWidth = 2.4;
+        for (let i = 0; i < 10; i++) {
+          const a = (i / 10) * Math.PI * 2 + t * 0.0004;
+          const r2 = (23 + 3 * Math.sin(t * 0.005 + i)) * u;
+          ctx.beginPath();
+          ctx.moveTo(sx + Math.cos(a) * 17 * u, sy + Math.sin(a) * 17 * u);
+          ctx.lineTo(sx + Math.cos(a) * r2, sy + Math.sin(a) * r2);
+          ctx.stroke();
+        }
+        ctx.restore();
+      } else {
+        const tone = fuel ? 'haze' : 'storm';
+        const count = 4;
+        for (let i = 0; i < count; i++) {
+          const ang = i * 1.7 + t * 0.00006;
+          const rr = rad * (0.22 + (i % 3) * 0.17);
+          const cx = c.x + Math.cos(ang) * rr;
+          const cy = c.y - rad * 0.4 + Math.sin(ang) * rr * 0.45;
+          drawCloud(ctx, cx, cy, rad * (0.21 + (i % 2) * 0.05), tone, 0.52 * rdr);
+        }
+        if (!fuel) {
+          ctx.save();
+          ctx.strokeStyle = `rgba(214, 232, 252, ${0.7 * rdr})`;
+          ctx.lineWidth = 1.5;
+          ctx.lineCap = 'round';
+          const n = Math.floor(30 + 40 * w.intensity);
+          for (let i = 0; i < n; i++) {
+            const gx = c.x + (pr(i, 11) - 0.5) * rad * 1.5;
+            const gy0 = c.y - rad * 0.28 + pr(i, 12) * rad * 0.2;
+            const fall = (t * 0.28 + pr(i, 13) * 400) % (rad * 0.95);
+            const x = gx - fall * 0.16;
+            const y = gy0 + fall;
+            if ((x - c.x) ** 2 + (y - c.y) ** 2 > (rad * 0.95) ** 2) continue;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x - 2.6, y + 8 * u);
+            ctx.stroke();
+          }
+          ctx.restore();
+          const bucket = Math.floor(t / 1800);
+          const ph = t % 1800;
+          if (w.intensity > 0.55 && pr(bucket, hashString(w.id) % 50) > 0.45 && ph < 160) {
+            const lx = c.x + (pr(bucket, 21) - 0.5) * rad;
+            ctx.save();
+            ctx.strokeStyle = `rgba(255, 252, 200, ${1 - ph / 160})`;
+            ctx.lineWidth = 2.4;
+            ctx.shadowColor = 'rgba(255, 245, 160, 0.9)';
+            ctx.shadowBlur = 14;
+            ctx.beginPath();
+            let x = lx;
+            let y = c.y - rad * 0.3;
+            ctx.moveTo(x, y);
+            for (let k = 0; k < 6; k++) {
+              x += (pr(bucket + k, 22) - 0.5) * 22 * u;
+              y += (rad * 0.62) / 6;
+              ctx.lineTo(x, y);
+            }
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+      }
+
+      ctx.save();
+      ctx.font = `800 ${10 * u}px ${FONT_UI}`;
+      const label = w.label;
+      const tw = ctx.measureText(label).width + 22 * u;
+      const lx = c.x - tw / 2;
+      const ly = c.y - rad * (heat ? 0.9 : 0.74) - 12 * u;
+      ctx.fillStyle = 'rgba(40,30,20,0.2)';
+      roundRectPath(ctx, lx, ly + 2.5, tw, 20 * u, 10 * u);
+      ctx.fill();
+      ctx.fillStyle = heat ? '#fff0cf' : fuel ? '#f6e8cf' : '#e9f0fa';
+      ctx.strokeStyle = heat ? '#e0961e' : fuel ? '#a5742f' : '#5b7aa6';
+      ctx.lineWidth = 1.6;
+      roundRectPath(ctx, lx, ly, tw, 20 * u, 10 * u);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = heat ? '#8a5200' : fuel ? '#6e4a16' : '#2f4a73';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, c.x, ly + 10.5 * u);
+      ctx.restore();
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Screen-space grading (blackout / emergency)
+  // -------------------------------------------------------------------------
+
+  private drawGrading(ctx: CanvasRenderingContext2D, frame: TickFrame, t: number): void {
+    const cx = this.width / 2;
+    const cy = this.height / 2;
+    if (frame.stability === 'blackout') {
+      ctx.save();
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.fillStyle = '#6a7794';
+      ctx.fillRect(0, 0, this.width, this.height);
+      ctx.restore();
+      const grad = ctx.createRadialGradient(cx, cy, Math.min(this.width, this.height) * 0.3, cx, cy, Math.max(this.width, this.height) * 0.75);
+      grad.addColorStop(0, 'rgba(0,0,0,0)');
+      grad.addColorStop(1, 'rgba(120, 20, 20, 0.38)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, this.width, this.height);
+    } else if (frame.stability === 'emergency') {
+      const pulse = 0.5 + 0.5 * Math.sin(t * 0.005);
+      const grad = ctx.createRadialGradient(cx, cy, Math.min(this.width, this.height) * 0.42, cx, cy, Math.max(this.width, this.height) * 0.75);
+      grad.addColorStop(0, 'rgba(0,0,0,0)');
+      grad.addColorStop(1, `rgba(239, 84, 72, ${0.12 + pulse * 0.14})`);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, this.width, this.height);
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Hit-testing
+  // -------------------------------------------------------------------------
+
+  public hitTest(screenX: number, screenY: number, session: ReplaySession, frame: TickFrame): HoverResult | null {
+    const z = this.zoom;
+    const u = this.unit;
     for (const crew of frame.crews) {
-      const p = this.crewScreenPos.get(crew.id);
-      if (p && Math.hypot(screenX - p.x, screenY - p.y) <= 13) {
+      const wp = this.crewWorldPos.get(crew.id);
+      if (!wp) continue;
+      const sp = this.toScreen(wp);
+      if (Math.hypot(screenX - sp.x, screenY - sp.y) <= 15 * u * z) {
         return {
           entity: { kind: 'crew', id: crew.id },
           screenX,
           screenY,
-          html: `<div class="mono"><strong>${crew.name}</strong> · ${crew.state.toUpperCase()}${crew.isMutualAid ? ' · <span style="color:#34d399">MUTUAL AID</span>' : ''}</div>`
+          html: `<div><strong>${crew.name}</strong> · ${crew.state.replace('_', ' ')}${crew.isMutualAid ? ' · <span style="color:#1d7a4d">mutual aid</span>' : ''}</div>`
         };
       }
     }
-
-    // 2. Nodes
     for (const node of session.nodes) {
-      const p = this.nodeScreenPos.get(node.id);
-      if (p && Math.hypot(screenX - p.x, screenY - p.y) <= 20) {
+      const wp = this.nodeWorld.get(node.id);
+      if (!wp) continue;
+      const sp = this.toScreen({ x: wp.x, y: wp.y - 6 * u });
+      if (Math.abs(screenX - sp.x) <= 40 * u * z && Math.abs(screenY - sp.y) <= 28 * u * z) {
         const st = frame.nodes[node.id];
         return {
           entity: { kind: 'node', id: node.id },
           screenX,
           screenY,
-          html: `<div class="mono"><strong>${node.name}</strong> (${node.id})<br/>Gen ${st?.generationMw ?? 0} MW · Load ${st?.demandMw ?? 0} MW${st?.faulted ? ' · <span style="color:#f87171">FAULTED</span>' : ''}</div>`
+          html: `<div><strong>${node.name}</strong><div class="tt-sub">Gen ${st?.generationMw ?? 0} MW · Load ${st?.demandMw ?? 0} MW${st?.faulted ? ' · <span style="color:#b52f26">FAULTED</span>' : ''}</div></div>`
         };
       }
     }
-
-    // 3. Lines
-    let bestLine: LineMeta | null = null;
-    let bestDist = 11;
-    for (const line of session.lines) {
-      const a = this.nodeScreenPos.get(line.from);
-      const b = this.nodeScreenPos.get(line.to);
-      if (!a || !b) continue;
-      const d = distToSegment(screenX, screenY, a.x, a.y, b.x, b.y);
-      if (d < bestDist) {
-        bestDist = d;
-        bestLine = line;
+    let best: LineGeom | null = null;
+    let bestD = 11;
+    const wpt = this.toWorldFromScreen(screenX, screenY);
+    for (const g of this.lineGeoms) {
+      for (let i = 0; i <= 24; i++) {
+        const p = bez(g.a, g.c, g.b, i / 24);
+        const d = Math.hypot(wpt.x - p.x, wpt.y - p.y) * z;
+        if (d < bestD) {
+          bestD = d;
+          best = g;
+        }
       }
     }
-    if (bestLine) {
-      const st = frame.lines[bestLine.id];
+    if (best) {
+      const st = frame.lines[best.meta.id];
       return {
-        entity: { kind: 'line', id: bestLine.id },
+        entity: { kind: 'line', id: best.meta.id },
         screenX,
         screenY,
-        html: `<div class="mono"><strong>${bestLine.id}</strong> (${bestLine.from} ↔ ${bestLine.to})<br/>${st?.tripped ? '<span style="color:#f87171">TRIPPED</span>' : `Flow ${Math.abs(st?.flowMw ?? 0)} / ${bestLine.capacityMw} MW (${st?.thermalPct ?? 0}%)`}</div>`
+        html: `<div><strong>${best.meta.id}</strong><div class="tt-sub">${st?.tripped ? '<span style="color:#b52f26">TRIPPED</span>' : `Flow ${Math.abs(st?.flowMw ?? 0)} / ${best.meta.capacityMw} MW (${st?.thermalPct ?? 0}%)`}</div></div>`
       };
     }
-
     return null;
-  }
-
-  private roundRect(
-    ctx: CanvasRenderingContext2D,
-    x: number,
-    y: number,
-    w: number,
-    h: number,
-    r: number
-  ): void {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.lineTo(x + w - r, y);
-    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-    ctx.lineTo(x + w, y + h - r);
-    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-    ctx.lineTo(x + r, y + h);
-    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-    ctx.lineTo(x, y + r);
-    ctx.quadraticCurveTo(x, y, x + r, y);
-    ctx.closePath();
   }
 }

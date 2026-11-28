@@ -97,7 +97,8 @@ async function main() {
     const targetUrl = tracePath ? `${baseUrl}?trace=/trace.jsonl` : baseUrl;
 
     await page.goto(targetUrl, { waitUntil: 'networkidle' });
-    await page.waitForTimeout(500);
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(900);
 
     // Verify canvas is non-empty and has rendered pixels
     const stats = await page.evaluate(() => {
@@ -123,6 +124,71 @@ async function main() {
     console.log('Initial render stats:', JSON.stringify(stats));
     if (!stats.ok) {
       throw new Error(`Canvas appears blank: ${JSON.stringify(stats)}`);
+    }
+
+    const tickList = getArg('--ticks', '');
+    if (tickList) {
+      for (const tk of tickList.split(',').map(Number)) {
+        const info = await page.evaluate(() => {
+          const rail = document.querySelector('#scrubber-rail').getBoundingClientRect();
+          const txt = document.querySelector('#hud-tick').textContent.trim();
+          const max = Number(txt.split('/')[1]);
+          return { x: rail.left, w: rail.width, y: rail.top + rail.height / 2, max };
+        });
+        const first = 1;
+        const frac = (tk - first) / Math.max(1, info.max - first);
+        await page.mouse.click(info.x + info.w * frac, info.y);
+        await page.waitForTimeout(700);
+        const out = path.join(outDir, `viewer-tick-${tk}.png`);
+        await page.screenshot({ path: out });
+        console.log('Saved screenshot:', out);
+      }
+    }
+
+    const stepFrom = Number(getArg('--stepfrom', '0'));
+    if (stepFrom > 0) {
+      const info = await page.evaluate(() => {
+        const rail = document.querySelector('#scrubber-rail').getBoundingClientRect();
+        const max = Number(document.querySelector('#hud-tick').textContent.trim().split('/')[1]);
+        return { x: rail.left, w: rail.width, y: rail.top + rail.height / 2, max };
+      });
+      await page.mouse.click(info.x + info.w * ((stepFrom - 1) / Math.max(1, info.max - 1)), info.y);
+      await page.waitForTimeout(300);
+      await page.keyboard.press('ArrowRight');
+      await page.waitForTimeout(450);
+      const out = path.join(outDir, `viewer-step-${stepFrom + 1}.png`);
+      await page.screenshot({ path: out });
+      console.log('Saved screenshot:', out);
+    }
+
+    if (getArg('--drawer-closed', '')) {
+      await page.keyboard.press('KeyI');
+      await page.waitForTimeout(900);
+      const out = path.join(outDir, 'viewer-drawer-closed.png');
+      await page.screenshot({ path: out });
+      console.log('Saved screenshot:', out);
+      await page.keyboard.press('KeyI');
+      await page.waitForTimeout(500);
+    }
+
+    if (getArg('--fps', '')) {
+      await page.click('.speed-btn[data-speed="1"]');
+      await page.click('#btn-play');
+      const fps = await page.evaluate(
+        () =>
+          new Promise((resolve) => {
+            let n = 0;
+            const start = performance.now();
+            const loop = () => {
+              n++;
+              if (performance.now() - start < 2500) requestAnimationFrame(loop);
+              else resolve((n / (performance.now() - start)) * 1000);
+            };
+            requestAnimationFrame(loop);
+          })
+      );
+      console.log('FPS during playback:', fps.toFixed(1));
+      await page.click('#btn-play');
     }
 
     if (tracePath) {
@@ -158,7 +224,8 @@ async function main() {
       console.log('Saved screenshot:', shot2);
 
       // Capture 3: Switch to Heatwave Blackout scenario & jump to blackout tick
-      await page.selectOption('#sample-select', '1');
+      const heat = await page.$$eval('#sample-select option', (opts) => opts.find((o) => /Heatwave/i.test(o.textContent || ''))?.value);
+      await page.selectOption('#sample-select', heat ?? '1');
       await page.waitForTimeout(200);
       await page.click('#btn-jump-crisis');
       await page.click('.tab-btn[data-tab="comms"]');
@@ -169,6 +236,7 @@ async function main() {
 
       // Verify playback advances ticks smoothly
       await page.selectOption('#sample-select', '0');
+      await page.waitForTimeout(150);
       const beforeTick = await page.textContent('#hud-tick');
       await page.click('.speed-btn[data-speed="16"]');
       await page.click('#btn-play');
