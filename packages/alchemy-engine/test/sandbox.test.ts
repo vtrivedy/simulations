@@ -238,6 +238,39 @@ describe('ALCHEMY JS Automaton Sandbox Security & Isolation', () => {
     assert.equal(r3.ok, false);
   });
 
+  it('blocks red-team __guard/__ops shadowing and Error.prepareStackTrace inspection', () => {
+    const shadowGuard = `
+      function tick(state) {
+        function __guard() {}
+        while (true) {}
+      }
+    `;
+    const r1 = executeAutomatonTick(shadowGuard, makeSampleState(), DEFAULT_OPTS, false);
+    assert.equal(r1.ok, false);
+    assert.equal(r1.securityViolation, true);
+
+    const resetOps = `
+      function tick(state) {
+        while (true) { __ops = 0; }
+      }
+    `;
+    const r2 = executeAutomatonTick(resetOps, makeSampleState(), DEFAULT_OPTS, false);
+    assert.equal(r2.ok, false);
+    assert.equal(r2.securityViolation, true);
+
+    // Even bypassing Layer 1 static screen, __ops is closure-private and Error is frozen!
+    const prepStack = `
+      function tick(state) {
+        var k = 'prepare' + 'StackTrace';
+        Error[k] = function(_, s) { return s; };
+        return { type: 'noop' };
+      }
+    `;
+    const r3 = executeAutomatonTick(prepStack, makeSampleState(), DEFAULT_OPTS, true);
+    assert.equal(r3.ok, false);
+    assert.equal(r3.securityViolation, true);
+  });
+
   it('gracefully captures syntax errors and runtime exceptions without crashing host', () => {
     const badSyntax = 'function tick(state { return ;;;';
     const r1 = executeAutomatonTick(badSyntax, makeSampleState(), DEFAULT_OPTS);

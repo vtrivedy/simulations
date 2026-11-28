@@ -99,6 +99,9 @@ const FORBIDDEN_WORD_PATTERNS: readonly RegExp[] = [
   /\b__defineSetter__\b/,
   /\b__lookupGetter__\b/,
   /\b__lookupSetter__\b/,
+  /\b__guard\b/,
+  /\b__ops\b/,
+  /\bprepareStackTrace\b/,
 ];
 
 /**
@@ -533,8 +536,10 @@ export function executeAutomatonTick(
     });
   } catch (_) {}
 
-  // Freeze realm built-in prototypes to block prototype pollution inside the realm
+  // Freeze realm built-in prototypes & Error constructor to block prototype pollution and Error.prepareStackTrace
   try {
+    Object.freeze(Error);
+    Object.freeze(Error.prototype);
     Object.freeze(Object.prototype);
     Object.freeze(Array.prototype);
     Object.freeze(String.prototype);
@@ -545,12 +550,14 @@ export function executeAutomatonTick(
     Object.freeze(JSON);
   } catch (_) {}
 
-  let __ops = 0;
-  const __guard = function() {
-    if (++__ops > ${maxOps}) {
-      throw new Error('Automaton loop operation budget exceeded (${maxOps})');
-    }
-  };
+  const __guard = (function() {
+    let __o = 0;
+    return function() {
+      if (++__o > ${maxOps}) {
+        throw new Error('Automaton loop operation budget exceeded (${maxOps})');
+      }
+    };
+  })();
 
   const __state = __deepFreeze(JSON.parse(__rawState));
 
