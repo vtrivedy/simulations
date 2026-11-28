@@ -104,12 +104,12 @@ function buildTerritoryPolygon(points: Array<[number, number]>): {
   const padX = Math.max(0.072, (maxX - minX) * 0.36);
   const placeLabelAtBottom = minY > 0.6;
   const padTop = placeLabelAtBottom ? Math.max(0.056, (maxY - minY) * 0.28) : Math.max(0.095, (maxY - minY) * 0.4);
-  const padBottom = placeLabelAtBottom ? Math.max(0.095, (maxY - minY) * 0.42) : Math.max(0.062, (maxY - minY) * 0.3);
+  const padBottom = placeLabelAtBottom ? Math.max(0.135, (maxY - minY) * 0.62) : Math.max(0.062, (maxY - minY) * 0.3);
 
   const x0 = Math.max(0.02, minX - padX);
   const x1 = Math.min(0.98, maxX + padX);
   const y0 = Math.max(0.02, minY - padTop);
-  const y1 = Math.min(0.975, maxY + padBottom);
+  const y1 = Math.min(1.01, maxY + padBottom);
   const cut = 0.02;
 
   return {
@@ -125,7 +125,7 @@ function buildTerritoryPolygon(points: Array<[number, number]>): {
     ],
     labelPos: [
       (x0 + x1) / 2,
-      placeLabelAtBottom ? Math.min(0.955, y1 - 0.024) : Math.max(0.04, y0 + 0.026)
+      placeLabelAtBottom ? y1 - 0.024 : Math.max(0.04, y0 + 0.026)
     ]
   };
 }
