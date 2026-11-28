@@ -127,7 +127,12 @@ async function main() {
 
     if (tracePath) {
       // Jump to crisis tick for maximum visual signal on real engine trace
-      await page.click('#btn-jump-crisis');
+      const markerKind = getArg('--marker', '');
+      if (markerKind && (await page.$(`.marker-pip.${markerKind}`))) {
+        await page.click(`.marker-pip.${markerKind}`, { force: true });
+      } else {
+        await page.click('#btn-jump-crisis');
+      }
       await page.waitForTimeout(350);
       const outPath = path.join(outDir, 'viewer-engine-trace.png');
       await page.screenshot({ path: outPath });

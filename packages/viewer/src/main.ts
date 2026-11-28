@@ -92,6 +92,9 @@ class GridWorksViewerApp {
     balanceTableBody: HTMLElement;
     operatorsList: HTMLElement;
     dropOverlay: HTMLElement;
+    imbalanceBanner: HTMLElement;
+    reputationPanel: HTMLElement;
+    ledgerPanel: HTMLElement;
   };
 
   constructor(root: HTMLElement) {
@@ -177,6 +180,8 @@ class GridWorksViewerApp {
               <div id="blackout-banner" class="blackout-banner hidden">
                 ⚠ REGIONAL BLACKOUT — UNDER-FREQUENCY COLLAPSE
               </div>
+
+              <div id="imbalance-banner" class="imbalance-banner hidden"></div>
 
               <div class="canvas-overlay-bl">
                 <div class="spark-header">
@@ -280,6 +285,8 @@ class GridWorksViewerApp {
                     <canvas id="price-sparkline"></canvas>
                   </div>
 
+                  <div id="reputation-panel"></div>
+
                   <div class="panel-box">
                     <div class="panel-box-head">
                       <span class="section-kicker">Live Spot Orderbook</span>
@@ -314,6 +321,8 @@ class GridWorksViewerApp {
                       <tbody id="balance-table-body"></tbody>
                     </table>
                   </div>
+
+                  <div id="ledger-panel"></div>
 
                   <div class="panel-box">
                     <div class="panel-box-head">
@@ -392,7 +401,10 @@ class GridWorksViewerApp {
       tradesTableBody: this.q('#trades-table-body'),
       balanceTableBody: this.q('#balance-table-body'),
       operatorsList: this.q('#operators-list'),
-      dropOverlay: this.q('#drop-overlay')
+      dropOverlay: this.q('#drop-overlay'),
+      imbalanceBanner: this.q('#imbalance-banner'),
+      reputationPanel: this.q('#reputation-panel'),
+      ledgerPanel: this.q('#ledger-panel')
     };
 
     this.populateSampleSelect();
@@ -844,6 +856,27 @@ class GridWorksViewerApp {
           <div class="kpi-sub">${this.session.allTrades.length} cleared</div>
         </div>
       </div>
+      ${this.renderDynamicsChips()}
+    `;
+  }
+
+  private renderDynamicsChips(): string {
+    const d = this.session.dynamics;
+    if (!d) return '';
+    const chips: string[] = [];
+    const on = (label: string, cls = 'on') => `<span class="dyn-chip ${cls}">${label}</span>`;
+    if (d.publicReputation) chips.push(on('PUBLIC REPUTATION'));
+    if (d.congestionPricing) chips.push(on('CONGESTION RENT'));
+    if (d.batteryDegradation) chips.push(on('BATTERY WEAR'));
+    if (d.carbonTaxPerMwt > 0) chips.push(on(`CARBON TAX ${d.carbonTaxPerMwt}/MWT`));
+    if (d.contractDefaultPenaltyMultiplier > 0) chips.push(on(`DEFAULT PENALTY ×${d.contractDefaultPenaltyMultiplier}`));
+    if (d.mutualAidBountyCredits > 0) chips.push(on(`AID BOUNTY ${d.mutualAidBountyCredits} CR`, 'good'));
+    if (d.imbalancePricing) chips.push(on(`IMBALANCE POOL ${d.imbalanceSurchargePerMwt}/MWT &lt;59.5Hz`, 'warn'));
+    return `
+      <div class="dyn-row">
+        <span class="dyn-label">DYNAMICS</span>
+        ${chips.length > 0 ? chips.join('') : '<span class="dyn-chip">V1 CONTROL</span>'}
+      </div>
     `;
   }
 
@@ -871,6 +904,16 @@ class GridWorksViewerApp {
 
     // Blackout banner on canvas
     this.els.blackoutBanner.classList.toggle('hidden', f.stability !== 'blackout');
+
+    // Crisis imbalance pool banner (Phase 2 dynamic)
+    const dynInfo = this.session.dynamics;
+    if (dynInfo?.imbalancePricing && f.frequencyHz < 59.5 && f.stability !== 'blackout') {
+      const pool = f.imbalancePoolCr ? ` · ${Math.round(f.imbalancePoolCr)} CR SETTLED` : '';
+      this.els.imbalanceBanner.textContent = `⚡ IMBALANCE PRICING ACTIVE · ${dynInfo.imbalanceSurchargePerMwt} CR/MWT${pool}`;
+      this.els.imbalanceBanner.classList.remove('hidden');
+    } else {
+      this.els.imbalanceBanner.classList.add('hidden');
+    }
 
     // Scrubber
     this.els.scrubberFill.style.width = `${pct}%`;
@@ -1057,6 +1100,9 @@ class GridWorksViewerApp {
             })
             .join('');
 
+    this.renderReputationPanel(f);
+    this.renderLedgerPanel(f);
+
     // Operator balance sheet sorted by profitDelta
     const opRows = this.session.operators
       .map((op) => ({ op, m: f.operators[op.id] }))
@@ -1107,6 +1153,90 @@ class GridWorksViewerApp {
               `;
             })
             .join('');
+  }
+
+  private renderReputationPanel(f: ReturnType<GridWorksViewerApp['currentFrame']>): void {
+    if (!this.session.dynamics?.publicReputation || !f.reputation || f.reputation.length === 0) {
+      this.els.reputationPanel.innerHTML = '';
+      return;
+    }
+    const rows = f.reputation
+      .slice()
+      .sort((a, b) => b.reliabilityScore - a.reliabilityScore)
+      .map((r) => {
+        const op = this.opById(r.operatorId);
+        const pct = Math.round(r.reliabilityScore * 100);
+        const color = pct >= 85 ? '#34d399' : pct >= 60 ? '#fbbf24' : '#f87171';
+        return `
+          <tr>
+            <td><span class="op-dot" style="background:${op?.color ?? '#94a3b8'}"></span><strong>${escapeHtml(op?.callsign ?? r.operatorId)}</strong></td>
+            <td style="min-width:92px">
+              <div style="display:flex;align-items:center;gap:6px">
+                <div class="bar-track" style="height:6px"><div class="bar-fill" style="width:${pct}%;background:${color}"></div></div>
+                <span style="color:${color};width:30px;text-align:right">${pct}%</span>
+              </div>
+            </td>
+            <td>${Math.round(r.contractFulfillmentRate * 100)}%</td>
+            <td>${r.mutualAidCrewTicks}t</td>
+            <td class="${r.shedEvents > 0 ? 'num-neg' : ''}">${r.shedEvents}</td>
+          </tr>`;
+      })
+      .join('');
+    this.els.reputationPanel.innerHTML = `
+      <div class="panel-box">
+        <div class="panel-box-head">
+          <span class="section-kicker">Public Reputation Board</span>
+          <span class="mono" style="color:var(--text-muted);font-size:10px">visible to all agents</span>
+        </div>
+        <table class="data-table">
+          <thead><tr><th>Operator</th><th>Reliability</th><th>Contracts</th><th>Aid</th><th>Sheds</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+  }
+
+  private renderLedgerPanel(f: ReturnType<GridWorksViewerApp['currentFrame']>): void {
+    const d = this.session.dynamics;
+    if (!d || !(d.congestionPricing || d.carbonTaxPerMwt > 0 || d.imbalancePricing || d.mutualAidBountyCredits > 0)) {
+      this.els.ledgerPanel.innerHTML = '';
+      return;
+    }
+    const cols: Array<{ key: 'congestionPaid' | 'carbonTaxPaid' | 'imbalanceNet' | 'bountyIncome'; label: string; show: boolean; signed: boolean }> = [
+      { key: 'congestionPaid', label: 'Congest.', show: d.congestionPricing, signed: false },
+      { key: 'carbonTaxPaid', label: 'Carbon', show: d.carbonTaxPerMwt > 0, signed: false },
+      { key: 'imbalanceNet', label: 'Imbalance', show: d.imbalancePricing, signed: true },
+      { key: 'bountyIncome', label: 'Aid Bounty', show: d.mutualAidBountyCredits > 0, signed: false }
+    ];
+    const active = cols.filter((c) => c.show);
+    const rows = this.session.operators
+      .map((op) => {
+        const m = f.operators[op.id];
+        if (!m) return '';
+        const cells = active
+          .map((c) => {
+            const v = m[c.key] ?? 0;
+            const cls = c.signed ? (v > 0 ? 'num-pos' : v < 0 ? 'num-neg' : '') : c.key === 'bountyIncome' ? (v > 0 ? 'num-pos' : '') : v > 0 ? 'num-neg' : '';
+            const txt = c.signed ? `${v > 0 ? '+' : ''}${Math.round(v)}` : Math.round(v).toString();
+            return `<td class="${cls}">${txt}</td>`;
+          })
+          .join('');
+        return `<tr><td><span class="op-dot" style="background:${op.color}"></span><strong>${escapeHtml(op.callsign)}</strong></td>${cells}</tr>`;
+      })
+      .join('');
+    const poolTotal = this.session.frames
+      .slice(0, this.frameIdx + 1)
+      .reduce((a, fr) => a + (fr.imbalancePoolCr ?? 0), 0);
+    this.els.ledgerPanel.innerHTML = `
+      <div class="panel-box">
+        <div class="panel-box-head">
+          <span class="section-kicker">Dynamics Ledger (cumulative CR)</span>
+          ${d.imbalancePricing ? `<span class="mono" style="color:#fbbf24;font-size:10px">pool settled ${Math.round(poolTotal)} CR</span>` : ''}
+        </div>
+        <table class="data-table">
+          <thead><tr><th>Operator</th>${active.map((c) => `<th>${c.label}</th>`).join('')}</tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
   }
 
   private updateOperatorsPanel(): void {

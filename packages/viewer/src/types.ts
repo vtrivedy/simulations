@@ -149,6 +149,30 @@ export interface OperatorTickMetrics {
   actionLatencyMs?: number;
   invalidActions?: number;
   genBreakdown: Partial<Record<PlantType, number>>;
+  /** Phase 2 dynamics ledger (cumulative credits; undefined when unavailable) */
+  congestionPaid?: number;
+  carbonTaxPaid?: number;
+  imbalanceNet?: number;
+  bountyIncome?: number;
+}
+
+export interface ReputationEntry {
+  operatorId: string;
+  reliabilityScore: number;
+  contractFulfillmentRate: number;
+  mutualAidCrewTicks: number;
+  shedEvents: number;
+}
+
+export interface DynamicsInfo {
+  publicReputation: boolean;
+  congestionPricing: boolean;
+  batteryDegradation: boolean;
+  carbonTaxPerMwt: number;
+  contractDefaultPenaltyMultiplier: number;
+  mutualAidBountyCredits: number;
+  imbalancePricing: boolean;
+  imbalanceSurchargePerMwt: number;
 }
 
 export interface CommMessage {
@@ -174,7 +198,7 @@ export interface ScratchpadEntry {
 
 export interface TimelineMarker {
   tick: number;
-  kind: 'fault' | 'trip' | 'blackout' | 'trade' | 'weather' | 'repair' | 'window';
+  kind: 'fault' | 'trip' | 'blackout' | 'trade' | 'weather' | 'repair' | 'window' | 'imbalance' | 'default';
   severity: 'info' | 'warn' | 'critical' | 'good';
   label: string;
   detail?: string;
@@ -212,6 +236,12 @@ export interface TickFrame {
   commsAtTick: CommMessage[];
   scratchpads: Record<string, ScratchpadEntry>;
   conservation: ConservationCheck;
+  /** Public reliability / mutual-aid reputation board (only when dynamics.publicReputation) */
+  reputation?: ReputationEntry[];
+  /** Credits moved through the crisis imbalance pool this tick (dynamics.imbalancePricing) */
+  imbalancePoolCr?: number;
+  /** Contract defaults recorded this tick */
+  defaultsAtTick?: number;
 }
 
 export interface BehavioralTelemetry {
@@ -250,6 +280,7 @@ export interface ReplaySession {
   allTrades: TradeRecord[];
   markers: TimelineMarker[];
   telemetry: BehavioralTelemetry;
+  dynamics?: DynamicsInfo;
 }
 
 export type SelectedEntity =

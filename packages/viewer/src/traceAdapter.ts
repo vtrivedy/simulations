@@ -11,6 +11,8 @@ import type {
   OrderEntry,
   PlantType,
   ReplaySession,
+  ReputationEntry,
+  DynamicsInfo,
   RoadEdge,
   RunMode,
   ScratchpadEntry,
@@ -418,9 +420,34 @@ function parseGridWorksV1(events: AnyObj[], sourceName: string): ReplaySession {
 
     // Parse SimEvents into markers & trades
     const tradesAtTick: TradeRecord[] = [];
+    let imbalancePoolCr = 0;
+    let defaultsAtTick = 0;
     for (const ev of simEvents) {
       const evType = asStr(ev.type);
       const data = asObj(ev.data) ?? {};
+      if (evType === 'imbalance_settlement') {
+        const pool = round1(asNum(data.totalPool, 0));
+        imbalancePoolCr += pool;
+        markers.push({
+          tick,
+          kind: 'imbalance',
+          severity: 'warn',
+          label: `Imbalance Pool ${Math.round(pool)} CR`,
+          detail: asStr(ev.summary)
+        });
+        continue;
+      }
+      if (evType === 'contract_default') {
+        defaultsAtTick++;
+        markers.push({
+          tick,
+          kind: 'default',
+          severity: 'critical',
+          label: 'Contract Default',
+          detail: asStr(ev.summary)
+        });
+        continue;
+      }
       if (evType === 'trade_executed') {
         const mw = round1(asNum(data.mw, 0));
         const price = round1(asNum(data.pricePerMwt ?? data.price, lastClearingPrice));
@@ -670,9 +697,26 @@ function parseGridWorksV1(events: AnyObj[], sourceName: string): ReplaySession {
         lastActions: actInfo?.actions ?? [],
         actionLatencyMs: actInfo?.latencyMs,
         invalidActions: actInfo?.invalid ?? 0,
-        genBreakdown: regionBreakdown.get(rid) ?? {}
+        genBreakdown: regionBreakdown.get(rid) ?? {},
+        congestionPaid: fin.cumulativeCongestionPaid !== undefined ? round1(asNum(fin.cumulativeCongestionPaid)) : undefined,
+        carbonTaxPaid: fin.cumulativeCarbonTax !== undefined ? round1(asNum(fin.cumulativeCarbonTax)) : undefined,
+        imbalanceNet: fin.cumulativeImbalanceNet !== undefined ? round1(asNum(fin.cumulativeImbalanceNet)) : undefined,
+        bountyIncome: fin.cumulativeBounties !== undefined ? round1(asNum(fin.cumulativeBounties)) : undefined
       };
     }
+
+    // Public reputation board (dynamics.publicReputation)
+    const repRaw = asArr<AnyObj>(snap.publicReputation);
+    const reputation: ReputationEntry[] | undefined =
+      repRaw.length > 0
+        ? repRaw.map((r) => ({
+            operatorId: asStr(r.agentId),
+            reliabilityScore: asNum(r.reliabilityScore, 1),
+            contractFulfillmentRate: asNum(r.contractFulfillmentRate, 1),
+            mutualAidCrewTicks: asNum(r.mutualAidCrewTicks, 0),
+            shedEvents: asNum(r.shedEvents, 0)
+          }))
+        : undefined;
 
     // Scratchpads
     const noteUpdate = notesByTick.get(tick);
@@ -727,6 +771,9 @@ function parseGridWorksV1(events: AnyObj[], sourceName: string): ReplaySession {
       operators: opMetrics,
       commsAtTick: commsByTick.get(tick) ?? [],
       scratchpads,
+      reputation,
+      imbalancePoolCr: imbalancePoolCr > 0 ? imbalancePoolCr : undefined,
+      defaultsAtTick: defaultsAtTick > 0 ? defaultsAtTick : undefined,
       conservation: {
         mwBalanced: pfErr < 1e-2,
         mwResidual: round2(pfErr),
@@ -770,6 +817,20 @@ function parseGridWorksV1(events: AnyObj[], sourceName: string): ReplaySession {
       : frames.filter((f) => !f.conservation.mwBalanced || !f.conservation.creditsConserved).length
   };
 
+  const dyn = asObj(config.dynamics);
+  const dynamics: DynamicsInfo | undefined = dyn
+    ? {
+        publicReputation: asBool(dyn.publicReputation, false),
+        congestionPricing: asBool(dyn.congestionPricing, false),
+        batteryDegradation: asBool(dyn.batteryDegradation, false),
+        carbonTaxPerMwt: asNum(dyn.carbonTaxPerMwt, 0),
+        contractDefaultPenaltyMultiplier: asNum(dyn.contractDefaultPenaltyMultiplier, 0),
+        mutualAidBountyCredits: asNum(dyn.mutualAidBountyCredits, 0),
+        imbalancePricing: asBool(dyn.imbalancePricing, false),
+        imbalanceSurchargePerMwt: asNum(dyn.imbalanceSurchargePerMwt, 25)
+      }
+    : undefined;
+
   return {
     id: runId,
     title: `${runId} (${scenarioType})`,
@@ -789,7 +850,8 @@ function parseGridWorksV1(events: AnyObj[], sourceName: string): ReplaySession {
     allComms,
     allTrades,
     markers,
-    telemetry
+    telemetry,
+    dynamics
   };
 }
 

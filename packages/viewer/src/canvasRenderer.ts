@@ -304,6 +304,16 @@ export class GridCanvasRenderer {
       ctx.textBaseline = 'top';
       ctx.fillText(op.callsign, bx + 9, by + 4);
 
+      const rep = frame.reputation?.find((r) => r.operatorId === op.id);
+      if (rep) {
+        const csW = ctx.measureText(op.callsign).width;
+        const pct = Math.round(rep.reliabilityScore * 100);
+        ctx.font = '600 8.5px "JetBrains Mono", monospace';
+        ctx.fillStyle = pct >= 85 ? '#34d399' : pct >= 60 ? '#fbbf24' : '#f87171';
+        ctx.fillText(`★${pct}`, bx + 9 + csW + 6, by + 5);
+        ctx.font = '700 10px "JetBrains Mono", monospace';
+      }
+
       const netSign = metrics.netExportMw >= 0 ? '+' : '';
       ctx.font = '600 9.5px "JetBrains Mono", monospace';
       ctx.fillStyle = metrics.netExportMw >= 0 ? '#34d399' : '#fbbf24';

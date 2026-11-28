@@ -1329,3 +1329,91 @@ body,
   font-family: var(--font-mono);
   font-size: 11px;
 }
+
+/* Phase 2 dynamics signals */
+.dyn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.dyn-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-right: 2px;
+}
+
+.dyn-chip {
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.dyn-chip.on {
+  background: var(--cyan-dim);
+  color: #bae6fd;
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.dyn-chip.good {
+  background: var(--emerald-dim);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.dyn-chip.warn {
+  background: var(--amber-dim);
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.4);
+}
+
+.imbalance-banner {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 6px 12px;
+  border-radius: 5px;
+  background: rgba(120, 53, 15, 0.92);
+  border: 1px solid #f59e0b;
+  color: #fde68a;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  z-index: 6;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.35);
+  animation: pulse-warn 1.4s ease-in-out infinite;
+}
+
+.imbalance-banner.hidden {
+  display: none;
+}
+
+@keyframes pulse-warn {
+  0%,
+  100% {
+    box-shadow: 0 0 6px rgba(245, 158, 11, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(245, 158, 11, 0.6);
+  }
+}
+
+.marker-pip.imbalance {
+  background: var(--amber);
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.7);
+}
+
+.marker-pip.default {
+  background: var(--violet);
+  box-shadow: 0 0 6px rgba(167, 139, 250, 0.7);
+}
