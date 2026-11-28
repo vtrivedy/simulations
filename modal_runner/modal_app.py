@@ -163,12 +163,15 @@ def aggregate_run_metrics(results: list[dict[str, Any]]) -> dict[str, Any]:
         "totalImbalanceTransferVolume",
         "totalCreditTransfers",
         "totalTradeVolumeCredits",
+        "seatNormMean",
+        "seatNormLuna",
+        "seatNormBot",
     ]
     summary: dict[str, Any] = {}
     for key in numeric_keys:
         vals: list[float] = []
         for r in results:
-            m = r.get("metrics") or {}
+            m = {**(r.get("metrics") or {}), **(r.get("extraMetrics") or {})}
             v = m.get(key)
             if isinstance(v, bool):
                 vals.append(1.0 if v else 0.0)
@@ -556,6 +559,8 @@ def run_agent_eval_seed(job: dict[str, Any]) -> dict[str, Any]:
             "metrics": report.get("metrics"),
             "invariants": report.get("invariants"),
             "harnessTelemetry": report.get("harnessTelemetry"),
+            "extraMetrics": report.get("extraMetrics"),
+            "seatNormalized": report.get("seatNormalized"),
             "trace_jsonl": trace_jsonl,
             "stdout_tail": proc.stdout[-500:] if proc.returncode != 0 else "",
             "stderr_tail": proc.stderr[-500:] if proc.returncode != 0 else "",

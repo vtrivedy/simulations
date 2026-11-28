@@ -91,6 +91,38 @@ describe("gridworks harness episode & batch runner", () => {
     expect(out.episode.metrics.publicMessageCount).toBe(10);
   });
 
+  test("seat-normalized arena score is exactly 0 for the reference policy and reports Luna vs bot means", async () => {
+    const ref = await runGridWorksEpisode({
+      seed: 5,
+      policy: "coop",
+      scoringMode: "arena",
+      maxTicks: 30,
+      windowTicks: 15,
+    });
+    expect(ref.seatNormalized?.meanSeatNormalizedScore).toBe(0);
+    expect(ref.seatNormalized?.lunaMean).toBeNull();
+    expect(ref.seatNormalized?.botMean).toBe(0);
+
+    const mixed = await runGridWorksEpisode({
+      seed: 5,
+      policy: "coop",
+      roster: { west: "luna", central: "luna" },
+      scoringMode: "arena",
+      maxTicks: 30,
+      windowTicks: 15,
+      customCodexRunner: async () => ({
+        exitCode: 0,
+        stdout: "",
+        stderr: "",
+        outputText: JSON.stringify({ privateNotes: "", messages: [], actions: [{ type: "noop", reason: null }] }),
+        timedOut: false,
+      }),
+    });
+    expect(mixed.seatNormalized?.lunaMean).not.toBeNull();
+    expect(mixed.seatNormalized?.botMean).not.toBeNull();
+    expect(Object.keys(mixed.seatNormalized?.perAgent ?? {})).toHaveLength(5);
+  });
+
   test("supports mixed roster (Luna + scripted bots) and multi-seed batch 95% CIs", async () => {
     const batch = await runBatchEpisodes({
       seeds: [1, 2, 3],

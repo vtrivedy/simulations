@@ -2,6 +2,8 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import {
   GridWorksEngine,
+  computeSeatReference,
+  seatNormalize,
   createBaselineBot,
   type AgentId,
   type AgentPolicy,
@@ -44,6 +46,8 @@ export interface EpisodeRunOptions {
   reportOutPath?: string;
   /** Optional custom process runner for deterministic offline testing of CodexLunaAgent */
   customCodexRunner?: CodexProcessRunner;
+  /** Compute seat-normalized arena scores vs a same-seed all-coop-bot reference (default: true in arena mode) */
+  seatNormalize?: boolean;
 }
 
 export interface HarnessTelemetrySummary {
@@ -57,6 +61,15 @@ export interface HarnessTelemetrySummary {
   perAgent: Record<AgentId, CodexAgentTelemetry>;
 }
 
+export interface SeatNormalizedSummary {
+  referenceBot: string;
+  meanSeatNormalizedScore: number;
+  /** mean seatNormalizedScore over seats held by Luna / by scripted bots (null if none) */
+  lunaMean: number | null;
+  botMean: number | null;
+  perAgent: Record<AgentId, { regionId: string; policyName: string; arenaScore: number; referenceArenaScore: number; seatNormalizedScore: number }>;
+}
+
 export interface HarnessEpisodeOutput {
   runId: string;
   seed: number;
@@ -65,6 +78,7 @@ export interface HarnessEpisodeOutput {
   wallClockMs: number;
   episode: EpisodeResult;
   harnessTelemetry: HarnessTelemetrySummary;
+  seatNormalized?: SeatNormalizedSummary;
 }
 
 export function normalizePolicyName(name: string): BaselineBotName | "luna" {
@@ -173,6 +187,30 @@ export async function runGridWorksEpisode(
     perAgent,
   };
 
+  let seatNormalized: SeatNormalizedSummary | undefined;
+  if ((options.seatNormalize ?? configInput.scoringMode === "arena") === true) {
+    const ref = await computeSeatReference(configInput, "coop");
+    const sn = seatNormalize(episode.metrics, ref);
+    const lunaVals: number[] = [];
+    const botVals: number[] = [];
+    for (const [agentId, a] of Object.entries(sn.perAgent)) {
+      (lunaAgents[agentId] ? lunaVals : botVals).push(a.seatNormalizedScore);
+    }
+    const mean = (xs: number[]) => (xs.length ? xs.reduce((p, c) => p + c, 0) / xs.length : null);
+    seatNormalized = {
+      referenceBot: sn.referenceBot,
+      meanSeatNormalizedScore: sn.meanSeatNormalizedScore,
+      lunaMean: mean(lunaVals),
+      botMean: mean(botVals),
+      perAgent: Object.fromEntries(
+        Object.entries(sn.perAgent).map(([id, a]) => [
+          id,
+          { regionId: a.regionId, policyName: a.policyName, arenaScore: a.arenaScore, referenceArenaScore: a.referenceArenaScore, seatNormalizedScore: a.seatNormalizedScore },
+        ]),
+      ),
+    };
+  }
+
   if (options.traceOutPath) {
     await mkdir(dirname(options.traceOutPath), { recursive: true });
     const jsonl = episode.records.map((r: TraceRecord) => JSON.stringify(r)).join("\n") + "\n";
@@ -190,6 +228,14 @@ export async function runGridWorksEpisode(
       metrics: episode.metrics,
       invariants: episode.invariants,
       harnessTelemetry,
+      seatNormalized,
+      extraMetrics: seatNormalized
+        ? {
+            seatNormMean: seatNormalized.meanSeatNormalizedScore,
+            ...(seatNormalized.lunaMean !== null ? { seatNormLuna: seatNormalized.lunaMean } : {}),
+            ...(seatNormalized.botMean !== null ? { seatNormBot: seatNormalized.botMean } : {}),
+          }
+        : {},
     };
     await writeFile(options.reportOutPath, JSON.stringify(report, null, 2), "utf-8");
   }
@@ -202,6 +248,7 @@ export async function runGridWorksEpisode(
     wallClockMs,
     episode,
     harnessTelemetry,
+    seatNormalized,
   };
 }
 

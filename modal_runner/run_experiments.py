@@ -146,6 +146,8 @@ LUNA_COLS = SWEEP_COLS + [
     ("publicMessageCount", "public msgs", False, 1),
     ("dmMessageCount", "DMs", False, 1),
     ("invalidActions", "invalid actions", False, 2),
+    ("seatNormLuna", "seat-norm score Luna (arena)", False, 0),
+    ("seatNormBot", "seat-norm score bots (arena)", False, 0),
 ]
 
 
