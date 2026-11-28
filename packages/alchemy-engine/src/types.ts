@@ -176,7 +176,7 @@ export interface ScenarioConfig {
   maxAutomata: number; // default 2
   maxAutomatonCodeChars: number; // default 8000
   maxAutomatonActionsPerTick: number; // default 2
-  automatonTimeoutMs: number; // default 15
+  automatonTimeoutMs: number; // default 150 (cold-start safe; loop budget terminates infinite loops in <2ms)
   automatonMaxLoopOps: number; // default 25000
   maxManualActionsPerWindow: number; // default 5
   maxHypothesesPerWindow: number; // default 3

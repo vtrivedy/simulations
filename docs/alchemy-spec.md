@@ -26,7 +26,7 @@ Every seed procedurally permutes the **entire hidden chemistry DAG** (12 synthes
    Vat essence conservation also holds with `0` integer error: `initialVat[e] + vatRegenerated[e] === vat.qty + gathered[e]`.
 4. **Physical & Capacity Bounds**: Bench integrity `∈ [0, 100]`, bench level `∈ {1, 2, 3}`, reaction temperature `∈ [50, 600]`, vat stock `∈ [0, vat.maxQty]`, active automata `<= maxAutomata (2)`, non-negative integer reagent counts, field guide length `<= maxFieldGuideChars (2500)`.
 5. **Zero-Leak Observability**: `AgentObservation` NEVER exposes the hidden `ChemistryLaws` table, true `optimalTemp`, true `blowoutTemp`, unverified `requiredCatalyst`, hidden essence properties prior to `assay`, or `ArchivistNote.isMyth` / myth ground truth. Verified programmatically every turn by `assertZeroLeakObservation`.
-6. **Hardened Sandbox Isolation**: Deployed automaton JavaScript runs inside a 5-layer defense-in-depth sandbox (`sandbox.ts`): static forbidden-identifier screening, deterministic loop-step budget instrumentation (`25,000` ops/tick), isolated `node:vm` context (`Object.create(null)`, `codeGeneration: { strings: false, wasm: false }`, `15ms` timeout), strict JSON-serialization membrane (zero host object references cross into the VM), and strict action/memory schema validation.
+6. **Hardened Sandbox Isolation**: Deployed automaton JavaScript runs inside a 5-layer defense-in-depth sandbox (`sandbox.ts`): static forbidden-identifier screening, deterministic loop-step budget instrumentation (`25,000` ops/tick), isolated `node:vm` context (`Object.create(null)`, `codeGeneration: { strings: false, wasm: false }`, `150ms` wall-clock safety timeout + one-time VM warm-up), strict JSON-serialization membrane (zero host object references cross into the VM), and strict action/memory schema validation.
 
 ---
 
@@ -128,7 +128,7 @@ Two overhead brass gantry tracks (`slot 0`, `slot 1`) span from the essence vats
 - **Sandboxed JS Automata (`deploy_automaton({ slot, name, code })`)**:
   - Up to `maxAutomata = 2` active slots (`0` and `1`), max `8000` chars per script.
   - Script defines `function tick(state)` (or `function step(state)`), returning `null`, a single `AutomatonAction`, or an array of up to `maxAutomatonActionsPerTick = 2` actions (`gather`, `react`, `fulfill_order`, `sell_reagent`, `buy_reagent`, `repair_bench`, `upgrade_bench`, `set_memory`, `noop`).
-  - Each active automaton executes **every single tick** (`180` ticks total) inside the isolated sandbox with `15ms` wall-clock timeout and `25,000` loop-step budget. Any syntax error, runtime error, timeout, or forbidden-API escape attempt is caught gracefully and logged into `automatonLogs` without crashing the engine.
+  - Each active automaton executes **every single tick** (`180` ticks total) inside the isolated sandbox with `150ms` wall-clock safety timeout and `25,000` deterministic loop-step budget. Any syntax error, runtime error, timeout, or forbidden-API escape attempt is caught gracefully and logged into `automatonLogs` without crashing the engine.
   - **Bench Concurrency Rule**: Each workbench executes at most `1` reaction per tick (across manual + automaton slots). Each vat can be gathered at most once per tick (gathering up to `4` units available in that vat).
 
 ---

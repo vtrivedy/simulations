@@ -164,7 +164,7 @@ export function createDefaultConfig(overrides: Partial<ScenarioConfig> = {}): Sc
     maxAutomata: overrides.maxAutomata ?? 2,
     maxAutomatonCodeChars: overrides.maxAutomatonCodeChars ?? 8000,
     maxAutomatonActionsPerTick: overrides.maxAutomatonActionsPerTick ?? 2,
-    automatonTimeoutMs: overrides.automatonTimeoutMs ?? 15,
+    automatonTimeoutMs: overrides.automatonTimeoutMs ?? 150,
     automatonMaxLoopOps: overrides.automatonMaxLoopOps ?? 25000,
     maxManualActionsPerWindow: overrides.maxManualActionsPerWindow ?? 5,
     maxHypothesesPerWindow: overrides.maxHypothesesPerWindow ?? 3,

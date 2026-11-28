@@ -296,6 +296,8 @@ export function instrumentLoopGuards(code: string): { ok: true; code: string } |
 }
 
 /** Synchronously resolve `node:vm` in Node 22+ / Bun without static import (Vite-safe). */
+let vmWarmed = false;
+
 function getNodeVm(): NodeVmModule | null {
   try {
     const proc = (globalThis as unknown as {
@@ -304,6 +306,17 @@ function getNodeVm(): NodeVmModule | null {
     if (proc && typeof proc.getBuiltinModule === 'function') {
       const mod = proc.getBuiltinModule('node:vm') as NodeVmModule | undefined;
       if (mod && typeof mod.createContext === 'function' && typeof mod.runInContext === 'function') {
+        if (!vmWarmed) {
+          vmWarmed = true;
+          try {
+            const warmCtx = mod.createContext(Object.create(null) as Record<string, unknown>, {
+              codeGeneration: { strings: false, wasm: false },
+            });
+            mod.runInContext('1', warmCtx, { timeout: 500 });
+          } catch {
+            // Ignore warm-up failure
+          }
+        }
         return mod;
       }
     }
