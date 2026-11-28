@@ -204,10 +204,11 @@ async function main() {
       await page.screenshot({ path: outPath });
       console.log('Saved screenshot:', outPath);
 
-      // Switch to Spot Market tab on real trace
-      await page.click('.tab-btn[data-tab="market"]');
+      // Switch to Spot Market tab (or custom --tab) on real trace
+      const extraTab = getArg('--tab', 'market');
+      await page.click(`.tab-btn[data-tab="${extraTab}"]`);
       await page.waitForTimeout(250);
-      const mktPath = path.join(outDir, 'viewer-engine-market.png');
+      const mktPath = path.join(outDir, `viewer-engine-${extraTab}.png`);
       await page.screenshot({ path: mktPath });
       console.log('Saved screenshot:', mktPath);
     } else {

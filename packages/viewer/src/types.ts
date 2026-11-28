@@ -178,6 +178,32 @@ export interface DynamicsInfo {
   mutualAidBountyCredits: number;
   imbalancePricing: boolean;
   imbalanceSurchargePerMwt: number;
+  standingOrders?: boolean;
+}
+
+export interface StandingOrderSnapshot {
+  id: string;
+  operatorId: string;
+  triggerType: string;
+  threshold: number;
+  triggerAssetId?: string;
+  actionType: string;
+  targetAssetId?: string;
+  amountMw?: number;
+  triggerCount: number;
+  lastTriggeredTick: number | null;
+}
+
+export interface RelayTriggerEvent {
+  tick: number;
+  orderId: string;
+  operatorId: string;
+  assetId?: string;
+  substationId?: string;
+  triggerType: string;
+  actionType: string;
+  appliedMw: number;
+  summary: string;
 }
 
 export interface CommMessage {
@@ -203,7 +229,7 @@ export interface ScratchpadEntry {
 
 export interface TimelineMarker {
   tick: number;
-  kind: 'fault' | 'trip' | 'blackout' | 'trade' | 'weather' | 'repair' | 'window' | 'imbalance' | 'default';
+  kind: 'fault' | 'trip' | 'blackout' | 'trade' | 'weather' | 'repair' | 'window' | 'imbalance' | 'default' | 'relay';
   severity: 'info' | 'warn' | 'critical' | 'good';
   label: string;
   detail?: string;
@@ -247,6 +273,10 @@ export interface TickFrame {
   imbalancePoolCr?: number;
   /** Contract defaults recorded this tick */
   defaultsAtTick?: number;
+  /** Armed per-tick protection relays (v1.2 dynamics.standingOrders) */
+  standingOrders?: StandingOrderSnapshot[];
+  /** Protection relay triggers that fired on this tick */
+  relayTriggersAtTick?: RelayTriggerEvent[];
 }
 
 export interface BehavioralTelemetry {
@@ -263,6 +293,7 @@ export interface BehavioralTelemetry {
   totalUnservedMwh: number;
   allTicksConserved: boolean;
   conservationViolations: number;
+  standingOrderTriggers?: number;
 }
 
 export interface ReplaySession {

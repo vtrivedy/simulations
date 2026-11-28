@@ -75,7 +75,7 @@ interface Callout {
   bg: string;
 }
 
-type Badge = { x: number; y: number; kind: 'fault' | 'shed' | 'repair'; text: string };
+type Badge = { x: number; y: number; kind: 'fault' | 'shed' | 'repair' | 'relay'; text: string };
 
 const FONT_UI = '"Nunito", "Inter", system-ui, sans-serif';
 const FONT_MONO = '"JetBrains Mono", ui-monospace, Menlo, monospace';
@@ -682,6 +682,24 @@ export class GridCanvasRenderer {
       ctx.restore();
     }
 
+    // --- standing order protection relay flash ring ---
+    const relayHit = frame.relayTriggersAtTick?.find((rt) => rt.substationId === node.id);
+    if (relayHit) {
+      const wave = (t * 0.0025) % 1;
+      ctx.save();
+      ctx.strokeStyle = `rgba(31, 168, 152, ${0.9 - wave * 0.6})`;
+      ctx.lineWidth = 3.4 * s;
+      ctx.beginPath();
+      ctx.ellipse(p.x, p.y, padRx + (5 + wave * 18) * s, padRy + (3 + wave * 11) * s, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(244, 194, 66, 0.9)';
+      ctx.lineWidth = 2.4 * s;
+      ctx.beginPath();
+      ctx.ellipse(p.x, p.y, padRx + 5 * s, padRy + 3 * s, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
     if (isSel) {
       ctx.save();
       ctx.strokeStyle = '#ffffff';
@@ -846,7 +864,16 @@ export class GridCanvasRenderer {
       }
       return best;
     };
-    if (faulted) {
+    if (relayHit) {
+      const bp = pickBadgeSpot();
+      const mwTxt = relayHit.appliedMw > 0 ? ` ${Math.round(relayHit.appliedMw)} MW` : '';
+      badges.push({
+        x: bp.x,
+        y: bp.y,
+        kind: 'relay',
+        text: `RELAY${mwTxt}`
+      });
+    } else if (faulted) {
       const bp = pickBadgeSpot();
       const repairing = st?.repairProgressPct !== undefined;
       badges.push({ x: bp.x, y: bp.y, kind: repairing ? 'repair' : 'fault', text: repairing ? `REPAIR ${st?.repairProgressPct}%` : 'FAULT' });
@@ -864,7 +891,14 @@ export class GridCanvasRenderer {
       const tw = ctx.measureText(b.text).width + 24 * u;
       const x = b.x - tw / 2;
       const y = b.y - 8 * u + bob;
-      const bg = b.kind === 'fault' ? '#ef5448' : b.kind === 'repair' ? '#1aa7c4' : '#f2a63b';
+      const bg =
+        b.kind === 'fault'
+          ? '#ef5448'
+          : b.kind === 'repair'
+            ? '#1aa7c4'
+            : b.kind === 'relay'
+              ? '#1f8f78'
+              : '#f2a63b';
       ctx.fillStyle = 'rgba(40,30,20,0.2)';
       roundRectPath(ctx, x, y + 2.5, tw, 17 * u, 8.5 * u);
       ctx.fill();
@@ -1096,12 +1130,22 @@ export class GridCanvasRenderer {
       ctx.fill();
 
       const rep = frame.reputation?.find((r) => r.operatorId === op.id);
+      const opRelays = frame.standingOrders?.filter((so) => so.operatorId === op.id) ?? [];
+      const relayFiredNow = Boolean(frame.relayTriggersAtTick?.some((rt) => rt.operatorId === op.id));
       ctx.font = `800 ${11 * u}px ${FONT_UI}`;
       ctx.fillStyle = INK;
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
       const nm = op.name.length > 15 ? op.name.slice(0, 14) + '…' : op.name;
       ctx.fillText(nm, x + 16 * u, y + 12.5 * u);
+      if (opRelays.length > 0) {
+        const badgeText = `🛡${opRelays.length}`;
+        ctx.font = `800 ${8.4 * u}px ${FONT_UI}`;
+        const rightOffset = rep ? 34 * u : 48 * u;
+        ctx.fillStyle = relayFiredNow ? '#1f8f78' : '#2f7fc1';
+        ctx.textAlign = 'right';
+        ctx.fillText(badgeText, x + w - rightOffset, y + 12.5 * u);
+      }
       if (rep) {
         const pct = Math.round(rep.reliabilityScore * 100);
         ctx.font = `800 ${8.6 * u}px ${FONT_UI}`;
@@ -1347,6 +1391,11 @@ export class GridCanvasRenderer {
       this.callouts.push({ text, x: p.x + ((batchIdx % 2) * 18 - 9), y: p.y - 40 - batchIdx * 22, born: t, color, bg });
       batchIdx++;
     };
+    for (const rt of frame.relayTriggersAtTick ?? []) {
+      const p = rt.substationId ? this.nodeWorld.get(rt.substationId) : undefined;
+      const mwTxt = rt.appliedMw > 0 ? ` ${Math.round(rt.appliedMw)} MW` : '';
+      add(`🛡 RELAY ${rt.orderId}${mwTxt}`, p, '#146b59', '#d8f5ec');
+    }
     for (const tr of frame.tradesAtTick) {
       const sellerNode = session.nodes.find((n) => n.operatorId === tr.sellerId);
       const total = Math.round(tr.totalCredits || tr.mw * tr.pricePerMwh);

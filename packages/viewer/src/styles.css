@@ -455,7 +455,8 @@ button.pill.icon {
 
 /* banners */
 .blackout-banner,
-.imbalance-banner {
+.imbalance-banner,
+.relay-banner {
   position: absolute;
   top: 150px;
   left: 50%;
@@ -481,8 +482,15 @@ button.pill.icon {
   color: #4a2f00;
   animation: pulse-banner 1.6s ease-in-out infinite;
 }
+.relay-banner {
+  background: #1f8f78;
+  border: 2px solid #b5f0df;
+  color: #fff;
+  animation: pulse-banner 1.3s ease-in-out infinite;
+}
 .blackout-banner.hidden,
-.imbalance-banner.hidden {
+.imbalance-banner.hidden,
+.relay-banner.hidden {
   display: none;
 }
 @keyframes pulse-banner {
@@ -746,6 +754,10 @@ button.pill.icon {
 }
 .marker-pip.default {
   background: var(--violet);
+}
+.marker-pip.relay {
+  background: #17a589;
+  box-shadow: 0 0 0 1.5px #fffaf0, 0 0 6px rgba(23, 165, 137, 0.7);
 }
 .marker-pip.window {
   background: var(--edge-strong);
@@ -1373,6 +1385,66 @@ button.pill.icon {
   font-size: 10px;
   font-weight: 600;
   color: #4d4236;
+}
+
+.relay-list {
+  margin-top: 7px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: #eef8f5;
+  border: 1.5px solid #a8dfd0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.relay-list-head {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #166c5a;
+}
+.relay-rule {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: #fffdf8;
+  border: 1px solid #ccebe2;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+}
+.relay-rule.fired-now {
+  background: #d6f5eb;
+  border-color: #1f8f78;
+  box-shadow: 0 0 0 1.5px rgba(31, 143, 120, 0.35);
+}
+.relay-id {
+  font-weight: 800;
+  color: #166c5a;
+  white-space: nowrap;
+}
+.relay-expr {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.relay-count {
+  padding: 1px 5px;
+  border-radius: 999px;
+  font-size: 8.5px;
+  font-weight: 900;
+  background: var(--cream-2);
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.relay-count.has-fires {
+  background: #1f8f78;
+  color: #fff;
 }
 
 .drop-overlay {

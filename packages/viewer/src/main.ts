@@ -95,6 +95,7 @@ class GridWorksViewerApp {
     operatorsList: HTMLElement;
     dropOverlay: HTMLElement;
     imbalanceBanner: HTMLElement;
+    relayBanner: HTMLElement;
     reputationPanel: HTMLElement;
     ledgerPanel: HTMLElement;
     shell: HTMLElement;
@@ -163,6 +164,7 @@ class GridWorksViewerApp {
 
             <div id="blackout-banner" class="blackout-banner hidden">⚠ REGIONAL BLACKOUT · FREQUENCY COLLAPSE</div>
             <div id="imbalance-banner" class="imbalance-banner hidden"></div>
+            <div id="relay-banner" class="relay-banner hidden"></div>
 
             <div class="legend-pill">
               <span class="legend-title">LINE LOAD</span>
@@ -395,6 +397,7 @@ class GridWorksViewerApp {
       operatorsList: this.q('#operators-list'),
       dropOverlay: this.q('#drop-overlay'),
       imbalanceBanner: this.q('#imbalance-banner'),
+      relayBanner: this.q('#relay-banner'),
       reputationPanel: this.q('#reputation-panel'),
       ledgerPanel: this.q('#ledger-panel'),
       shell: this.q('#shell'),
@@ -892,6 +895,10 @@ class GridWorksViewerApp {
     if (d.contractDefaultPenaltyMultiplier > 0) chips.push(on(`DEFAULT PENALTY ×${d.contractDefaultPenaltyMultiplier}`));
     if (d.mutualAidBountyCredits > 0) chips.push(on(`AID BOUNTY ${d.mutualAidBountyCredits} CR`, 'good'));
     if (d.imbalancePricing) chips.push(on(`IMBALANCE POOL ${d.imbalanceSurchargePerMwt}/MWT &lt;59.5Hz`, 'warn'));
+    if (d.standingOrders) {
+      const fires = this.session.telemetry.standingOrderTriggers ?? 0;
+      chips.push(on(`🛡 STANDING ORDERS (${fires} fires)`, 'good'));
+    }
     return `
       <div class="dyn-row">
         <span class="dyn-label">DYNAMICS</span>
@@ -938,6 +945,18 @@ class GridWorksViewerApp {
       this.els.imbalanceBanner.classList.remove('hidden');
     } else {
       this.els.imbalanceBanner.classList.add('hidden');
+    }
+
+    // Protection relay fired banner (v1.2 standingOrders)
+    const relaysNow = f.relayTriggersAtTick ?? [];
+    if (relaysNow.length > 0 && f.stability !== 'blackout') {
+      const ops = Array.from(
+        new Set(relaysNow.map((rt) => this.opById(rt.operatorId)?.callsign ?? rt.operatorId))
+      ).join(', ');
+      this.els.relayBanner.textContent = `🛡 PROTECTION RELAY FIRED · ${relaysNow.length} RULE${relaysNow.length > 1 ? 'S' : ''} (${ops})`;
+      this.els.relayBanner.classList.remove('hidden');
+    } else {
+      this.els.relayBanner.classList.add('hidden');
     }
 
     // Scrubber
@@ -1286,6 +1305,30 @@ class GridWorksViewerApp {
             ? `<ul class="action-list">${m.lastActions.map((a) => `<li>${escapeHtml(a)}</li>`).join('')}</ul>`
             : `<div class="mono" style="color:var(--text-muted);font-size:10px;margin-top:4px">No actions logged for this window.</div>`;
 
+        const opRelays = f.standingOrders?.filter((so) => so.operatorId === op.id) ?? [];
+        const relaysHtml =
+          opRelays.length > 0
+            ? `<div class="relay-list">
+                <div class="relay-list-head">🛡 PROTECTION RELAYS (${opRelays.length}/3 ARMED)</div>
+                ${opRelays
+                  .map((so) => {
+                    const firedNow = so.lastTriggeredTick === f.tick;
+                    const trigVal =
+                      so.triggerType === 'tie_load_above'
+                        ? `${Math.round(so.threshold * 100)}%`
+                        : `${so.threshold}`;
+                    const trigLabel = `${so.triggerType.replace(/_/g, ' ')} ${trigVal}${so.triggerAssetId ? ` (${so.triggerAssetId})` : ''}`;
+                    const actLabel = `${so.actionType.replace(/_/g, ' ')}${so.targetAssetId ? ` ${so.targetAssetId}` : ''}${so.amountMw !== undefined ? ` ${so.amountMw} MW` : ''}`;
+                    return `<div class="relay-rule ${firedNow ? 'fired-now' : ''}">
+                      <span class="relay-id">${escapeHtml(so.id)}</span>
+                      <span class="relay-expr">IF ${escapeHtml(trigLabel)} → ${escapeHtml(actLabel)}</span>
+                      <span class="relay-count ${so.triggerCount > 0 ? 'has-fires' : ''}">${firedNow ? 'FIRED NOW' : `×${so.triggerCount}`}</span>
+                    </div>`;
+                  })
+                  .join('')}
+              </div>`
+            : '';
+
         return `
           <div class="operator-card">
             <div class="op-card-top">
@@ -1309,6 +1352,7 @@ class GridWorksViewerApp {
               <span class="gen-chip" style="color:${m.profitDelta >= 0 ? 'var(--good)' : 'var(--bad)'}">Δ ${m.profitDelta >= 0 ? '+' : ''}${Math.round(m.profitDelta)} CR</span>
               ${crewChips}
             </div>
+            ${relaysHtml}
             ${actionsHtml}
           </div>
         `;

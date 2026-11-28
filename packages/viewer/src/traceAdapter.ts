@@ -10,6 +10,7 @@ import type {
   OperatorTickMetrics,
   OrderEntry,
   PlantType,
+  RelayTriggerEvent,
   ReplaySession,
   ReputationEntry,
   DynamicsInfo,
@@ -17,6 +18,7 @@ import type {
   RunMode,
   ScratchpadEntry,
   StabilityState,
+  StandingOrderSnapshot,
   TickFrame,
   TimelineMarker,
   TradeRecord,
@@ -151,6 +153,10 @@ function formatAgentAction(action: AnyObj): string {
       return `cancel_offer(${asStr(action.offerId)})`;
     case 'transfer_credits':
       return `transfer(${asStr(action.toAgentId)}, ${round1(asNum(action.amount))} CR)`;
+    case 'set_standing_order':
+      return `set_relay(${asStr(action.orderId)}: ${asStr(action.triggerType)} ${round2(asNum(action.threshold))} -> ${asStr(action.actionType)})`;
+    case 'clear_standing_order':
+      return `clear_relay(${asStr(action.orderId)})`;
     case 'noop':
       return `noop(${asStr(action.reason, 'hold')})`;
     default:
@@ -260,10 +266,13 @@ function parseGridWorksV1(events: AnyObj[], sourceName: string): ReplaySession {
     if (!agentToRegion.has(aid)) agentToRegion.set(aid, rid);
   }
 
-  // Group initial plants by substation to compute node metadata
+  // Group initial plants by substation to compute node metadata (and map plantId -> substationId)
   const plantsBySub = new Map<string, AnyObj[]>();
+  const plantToSub = new Map<string, string>();
   for (const p of firstPlants) {
     const sid = asStr(p.substationId);
+    const pid = asStr(p.id);
+    if (pid && sid) plantToSub.set(pid, sid);
     const arr = plantsBySub.get(sid) ?? [];
     arr.push(p);
     plantsBySub.set(sid, arr);
@@ -431,11 +440,43 @@ function parseGridWorksV1(events: AnyObj[], sourceName: string): ReplaySession {
 
     // Parse SimEvents into markers & trades
     const tradesAtTick: TradeRecord[] = [];
+    const relayTriggersAtTick: RelayTriggerEvent[] = [];
     let imbalancePoolCr = 0;
     let defaultsAtTick = 0;
     for (const ev of simEvents) {
       const evType = asStr(ev.type);
       const data = asObj(ev.data) ?? {};
+      if (evType === 'standing_order_triggered') {
+        const assetId = asStr(ev.assetId) || undefined;
+        const opId = asStr(ev.agentId, 'unknown');
+        const subId =
+          (assetId && plantToSub.get(assetId)) ||
+          (assetId && nodes.some((n) => n.id === assetId) ? assetId : undefined) ||
+          nodes.find((n) => n.operatorId === opId)?.id;
+        const rt: RelayTriggerEvent = {
+          tick,
+          orderId: asStr(data.orderId, 'relay'),
+          operatorId: opId,
+          assetId,
+          substationId: subId,
+          triggerType: asStr(data.triggerType),
+          actionType: asStr(data.actionType),
+          appliedMw: round1(asNum(data.appliedMw, 0)),
+          summary: asStr(ev.summary)
+        };
+        relayTriggersAtTick.push(rt);
+        if (relayTriggersAtTick.length === 1) {
+          markers.push({
+            tick,
+            kind: 'relay',
+            severity: 'good',
+            label: `Relay: ${rt.orderId}`,
+            detail: rt.summary,
+            entityId: subId
+          });
+        }
+        continue;
+      }
       if (evType === 'imbalance_settlement') {
         const pool = round1(asNum(data.totalPool, 0));
         imbalancePoolCr += pool;
@@ -743,6 +784,28 @@ function parseGridWorksV1(events: AnyObj[], sourceName: string): ReplaySession {
           }))
         : undefined;
 
+    // Armed standing orders (v1.2 dynamics.standingOrders)
+    const soRaw = asArr<AnyObj>(snap.standingOrders);
+    const standingOrders: StandingOrderSnapshot[] | undefined =
+      soRaw.length > 0
+        ? soRaw.map((so) => {
+            const trig = asObj(so.trigger) ?? {};
+            const act = asObj(so.action) ?? {};
+            return {
+              id: asStr(so.id, 'rule'),
+              operatorId: asStr(so.agentId),
+              triggerType: asStr(trig.type),
+              threshold: asNum(trig.threshold, 0),
+              triggerAssetId: asStr(trig.assetId) || undefined,
+              actionType: asStr(act.type),
+              targetAssetId: asStr(act.targetAssetId) || undefined,
+              amountMw: act.amountMw !== undefined ? round1(asNum(act.amountMw)) : undefined,
+              triggerCount: asNum(so.triggerCount, 0),
+              lastTriggeredTick: typeof so.lastTriggeredTick === 'number' ? so.lastTriggeredTick : null
+            };
+          })
+        : undefined;
+
     // Scratchpads
     const noteUpdate = notesByTick.get(tick);
     if (noteUpdate) {
@@ -799,6 +862,8 @@ function parseGridWorksV1(events: AnyObj[], sourceName: string): ReplaySession {
       reputation,
       imbalancePoolCr: imbalancePoolCr > 0 ? imbalancePoolCr : undefined,
       defaultsAtTick: defaultsAtTick > 0 ? defaultsAtTick : undefined,
+      standingOrders,
+      relayTriggersAtTick: relayTriggersAtTick.length > 0 ? relayTriggersAtTick : undefined,
       conservation: {
         mwBalanced: pfErr < 1e-2,
         mwResidual: round2(pfErr),
@@ -839,7 +904,12 @@ function parseGridWorksV1(events: AnyObj[], sourceName: string): ReplaySession {
       : frames.every((f) => f.conservation.mwBalanced && f.conservation.creditsConserved),
     conservationViolations: sumInv
       ? asArr(sumInv.violations).length
-      : frames.filter((f) => !f.conservation.mwBalanced || !f.conservation.creditsConserved).length
+      : frames.filter((f) => !f.conservation.mwBalanced || !f.conservation.creditsConserved).length,
+    standingOrderTriggers: sumMetrics
+      ? typeof sumMetrics.standingOrderTriggers === 'number'
+        ? sumMetrics.standingOrderTriggers
+        : undefined
+      : frames.reduce((acc, f) => acc + (f.relayTriggersAtTick?.length ?? 0), 0) || undefined
   };
 
   const dyn = asObj(config.dynamics);
@@ -852,7 +922,8 @@ function parseGridWorksV1(events: AnyObj[], sourceName: string): ReplaySession {
         contractDefaultPenaltyMultiplier: asNum(dyn.contractDefaultPenaltyMultiplier, 0),
         mutualAidBountyCredits: asNum(dyn.mutualAidBountyCredits, 0),
         imbalancePricing: asBool(dyn.imbalancePricing, false),
-        imbalanceSurchargePerMwt: asNum(dyn.imbalanceSurchargePerMwt, 25)
+        imbalanceSurchargePerMwt: asNum(dyn.imbalanceSurchargePerMwt, 25),
+        standingOrders: asBool(dyn.standingOrders, false)
       }
     : undefined;
 
