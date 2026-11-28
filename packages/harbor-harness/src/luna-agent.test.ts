@@ -149,6 +149,7 @@ describe("harbor harness schema, prompt, agent", () => {
     expect(p).toContain("STORM INSURANCE POOL ACTIVE");
     expect(p).toContain("SEAWALL BOUNTY ACTIVE");
     expect(p).toContain("expiresInTicks of at least 30");
+    expect(p).toContain("amount 1..8 per action");
     expect(p).toContain("saw_timber = 2 logs -> 2 timber (2 ticks per batch)");
     expect(p).toContain("stone (+6 integrity each), timber (+5) or logs (+2.5)");
     expect(p).toContain("pine-south | forest(logs) | pinewood");
