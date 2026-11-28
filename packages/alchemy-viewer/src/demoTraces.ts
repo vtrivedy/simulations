@@ -546,8 +546,11 @@ function buildDemoTrace(
         qtyDelivered: Math.min(4, Math.floor(Math.max(0, t - Math.round(20 * speedScale)) / 7)),
         rewardGold: 120,
         deadlineTick: 96,
-        fulfilled: t >= Math.round(48 * speedScale),
-        fulfilledTick: t >= Math.round(48 * speedScale) ? Math.round(48 * speedScale) : undefined,
+        fulfilled: Math.min(4, Math.floor(Math.max(0, t - Math.round(20 * speedScale)) / 7)) >= 4,
+        fulfilledTick:
+          Math.min(4, Math.floor(Math.max(0, t - Math.round(20 * speedScale)) / 7)) >= 4
+            ? Math.round(20 * speedScale) + 28
+            : undefined,
       },
       {
         id: 'ord-emerald',
