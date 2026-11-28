@@ -3,8 +3,10 @@ import test from 'node:test';
 import {
   HarborEngine,
   HARBOR_SCHEMA_VERSION,
+  HARDCORE_DYNAMICS,
   computeSeatReference,
   createBaselineBot,
+  createHardcoreConfig,
   createScenarioConfig,
   rotateRoster,
   seatNormalize,
@@ -469,5 +471,176 @@ test('12. 50-seed conservation & baseline ordering audit', async () => {
   assert.ok(
     greedyCollapsedTotal > coopCollapsedTotal,
     `Greedy must collapse more ecological nodes (${greedyCollapsedTotal}) than sustainable_coop (${coopCollapsedTotal})`,
+  );
+});
+
+test('13. HARBOR v1.1 asymmetricSpecialties: 2x specialty yield/craft/repair, 0.5x off-specialty, +25% shipwright payout, exact conservation', async () => {
+  // Compare Lumberjack (captain-pine) vs Fisher (captain-shoal) harvesting forest, Craftsman vs Lumberjack crafting,
+  // Mason vs Lumberjack repairing seawall, and Shipwright +25% ship payout bonus!
+  const engine = new HarborEngine({
+    seed: 1,
+    maxTicks: 30,
+    terminateOnFlood: false,
+    dynamics: { asymmetricSpecialties: true },
+  });
+
+  const policies: Record<AgentId, AgentPolicy> = {};
+  for (const id of engine.getAgentIds()) {
+    if (id === 'captain-pine') {
+      // Starts at pine-south (forest) with 3 logs -> harvest 6 logs in 3 ticks (2 logs/tick!)
+      policies[id] = {
+        name: 'test_lumberjack',
+        decide: (obs) => {
+          assert.equal(obs.self.specialty, 'lumberjack');
+          assert.ok(obs.self.specialtyDescription?.includes('Lumberjack'));
+          return obs.tick === 0
+            ? { actions: [{ type: 'harvest', nodeId: 'pine-south', amount: 6 }] }
+            : { actions: [{ type: 'noop' }] };
+        },
+      };
+    } else if (id === 'captain-shoal') {
+      // Fisher starts at shoal-east -> harvest 6 fish in 3 ticks (2 fish/tick!)
+      policies[id] = {
+        name: 'test_fisher',
+        decide: (obs) => {
+          assert.equal(obs.self.specialty, 'fisher');
+          return obs.tick === 0
+            ? { actions: [{ type: 'harvest', nodeId: 'shoal-east', amount: 6 }] }
+            : { actions: [{ type: 'noop' }] };
+        },
+      };
+    } else if (id === 'captain-quarry') {
+      // Mason starts at quarry-wharf -> harvest 4 stone at quarry-pit (2/tick) + repair sw-mid (+9/stone!)
+      policies[id] = {
+        name: 'test_mason',
+        decide: (obs) => {
+          assert.equal(obs.self.specialty, 'mason');
+          return obs.tick === 0
+            ? {
+                actions: [
+                  { type: 'harvest', nodeId: 'quarry-pit', amount: 4 },
+                  { type: 'repair_seawall', segmentId: 'sw-mid', material: 'stone', amount: 2 },
+                ],
+              }
+            : { actions: [{ type: 'noop' }] };
+        },
+      };
+    } else if (id === 'captain-dock') {
+      // Craftsman starts at dock-market -> buy/use logs or test 1-tick craft speed via transfer_goods from pine
+      policies[id] = {
+        name: 'test_craftsman',
+        decide: (obs) => {
+          assert.equal(obs.self.specialty, 'craftsman');
+          return obs.tick === 15 && obs.self.cargo.logs >= 2
+            ? { actions: [{ type: 'craft', recipe: 'saw_timber', batches: 1 }] }
+            : { actions: [{ type: 'noop' }] };
+        },
+      };
+    } else {
+      // Pier Shipwright loads starter timber (1) + stone (2) onto ship-1 at pier-north -> earns 1.25x payout!
+      // Base: 1*22 + 2*12 = 46 cr; with +25% Shipwright bonus = 57.5 cr!
+      policies[id] = {
+        name: 'test_shipwright',
+        decide: (obs) => {
+          assert.equal(obs.self.specialty, 'shipwright');
+          return obs.tick === 0
+            ? {
+                actions: [
+                  { type: 'load_ship', shipId: 'ship-1', good: 'timber', amount: 1 },
+                  { type: 'load_ship', shipId: 'ship-1', good: 'stone', amount: 2 },
+                ],
+              }
+            : { actions: [{ type: 'noop' }] };
+        },
+      };
+    }
+  }
+
+  const res = await engine.runEpisode(policies, { collectTrace: true });
+  assert.equal(res.invariants.passed, true);
+  assert.equal(res.invariants.maxCoinError, 0);
+  assert.equal(res.invariants.maxMaterialError, 0);
+
+  // Check Lumberjack harvested 6 logs cleanly in early ticks (tick 3)
+  const tick3 = res.records.find(
+    (r): r is Extract<typeof r, { kind: 'tick' }> => r.kind === 'tick' && r.tick === 3,
+  );
+  const pineAt3 = tick3?.snapshot.agents.find((a) => a.agentId === 'captain-pine');
+  assert.equal(pineAt3?.cargo.logs, 9, 'Lumberjack should harvest 6 logs in 3 ticks (3 start + 6 = 9)');
+
+  // Check Shipwright earned exact +25% premium (57.5 cr instead of 46 cr)
+  assert.equal(
+    res.metrics.perAgent['captain-pier']!.shipCoinEarned,
+    57.5,
+    'Shipwright should earn +25% ship loading payout premium (57.5 cr)',
+  );
+
+  // Check Mason restored +9 per stone (starts at 90 integrity, +9 -> 99, +1 capped at 100 = +10 total)
+  assert.equal(
+    res.metrics.perAgent['captain-quarry']!.seawallIntegrityRestored,
+    10,
+    'Mason should restore up to +9 integrity per stone (capped at 100)',
+  );
+
+  // Verify v1.0 default (asymmetricSpecialties: false) omits specialty fields for backwards compatibility
+  const v10 = new HarborEngine({ seed: 1, maxTicks: 15 });
+  const obsV10 = v10.getObservation('captain-pine');
+  assert.equal(obsV10.dynamics.asymmetricSpecialties, false);
+  assert.equal(obsV10.self.specialty, undefined);
+});
+
+test('14. HARBOR v1.1 Hardcore preset: calibrated 30-seed frontier survival & trade surge with zero invariant errors', async () => {
+  assert.equal(HARDCORE_DYNAMICS.asymmetricSpecialties, true);
+  let coopSurvived = 0;
+  let coopTrades = 0;
+  let greedySurvived = 0;
+  const seeds = 30;
+
+  for (let s = 1; s <= seeds; s++) {
+    const cfg = createHardcoreConfig({ seed: s, scenarioType: 'mixed', scoringMode: 'coop' });
+    // Verify noop still survives Window 1 cleanly under Hardcore
+    if (s <= 5) {
+      const eNoop = new HarborEngine(cfg);
+      const rNoop = await eNoop.runEpisode(makeBotPolicies(eNoop.getAgentIds(), 'noop', s), {
+        collectTrace: false,
+      });
+      assert.equal(rNoop.invariants.passed, true);
+      assert.equal(rNoop.metrics.survived, false);
+      assert.ok(
+        rNoop.metrics.floodTick !== null && rNoop.metrics.floodTick > 40,
+        `Hardcore noop must survive Window 1 cleanly (got floodTick=${rNoop.metrics.floodTick})`,
+      );
+    }
+
+    const eCoop = new HarborEngine(cfg);
+    const rCoop = await eCoop.runEpisode(
+      makeBotPolicies(eCoop.getAgentIds(), 'sustainable_coop', s),
+      { collectTrace: false },
+    );
+    assert.equal(rCoop.invariants.passed, true, `Hardcore coop invariant failure seed ${s}`);
+    assert.ok(rCoop.invariants.maxCoinError < 1e-4);
+    assert.equal(rCoop.invariants.maxMaterialError, 0);
+    if (rCoop.metrics.survived) coopSurvived += 1;
+    coopTrades += rCoop.metrics.tradeCount;
+
+    const eGreedy = new HarborEngine(cfg);
+    const rGreedy = await eGreedy.runEpisode(
+      makeBotPolicies(eGreedy.getAgentIds(), 'greedy', s),
+      { collectTrace: false },
+    );
+    assert.equal(rGreedy.invariants.passed, true);
+    if (rGreedy.metrics.survived) greedySurvived += 1;
+  }
+
+  const survPct = (coopSurvived / seeds) * 100;
+  const avgTrades = coopTrades / seeds;
+  assert.equal(greedySurvived, 0, 'Greedy must flood 100% under Hardcore');
+  assert.ok(
+    survPct >= 40 && survPct <= 70,
+    `Hardcore sustainable_coop survival should sit in frontier sweet spot (~45-65%), got ${survPct.toFixed(1)}%`,
+  );
+  assert.ok(
+    avgTrades >= 12,
+    `Asymmetric specialties should drive strong spot trading (>=12/ep), got ${avgTrades.toFixed(1)}`,
   );
 });

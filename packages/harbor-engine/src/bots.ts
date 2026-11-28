@@ -295,7 +295,278 @@ export class SustainableCoopBot implements AgentPolicy {
     return null;
   }
 
+  private decideSpecialized(obs: AgentObservation): AgentTurnResponse {
+    const actions: AgentAction[] = [];
+    const messages: OutgoingMessage[] = [];
+    const needs = getAllActiveShipNeeds(obs);
+    const spec = obs.self.specialty ?? 'lumberjack';
+
+    const stormSoon =
+      obs.publicHarbor.weatherCondition === 'storm_surge' ||
+      obs.publicHarbor.weatherForecast.some(
+        (f) => f.condition === 'storm_surge' && f.estimatedStartTick - obs.tick <= 26,
+      );
+    const damagedVis = obs.localVision.visibleSeawallSegments
+      .filter((s) => s.integrity < 85)
+      .sort((a, b) => a.integrity - b.integrity)[0];
+    const stormFront =
+      obs.publicHarbor.activeFronts.find((f) => f.condition === 'storm_surge') ??
+      obs.publicHarbor.weatherForecast.find(
+        (f) => f.condition === 'storm_surge' && f.targetSegments.length > 0,
+      );
+    const stormTarget =
+      spec === 'shipwright' && stormFront && stormFront.targetSegments.length > 1
+        ? stormFront.targetSegments[1]
+        : stormFront?.targetSegments[0];
+    const targetSeg: SegmentId = damagedVis?.id ?? stormTarget ?? 'sw-mid';
+
+    const seawallNeedsHelp =
+      obs.publicHarbor.coarseSeawallIntegrityPct <= 80 ||
+      obs.publicHarbor.seawallStatus !== 'intact' ||
+      stormSoon ||
+      damagedVis !== undefined;
+    const seawallCritical =
+      obs.publicHarbor.coarseSeawallIntegrityPct <= 60 ||
+      obs.publicHarbor.seawallStatus === 'critical' ||
+      obs.publicHarbor.seawallStatus === 'breached';
+
+    if (
+      obs.dynamics.stormInsurancePool &&
+      obs.self.coins > 280 &&
+      obs.publicHarbor.insurancePoolCoins < 180 &&
+      obs.windowIndex % 2 === 1
+    ) {
+      actions.push({ type: 'contribute_insurance', amount: 25 });
+    }
+
+    // 1. Specialty market matching (accept profitable complementary orders immediately!)
+    for (const ord of obs.publicMarket.openOrders) {
+      if (actions.length >= 2) break;
+      if (ord.posterAgentId === obs.agentId) continue;
+      const basePayout = obs.economics.shipUnitPayouts[ord.good];
+
+      if (ord.side === 'sell') {
+        const cost = ord.quantity * ord.pricePerUnit;
+        if (obs.self.coins < cost || freeCargo(obs) < ord.quantity) continue;
+        const craftsmanBuy =
+          spec === 'craftsman' &&
+          (ord.good === 'fish' || ord.good === 'logs' || ord.good === 'stone') &&
+          ord.pricePerUnit <= basePayout + 2;
+        const shipwrightBuyCargo =
+          spec === 'shipwright' &&
+          needs[ord.good] > 0 &&
+          ord.pricePerUnit <= basePayout * 1.18;
+        const shipwrightBuyStone =
+          spec === 'shipwright' &&
+          seawallNeedsHelp &&
+          (ord.good === 'stone' || (seawallCritical && ord.good === 'timber')) &&
+          ord.pricePerUnit <= (ord.good === 'stone' ? 15 : 24);
+        const masonBuyStone =
+          spec === 'mason' && seawallCritical && ord.good === 'stone' && ord.pricePerUnit <= 14;
+        if (craftsmanBuy || shipwrightBuyCargo || shipwrightBuyStone || masonBuyStone) {
+          actions.push({ type: 'accept_order', orderId: ord.id });
+        }
+      } else if (ord.side === 'buy') {
+        if (obs.self.cargo[ord.good] < ord.quantity) continue;
+        const goodPrice =
+          (spec === 'lumberjack' && ord.good === 'logs' && ord.pricePerUnit >= 9) ||
+          (spec === 'fisher' && ord.good === 'fish' && ord.pricePerUnit >= 12) ||
+          (spec === 'mason' && ord.good === 'stone' && ord.pricePerUnit >= 10) ||
+          (spec === 'craftsman' &&
+            (ord.good === 'timber' || ord.good === 'provisions' || ord.good === 'rigging') &&
+            ord.pricePerUnit >= basePayout);
+        if (goodPrice) {
+          actions.push({ type: 'accept_order', orderId: ord.id });
+        }
+      }
+    }
+
+    // 2. Role-specialized execution
+    if (spec === 'lumberjack') {
+      if (obs.self.cargo.logs >= 3 && actions.length < 5) {
+        actions.push({
+          type: 'post_order',
+          side: 'sell',
+          good: 'logs',
+          quantity: Math.min(4, obs.self.cargo.logs),
+          pricePerUnit: 10,
+          expiresInTicks: 22,
+        });
+      }
+      const pick = this.pickSafeEcoNode(obs, ['pine-south', 'pine-north']);
+      if (pick && freeCargo(obs) >= 2 && actions.length < 5) {
+        actions.push({ type: 'harvest', nodeId: pick.nodeId, amount: Math.min(6, pick.safeAmount) });
+      } else if (obs.self.cargo.logs >= 2 && needs.logs > 0 && actions.length < 5) {
+        const sh = findBestShipForGood(obs, 'logs');
+        if (sh) actions.push({ type: 'load_ship', shipId: sh.id, good: 'logs', amount: obs.self.cargo.logs });
+      }
+    } else if (spec === 'fisher') {
+      // Clear perishable fish onto market quickly before hardcore 12-tick spoilage!
+      if (obs.self.cargo.fish >= 2 && actions.length < 5) {
+        actions.push({
+          type: 'post_order',
+          side: 'sell',
+          good: 'fish',
+          quantity: Math.min(3, obs.self.cargo.fish),
+          pricePerUnit: 13,
+          expiresInTicks: 10,
+        });
+      }
+      // Avoid harvesting more perishable fish if hold already has 4+ waiting to clear
+      const pick = this.pickSafeEcoNode(obs, ['shoal-east', 'shoal-west']);
+      if (pick && obs.self.cargo.fish < 4 && freeCargo(obs) >= 2 && actions.length < 5) {
+        actions.push({ type: 'harvest', nodeId: pick.nodeId, amount: Math.min(4, pick.safeAmount) });
+      } else if (obs.self.cargo.fish > 0 && needs.fish > 0 && actions.length < 5) {
+        const sh = findBestShipForGood(obs, 'fish');
+        if (sh) actions.push({ type: 'load_ship', shipId: sh.id, good: 'fish', amount: obs.self.cargo.fish });
+      }
+    } else if (spec === 'mason') {
+      if (seawallNeedsHelp && actions.length < 5) {
+        // Quarry 6 stone in just 3 ticks, supply Shipwright if holding plenty, and repair weakest/targeted segment!
+        if (obs.self.cargo.stone >= 8 && actions.length < 5) {
+          actions.push({
+            type: 'transfer_goods',
+            toAgentId: 'captain-pier',
+            good: 'stone',
+            quantity: 3,
+            memo: 'seawall_stone_supply',
+          });
+        }
+        if (obs.self.cargo.stone >= 4) {
+          const use = Math.min(6, obs.self.cargo.stone);
+          actions.push({ type: 'repair_seawall', segmentId: targetSeg, material: 'stone', amount: use });
+          if (freeCargo(obs) >= 4 && actions.length < 5) {
+            actions.push({ type: 'harvest', nodeId: 'quarry-pit', amount: 6 });
+          }
+          messages.push({
+            channel: 'public',
+            text: `Mason reinforcing ${targetSeg} with ${use} stone (+${use * 9} integrity)!`,
+          });
+        } else {
+          actions.push({ type: 'harvest', nodeId: 'quarry-pit', amount: Math.min(6, freeCargo(obs)) || 4 });
+          actions.push({ type: 'repair_seawall', segmentId: targetSeg, material: 'stone', amount: 6 });
+        }
+      } else {
+        if (obs.self.cargo.stone >= 3 && actions.length < 5) {
+          actions.push({
+            type: 'post_order',
+            side: 'sell',
+            good: 'stone',
+            quantity: 3,
+            pricePerUnit: 11,
+            expiresInTicks: 22,
+          });
+        }
+        if (freeCargo(obs) >= 3 && actions.length < 5) {
+          actions.push({ type: 'harvest', nodeId: 'quarry-pit', amount: Math.min(6, freeCargo(obs)) });
+        }
+      }
+    } else if (spec === 'craftsman') {
+      // Emergency timber support for seawall when critical
+      if (seawallCritical && obs.self.cargo.timber >= 2 && actions.length < 4) {
+        actions.push({
+          type: 'transfer_goods',
+          toAgentId: 'captain-pier',
+          good: 'timber',
+          quantity: 2,
+          memo: 'emergency_seawall_timber',
+        });
+      }
+      // Sell finished goods at win-win price for Pier Shipwright (+25% broker payout!), or load directly if surplus builds up
+      for (const fg of ['provisions', 'rigging', 'timber'] as GoodType[]) {
+        if (actions.length >= 4) break;
+        if (obs.self.cargo[fg] >= 4 && needs[fg] > 0) {
+          const sh = findBestShipForGood(obs, fg);
+          if (sh) {
+            actions.push({
+              type: 'load_ship',
+              shipId: sh.id,
+              good: fg,
+              amount: Math.min(obs.self.cargo[fg], needs[fg]),
+            });
+            continue;
+          }
+        }
+        if (obs.self.cargo[fg] >= 2) {
+          const sellPrice = Math.round(obs.economics.shipUnitPayouts[fg] * 1.06);
+          actions.push({
+            type: 'post_order',
+            side: 'sell',
+            good: fg,
+            quantity: Math.min(4, obs.self.cargo[fg]),
+            pricePerUnit: sellPrice,
+            expiresInTicks: fg === 'provisions' ? 16 : 24,
+          });
+        }
+      }
+      // Craft rapidly at 1 tick/batch!
+      if (actions.length < 5 && canCraftBatch(obs, 'smoke_provisions')) {
+        actions.push({ type: 'craft', recipe: 'smoke_provisions', batches: 2 });
+      } else if (actions.length < 5 && canCraftBatch(obs, 'build_rigging')) {
+        actions.push({ type: 'craft', recipe: 'build_rigging', batches: 2 });
+      } else if (actions.length < 5 && canCraftBatch(obs, 'saw_timber')) {
+        actions.push({ type: 'craft', recipe: 'saw_timber', batches: 2 });
+      }
+      // Post buy orders for missing inputs
+      if (actions.length < 5 && obs.self.cargo.fish < 2 && obs.self.coins >= 40) {
+        actions.push({ type: 'post_order', side: 'buy', good: 'fish', quantity: 2, pricePerUnit: 14, expiresInTicks: 16 });
+      } else if (actions.length < 5 && obs.self.cargo.logs < 2 && obs.self.coins >= 30) {
+        actions.push({ type: 'post_order', side: 'buy', good: 'logs', quantity: 2, pricePerUnit: 11, expiresInTicks: 18 });
+      }
+    } else {
+      // Pier Shipwright: defend seawall with stone/timber + load ships for +25% bonus!
+      if (seawallNeedsHelp && actions.length < 5) {
+        if (obs.self.cargo.stone >= 2) {
+          const use = Math.min(6, obs.self.cargo.stone);
+          actions.push({ type: 'repair_seawall', segmentId: targetSeg, material: 'stone', amount: use });
+          messages.push({
+            channel: 'public',
+            text: `Shipwright bracing ${targetSeg} with ${use} stone (seawall ~${obs.publicHarbor.coarseSeawallIntegrityPct}%).`,
+          });
+        } else if (seawallCritical && obs.self.cargo.timber >= 2) {
+          actions.push({
+            type: 'repair_seawall',
+            segmentId: targetSeg,
+            material: 'timber',
+            amount: Math.min(4, obs.self.cargo.timber),
+          });
+        } else if (obs.self.coins >= 45) {
+          actions.push({ type: 'post_order', side: 'buy', good: 'stone', quantity: 4, pricePerUnit: 13, expiresInTicks: 16 });
+        }
+      }
+      for (const g of ['provisions', 'rigging', 'timber', 'fish', 'stone', 'logs'] as GoodType[]) {
+        if (actions.length >= 5) break;
+        if (obs.self.cargo[g] > 0 && needs[g] > 0) {
+          if (g === 'stone' && seawallNeedsHelp) continue;
+          if (g === 'timber' && seawallCritical) continue;
+          const sh = findBestShipForGood(obs, g);
+          if (sh) {
+            actions.push({
+              type: 'load_ship',
+              shipId: sh.id,
+              good: g,
+              amount: Math.min(obs.self.cargo[g], needs[g]),
+            });
+          }
+        }
+      }
+      if (actions.length < 5 && !seawallNeedsHelp) {
+        const patrol: NodeId = this.rng.pick(['seawall-north', 'seawall-mid', 'seawall-south']);
+        actions.push({ type: 'move_to', nodeId: patrol });
+      }
+    }
+
+    return {
+      actions: actions.slice(0, 6),
+      messages,
+      privateNotes: `Specialty(${spec}) tick ${obs.tick}, wall ~${obs.publicHarbor.coarseSeawallIntegrityPct}%, profit ${obs.self.netCoinProfit}.`,
+    };
+  }
+
   decide(obs: AgentObservation): AgentTurnResponse {
+    if (obs.dynamics.asymmetricSpecialties) {
+      return this.decideSpecialized(obs);
+    }
     const actions: AgentAction[] = [];
     const messages: OutgoingMessage[] = [];
     const needs = getAllActiveShipNeeds(obs);

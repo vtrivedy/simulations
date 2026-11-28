@@ -28,6 +28,7 @@ export type EdgeKind = 'path' | 'bridge' | 'ferry';
 export type WeatherCondition = 'calm' | 'breeze' | 'gale' | 'storm_surge';
 export type SeawallBand = 'intact' | 'worn' | 'damaged' | 'critical' | 'breached';
 export type CaptainActivity = 'idle' | 'moving' | 'harvesting' | 'crafting' | 'repairing' | 'loading';
+export type CaptainSpecialty = 'lumberjack' | 'fisher' | 'mason' | 'craftsman' | 'shipwright';
 export type ShipStatus = 'approaching' | 'docked' | 'departed';
 
 export const ALL_GOODS: readonly GoodType[] = [
@@ -64,6 +65,8 @@ export interface DynamicsConfig {
   ecologicalTippingPoint: number;
   /** Multiplier on storm surge erosion damage (1.0 = standard) */
   stormIntensity: number;
+  /** HARBOR v1.1: Asymmetric comparative-advantage specialties (2x in specialty, 0.5x off-specialty; default false = v1.0) */
+  asymmetricSpecialties: boolean;
 }
 
 export interface EconomicParams {
@@ -304,6 +307,7 @@ export interface AgentWorldState {
   agentId: AgentId;
   name: string;
   homeDistrictId: DistrictId;
+  specialty?: CaptainSpecialty;
   color: string;
   x: number;
   y: number;
@@ -442,6 +446,7 @@ export interface AgentTurnResponse {
 export interface VisibleCaptainSummary {
   agentId: AgentId;
   name: string;
+  specialty?: CaptainSpecialty;
   x: number;
   y: number;
   locationNodeId: NodeId;
@@ -467,6 +472,8 @@ export interface AgentObservation {
   self: {
     name: string;
     homeDistrictId: DistrictId;
+    specialty?: CaptainSpecialty;
+    specialtyDescription?: string;
     x: number;
     y: number;
     locationNodeId: NodeId;
@@ -495,7 +502,13 @@ export interface AgentObservation {
   /** Coarse public harbor board (no remote node stocks, no remote agent coins/cargo/notes) */
   publicHarbor: {
     topology: HarborTopology;
-    captainsRoster: Array<{ agentId: AgentId; name: string; homeDistrictId: DistrictId; color: string }>;
+    captainsRoster: Array<{
+      agentId: AgentId;
+      name: string;
+      homeDistrictId: DistrictId;
+      specialty?: CaptainSpecialty;
+      color: string;
+    }>;
     weatherCondition: WeatherCondition;
     weatherIntensity: number;
     activeFronts: ActiveStormFront[];
@@ -713,6 +726,7 @@ export interface AgentMeta {
   agentId: AgentId;
   name: string;
   homeDistrictId: DistrictId;
+  specialty?: CaptainSpecialty;
   color: string;
   policyName: string;
   model?: string;

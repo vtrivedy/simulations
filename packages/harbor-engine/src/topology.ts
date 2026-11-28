@@ -1,5 +1,6 @@
 import type {
   AgentId,
+  CaptainSpecialty,
   DistrictId,
   DistrictInfo,
   GoodType,
@@ -20,6 +21,7 @@ export interface CaptainTemplate {
   agentId: AgentId;
   name: string;
   homeDistrictId: DistrictId;
+  specialty: CaptainSpecialty;
   startNodeId: NodeId;
   color: string;
   startCargo: Partial<Record<GoodType, number>>;
@@ -30,6 +32,7 @@ export const CAPTAIN_ROSTER: readonly CaptainTemplate[] = [
     agentId: 'captain-pine',
     name: 'Captain Alder',
     homeDistrictId: 'pinewood',
+    specialty: 'lumberjack',
     startNodeId: 'pine-south',
     color: '#2e7d4f',
     startCargo: { logs: 3 },
@@ -38,6 +41,7 @@ export const CAPTAIN_ROSTER: readonly CaptainTemplate[] = [
     agentId: 'captain-shoal',
     name: 'Captain Marina',
     homeDistrictId: 'shoal',
+    specialty: 'fisher',
     startNodeId: 'shoal-east',
     color: '#236fa8',
     startCargo: { fish: 2 },
@@ -46,6 +50,7 @@ export const CAPTAIN_ROSTER: readonly CaptainTemplate[] = [
     agentId: 'captain-quarry',
     name: 'Captain Flint',
     homeDistrictId: 'quarry',
+    specialty: 'mason',
     startNodeId: 'quarry-wharf',
     color: '#b8762c',
     startCargo: { stone: 3 },
@@ -54,6 +59,7 @@ export const CAPTAIN_ROSTER: readonly CaptainTemplate[] = [
     agentId: 'captain-dock',
     name: 'Captain Wren',
     homeDistrictId: 'dockyard',
+    specialty: 'craftsman',
     startNodeId: 'dock-market',
     color: '#c24d3b',
     startCargo: { timber: 2 },
@@ -62,6 +68,7 @@ export const CAPTAIN_ROSTER: readonly CaptainTemplate[] = [
     agentId: 'captain-pier',
     name: 'Captain Sterling',
     homeDistrictId: 'seawall',
+    specialty: 'shipwright',
     startNodeId: 'pier-north',
     color: '#7a4999',
     startCargo: { stone: 2, timber: 1 },

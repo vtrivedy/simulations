@@ -1,4 +1,5 @@
 import type {
+  CaptainSpecialty,
   CraftRecipeId,
   DynamicsConfig,
   EconomicParams,
@@ -7,6 +8,19 @@ import type {
   ScenarioConfig,
   WorldParams,
 } from './types.ts';
+
+export const SPECIALTY_DESCRIPTIONS: Record<CaptainSpecialty, string> = {
+  lumberjack:
+    'Pinewood Lumberjack: 2x forest harvest speed (2 logs/tick); 0.5x off-specialty harvest, craft (4t/batch), and seawall repair.',
+  fisher:
+    'Shoal Fisher: 2x fishery harvest speed (2 fish/tick); 0.5x off-specialty harvest, craft (4t/batch), and seawall repair.',
+  mason:
+    'Quarry Mason: 2x quarry harvest speed (2 stone/tick) & 1.5x seawall repair effectiveness (+9/stone, 1t/unit); 0.5x forest/fishery harvest & craft.',
+  craftsman:
+    'Dockyard Craftsman: 2x crafting speed at Sawmill & Smokehouse (1t/batch vs 4t off-specialty); 0.5x resource harvest & seawall repair.',
+  shipwright:
+    'Pier Shipwright: +25% ship loading payout bonus & 1.25x seawall repair (+7.5/stone, 1t/unit); 0.5x resource harvest & craft.',
+};
 
 export interface CraftRecipeDef {
   id: CraftRecipeId;
@@ -60,6 +74,18 @@ export const DEFAULT_DYNAMICS: DynamicsConfig = {
   spoilageRateScale: 1.0,
   ecologicalTippingPoint: 0.2,
   stormIntensity: 1.0,
+  asymmetricSpecialties: false,
+};
+
+/**
+ * HARBOR v1.1 Hardcore Stress + Specialization preset:
+ * Calibrated to break the 100% survival ceiling and unlock genuine comparative-advantage spot trading.
+ */
+export const HARDCORE_DYNAMICS: Partial<DynamicsConfig> = {
+  stormIntensity: 1.4,
+  spoilageRateScale: 1.5,
+  ecologicalTippingPoint: 0.25,
+  asymmetricSpecialties: true,
 };
 
 export const DEFAULT_ECONOMICS: EconomicParams = {
@@ -91,14 +117,17 @@ export const DEFAULT_WORLD: WorldParams = {
 };
 
 export type ScenarioConfigInput = Partial<Omit<ScenarioConfig, 'dynamics' | 'economics' | 'world'>> & {
+  preset?: 'standard' | 'hardcore';
   dynamics?: Partial<DynamicsConfig>;
   economics?: Partial<EconomicParams>;
   world?: Partial<WorldParams>;
 };
 
 export function createScenarioConfig(input: ScenarioConfigInput = {}): ScenarioConfig {
+  const presetDynamics = input.preset === 'hardcore' ? HARDCORE_DYNAMICS : {};
   const dynamics: DynamicsConfig = {
     ...DEFAULT_DYNAMICS,
+    ...presetDynamics,
     ...(input.dynamics ?? {}),
   };
   const economics: EconomicParams = {
@@ -126,4 +155,8 @@ export function createScenarioConfig(input: ScenarioConfigInput = {}): ScenarioC
     economics,
     world,
   };
+}
+
+export function createHardcoreConfig(input: ScenarioConfigInput = {}): ScenarioConfig {
+  return createScenarioConfig({ ...input, preset: 'hardcore' });
 }

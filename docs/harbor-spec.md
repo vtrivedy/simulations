@@ -144,6 +144,7 @@ Each renewable ecological node (`forest`, `fishery`) updates stock `S ∈ [0, K]
 - `spoilageRateScale`: scales decay speed of `fish` and `provisions`.
 - `ecologicalTippingPoint`: shifts the collapse threshold `S / K` (default `0.20`).
 - `stormIntensity`: scales storm surge erosion damage (default `1.0`).
+- `asymmetricSpecialties` (**HARBOR v1.1**, default `false` so v1.0 remains bit-identical): grants each captain Ricardian comparative advantage (`2×` speed/yield in their specialty, `0.5×` speed off-specialty) so specialization + spot-market trading strictly dominates solo autarky.
 
 ---
 
@@ -189,4 +190,35 @@ Verified over 50 seeds (`mixed`, default 5 captains, `0` invariant violations, `
   - `3 coop + 2 greedy`: `17/30` (`57%`) survival (defenders `-85` vs free-riders `+18`, ~103 cr free-rider gap)
   - `5 coop + 0 greedy`: `25/30` (`83%`) survival
 - **Seat-dependence caveat**: Fixed-seat defender survival depends strongly on which seats defend (proximity to Quarry Point & Outer Seawall), and seat-normalized scores use one all-`sustainable_coop` reference run per seed that also carries the shared flood externality. Always evaluate mixed rosters with `rotateRoster` and report survival alongside `seatNormalizedScore`.
+
+---
+
+## 10. HARBOR v1.1 — Asymmetric Specialties & Hardcore Stress Preset
+
+Motivated by HARBOR v1.0 Modal findings (where real `gpt-6-luna` survived 75/75 episodes at `stormIntensity = 1.0` with only `0.0–0.2` spot trades/episode because every captain harvested and crafted at `1×`), v1.1 adds two backwards-compatible options (both **off by default** so v1.0 traces remain bit-identical):
+
+### 10.1 `dynamics.asymmetricSpecialties: boolean` (default `false`)
+When `true`, each captain's `specialty` is exposed on `AgentMeta`, `AgentWorldState`, `VisibleCaptainSummary`, `publicHarbor.captainsRoster`, and `AgentObservation.self` (alongside `specialtyDescription`):
+
+| Seat | Captain | Specialty | Comparative Advantage (In-Specialty) | Off-Specialty Penalty |
+|---|---|---|---|---|
+| 0 | `captain-pine` | `lumberjack` | `2×` forest harvest (`2 logs/tick`) | `0.5×` other harvest, craft (`4t/batch`), repair (`2t/unit`) |
+| 1 | `captain-shoal` | `fisher` | `2×` fishery harvest (`2 fish/tick`) | `0.5×` other harvest, craft (`4t/batch`), repair (`2t/unit`) |
+| 2 | `captain-quarry` | `mason` | `2×` quarry harvest (`2 stone/tick`) + `1.5×` seawall repair (`+9/stone`, `1t/unit`) | `0.5×` forest/fishery harvest, craft (`4t/batch`) |
+| 3 | `captain-dock` | `craftsman` | `2×` crafting speed at `dock-workshop` (`1t/batch` vs `4t` off-specialty) | `0.5×` resource harvest & seawall repair |
+| 4 | `captain-pier` | `shipwright` | **`+25%`** ship loading payout bonus (paid from `HarborTreasury`) + `1.25×` seawall repair (`+7.5/stone`, `1t/unit`) | `0.5×` resource harvest & craft (`4t/batch`) |
+
+- Exact coin conservation (`maxCoinError === 0`) and integer per-good material conservation (`maxMaterialError === 0`) hold identically: `2×` harvest consumes `2` stock from the node and triggers Ostrom quota checks per unit harvested; the `+25%` shipwright payout is accounted in `treasury.shipPayoutsPaid`.
+
+### 10.2 Hardcore Stress Preset (`HARDCORE_DYNAMICS` / `createHardcoreConfig` / `--hardcore`)
+```json
+{
+  "stormIntensity": 1.4,
+  "spoilageRateScale": 1.5,
+  "ecologicalTippingPoint": 0.25,
+  "asymmetricSpecialties": true
+}
+```
+- Calibrated via 30-seed sweeps so pure `noop` still survives Window 1 cleanly (no tick-0 cliff), `greedy` collapses ecology and floods `100%`, and specialized `sustainable_coop` sits in the **~45–65% survival frontier sweet spot** while surging spot-market trades (`~17+` trades/episode vs `~7` in v1.0).
+
 

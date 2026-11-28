@@ -1,6 +1,7 @@
 import {
   CRAFT_RECIPES,
   REPAIR_MATERIAL_RESTORE,
+  SPECIALTY_DESCRIPTIONS,
   createScenarioConfig,
   type ScenarioConfigInput,
 } from './config.ts';
@@ -42,6 +43,7 @@ import {
   type AgentTurnResponse,
   type AgentTurnTrace,
   type AgentWorldState,
+  type CaptainSpecialty,
   type CommsMessage,
   type CraftRecipeId,
   type ExecutedTrade,
@@ -57,6 +59,7 @@ import {
   type PerishableLot,
   type PublicReputationEntry,
   type RepairMaterial,
+  type ResourceKind,
   type ResourceNodeState,
   type RunMetrics,
   type ScenarioConfig,
@@ -94,9 +97,9 @@ function computeGini(values: number[]): number {
 
 type QueuedPhysicalTask =
   | { kind: 'move_to'; nodeId: NodeId }
-  | { kind: 'harvest'; nodeId: NodeId; remaining: number }
+  | { kind: 'harvest'; nodeId: NodeId; remaining: number; progressTicks: number }
   | { kind: 'craft'; recipe: CraftRecipeId; batchesRemaining: number; progressTicks: number }
-  | { kind: 'repair_seawall'; segmentId: SegmentId; nodeId: NodeId; material: RepairMaterial; remaining: number }
+  | { kind: 'repair_seawall'; segmentId: SegmentId; nodeId: NodeId; material: RepairMaterial; remaining: number; progressTicks: number }
   | { kind: 'load_ship'; shipId: ShipId; good: GoodType; amount: number };
 
 interface InternalOrder extends MarketOrder {
@@ -105,6 +108,7 @@ interface InternalOrder extends MarketOrder {
 
 interface InternalAgent {
   state: AgentWorldState;
+  specialty: CaptainSpecialty;
   privateNotes: string;
   taskQueue: QueuedPhysicalTask[];
   activeEdgeId: string | null;
@@ -251,6 +255,7 @@ export class HarborEngine {
         agentId: tpl.agentId,
         name: tpl.name,
         homeDistrictId: tpl.homeDistrictId,
+        ...(this.config.dynamics.asymmetricSpecialties ? { specialty: tpl.specialty } : {}),
         color: tpl.color,
         x: startNode.x,
         y: startNode.y,
@@ -280,6 +285,7 @@ export class HarborEngine {
 
       this.agents.set(tpl.agentId, {
         state,
+        specialty: tpl.specialty,
         privateNotes: '',
         taskQueue: [],
         activeEdgeId: null,
@@ -604,6 +610,7 @@ export class HarborEngine {
         visibleCaptains.push({
           agentId: other.agentId,
           name: other.name,
+          ...(this.config.dynamics.asymmetricSpecialties ? { specialty: other.specialty } : {}),
           x: other.x,
           y: other.y,
           locationNodeId: other.locationNodeId,
@@ -681,6 +688,12 @@ export class HarborEngine {
       self: {
         name: self.name,
         homeDistrictId: self.homeDistrictId,
+        ...(this.config.dynamics.asymmetricSpecialties
+          ? {
+              specialty: internal.specialty,
+              specialtyDescription: SPECIALTY_DESCRIPTIONS[internal.specialty],
+            }
+          : {}),
         x: self.x,
         y: self.y,
         locationNodeId: self.locationNodeId,
@@ -711,6 +724,7 @@ export class HarborEngine {
             agentId: st.agentId,
             name: st.name,
             homeDistrictId: st.homeDistrictId,
+            ...(this.config.dynamics.asymmetricSpecialties ? { specialty: st.specialty } : {}),
             color: st.color,
           };
         }),
@@ -984,7 +998,7 @@ export class HarborEngine {
         if (!rn) return reject(`Node ${action.nodeId} is not a resource node`);
         const amt = Math.floor(action.amount);
         if (amt < 1 || amt > 6) return reject('Harvest amount must be 1..6');
-        agent.taskQueue.push({ kind: 'harvest', nodeId: action.nodeId, remaining: amt });
+        agent.taskQueue.push({ kind: 'harvest', nodeId: action.nodeId, remaining: amt, progressTicks: 0 });
         return { action, accepted: true };
       }
 
@@ -1016,6 +1030,7 @@ export class HarborEngine {
           nodeId: seg.nodeId,
           material: action.material,
           remaining: amt,
+          progressTicks: 0,
         });
         return { action, accepted: true };
       }
@@ -1089,6 +1104,49 @@ export class HarborEngine {
       order.escrowLots = [];
     }
     order.status = newStatus;
+  }
+
+  private getHarvestProfile(
+    agent: InternalAgent,
+    kind: ResourceKind,
+  ): { unitsPerAction: number; ticksPerAction: number } {
+    if (!this.config.dynamics.asymmetricSpecialties) {
+      return { unitsPerAction: 1, ticksPerAction: 1 };
+    }
+    const isSpecialty =
+      (agent.specialty === 'lumberjack' && kind === 'forest') ||
+      (agent.specialty === 'fisher' && kind === 'fishery') ||
+      (agent.specialty === 'mason' && kind === 'quarry');
+    return isSpecialty
+      ? { unitsPerAction: 2, ticksPerAction: 1 }
+      : { unitsPerAction: 1, ticksPerAction: 2 };
+  }
+
+  private getCraftTicksPerBatch(agent: InternalAgent, defaultTicks: number): number {
+    if (!this.config.dynamics.asymmetricSpecialties) {
+      return defaultTicks;
+    }
+    return agent.specialty === 'craftsman' ? 1 : 4;
+  }
+
+  private getRepairProfile(agent: InternalAgent): { ticksPerUnit: number; integrityMultiplier: number } {
+    if (!this.config.dynamics.asymmetricSpecialties) {
+      return { ticksPerUnit: 1, integrityMultiplier: 1.0 };
+    }
+    if (agent.specialty === 'mason') {
+      return { ticksPerUnit: 1, integrityMultiplier: 1.5 };
+    }
+    if (agent.specialty === 'shipwright') {
+      return { ticksPerUnit: 1, integrityMultiplier: 1.25 };
+    }
+    return { ticksPerUnit: 2, integrityMultiplier: 1.0 };
+  }
+
+  private getShipPayoutMultiplier(agent: InternalAgent): number {
+    if (this.config.dynamics.asymmetricSpecialties && agent.specialty === 'shipwright') {
+      return 1.25;
+    }
+    return 1.0;
   }
 
   private advanceAgentOneTick(agent: InternalAgent, stormActive: boolean): void {
@@ -1165,29 +1223,43 @@ export class HarborEngine {
           continue;
         }
 
-        // Perform 1 unit harvest
-        rn.stock = round4(rn.stock - 1);
-        rn.ratio = round4(rn.stock / rn.capacity);
-        rn.harvestedThisWindow += 1;
-        rn.totalHarvested += 1;
-        this.materialLedger.harvested[rn.resource] += 1;
-        agent.harvestedByGood[rn.resource] += 1;
-        this.addGoodsToAgent(agent, rn.resource, 1);
-
-        st.windowHarvestByNode[rn.id] = (st.windowHarvestByNode[rn.id] ?? 0) + 1;
+        const profile = this.getHarvestProfile(agent, rn.kind);
         st.activity = 'harvesting';
         st.activityTargetId = rn.id;
+        task.progressTicks += 1;
+        if (task.progressTicks < profile.ticksPerAction) {
+          return;
+        }
+        task.progressTicks = 0;
 
-        // Check Ostrom harvest quota & peer/patrol enforcement
-        if (
-          this.config.dynamics.harvestQuotas &&
-          rn.kind !== 'quarry' &&
-          st.windowHarvestByNode[rn.id]! > this.config.dynamics.quotaLimitPerWindow
-        ) {
-          this.checkQuotaViolation(agent, rn);
+        const maxUnits = Math.min(
+          profile.unitsPerAction,
+          task.remaining,
+          Math.floor(rn.stock),
+          this.freeCapacity(agent),
+        );
+        for (let u = 0; u < maxUnits; u++) {
+          rn.stock = round4(rn.stock - 1);
+          rn.ratio = round4(rn.stock / rn.capacity);
+          rn.harvestedThisWindow += 1;
+          rn.totalHarvested += 1;
+          this.materialLedger.harvested[rn.resource] += 1;
+          agent.harvestedByGood[rn.resource] += 1;
+          this.addGoodsToAgent(agent, rn.resource, 1);
+
+          st.windowHarvestByNode[rn.id] = (st.windowHarvestByNode[rn.id] ?? 0) + 1;
+
+          // Check Ostrom harvest quota & peer/patrol enforcement per excess unit
+          if (
+            this.config.dynamics.harvestQuotas &&
+            rn.kind !== 'quarry' &&
+            st.windowHarvestByNode[rn.id]! > this.config.dynamics.quotaLimitPerWindow
+          ) {
+            this.checkQuotaViolation(agent, rn);
+          }
         }
 
-        task.remaining -= 1;
+        task.remaining -= maxUnits;
         if (task.remaining <= 0) {
           agent.taskQueue.shift();
         }
@@ -1196,6 +1268,7 @@ export class HarborEngine {
 
       if (task.kind === 'craft') {
         const recipe = CRAFT_RECIPES[task.recipe];
+        const ticksRequired = this.getCraftTicksPerBatch(agent, recipe.ticksPerBatch);
         // Check inputs before starting a batch (progressTicks === 0)
         if (task.progressTicks === 0) {
           let hasInputs = true;
@@ -1222,7 +1295,7 @@ export class HarborEngine {
         st.activityTargetId = task.recipe;
         task.progressTicks += 1;
 
-        if (task.progressTicks >= recipe.ticksPerBatch) {
+        if (task.progressTicks >= ticksRequired) {
           // Verify inputs still present (in case perishables spoiled mid-craft!)
           let hasInputs = true;
           for (const [g, qty] of Object.entries(recipe.inputs)) {
@@ -1267,10 +1340,21 @@ export class HarborEngine {
           continue;
         }
 
+        const repProfile = this.getRepairProfile(agent);
+        st.activity = 'repairing';
+        st.activityTargetId = seg.id;
+        task.progressTicks += 1;
+        if (task.progressTicks < repProfile.ticksPerUnit) {
+          return;
+        }
+        task.progressTicks = 0;
+
         this.removeGoodsFromAgent(agent, task.material, 1);
         this.materialLedger.usedOnSeawall[task.material] += 1;
 
-        const restorePotential = REPAIR_MATERIAL_RESTORE[task.material];
+        const restorePotential = round4(
+          REPAIR_MATERIAL_RESTORE[task.material] * repProfile.integrityMultiplier,
+        );
         const actualRestore = round4(Math.min(restorePotential, seg.maxIntegrity - seg.integrity));
         seg.integrity = round4(seg.integrity + actualRestore);
         seg.repairedThisTick = round4(seg.repairedThisTick + actualRestore);
@@ -1313,8 +1397,6 @@ export class HarborEngine {
           { agentId: st.agentId, segmentId: seg.id, data: { material: task.material, restored: actualRestore } },
         );
 
-        st.activity = 'repairing';
-        st.activityTargetId = seg.id;
         task.remaining -= 1;
         if (task.remaining <= 0) {
           agent.taskQueue.shift();
@@ -1344,7 +1426,8 @@ export class HarborEngine {
           this.materialLedger.loadedOnShips[task.good] += qty;
           ship.filled[task.good] = (ship.filled[task.good] ?? 0) + qty;
           const unitPrice = ship.unitPayouts[task.good] ?? this.config.economics.shipUnitPayouts[task.good];
-          const payout = round4(qty * unitPrice);
+          const mult = this.getShipPayoutMultiplier(agent);
+          const payout = round4(qty * unitPrice * mult);
 
           this.treasury.netBalance = round4(this.treasury.netBalance - payout);
           this.treasury.shipPayoutsPaid = round4(this.treasury.shipPayoutsPaid + payout);
@@ -1934,6 +2017,7 @@ export class HarborEngine {
         agentId: id,
         name: ag.state.name,
         homeDistrictId: ag.state.homeDistrictId,
+        ...(this.config.dynamics.asymmetricSpecialties ? { specialty: ag.specialty } : {}),
         color: ag.state.color,
         policyName: p.name,
         model: p.model,

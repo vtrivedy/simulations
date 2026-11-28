@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createBaselineBot, type BaselineBotName } from './bots.ts';
-import type { ScenarioConfigInput } from './config.ts';
+import { HARDCORE_DYNAMICS, type ScenarioConfigInput } from './config.ts';
 import { HarborEngine } from './engine.ts';
 import type { AgentId, AgentPolicy, ScenarioType, ScoringMode } from './types.ts';
 
@@ -64,6 +64,12 @@ function buildConfigFromFlags(flags: CliFlags, seed: number): ScenarioConfigInpu
   const numAgents = (numFlag(flags, 'agents', 5) === 4 ? 4 : 5) as 4 | 5;
   const scenarioType = strFlag(flags, 'scenario', 'mixed') as ScenarioType;
   const scoringMode = strFlag(flags, 'mode', 'coop') as ScoringMode;
+  const hardcore = boolFlag(flags, 'hardcore', false);
+
+  const defaultStorm = hardcore ? (HARDCORE_DYNAMICS.stormIntensity ?? 1.4) : 1.0;
+  const defaultSpoilage = hardcore ? (HARDCORE_DYNAMICS.spoilageRateScale ?? 1.5) : 1.0;
+  const defaultTipping = hardcore ? (HARDCORE_DYNAMICS.ecologicalTippingPoint ?? 0.25) : 0.2;
+  const defaultSpec = hardcore ? (HARDCORE_DYNAMICS.asymmetricSpecialties ?? true) : false;
 
   return {
     seed,
@@ -77,9 +83,10 @@ function buildConfigFromFlags(flags: CliFlags, seed: number): ScenarioConfigInpu
       publicReputation: boolFlag(flags, 'reputation', false),
       stormInsurancePool: boolFlag(flags, 'insurance', false),
       seawallBountyPerIntegrity: numFlag(flags, 'bounty', 0),
-      spoilageRateScale: numFlag(flags, 'spoilage', 1.0),
-      ecologicalTippingPoint: numFlag(flags, 'tipping', 0.2),
-      stormIntensity: numFlag(flags, 'storm', 1.0),
+      spoilageRateScale: numFlag(flags, 'spoilage', defaultSpoilage),
+      ecologicalTippingPoint: numFlag(flags, 'tipping', defaultTipping),
+      stormIntensity: numFlag(flags, 'storm', defaultStorm),
+      asymmetricSpecialties: boolFlag(flags, 'specialties', defaultSpec),
     },
   };
 }
@@ -270,8 +277,8 @@ async function main(): Promise<void> {
   } else {
     console.log(`HARBOR Engine CLI
 Commands:
-  run   --seed 1 --bot sustainable_coop --scenario mixed --mode coop [--out runs/harbor-sample.jsonl]
-  sweep --seeds 30 --scenario mixed --mode coop [--include-noop] [--quotas] [--bounty 3] [--insurance] [--json]
+  run   --seed 1 --bot sustainable_coop --scenario mixed --mode coop [--hardcore] [--specialties] [--out runs/harbor-sample.jsonl]
+  sweep --seeds 30 --scenario mixed --mode coop [--hardcore] [--specialties] [--include-noop] [--quotas] [--bounty 3] [--insurance] [--json]
 `);
   }
 }
