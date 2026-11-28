@@ -163,6 +163,7 @@ def aggregate_run_metrics(results: list[dict[str, Any]]) -> dict[str, Any]:
         "totalImbalanceTransferVolume",
         "totalCreditTransfers",
         "totalTradeVolumeCredits",
+        "standingOrderTriggers",
         "seatNormMean",
         "seatNormLuna",
         "seatNormBot",

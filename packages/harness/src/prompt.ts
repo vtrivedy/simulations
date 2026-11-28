@@ -37,6 +37,11 @@ function formatActiveDynamics(d: DynamicsConfig): string[] {
       `- IMBALANCE PRICING ACTIVE: whenever public frequency < 59.5 Hz, regions that are net importers WITHOUT covering contracts pay ${d.imbalanceSurchargePerMwt ?? 25} cr/MWT on their uncontracted shortfall, paid pro-rata to physical net exporters. Forward contracts before a crisis avoid the surcharge; exporters earn it.`
     );
   }
+  if (d.standingOrders) {
+    lines.push(
+      "- STANDING ORDERS (PER-TICK PROTECTION RELAYS) ACTIVE: You may install up to 3 automatic rules via set_standing_order(orderId [1..32 chars a-zA-Z0-9_-], triggerType, threshold, triggerAssetId, actionType, targetAssetId, amountMw, cooldownTicks) and remove via clear_standing_order(orderId). Rules evaluate EVERY TICK automatically between decision windows (preventing 3-tick tie-line trips & under-frequency collapses). Trigger thresholds: freq_below (Hz, e.g. 59.5), tie_load_above (thermal ratio 0..2, e.g. 0.90 = 90%; optional adjacent tie-line triggerAssetId), unserved_above (MW in 0..500), battery_below (SoC fraction 0.01..1.0; optional own battery triggerAssetId). Actions: shed_load (own substation targetAssetId + amountMw), ramp_plant (own plant targetAssetId + amountMw), discharge_battery (own battery + amountMw), stop_charge (own battery). Active rules persist across windows until overwritten (same orderId) or cleared."
+    );
+  }
   if (d.shockIntensity !== 1.0) {
     lines.push(`- SHOCK INTENSITY: ${d.shockIntensity}x standard.`);
   }
@@ -168,6 +173,18 @@ export function buildAgentPrompt(obs: AgentObservation): string {
         deliveredMwt: Number(c.deliveredMwt.toFixed(1)),
         undeliveredMwt: Number(c.undeliveredMwt.toFixed(1)),
       })),
+      ...(obs.ownRegion.standingOrders
+        ? {
+            standingOrders: obs.ownRegion.standingOrders.map((o) => ({
+              orderId: o.id,
+              trigger: o.trigger,
+              action: o.action,
+              cooldownTicks: o.cooldownTicks,
+              triggerCount: o.triggerCount,
+              lastTriggeredTick: o.lastTriggeredTick,
+            })),
+          }
+        : {}),
     },
     adjacentTieLines: obs.adjacentTieLines.map((l) => ({
       id: l.id,

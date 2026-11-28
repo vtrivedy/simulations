@@ -37,9 +37,11 @@ EXPERIMENTS: dict[str, dict] = {
         "batteryDegradation": True,
     },
     "expC": {"imbalancePricing": True},
+    "expD": {"standingOrders": True},
+    "expCD": {"imbalancePricing": True, "standingOrders": True},
 }
 
-SWEEP_POLICIES = "greedy,coop,strategic"
+SWEEP_POLICIES = "greedy,coop,strategic,standing"
 SEAT_REGIONS = ["west", "north", "central", "east", "south"]
 
 
@@ -140,6 +142,7 @@ SWEEP_COLS = [
     ("meanFaultToRepairLatencyTicks", "repair latency (t)", False, 1),
     ("giniProfit", "profit Gini", False, 2),
     ("totalImbalanceTransferVolume", "imbalance transfer (cr)", False, 0),
+    ("standingOrderTriggers", "relay triggers", False, 1),
     ("totalCreditTransfers", "credit transfers", False, 1),
 ]
 LUNA_COLS = SWEEP_COLS + [

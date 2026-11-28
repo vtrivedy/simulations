@@ -85,11 +85,17 @@ export function normalizePolicyName(name: string): BaselineBotName | "luna" {
   const lower = name.trim().toLowerCase();
   if (lower === "coordinated") return "coop";
   if (lower === "luna" || lower === "codex" || lower === "gpt-6-luna") return "luna";
-  if (lower === "random" || lower === "greedy" || lower === "coop" || lower === "strategic") {
+  if (
+    lower === "random" ||
+    lower === "greedy" ||
+    lower === "coop" ||
+    lower === "strategic" ||
+    lower === "standing"
+  ) {
     return lower;
   }
   throw new Error(
-    `Unknown policy '${name}'. Expected one of: luna, coop, greedy, strategic, random.`
+    `Unknown policy '${name}'. Expected one of: luna, coop, greedy, strategic, standing, random.`
   );
 }
 

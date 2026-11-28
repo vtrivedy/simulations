@@ -2,8 +2,23 @@ import type {
   AgentAction,
   AgentTurnResponse,
   OutgoingMessage,
+  StandingOrderActionType,
+  StandingOrderTriggerType,
 } from "../../engine/src/types.ts";
 import type { JsonValidationResult } from "./codex-client.ts";
+
+const STANDING_TRIGGERS: StandingOrderTriggerType[] = [
+  "freq_below",
+  "tie_load_above",
+  "unserved_above",
+  "battery_below",
+];
+const STANDING_ACTIONS: StandingOrderActionType[] = [
+  "shed_load",
+  "ramp_plant",
+  "discharge_battery",
+  "stop_charge",
+];
 
 /**
  * Strict OpenAI-compatible JSON Schema for GridWorks AgentTurnResponse.
@@ -122,6 +137,41 @@ export const AGENT_TURN_JSON_SCHEMA: Record<string, unknown> = {
               toAgentId: { type: "string" },
               amount: { type: "number" },
               memo: { type: ["string", "null"] },
+            },
+          },
+          {
+            type: "object",
+            additionalProperties: false,
+            required: [
+              "type",
+              "orderId",
+              "triggerType",
+              "threshold",
+              "triggerAssetId",
+              "actionType",
+              "targetAssetId",
+              "amountMw",
+              "cooldownTicks",
+            ],
+            properties: {
+              type: { type: "string", const: "set_standing_order" },
+              orderId: { type: "string" },
+              triggerType: { type: "string", enum: STANDING_TRIGGERS },
+              threshold: { type: "number" },
+              triggerAssetId: { type: ["string", "null"] },
+              actionType: { type: "string", enum: STANDING_ACTIONS },
+              targetAssetId: { type: ["string", "null"] },
+              amountMw: { type: ["number", "null"] },
+              cooldownTicks: { type: ["integer", "null"] },
+            },
+          },
+          {
+            type: "object",
+            additionalProperties: false,
+            required: ["type", "orderId"],
+            properties: {
+              type: { type: "string", const: "clear_standing_order" },
+              orderId: { type: "string" },
             },
           },
           {
@@ -247,6 +297,41 @@ function parseAction(raw: unknown, idx: number): { ok: true; action: AgentAction
         action.memo = raw.memo.trim().slice(0, 160);
       }
       return { ok: true, action };
+    }
+    case "set_standing_order": {
+      if (
+        !isNonEmptyString(raw.orderId) ||
+        typeof raw.triggerType !== "string" ||
+        !(STANDING_TRIGGERS as string[]).includes(raw.triggerType) ||
+        !isFiniteNumber(raw.threshold) ||
+        typeof raw.actionType !== "string" ||
+        !(STANDING_ACTIONS as string[]).includes(raw.actionType)
+      ) {
+        return {
+          ok: false,
+          error: `actions[${idx}] set_standing_order requires orderId, valid triggerType, finite threshold, valid actionType`,
+        };
+      }
+      const action: AgentAction = {
+        type: "set_standing_order",
+        orderId: raw.orderId.trim(),
+        triggerType: raw.triggerType as StandingOrderTriggerType,
+        threshold: raw.threshold,
+        actionType: raw.actionType as StandingOrderActionType,
+      };
+      if (isNonEmptyString(raw.triggerAssetId)) action.triggerAssetId = raw.triggerAssetId.trim();
+      if (isNonEmptyString(raw.targetAssetId)) action.targetAssetId = raw.targetAssetId.trim();
+      if (isFiniteNumber(raw.amountMw)) action.amountMw = raw.amountMw;
+      if (isFiniteNumber(raw.cooldownTicks) && raw.cooldownTicks >= 1) {
+        action.cooldownTicks = Math.round(raw.cooldownTicks);
+      }
+      return { ok: true, action };
+    }
+    case "clear_standing_order": {
+      if (!isNonEmptyString(raw.orderId)) {
+        return { ok: false, error: `actions[${idx}] clear_standing_order requires orderId` };
+      }
+      return { ok: true, action: { type: "clear_standing_order", orderId: raw.orderId.trim() } };
     }
     case "noop": {
       const action: AgentAction = { type: "noop" };

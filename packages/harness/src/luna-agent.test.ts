@@ -21,6 +21,7 @@ function makeSampleObservation(overrides: Partial<AgentObservation> = {}): Agent
       mutualAidBountyCredits: 0,
       imbalancePricing: false,
       imbalanceSurchargePerMwt: 25,
+      standingOrders: false,
       shockIntensity: 1.0,
       lineCapacityScale: 1.0,
     },
@@ -262,6 +263,18 @@ describe("schema & prompt & luna-agent", () => {
           expiresInTicks: null,
         },
         { type: "recall_crew", crewId: "crew-west-1", homeSubstationId: null },
+        {
+          type: "set_standing_order",
+          orderId: "ufls-1",
+          triggerType: "freq_below",
+          threshold: 59.5,
+          triggerAssetId: null,
+          actionType: "ramp_plant",
+          targetAssetId: "west-gas-1",
+          amountMw: 100,
+          cooldownTicks: 1,
+        },
+        { type: "clear_standing_order", orderId: "old-rule" },
       ],
     });
 
@@ -270,7 +283,7 @@ describe("schema & prompt & luna-agent", () => {
       { channel: "public", text: "West storm active, solar down to 30MW." },
       { channel: "dm", toAgentId: "op-central", text: "Can export 20MW at 24 cr." },
     ]);
-    expect(res.value?.actions).toHaveLength(3);
+    expect(res.value?.actions).toHaveLength(5);
   });
 
   test("validateAgentTurnPayload rejects malformed DM or negative offer price", () => {
@@ -310,6 +323,7 @@ describe("schema & prompt & luna-agent", () => {
         mutualAidBountyCredits: 300,
         imbalancePricing: true,
         imbalanceSurchargePerMwt: 30,
+        standingOrders: true,
         shockIntensity: 1.0,
         lineCapacityScale: 1.0,
       },
@@ -321,6 +335,7 @@ describe("schema & prompt & luna-agent", () => {
     expect(prompt).toContain("CARBON TAX ACTIVE: +8 cr/MWT");
     expect(prompt).toContain("MUTUAL AID BOUNTY ACTIVE: Treasury pays +300");
     expect(prompt).toContain("IMBALANCE PRICING ACTIVE");
+    expect(prompt).toContain("STANDING ORDERS (PER-TICK PROTECTION RELAYS) ACTIVE");
     expect(prompt).toContain("Compare marginal costs per MWT");
     expect(prompt).not.toContain("Peakers are expensive");
     expect(prompt).toContain("30 cr/MWT");
