@@ -592,9 +592,12 @@ export class GridCanvasRenderer {
         }
 
         // Flow & Thermal % label pill on interties or heavily loaded lines
-        if (overlays.showLabels && (line.isIntertie || thermalPct >= 75 || isSelected)) {
-          const mx = (a.x + b.x) / 2;
-          const my = (a.y + b.y) / 2;
+        const lblPos = overlays.showLabels ? this.pickLineLabelPos(a, b) : null;
+        // Short feeders squeezed between node captions would collide; suppress their label unless selected (tooltip still shows values)
+        if (lblPos && (isSelected || (lblPos.clearance >= 4 && (line.isIntertie || thermalPct >= 75)))) {
+          const lp = lblPos;
+          const mx = lp.x;
+          const my = lp.y;
           const txt = `${Math.round(absFlow)}MW · ${Math.round(thermalPct)}%`;
           ctx.globalAlpha = 1;
           ctx.font = '600 9px "JetBrains Mono", monospace';
@@ -614,6 +617,32 @@ export class GridCanvasRenderer {
       }
       ctx.restore();
     }
+  }
+
+  /** Choose a point along a line (near its midpoint) that stays clear of node bodies and their captions. */
+  private pickLineLabelPos(a: { x: number; y: number }, b: { x: number; y: number }): { x: number; y: number; clearance: number } {
+    const ts = [0.5, 0.42, 0.58, 0.34, 0.66, 0.28, 0.72];
+    let best = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, clearance: -Infinity };
+    let bestScore = -Infinity;
+    for (const t of ts) {
+      const px = a.x + (b.x - a.x) * t;
+      const py = a.y + (b.y - a.y) * t;
+      let clearance = Infinity;
+      for (const np of this.nodeScreenPos.values()) {
+        const dBody = Math.hypot(px - np.x, py - np.y) - 22;
+        // caption block: ~100px wide, spanning 16..32px below node centre
+        const dx = Math.max(0, Math.abs(px - np.x) - 58 - 30);
+        const dy = Math.max(0, Math.max(np.y + 14 - py, py - (np.y + 34)) - 8);
+        const dCaption = Math.hypot(dx, dy);
+        clearance = Math.min(clearance, dBody, dCaption);
+      }
+      const score = Math.min(clearance, 14) - Math.abs(t - 0.5) * 6;
+      if (score > bestScore) {
+        bestScore = score;
+        best = { x: px, y: py, clearance };
+      }
+    }
+    return best;
   }
 
   private drawNodes(
