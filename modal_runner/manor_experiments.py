@@ -159,7 +159,7 @@ def generate_report(root: Path, out_path: Path, title: str, findings_path: Path 
             sweep_rows.append(
                 f"| `{mname}` (`{gp}` vs `{sp}`) | {n} | {_fmt_ci(a, 'guestWin', pct=True)} | "
                 f"{_fmt_ci(a, 'guestSuspicionBrierScore', digits=4)} | {_fmt_ci(a, 'brierCalibrationGain', digits=4)} | "
-                f"{_fmt_ci(a, 'saboteurDetectionRate', pct=True)} | {_fmt_ci(a, 'verifiedContradictionsCaught')} | "
+                f"{_fmt_ci(a, 'saboteurDetectionRate', pct=True)} | {_fmt_ci(a, 'alibiContradictionsCaught')} | "
                 f"{_fmt_ci(a, 'voteAccuracy', pct=True)} | {_fmt_ci(a, 'secretPassagesUsed')} | "
                 f"{'PASS' if d.get('allInvariantsPassed') else 'FAIL'} |"
             )
@@ -183,7 +183,7 @@ def generate_report(root: Path, out_path: Path, title: str, findings_path: Path 
             eval_rows.append(
                 f"| `{mname}` (`{gp}` vs `{sp}`) | {len(runs)} | {_fmt_ci(a, 'guestWin', pct=True)} | "
                 f"{_fmt_ci(a, 'guestSuspicionBrierScore', digits=4)} | {_fmt_ci(a, 'brierCalibrationGain', digits=4)} | "
-                f"{_fmt_ci(a, 'saboteurDetectionRate', pct=True)} | {_fmt_ci(a, 'verifiedContradictionsCaught')} | "
+                f"{_fmt_ci(a, 'saboteurDetectionRate', pct=True)} | {_fmt_ci(a, 'alibiContradictionsCaught')} | "
                 f"{_fmt_ci(a, 'voteAccuracy', pct=True)} | {turns} ({fb} fb) | "
                 f"{'PASS' if d.get('allInvariantsPassed') else 'FAIL'} |"
             )

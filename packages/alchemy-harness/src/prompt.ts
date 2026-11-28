@@ -108,11 +108,11 @@ export function buildAlchemyPrompt(obs: AgentObservation, priorPrivateNotes: str
 
 === EPISODE STATE ===
 Tick: ${obs.tick}/${obs.maxTicks} (Window ${obs.windowIndex}, ${obs.windowTicks} ticks/window, ${turnsLeft} strategic turn(s) remaining) | Generation: ${obs.generation}
-Gold: ${obs.agent.gold}g | Rolling 15t Value: ${obs.rolling15tValue} | Peak Rolling 15t Value: ${obs.peakRolling15tValue} (Target: 1600 for 50/50 peakRateScore!)
+Gold: ${obs.agent.gold}g | Rolling 15t Value: ${obs.rolling15tValue} | Peak Rolling 15t Value: ${obs.peakRolling15tValue} (Target: 4500 for 50/50 peakRateScore!)
 ${teammateSection}
 
 === SCORING FORMULA (alchemyScore 0..100) ===
-1. peakRateScore (0..50): 50 * min(1, peakRolling15tValue / 1600). Value-added per reaction = max(0, baseVal(out)*yield - baseVal(inA) - baseVal(inB) - catCost) + order premium. Selling raw T1 essences is capped at 16g/tick (anti-grind). Upgrading benches to Lv2 (80g, 2x yield @ |dT|<=15C) / Lv3 (160g, 3x yield @ |dT|<=12C) + running 2 JS automata in parallel is how you hit 1600+ peak 15t value!
+1. peakRateScore (0..50): 50 * min(1, peakRolling15tValue / 4500). Value-added per reaction = max(0, baseVal(out)*yield - baseVal(inA) - baseVal(inB) - catCost) + order premium. Selling raw T1 essences is capped at 16g/tick (anti-grind). Upgrading benches to Lv2 (80g, 2x yield @ |dT|<=15C) / Lv3 (160g, 3x yield @ |dT|<=12C) + running 2 JS automata in parallel is how you hit 4500+ peak 15t value!
 2. masteryScore (0..25): Guild orders fulfilled (T2=1, T3=2.5, T4=5 pts; 10 pts -> 12.5) + unique T3 synthesized (+2 each, max 6) + unique T4 synthesized (+3.25 each, max 6.5).
 3. scienceScore (0..25): +1.5 per verified law (12 laws = 18 pts, +20g grant each!) + +3.5 per refuted myth (2 myths = 7 pts, +25g grant each!) - penalties (-0.5 false hyp, -1.5 false myth refutation, -0.75 blowout).
 

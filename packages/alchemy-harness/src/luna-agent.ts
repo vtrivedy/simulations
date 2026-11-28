@@ -89,6 +89,10 @@ export class AlchemyLunaAgent {
       promptTokens: result.usage.inputTokens,
       completionTokens: result.usage.outputTokens,
       totalTokens: result.usage.inputTokens + result.usage.outputTokens,
+      inputTokens: result.usage.inputTokens,
+      cachedInputTokens: result.usage.cachedInputTokens,
+      outputTokens: result.usage.outputTokens,
+      reasoningOutputTokens: result.usage.reasoningOutputTokens,
     };
 
     if (result.ok && result.value) {
