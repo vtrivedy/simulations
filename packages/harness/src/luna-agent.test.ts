@@ -321,6 +321,8 @@ describe("schema & prompt & luna-agent", () => {
     expect(prompt).toContain("CARBON TAX ACTIVE: +8 cr/MWT");
     expect(prompt).toContain("MUTUAL AID BOUNTY ACTIVE: Treasury pays +300");
     expect(prompt).toContain("IMBALANCE PRICING ACTIVE");
+    expect(prompt).toContain("Compare marginal costs per MWT");
+    expect(prompt).not.toContain("Peakers are expensive");
     expect(prompt).toContain("30 cr/MWT");
     expect(prompt).toContain("west-gas-1");
     expect(prompt).toContain("expiresInTicks >= 30");
