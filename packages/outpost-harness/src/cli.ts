@@ -54,7 +54,7 @@ async function main() {
         {
           runId: out.runId, seed: out.seed, policy: out.policy, model: out.model, wallClockMs: out.wallClockMs,
           survived: m.survived, coopScore: m.coopScore, shuttlesCompleted: m.shuttlesCompleted, tradeCount: m.tradeCount,
-          promisesFulfilled: m.totalPromisesFulfilled, betrayals: m.totalBetrayals, invariantsPassed: out.episode.invariants.passed,
+          promisesFulfilled: m.promisesFulfilled, betrayals: m.betrayalCount, invariantsPassed: out.episode.invariants.passed,
           harnessTelemetry: {
             totalCodexTurns: out.harnessTelemetry.totalCodexTurns,
             totalFallbackTurns: out.harnessTelemetry.totalFallbackTurns,
