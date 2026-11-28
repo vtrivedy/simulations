@@ -207,6 +207,16 @@ export function checkObservationNoLeaks(obs: AgentObservation): InvariantViolati
     }
   }
 
+  for (const so of obs.ownRegion.standingOrders ?? []) {
+    if (so.agentId !== ownAgent || so.regionId !== ownRegion) {
+      violations.push({
+        tick: obs.tick,
+        code: 'OBSERVATION_LEAK',
+        message: `Agent ${ownAgent} observed foreign standing order ${so.id} (${so.agentId})`,
+      });
+    }
+  }
+
   return violations;
 }
 

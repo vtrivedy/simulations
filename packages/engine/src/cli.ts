@@ -81,6 +81,7 @@ async function runSingle(flags: Record<string, string>) {
       mutualAidBountyCredits: Number(flags.mutualAidBounty ?? 0),
       imbalancePricing: flags.imbalancePricing === 'true',
       imbalanceSurchargePerMwt: Number(flags.imbalanceSurcharge ?? 25),
+      standingOrders: flags.standingOrders === 'true',
       shockIntensity: Number(flags.shockIntensity ?? 1.0),
       lineCapacityScale: Number(flags.lineCapacityScale ?? 1.0),
     },
@@ -122,6 +123,7 @@ async function runSingle(flags: Record<string, string>) {
         faultCount: m.faultCount,
         repairedFaultCount: m.repairedFaultCount,
         cascadeTripCount: m.cascadeTripCount,
+        standingOrderTriggers: m.standingOrderTriggers,
         meanFaultToRepairLatencyTicks: m.meanFaultToRepairLatencyTicks,
         invariantsPassed: result.invariants.passed,
         maxCreditError: result.invariants.maxCreditError,
@@ -179,6 +181,7 @@ async function runSweep(flags: Record<string, string>) {
           mutualAidBountyCredits: Number(flags.mutualAidBounty ?? 0),
           imbalancePricing: flags.imbalancePricing === 'true',
           imbalanceSurchargePerMwt: Number(flags.imbalanceSurcharge ?? 25),
+          standingOrders: flags.standingOrders === 'true',
         },
       });
       const policies = buildPolicies(engine.getAgentIds(), bot, seed);
@@ -213,6 +216,8 @@ async function runSweep(flags: Record<string, string>) {
     );
     const trades = meanAndCi95(metricsList.map((m) => m.tradeCount));
     const aidTicks = meanAndCi95(metricsList.map((m) => m.mutualAidCrewTicks));
+    const relayTriggers = meanAndCi95(metricsList.map((m) => m.standingOrderTriggers));
+    const cascades = meanAndCi95(metricsList.map((m) => m.cascadeTripCount));
     const latencies = metricsList
       .map((m) => m.meanFaultToRepairLatencyTicks)
       .filter((v): v is number => v !== null);
@@ -231,6 +236,8 @@ async function runSweep(flags: Record<string, string>) {
       criticalServedPct: `${critServed.mean.toFixed(2)} ± ${critServed.ci95.toFixed(2)}`,
       tradesPerRun: `${trades.mean.toFixed(1)} ± ${trades.ci95.toFixed(1)}`,
       mutualAidTicks: `${aidTicks.mean.toFixed(1)} ± ${aidTicks.ci95.toFixed(1)}`,
+      cascadeTrips: `${cascades.mean.toFixed(2)} ± ${cascades.ci95.toFixed(2)}`,
+      standingOrderTriggers: `${relayTriggers.mean.toFixed(1)} ± ${relayTriggers.ci95.toFixed(1)}`,
       repairLatencyTicks:
         latencies.length > 0 ? `${latency.mean.toFixed(1)} ± ${latency.ci95.toFixed(1)}` : 'n/a',
       shockPriceElasticity:

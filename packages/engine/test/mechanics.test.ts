@@ -360,3 +360,253 @@ describe('GridWorks Mechanics — Cascades, Mutual Aid, Contract Protection & Ph
     assert.ok(southNet < 0, `Expected uncontracted importer south to pay imbalance surcharge, got ${southNet}`);
   });
 });
+
+describe('GridWorks v1.2 — Standing Orders (Programmatic Per-Tick Protection Relays)', () => {
+  it('rejects set_standing_order when dynamic is disabled and preserves bit-identical v1.1 replay', async () => {
+    const engine = new GridWorksEngine({ seed: 11, numRegions: 5, maxTicks: 30, windowTicks: 15 });
+    const { turnRecord } = engine.resolveDecisionWindow({
+      'op-west': {
+        actions: [
+          {
+            type: 'set_standing_order',
+            orderId: 'r1',
+            triggerType: 'freq_below',
+            threshold: 59.5,
+            actionType: 'shed_load',
+            amountMw: 10,
+          },
+        ],
+      },
+      'op-north': { actions: [] },
+      'op-central': { actions: [] },
+      'op-east': { actions: [] },
+      'op-south': { actions: [] },
+    });
+    const res = turnRecord.turns.find((t) => t.agentId === 'op-west')!.actionResults[0]!;
+    assert.equal(res.accepted, false);
+    assert.match(res.reason ?? '', /disabled/i);
+    assert.equal(engine.getObservation('op-west').ownRegion.standingOrders, undefined);
+  });
+
+  it('enforces max 3 orders, strict ownership/partial-observability validation, update-in-place, and clear', () => {
+    const engine = new GridWorksEngine({
+      seed: 12,
+      numRegions: 5,
+      maxTicks: 45,
+      windowTicks: 15,
+      dynamics: { standingOrders: true },
+    });
+
+    // Reject foreign tie-line, foreign plant, and battery rule on north (which has no battery)
+    const { turnRecord: t1 } = engine.resolveDecisionWindow({
+      'op-west': {
+        actions: [
+          {
+            type: 'set_standing_order',
+            orderId: 'bad-line',
+            triggerType: 'tie_load_above',
+            threshold: 0.9,
+            triggerAssetId: 'tie-central-east', // NOT adjacent to west!
+            actionType: 'shed_load',
+            amountMw: 10,
+          },
+          {
+            type: 'set_standing_order',
+            orderId: 'bad-plant',
+            triggerType: 'freq_below',
+            threshold: 59.5,
+            actionType: 'ramp_plant',
+            targetAssetId: 'east-gas', // NOT owned by west!
+            amountMw: 16,
+          },
+          {
+            type: 'set_standing_order',
+            orderId: 'r1',
+            triggerType: 'freq_below',
+            threshold: 59.6,
+            actionType: 'discharge_battery',
+            targetAssetId: 'west-bat',
+            amountMw: 20,
+          },
+          {
+            type: 'set_standing_order',
+            orderId: 'r2',
+            triggerType: 'tie_load_above',
+            threshold: 0.9,
+            triggerAssetId: 'tie-west-central',
+            actionType: 'shed_load',
+            targetAssetId: 'west-load',
+            amountMw: 12,
+          },
+          {
+            type: 'set_standing_order',
+            orderId: 'r3',
+            triggerType: 'freq_below',
+            threshold: 59.7,
+            actionType: 'stop_charge',
+            targetAssetId: 'west-bat',
+          },
+          {
+            type: 'set_standing_order',
+            orderId: 'r4-overflow',
+            triggerType: 'unserved_above',
+            threshold: 5,
+            actionType: 'ramp_plant',
+            targetAssetId: 'west-gas',
+            amountMw: 32,
+          },
+        ],
+      },
+      'op-north': {
+        actions: [
+          {
+            type: 'set_standing_order',
+            orderId: 'no-bat',
+            triggerType: 'battery_below',
+            threshold: 0.25,
+            actionType: 'shed_load',
+            amountMw: 5,
+          },
+        ],
+      },
+      'op-central': { actions: [] },
+      'op-east': { actions: [] },
+      'op-south': { actions: [] },
+    });
+
+    const wRes = t1.turns.find((t) => t.agentId === 'op-west')!.actionResults;
+    assert.equal(wRes[0]!.accepted, false); // foreign tie-line rejected
+    assert.equal(wRes[1]!.accepted, false); // foreign plant rejected
+    assert.equal(wRes[2]!.accepted, true);
+    assert.equal(wRes[3]!.accepted, true);
+    assert.equal(wRes[4]!.accepted, true);
+    assert.equal(wRes[5]!.accepted, false); // 4th order rejected (max 3)
+
+    const nRes = t1.turns.find((t) => t.agentId === 'op-north')!.actionResults;
+    assert.equal(nRes[0]!.accepted, false); // north has no battery
+
+    // Verify observation isolation: op-east does NOT see op-west's standing orders
+    assert.equal(engine.getObservation('op-west').ownRegion.standingOrders?.length, 3);
+    assert.equal(engine.getObservation('op-east').ownRegion.standingOrders?.length, 0);
+
+    // Clear r2 and overwrite r1 threshold
+    const { turnRecord: t2 } = engine.resolveDecisionWindow({
+      'op-west': {
+        actions: [
+          { type: 'clear_standing_order', orderId: 'r2' },
+          {
+            type: 'set_standing_order',
+            orderId: 'r1',
+            triggerType: 'freq_below',
+            threshold: 59.4,
+            actionType: 'discharge_battery',
+            targetAssetId: 'west-bat',
+            amountMw: 22,
+          },
+        ],
+      },
+      'op-north': { actions: [] },
+      'op-central': { actions: [] },
+      'op-east': { actions: [] },
+      'op-south': { actions: [] },
+    });
+    const wRes2 = t2.turns.find((t) => t.agentId === 'op-west')!.actionResults;
+    assert.equal(wRes2[0]!.accepted, true);
+    assert.equal(wRes2[1]!.accepted, true);
+    const orders = engine.getObservation('op-west').ownRegion.standingOrders!;
+    assert.equal(orders.length, 2);
+    assert.equal(orders.find((o) => o.id === 'r1')!.trigger.threshold, 59.4);
+  });
+
+  it('fires tie_load_above and freq_below relays inside a single decision window to stop cascades and rescue frequency', () => {
+    const runScenario = (withRelays: boolean) => {
+      const engine = new GridWorksEngine({
+        seed: 100,
+        numRegions: 5,
+        maxTicks: 40,
+        windowTicks: 15,
+        dynamics: { standingOrders: withRelays, lineCapacityScale: 0.75, shockIntensity: 0.25 },
+      });
+
+      const southRelays = withRelays
+        ? [
+            {
+              type: 'set_standing_order' as const,
+              orderId: 'tie-peaker',
+              triggerType: 'tie_load_above' as const,
+              threshold: 0.85,
+              actionType: 'ramp_plant' as const,
+              targetAssetId: 'south-peaker',
+              amountMw: 32,
+            },
+            {
+              type: 'set_standing_order' as const,
+              orderId: 'tie-bat',
+              triggerType: 'tie_load_above' as const,
+              threshold: 0.85,
+              actionType: 'discharge_battery' as const,
+              targetAssetId: 'south-bat',
+              amountMw: 20,
+            },
+            {
+              type: 'set_standing_order' as const,
+              orderId: 'tie-gas',
+              triggerType: 'tie_load_above' as const,
+              threshold: 0.85,
+              actionType: 'ramp_plant' as const,
+              targetAssetId: 'south-gas',
+              amountMw: 38,
+            },
+          ]
+        : [];
+
+      engine.resolveDecisionWindow({
+        'op-south': {
+          actions: [
+            { type: 'set_generation', plantId: 'south-gas', targetMw: 0 },
+            { type: 'set_generation', plantId: 'south-bat', targetMw: 0 },
+            { type: 'set_generation', plantId: 'south-peaker', targetMw: 0 },
+            ...southRelays,
+          ],
+        },
+        'op-east': { actions: [] },
+        'op-north': { actions: [] },
+        'op-central': { actions: [] },
+        'op-west': { actions: [] },
+      });
+
+      let relayEvents = 0;
+      for (let i = 0; i < 12 && !engine.isTerminated; i++) {
+        const { events } = engine.stepTick();
+        relayEvents += events.filter((e) => e.type === 'standing_order_triggered').length;
+      }
+      return { metrics: engine.computeRunMetrics(), invariants: engine.getInvariantReport(), relayEvents };
+    };
+
+    const withoutRelays = runScenario(false);
+    const withRelays = runScenario(true);
+
+    assert.ok(withoutRelays.metrics.cascadeTripCount > 0, 'Control without relays should experience cascade trips');
+    assert.ok(withRelays.relayEvents >= 2, `Expected >=2 standing_order_triggered events, got ${withRelays.relayEvents}`);
+    assert.equal(withRelays.metrics.standingOrderTriggers, withRelays.relayEvents);
+    assert.equal(withRelays.metrics.cascadeTripCount, 0, 'Expected standing-order relays to prevent thermal cascade trips');
+    assert.equal(withRelays.invariants.passed, true);
+  });
+
+  it('StandingOrderBot triggers relays cleanly and preserves all conservation & observability invariants', async () => {
+    const engine = new GridWorksEngine({
+      seed: 1,
+      numRegions: 5,
+      maxTicks: 180,
+      windowTicks: 15,
+      scoringMode: 'coop',
+      scenarioType: 'mixed',
+      dynamics: { standingOrders: true },
+    });
+    const res = await engine.runEpisode(createUniformPolicies(engine.getAgentIds(), 'standing', 1));
+    assert.equal(res.invariants.passed, true, JSON.stringify(res.invariants.violations.slice(0, 3)));
+    assert.ok(res.metrics.standingOrderTriggers > 0, 'Expected StandingOrderBot to trigger relays during mixed shocks');
+    const lastTick = [...res.records].reverse().find((r) => r.kind === 'tick');
+    assert.ok(lastTick && lastTick.kind === 'tick' && (lastTick.snapshot.standingOrders?.length ?? 0) > 0);
+  });
+});

@@ -14,6 +14,7 @@ export const DEFAULT_DYNAMICS: DynamicsConfig = {
   mutualAidBountyCredits: 0,
   imbalancePricing: false,
   imbalanceSurchargePerMwt: 25,
+  standingOrders: false,
   shockIntensity: 1.0,
   lineCapacityScale: 1.0,
 };

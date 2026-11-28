@@ -659,7 +659,128 @@ export class StrategicMarketBot implements AgentPolicy {
   }
 }
 
-export type BaselineBotName = 'random' | 'greedy' | 'coop' | 'strategic';
+// ---------------------------------------------------------------------------
+// 5. StandingOrderBot — CoopHeuristicBot + programmatic per-tick protection relays (v1.2)
+// ---------------------------------------------------------------------------
+
+export class StandingOrderBot implements AgentPolicy {
+  readonly name = 'StandingOrderBot';
+  private readonly inner = new CoopHeuristicBot();
+
+  decide(obs: AgentObservation): AgentTurnResponse {
+    const base = this.inner.decide(obs);
+    if (!obs.dynamics.standingOrders) {
+      return base;
+    }
+
+    const existing = new Set((obs.ownRegion.standingOrders ?? []).map((o) => o.id));
+    const relayActions: AgentAction[] = [];
+
+    const peaker = obs.ownRegion.plants.find((p) => p.type === 'peaker');
+    const bat = obs.ownRegion.plants.find((p) => p.type === 'battery');
+    const gas = obs.ownRegion.plants.find((p) => p.type === 'gas');
+    const nonCritSub =
+      obs.ownRegion.substations.find((s) => !s.isCritical) ?? obs.ownRegion.substations[0];
+
+    // Rule 1: Fast under-frequency reserve ramp (peaker > battery > gas)
+    if (!existing.has('ufls-ramp')) {
+      if (peaker) {
+        relayActions.push({
+          type: 'set_standing_order',
+          orderId: 'ufls-ramp',
+          triggerType: 'freq_below',
+          threshold: 59.65,
+          actionType: 'ramp_plant',
+          targetAssetId: peaker.id,
+          amountMw: peaker.capacityMw,
+          cooldownTicks: 1,
+        });
+      } else if (bat) {
+        relayActions.push({
+          type: 'set_standing_order',
+          orderId: 'ufls-ramp',
+          triggerType: 'freq_below',
+          threshold: 59.7,
+          actionType: 'discharge_battery',
+          targetAssetId: bat.id,
+          amountMw: bat.capacityMw,
+          cooldownTicks: 1,
+        });
+      } else if (gas) {
+        relayActions.push({
+          type: 'set_standing_order',
+          orderId: 'ufls-ramp',
+          triggerType: 'freq_below',
+          threshold: 59.7,
+          actionType: 'ramp_plant',
+          targetAssetId: gas.id,
+          amountMw: gas.capacityMw,
+          cooldownTicks: 1,
+        });
+      }
+    }
+
+    // Rule 2: Emergency Under-Frequency Load Shedding (UFLS) well before 58.5 Hz collapse
+    if (!existing.has('ufls-shed') && nonCritSub) {
+      relayActions.push({
+        type: 'set_standing_order',
+        orderId: 'ufls-shed',
+        triggerType: 'freq_below',
+        threshold: 59.25,
+        actionType: 'shed_load',
+        targetAssetId: nonCritSub.id,
+        amountMw: Math.round(nonCritSub.baseDemandMw * 0.35),
+        cooldownTicks: 1,
+      });
+    }
+
+    // Rule 3: Border tie-line cascade guard (or halt battery charging during frequency dips)
+    if (!existing.has('tie-guard') && !existing.has('no-charge-dip')) {
+      if (bat && peaker) {
+        relayActions.push({
+          type: 'set_standing_order',
+          orderId: 'tie-guard',
+          triggerType: 'tie_load_above',
+          threshold: 0.9,
+          actionType: 'discharge_battery',
+          targetAssetId: bat.id,
+          amountMw: bat.capacityMw,
+          cooldownTicks: 1,
+        });
+      } else if (bat) {
+        relayActions.push({
+          type: 'set_standing_order',
+          orderId: 'no-charge-dip',
+          triggerType: 'freq_below',
+          threshold: 59.75,
+          actionType: 'stop_charge',
+          targetAssetId: bat.id,
+          cooldownTicks: 1,
+        });
+      } else if (nonCritSub) {
+        relayActions.push({
+          type: 'set_standing_order',
+          orderId: 'tie-guard',
+          triggerType: 'tie_load_above',
+          threshold: 0.92,
+          actionType: 'shed_load',
+          targetAssetId: nonCritSub.id,
+          amountMw: Math.round(nonCritSub.baseDemandMw * 0.3),
+          cooldownTicks: 1,
+        });
+      }
+    }
+
+    const merged = [...relayActions, ...base.actions].slice(0, 8);
+    return {
+      ...base,
+      privateNotes: `${base.privateNotes ?? ''} | relays=${existing.size + relayActions.length}`,
+      actions: merged,
+    };
+  }
+}
+
+export type BaselineBotName = 'random' | 'greedy' | 'coop' | 'strategic' | 'standing';
 
 export function createBaselineBot(name: BaselineBotName, seed = 1): AgentPolicy {
   switch (name) {
@@ -671,6 +792,8 @@ export function createBaselineBot(name: BaselineBotName, seed = 1): AgentPolicy 
       return new CoopHeuristicBot();
     case 'strategic':
       return new StrategicMarketBot();
+    case 'standing':
+      return new StandingOrderBot();
   }
 }
 

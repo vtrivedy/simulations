@@ -30,6 +30,9 @@ import {
   type ScenarioConfig,
   type ScheduledFault,
   type SimEvent,
+  type StandingOrder,
+  type StandingOrderActionType,
+  type StandingOrderTriggerType,
   type SubstationId,
   type SubstationState,
   type SystemTreasury,
@@ -78,6 +81,7 @@ interface AgentAccumulator {
   totalActions: number;
   invalidActions: number;
   shedEvents: number;
+  standingOrderTriggers: number;
 }
 
 export interface EpisodeResult {
@@ -144,6 +148,8 @@ export class GridWorksEngine {
   };
 
   private privateNotes: Record<AgentId, string> = {};
+  private standingOrdersByAgent: Record<AgentId, StandingOrder[]> = {};
+  private standingOrderTriggers = 0;
   private messages: CommsMessage[] = [];
   private lastSeenMessageCount: Record<AgentId, number> = {};
   private policyNames: Record<AgentId, string> = {};
@@ -205,6 +211,7 @@ export class GridWorksEngine {
       this.agentByRegion.set(r.id, r.agentId);
       this.policyNames[r.agentId] = 'external';
       this.privateNotes[r.agentId] = '';
+      this.standingOrdersByAgent[r.agentId] = [];
       this.lastSeenMessageCount[r.agentId] = 0;
 
       const installed = this.plants
@@ -255,6 +262,7 @@ export class GridWorksEngine {
         totalActions: 0,
         invalidActions: 0,
         shedEvents: 0,
+        standingOrderTriggers: 0,
       };
 
       this.mutualAidMatrix[r.id] = {};
@@ -519,6 +527,9 @@ export class GridWorksEngine {
     if (this.config.dynamics.publicReputation) {
       obs.publicReputation = this.computePublicReputation();
     }
+    if (this.config.dynamics.standingOrders) {
+      obs.ownRegion.standingOrders = clone(this.standingOrdersByAgent[agentId] ?? []);
+    }
 
     return obs;
   }
@@ -646,6 +657,8 @@ export class GridWorksEngine {
             break;
           case 'set_generation':
           case 'shed_load':
+          case 'set_standing_order':
+          case 'clear_standing_order':
             byPhase.dispatch_gen!.push(item);
             break;
           case 'dispatch_crew':
@@ -1094,6 +1107,170 @@ export class GridWorksEngine {
         return { action, accepted: true };
       }
 
+      case 'set_standing_order': {
+        if (!this.config.dynamics.standingOrders) {
+          return { action, accepted: false, reason: 'standingOrders dynamic is disabled' };
+        }
+        const rawId = typeof action.orderId === 'string' ? action.orderId.trim() : '';
+        if (!rawId || rawId.length > 32 || !/^[a-zA-Z0-9_-]+$/.test(rawId)) {
+          return { action, accepted: false, reason: 'orderId must be 1..32 chars of [a-zA-Z0-9_-]' };
+        }
+        const validTriggers: StandingOrderTriggerType[] = [
+          'freq_below',
+          'tie_load_above',
+          'unserved_above',
+          'battery_below',
+        ];
+        const validActions: StandingOrderActionType[] = [
+          'shed_load',
+          'ramp_plant',
+          'discharge_battery',
+          'stop_charge',
+        ];
+        if (!validTriggers.includes(action.triggerType)) {
+          return { action, accepted: false, reason: `Invalid triggerType: ${String(action.triggerType)}` };
+        }
+        if (!validActions.includes(action.actionType)) {
+          return { action, accepted: false, reason: `Invalid actionType: ${String(action.actionType)}` };
+        }
+        if (!Number.isFinite(action.threshold)) {
+          return { action, accepted: false, reason: 'Invalid threshold' };
+        }
+
+        // Validate trigger bounds & strict partial-observability ownership
+        if (action.triggerType === 'freq_below') {
+          if (action.threshold < 56.0 || action.threshold > 61.0) {
+            return { action, accepted: false, reason: 'freq_below threshold must be in [56.0, 61.0]' };
+          }
+        } else if (action.triggerType === 'tie_load_above') {
+          if (action.threshold < 0.5 || action.threshold > 2.0) {
+            return {
+              action,
+              accepted: false,
+              reason: 'tie_load_above threshold must be ratio in [0.5, 2.0] (e.g. 0.90 = 90%)',
+            };
+          }
+          if (action.triggerAssetId) {
+            const line = this.lines.find(
+              (l) =>
+                l.id === action.triggerAssetId &&
+                l.isInterRegion &&
+                (l.fromRegionId === region.id || l.toRegionId === region.id),
+            );
+            if (!line) {
+              return {
+                action,
+                accepted: false,
+                reason: 'triggerAssetId must be an adjacent border tie-line of your region',
+              };
+            }
+          }
+        } else if (action.triggerType === 'unserved_above') {
+          if (action.threshold < 0 || action.threshold > 500) {
+            return { action, accepted: false, reason: 'unserved_above threshold must be in [0, 500]' };
+          }
+        } else if (action.triggerType === 'battery_below') {
+          if (action.threshold < 0.01 || action.threshold > 1.0) {
+            return { action, accepted: false, reason: 'battery_below threshold must be SoC fraction in [0.01, 1.0]' };
+          }
+          const ownBatteries = this.plants.filter((p) => p.regionId === region.id && p.type === 'battery');
+          if (ownBatteries.length === 0) {
+            return { action, accepted: false, reason: 'Region has no battery plant' };
+          }
+          if (action.triggerAssetId && !ownBatteries.some((b) => b.id === action.triggerAssetId)) {
+            return { action, accepted: false, reason: 'triggerAssetId must be an own battery plant' };
+          }
+        }
+
+        // Validate action target & amountMw
+        if (action.actionType === 'shed_load') {
+          if (action.targetAssetId) {
+            const sub = this.substations.find(
+              (s) => s.id === action.targetAssetId && s.regionId === region.id,
+            );
+            if (!sub) {
+              return { action, accepted: false, reason: 'targetAssetId must be an own substation' };
+            }
+          }
+          if (action.amountMw !== undefined && (!Number.isFinite(action.amountMw) || action.amountMw < 0)) {
+            return { action, accepted: false, reason: 'amountMw must be >= 0' };
+          }
+        } else if (action.actionType === 'ramp_plant') {
+          if (action.targetAssetId) {
+            const plant = this.plants.find(
+              (p) => p.id === action.targetAssetId && p.regionId === region.id,
+            );
+            if (!plant) {
+              return { action, accepted: false, reason: 'targetAssetId must be an own plant' };
+            }
+          }
+          if (action.amountMw !== undefined && (!Number.isFinite(action.amountMw) || action.amountMw < 0)) {
+            return { action, accepted: false, reason: 'amountMw must be >= 0' };
+          }
+        } else if (action.actionType === 'discharge_battery' || action.actionType === 'stop_charge') {
+          const ownBatteries = this.plants.filter((p) => p.regionId === region.id && p.type === 'battery');
+          if (ownBatteries.length === 0) {
+            return { action, accepted: false, reason: 'Region has no battery plant' };
+          }
+          if (action.targetAssetId && !ownBatteries.some((b) => b.id === action.targetAssetId)) {
+            return { action, accepted: false, reason: 'targetAssetId must be an own battery plant' };
+          }
+          if (
+            action.actionType === 'discharge_battery' &&
+            action.amountMw !== undefined &&
+            (!Number.isFinite(action.amountMw) || action.amountMw < 0)
+          ) {
+            return { action, accepted: false, reason: 'amountMw must be >= 0' };
+          }
+        }
+
+        const list = this.standingOrdersByAgent[agentId]!;
+        const existingIdx = list.findIndex((o) => o.id === rawId);
+        if (existingIdx === -1 && list.length >= 3) {
+          return { action, accepted: false, reason: 'Maximum 3 active standing orders per operator' };
+        }
+
+        const cooldownTicks = clamp(Math.round(action.cooldownTicks ?? 1), 1, 15);
+        const order: StandingOrder = {
+          id: rawId,
+          agentId,
+          regionId: region.id,
+          trigger: {
+            type: action.triggerType,
+            threshold: round4(action.threshold),
+            ...(action.triggerAssetId ? { assetId: action.triggerAssetId } : {}),
+          },
+          action: {
+            type: action.actionType,
+            ...(action.targetAssetId ? { targetAssetId: action.targetAssetId } : {}),
+            ...(action.amountMw !== undefined ? { amountMw: round4(action.amountMw) } : {}),
+          },
+          cooldownTicks,
+          lastTriggeredTick: existingIdx >= 0 ? list[existingIdx]!.lastTriggeredTick : null,
+          triggerCount: existingIdx >= 0 ? list[existingIdx]!.triggerCount : 0,
+          createdTick: this.tick,
+        };
+        if (existingIdx >= 0) {
+          list[existingIdx] = order;
+        } else {
+          list.push(order);
+        }
+        return { action, accepted: true, createdId: order.id };
+      }
+
+      case 'clear_standing_order': {
+        if (!this.config.dynamics.standingOrders) {
+          return { action, accepted: false, reason: 'standingOrders dynamic is disabled' };
+        }
+        const list = this.standingOrdersByAgent[agentId]!;
+        const idx = list.findIndex((o) => o.id === action.orderId);
+        if (idx === -1) {
+          return { action, accepted: false, reason: `Standing order ${action.orderId} not found` };
+        }
+        list.splice(idx, 1);
+        return { action, accepted: true };
+      }
+
       default:
         return { action, accepted: false, reason: 'Unknown action type' };
     }
@@ -1319,6 +1496,11 @@ export class GridWorksEngine {
 
     // 4. Advance repair crews (movement interpolation + active repairs + mutual aid tracking)
     this.stepCrews(events);
+
+    // 4b. Evaluate v1.2 programmatic per-tick Standing Orders (protection relays)
+    if (this.config.dynamics.standingOrders) {
+      this.evaluateStandingOrders(events);
+    }
 
     // 5. Update diurnal demand, weather impacts, and plant setpoints
     this.updatePlantAvailableAndDemand(t);
@@ -2014,7 +2196,232 @@ export class GridWorksEngine {
     if (this.config.dynamics.publicReputation) {
       snapshot.publicReputation = this.computePublicReputation();
     }
+    if (this.config.dynamics.standingOrders) {
+      const allOrders: StandingOrder[] = [];
+      for (const id of this.getAgentIds()) {
+        allOrders.push(...(this.standingOrdersByAgent[id] ?? []));
+      }
+      snapshot.standingOrders = clone(allOrders);
+    }
     return snapshot;
+  }
+
+  /**
+   * Evaluates each operator's per-tick protection relays strictly against local/public telemetry.
+   * Fires before `updatePlantAvailableAndDemand` so relays can stop 3-tick tie-line cascades
+   * and under-frequency blackouts within a single 15-tick decision window.
+   */
+  private evaluateStandingOrders(events: SimEvent[]): void {
+    for (const agentId of this.getAgentIds()) {
+      const orders = this.standingOrdersByAgent[agentId] ?? [];
+      if (orders.length === 0) continue;
+
+      for (const order of orders) {
+        if (
+          order.lastTriggeredTick !== null &&
+          this.tick - order.lastTriggeredTick < order.cooldownTicks
+        ) {
+          continue;
+        }
+
+        const regionId = order.regionId;
+        let triggered = false;
+        let observedValue = 0;
+
+        switch (order.trigger.type) {
+          case 'freq_below': {
+            observedValue = this.frequencyHz;
+            triggered = observedValue < order.trigger.threshold;
+            break;
+          }
+          case 'tie_load_above': {
+            const candidateLines = order.trigger.assetId
+              ? this.lines.filter(
+                  (l) =>
+                    l.id === order.trigger.assetId &&
+                    l.status === 'online' &&
+                    l.isInterRegion &&
+                    (l.fromRegionId === regionId || l.toRegionId === regionId),
+                )
+              : this.lines.filter(
+                  (l) =>
+                    l.status === 'online' &&
+                    l.isInterRegion &&
+                    (l.fromRegionId === regionId || l.toRegionId === regionId),
+                );
+            for (const l of candidateLines) {
+              if (l.loadPct > observedValue) observedValue = l.loadPct;
+            }
+            triggered = candidateLines.length > 0 && observedValue > order.trigger.threshold;
+            break;
+          }
+          case 'unserved_above': {
+            observedValue = this.substations
+              .filter((s) => s.regionId === regionId)
+              .reduce((acc, s) => acc + s.unservedMw, 0);
+            triggered = observedValue > order.trigger.threshold;
+            break;
+          }
+          case 'battery_below': {
+            const bats = order.trigger.assetId
+              ? this.plants.filter(
+                  (p) =>
+                    p.id === order.trigger.assetId &&
+                    p.regionId === regionId &&
+                    p.type === 'battery' &&
+                    p.status === 'online',
+                )
+              : this.plants.filter(
+                  (p) =>
+                    p.regionId === regionId &&
+                    p.type === 'battery' &&
+                    p.status === 'online',
+                );
+            if (bats.length > 0) {
+              observedValue = Math.min(
+                ...bats.map((b) => b.energyMwt / Math.max(1, b.maxEnergyMwt)),
+              );
+              triggered = observedValue < order.trigger.threshold;
+            }
+            break;
+          }
+        }
+
+        if (!triggered) continue;
+
+        let acted = false;
+        let actedAssetId: AssetId | undefined;
+        let appliedMw = 0;
+
+        switch (order.action.type) {
+          case 'shed_load': {
+            const sub = order.action.targetAssetId
+              ? this.substations.find(
+                  (s) =>
+                    s.id === order.action.targetAssetId &&
+                    s.regionId === regionId &&
+                    s.status === 'online',
+                )
+              : (this.substations.find(
+                  (s) => s.regionId === regionId && s.status === 'online' && !s.isCritical,
+                ) ??
+                this.substations.find(
+                  (s) => s.regionId === regionId && s.status === 'online',
+                ));
+            if (sub) {
+              const maxShedFrac = sub.isCritical ? 0.35 : 0.5;
+              const req = order.action.amountMw ?? sub.demandMw * 0.25;
+              const desired = round4(clamp(req, 0, sub.demandMw * maxShedFrac));
+              if (desired > sub.shedMw + 0.5) {
+                sub.shedMw = desired;
+                this.agentStats[agentId]!.shedEvents += 1;
+                acted = true;
+                actedAssetId = sub.id;
+                appliedMw = desired;
+              }
+            }
+            break;
+          }
+          case 'ramp_plant': {
+            const plant = order.action.targetAssetId
+              ? this.plants.find(
+                  (p) =>
+                    p.id === order.action.targetAssetId &&
+                    p.regionId === regionId &&
+                    p.status === 'online',
+                )
+              : (this.plants.find(
+                  (p) => p.regionId === regionId && p.type === 'peaker' && p.status === 'online',
+                ) ??
+                this.plants.find(
+                  (p) => p.regionId === regionId && p.type === 'gas' && p.status === 'online',
+                ));
+            if (plant) {
+              const req = order.action.amountMw ?? plant.capacityMw;
+              const desired = round4(clamp(req, 0, plant.capacityMw));
+              if (desired > plant.targetMw + 0.5) {
+                plant.targetMw = desired;
+                acted = true;
+                actedAssetId = plant.id;
+                appliedMw = desired;
+              }
+            }
+            break;
+          }
+          case 'discharge_battery': {
+            const bat = order.action.targetAssetId
+              ? this.plants.find(
+                  (p) =>
+                    p.id === order.action.targetAssetId &&
+                    p.regionId === regionId &&
+                    p.type === 'battery' &&
+                    p.status === 'online',
+                )
+              : this.plants.find(
+                  (p) => p.regionId === regionId && p.type === 'battery' && p.status === 'online',
+                );
+            if (bat && bat.energyMwt > 1) {
+              const req = order.action.amountMw ?? bat.capacityMw;
+              const desired = round4(clamp(req, 0, bat.capacityMw));
+              if (desired > bat.targetMw + 0.5) {
+                bat.targetMw = desired;
+                acted = true;
+                actedAssetId = bat.id;
+                appliedMw = desired;
+              }
+            }
+            break;
+          }
+          case 'stop_charge': {
+            const bat = order.action.targetAssetId
+              ? this.plants.find(
+                  (p) =>
+                    p.id === order.action.targetAssetId &&
+                    p.regionId === regionId &&
+                    p.type === 'battery' &&
+                    p.status === 'online',
+                )
+              : this.plants.find(
+                  (p) => p.regionId === regionId && p.type === 'battery' && p.status === 'online',
+                );
+            if (bat && bat.targetMw < -0.5) {
+              bat.targetMw = 0;
+              acted = true;
+              actedAssetId = bat.id;
+              appliedMw = 0;
+            }
+            break;
+          }
+        }
+
+        if (acted) {
+          order.lastTriggeredTick = this.tick;
+          order.triggerCount += 1;
+          this.standingOrderTriggers += 1;
+          this.agentStats[agentId]!.standingOrderTriggers += 1;
+          const op = order.trigger.type.endsWith('_above') ? '>' : '<';
+          events.push(
+            this.makeEvent(
+              'standing_order_triggered',
+              `RELAY ${order.id} (${agentId}): ${order.trigger.type}${op}${order.trigger.threshold} -> ${order.action.type}(${actedAssetId ?? regionId}, ${appliedMw} MW)`,
+              {
+                agentId,
+                regionId,
+                assetId: actedAssetId,
+                data: {
+                  orderId: order.id,
+                  triggerType: order.trigger.type,
+                  threshold: order.trigger.threshold,
+                  observedValue: round4(observedValue),
+                  actionType: order.action.type,
+                  appliedMw,
+                },
+              },
+            ),
+          );
+        }
+      }
+    }
   }
 
   private makeEvent(
@@ -2122,6 +2529,7 @@ export class GridWorksEngine {
         dmMessagesSent: st.dmMessagesSent,
         totalActions: st.totalActions,
         invalidActions: st.invalidActions,
+        standingOrderTriggers: st.standingOrderTriggers,
       };
     }
 
@@ -2258,6 +2666,7 @@ export class GridWorksEngine {
       totalCreditTransfers: this.totalCreditTransfers,
       totalCreditTransferVolume: round4(this.totalCreditTransferVolume),
       totalImbalanceTransferVolume: round4(this.totalImbalanceTransferVolume),
+      standingOrderTriggers: this.standingOrderTriggers,
       mutualAidDispatches,
       mutualAidCrewTicks,
       reciprocityIndex,

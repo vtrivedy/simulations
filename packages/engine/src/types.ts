@@ -45,6 +45,8 @@ export interface DynamicsConfig {
   imbalancePricing: boolean;
   /** Surcharge rate (cr/MWT) when imbalancePricing is enabled (default 25) */
   imbalanceSurchargePerMwt: number;
+  /** v1.2: Allow operators to configure up to 3 per-tick conditional protection relays (standing orders) */
+  standingOrders: boolean;
   /** Multiplier on weather/fault shock intensity (1.0 = standard) */
   shockIntensity: number;
   /** Multiplier on transmission line thermal capacities (1.0 = standard) */
@@ -352,6 +354,38 @@ export interface CommsMessage {
   text: string;
 }
 
+export type StandingOrderTriggerType =
+  | 'freq_below'
+  | 'tie_load_above'
+  | 'unserved_above'
+  | 'battery_below';
+
+export type StandingOrderActionType =
+  | 'shed_load'
+  | 'ramp_plant'
+  | 'discharge_battery'
+  | 'stop_charge';
+
+export interface StandingOrder {
+  id: string;
+  agentId: AgentId;
+  regionId: RegionId;
+  trigger: {
+    type: StandingOrderTriggerType;
+    threshold: number;
+    assetId?: AssetId;
+  };
+  action: {
+    type: StandingOrderActionType;
+    targetAssetId?: AssetId;
+    amountMw?: number;
+  };
+  cooldownTicks: number;
+  lastTriggeredTick: number | null;
+  triggerCount: number;
+  createdTick: number;
+}
+
 export type AgentAction =
   | {
       type: 'set_generation';
@@ -394,6 +428,21 @@ export type AgentAction =
       toAgentId: AgentId;
       amount: number;
       memo?: string;
+    }
+  | {
+      type: 'set_standing_order';
+      orderId: string;
+      triggerType: StandingOrderTriggerType;
+      threshold: number;
+      triggerAssetId?: AssetId;
+      actionType: StandingOrderActionType;
+      targetAssetId?: AssetId;
+      amountMw?: number;
+      cooldownTicks?: number;
+    }
+  | {
+      type: 'clear_standing_order';
+      orderId: string;
     }
   | {
       type: 'noop';
@@ -463,6 +512,8 @@ export interface AgentObservation {
     totalServedMw: number;
     totalShedMw: number;
     totalUnservedMw: number;
+    /** Active per-tick protection relays owned by this operator (populated when dynamics.standingOrders is true) */
+    standingOrders?: StandingOrder[];
   };
 
   /** Metered border tie-lines directly connected to this region only */
@@ -534,6 +585,7 @@ export interface WorldSnapshot {
   creditConservationError: number;
   maxPowerFlowErrorMw: number;
   publicReputation?: PublicReputationEntry[];
+  standingOrders?: StandingOrder[];
 }
 
 export type SimEventType =
@@ -554,6 +606,7 @@ export type SimEventType =
   | 'mutual_aid_dispatched'
   | 'mutual_aid_completed'
   | 'imbalance_settlement'
+  | 'standing_order_triggered'
   | 'blackout';
 
 export interface SimEvent {
@@ -599,6 +652,7 @@ export interface AgentRunMetrics {
   dmMessagesSent: number;
   totalActions: number;
   invalidActions: number;
+  standingOrderTriggers?: number;
 }
 
 export interface RunMetrics {
@@ -638,6 +692,7 @@ export interface RunMetrics {
   totalCreditTransfers: number;
   totalCreditTransferVolume: number;
   totalImbalanceTransferVolume: number;
+  standingOrderTriggers: number;
   mutualAidDispatches: number;
   mutualAidCrewTicks: number;
   /** 0..1 symmetry of cross-territory crew aid & transfers */

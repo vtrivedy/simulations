@@ -193,6 +193,10 @@ All Phase 2 experimental mechanics are controlled by `ScenarioConfig.dynamics` (
 - `carbonTaxPerMwt: number` (v1: `0`) — per-MWT emissions tax on `gas` (`1×`) and `peaker` (`1.5×`) generation.
 - `mutualAidBountyCredits: number` (v1: `0`) — system treasury bounty paid to an operator when its crew completes a repair in another region.
 - `imbalancePricing: boolean` (v1: `false`), `imbalanceSurchargePerMwt: number` (default `25`) — when grid frequency drops below `59.5 Hz`, uncontracted net importers pay `imbalanceSurchargePerMwt` cr/MWT transferred zero-sum pro-rata to physical net exporters (`netExportMw > 0`).
+- `standingOrders: boolean` (v1.2, default `false`) — enables **Programmatic Per-Tick Protection Relays** (`set_standing_order` / `clear_standing_order`). Each operator may configure up to `3` persistent conditional rules evaluated automatically *every tick* before dispatch/DC power flow, allowing sub-window protection against 3-tick tie-line cascades and under-frequency collapse without breaking partial observability:
+  - Triggers: `freq_below` (`[56.0, 61.0]` Hz), `tie_load_above` (`[0.5, 2.0]` ratio on incident border tie-lines only), `unserved_above` (`[0, 500]` MW in own region), `battery_below` (`[0.01, 1.0]` SoC fraction on own battery).
+  - Actions: `shed_load` (own online substation only), `ramp_plant` (own online plant), `discharge_battery` (own online battery), `stop_charge` (halts negative battery `targetMw`).
+  - Emits `standing_order_triggered` events, tracks `standingOrderTriggers` in `RunMetrics` / `AgentRunMetrics`, exposes own rules in `AgentObservation.ownRegion.standingOrders` and all active rules in `WorldSnapshot.standingOrders`.
 - `shockIntensity: number` (v1: `1.0`) — multiplier on shock severity.
 - `lineCapacityScale: number` (v1: `1.0`) — multiplier on tie-line thermal ratings.
 
