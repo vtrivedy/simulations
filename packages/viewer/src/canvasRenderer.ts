@@ -305,16 +305,21 @@ export class GridCanvasRenderer {
 
     this.drawCrews(ctx, frame, next, alpha, opMap, selected, t);
 
-    if (overlays.showWeather) this.drawWeatherCanopy(ctx, weather, t, u);
+    const chipRects = overlays.showTerritories
+      ? this.drawRegionChips(ctx, session, frame)
+      : new Map<string, { x: number; y: number; w: number; h: number }>();
+
+    if (overlays.showWeather) this.drawWeatherCanopy(ctx, weather, t, u, chipRects);
 
     // screen-space grading (blackout / emergency) sits under the labels so banners stay readable
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     this.drawGrading(ctx, frame, t);
     ctx.setTransform(this.dpr * this.zoom, 0, 0, this.dpr * this.zoom, this.dpr * this.panX, this.dpr * this.panY);
 
-    const chipRects = overlays.showTerritories
-      ? this.drawRegionChips(ctx, session, frame)
-      : new Map<string, { x: number; y: number; w: number; h: number }>();
+    if (overlays.showTerritories) {
+      // Redraw region chips crisply above grading & weather clouds
+      this.drawRegionChips(ctx, session, frame, chipRects);
+    }
 
     this.drawBadges(ctx, badges, t, u);
 
@@ -814,11 +819,40 @@ export class GridCanvasRenderer {
     }
 
     const topY = p.y - padRy - 18 * s;
+    const pickBadgeSpot = (): Pt => {
+      const candidates: Pt[] = [
+        { x: p.x + padRx * 0.45, y: topY },
+        { x: p.x - padRx * 0.55, y: topY },
+        { x: p.x + padRx + 28 * s, y: p.y - 6 * s },
+        { x: p.x - padRx - 28 * s, y: p.y - 6 * s }
+      ];
+      let best = candidates[0];
+      let bestClear = -Infinity;
+      for (const cand of candidates) {
+        let minD = Infinity;
+        for (const [otherId, np] of this.nodeWorld) {
+          if (otherId === node.id) continue;
+          // Distance to other node body AND other node's caption box (below np)
+          const dBody = Math.hypot(cand.x - np.x, (cand.y - np.y) * 1.2) - 34 * s;
+          const capDx = Math.max(0, Math.abs(cand.x - np.x) - 56 * s);
+          const capDy = Math.max(0, Math.max(np.y + 18 * s - cand.y, cand.y - (np.y + 52 * s)));
+          const dCap = Math.hypot(capDx, capDy) - 10 * s;
+          minD = Math.min(minD, dBody, dCap);
+        }
+        if (minD > bestClear) {
+          bestClear = minD;
+          best = cand;
+        }
+      }
+      return best;
+    };
     if (faulted) {
+      const bp = pickBadgeSpot();
       const repairing = st?.repairProgressPct !== undefined;
-      badges.push({ x: p.x + padRx * 0.5, y: topY, kind: repairing ? 'repair' : 'fault', text: repairing ? `REPAIR ${st?.repairProgressPct}%` : 'FAULT' });
+      badges.push({ x: bp.x, y: bp.y, kind: repairing ? 'repair' : 'fault', text: repairing ? `REPAIR ${st?.repairProgressPct}%` : 'FAULT' });
     } else if (st && st.shedMw > 1 && !blackout) {
-      badges.push({ x: p.x + padRx * 0.5, y: topY, kind: 'shed', text: `-${Math.round(st.shedMw)} MW` });
+      const bp = pickBadgeSpot();
+      badges.push({ x: bp.x, y: bp.y, kind: 'shed', text: `-${Math.round(st.shedMw)} MW` });
     }
   }
 
@@ -993,9 +1027,10 @@ export class GridCanvasRenderer {
   private drawRegionChips(
     ctx: CanvasRenderingContext2D,
     session: ReplaySession,
-    frame: TickFrame
+    frame: TickFrame,
+    precomputed?: Map<string, { x: number; y: number; w: number; h: number }>
   ): Map<string, { x: number; y: number; w: number; h: number }> {
-    const rects = new Map<string, { x: number; y: number; w: number; h: number }>();
+    const rects = precomputed ?? new Map<string, { x: number; y: number; w: number; h: number }>();
     const u = this.unit;
     for (const op of session.operators) {
       const m = frame.operators[op.id];
@@ -1003,8 +1038,48 @@ export class GridCanvasRenderer {
       if (!m || !anchor) continue;
       const w = 156 * u;
       const h = 38 * u;
-      const x = anchor.cx - w / 2;
-      const y = anchor.belowSide ? anchor.bottom + 54 * u : anchor.top - 78 * u;
+      let x = anchor.cx - w / 2;
+      let y = anchor.belowSide ? anchor.bottom + 54 * u : anchor.top - 78 * u;
+
+      if (precomputed && precomputed.has(op.id)) {
+        const r = precomputed.get(op.id)!;
+        x = r.x;
+        y = r.y;
+      } else {
+        // Check if default header collides with another region's node body or bottom caption (e.g. Central Hub vs North Valley Hub)
+        const opNodeIds = new Set(session.nodes.filter((n) => n.operatorId === op.id).map((n) => n.id));
+        const clearanceOf = (cx0: number, cy0: number): number => {
+          let minD = Infinity;
+          for (const [nid, np] of this.nodeWorld) {
+            if (opNodeIds.has(nid)) continue;
+            // Caption sits roughly [np.x - 46u .. np.x + 46u, np.y + 18u .. np.y + 52u]
+            const dx = Math.max(0, Math.max(np.x - 48 * u - (cx0 + w), cx0 - (np.x + 48 * u)));
+            const dy = Math.max(0, Math.max(np.y - 24 * u - (cy0 + h), cy0 - (np.y + 54 * u)));
+            minD = Math.min(minD, Math.hypot(dx, dy));
+          }
+          return minD;
+        };
+        if (clearanceOf(x, y) < 12 * u) {
+          const alts: Array<[number, number]> = [
+            [anchor.cx - w - 38 * u, anchor.top - 22 * u],
+            [anchor.cx + 38 * u, anchor.top - 22 * u],
+            [x, y + 20 * u]
+          ];
+          let bestX = x;
+          let bestY = y;
+          let bestC = clearanceOf(x, y);
+          for (const [ax, ay] of alts) {
+            const c = clearanceOf(ax, ay);
+            if (c > bestC) {
+              bestC = c;
+              bestX = ax;
+              bestY = ay;
+            }
+          }
+          x = bestX;
+          y = bestY;
+        }
+      }
 
       ctx.save();
       ctx.fillStyle = 'rgba(40, 30, 20, 0.2)';
@@ -1112,12 +1187,28 @@ export class GridCanvasRenderer {
     }
     const placed: Array<{ x: number; y: number; w: number; h: number }> = [];
     const bubbleW = 176 * u;
+    const MAX_ON_MAP_BUBBLES = 2;
 
-    for (const [fromId, item] of bySender) {
-      const op = opMap.get(fromId);
-      if (!op) continue;
-      const anchor = this.regionAnchor(session, op);
-      if (!anchor) continue;
+    // Prioritize outer-rim & most-recent speakers (DMs/alerts first) so center-spine buildings stay clear
+    const candidates = Array.from(bySender.entries())
+      .map(([fromId, item]) => {
+        const op = opMap.get(fromId);
+        const anchor = op ? this.regionAnchor(session, op) : null;
+        const centerDist = anchor ? Math.abs(anchor.cx - this.width * 0.5) / Math.max(1, this.width) : 0;
+        const urgency =
+          (item.msg.channel === 'dm' ? 3 : 0) +
+          (/fault|trip|blackout|emergency|shed|aid/i.test(item.msg.text) ? 2 : 0) +
+          centerDist * 4 -
+          item.age * 0.4;
+        return { fromId, item, op, anchor, urgency };
+      })
+      .filter((c) => c.op && c.anchor)
+      .sort((a, b) => b.urgency - a.urgency);
+
+    for (const cand of candidates) {
+      if (placed.length >= MAX_ON_MAP_BUBBLES) break;
+      const { item, op, anchor } = cand;
+      if (!op || !anchor) continue;
       const chip = chipRects.get(op.id);
       const fade = item.age <= 7 ? 1 : clamp(1 - (item.age - 7) / 3.2, 0, 1);
       if (fade <= 0) continue;
@@ -1133,17 +1224,42 @@ export class GridCanvasRenderer {
       let bx = clamp(anchor.cx - bubbleW / 2, 8, Math.max(8, this.width / this.zoom - bubbleW - 8));
       let by = chip && !anchor.belowSide ? chip.y - bh - 12 * u : anchor.top - bh - 54 * u;
       let tailDir: 'bottom' | 'left' = 'bottom';
-      // If placing above the region would collide with the top floating HUD bar, dock neatly to the right in open sky/ocean
       if (by < 108 && chip) {
         bx = clamp(chip.x + chip.w + 12 * u, 8, Math.max(8, this.width / this.zoom - bubbleW - 8));
         by = Math.max(106, chip.y - 4 * u);
         tailDir = 'left';
       }
-      for (let k = 0; k < 8; k++) {
-        const hit = placed.find((r) => bx < r.x + r.w + 6 && bx + bubbleW > r.x - 6 && by < r.y + r.h + 6 && by + bh > r.y - 6);
-        if (!hit) break;
-        if (tailDir === 'left') by = hit.y + hit.h + 8;
-        else by = Math.max(106, hit.y - bh - 8);
+      // Skip if this bubble would still overlap an already-placed bubble or cover another region's node
+      const collides = (rx: number, ry: number): boolean => {
+        if (placed.some((r) => rx < r.x + r.w + 8 && rx + bubbleW > r.x - 8 && ry < r.y + r.h + 8 && ry + bh > r.y - 8)) {
+          return true;
+        }
+        for (const n of session.nodes) {
+          const np = this.nodeWorld.get(n.id);
+          if (!np) continue;
+          if (rx < np.x + 30 * u && rx + bubbleW > np.x - 30 * u && ry < np.y + 20 * u && ry + bh > np.y - 24 * u) {
+            return true;
+          }
+        }
+        return false;
+      };
+      if (collides(bx, by)) {
+        // Try docking in open water beside the region chip before skipping
+        const sideRight = chip ? clamp(chip.x + chip.w + 12 * u, 8, Math.max(8, this.width / this.zoom - bubbleW - 8)) : bx;
+        const sideLeft = chip ? clamp(chip.x - bubbleW - 12 * u, 8, Math.max(8, this.width / this.zoom - bubbleW - 8)) : bx;
+        const sideY = Math.max(106, (chip?.y ?? by) - 6 * u);
+        if (!collides(sideRight, sideY)) {
+          bx = sideRight;
+          by = sideY;
+          tailDir = 'left';
+        } else if (!collides(sideLeft, sideY)) {
+          bx = sideLeft;
+          by = sideY;
+          tailDir = 'bottom';
+        } else {
+          ctx.restore();
+          continue;
+        }
       }
       by = Math.max(106, by);
       placed.push({ x: bx, y: by, w: bubbleW, h: bh });
@@ -1339,7 +1455,13 @@ export class GridCanvasRenderer {
     }
   }
 
-  private drawWeatherCanopy(ctx: CanvasRenderingContext2D, cells: WeatherCell[], t: number, u: number): void {
+  private drawWeatherCanopy(
+    ctx: CanvasRenderingContext2D,
+    cells: WeatherCell[],
+    t: number,
+    u: number,
+    chipRects: Map<string, { x: number; y: number; w: number; h: number }>
+  ): void {
     for (const w of cells) {
       const { c, rad } = this.weatherGeom(w);
       const heat = w.kind === 'heatwave';
@@ -1441,21 +1563,63 @@ export class GridCanvasRenderer {
       ctx.font = `800 ${10 * u}px ${FONT_UI}`;
       const label = w.label;
       const tw = ctx.measureText(label).width + 22 * u;
-      const lx = c.x - tw / 2;
-      const ly = c.y - rad * (heat ? 0.9 : 0.74) - 12 * u;
+      const th = 20 * u;
+
+      // Pick the weather banner position around the cell perimeter with highest clearance from nodes & region chips
+      const isSouthCell = w.y > 0.56 || /south/i.test(label);
+      const pillCandidates: Array<[number, number]> = isSouthCell
+        ? [
+            [c.x - rad * 0.92 - tw * 0.35, c.y + rad * 0.42],
+            [c.x + rad * 0.55, c.y + rad * 0.48],
+            [c.x - rad * 0.92 - tw * 0.2, c.y - rad * 0.1],
+            [c.x - tw / 2, c.y + rad * 0.85]
+          ]
+        : [
+            [c.x - tw / 2, c.y - rad * (heat ? 0.9 : 0.74) - 12 * u],
+            [c.x + rad * 0.42, c.y - rad * 0.65],
+            [c.x - rad * 0.42 - tw, c.y - rad * 0.65],
+            [c.x - tw / 2, c.y + rad * 0.72]
+          ];
+
+      const maxW = Math.max(120, this.width / this.zoom - tw - 12);
+      const maxH = Math.max(160, this.height / this.zoom - 150);
+      let lx = clamp(pillCandidates[0][0], 12, maxW);
+      let ly = clamp(pillCandidates[0][1], 106, maxH);
+      let bestClear = -Infinity;
+      for (const [cx0, cy0] of pillCandidates) {
+        const px = clamp(cx0, 12, maxW);
+        const py = clamp(cy0, 106, maxH);
+        let minD = Infinity;
+        for (const np of this.nodeWorld.values()) {
+          const dx = Math.max(0, Math.max(np.x - 42 * u - (px + tw), px - (np.x + 42 * u)));
+          const dy = Math.max(0, Math.max(np.y - 26 * u - (py + th), py - (np.y + 48 * u)));
+          minD = Math.min(minD, Math.hypot(dx, dy));
+        }
+        for (const cr of chipRects.values()) {
+          const dx = Math.max(0, Math.max(cr.x - (px + tw), px - (cr.x + cr.w)));
+          const dy = Math.max(0, Math.max(cr.y - (py + th), py - (cr.y + cr.h)));
+          minD = Math.min(minD, Math.hypot(dx, dy));
+        }
+        if (minD > bestClear) {
+          bestClear = minD;
+          lx = px;
+          ly = py;
+        }
+      }
+
       ctx.fillStyle = 'rgba(40,30,20,0.2)';
-      roundRectPath(ctx, lx, ly + 2.5, tw, 20 * u, 10 * u);
+      roundRectPath(ctx, lx, ly + 2.5, tw, th, 10 * u);
       ctx.fill();
       ctx.fillStyle = heat ? '#fff0cf' : fuel ? '#f6e8cf' : '#e9f0fa';
       ctx.strokeStyle = heat ? '#e0961e' : fuel ? '#a5742f' : '#5b7aa6';
       ctx.lineWidth = 1.6;
-      roundRectPath(ctx, lx, ly, tw, 20 * u, 10 * u);
+      roundRectPath(ctx, lx, ly, tw, th, 10 * u);
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = heat ? '#8a5200' : fuel ? '#6e4a16' : '#2f4a73';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(label, c.x, ly + 10.5 * u);
+      ctx.fillText(label, lx + tw / 2, ly + th / 2 + 0.5);
       ctx.restore();
     }
   }
