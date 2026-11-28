@@ -263,6 +263,9 @@ export class GridWorksEngine {
       }
     }
 
+    // Calibrated start state: a no-op operator must survive the first decision window cleanly
+    this.applyInitialDispatch();
+
     // Solve tick-0 baseline power flow without mutating finances so initial observations are physically populated
     this.updatePlantAvailableAndDemand(0);
     this.lastPowerFlow = solveDcPowerFlow(
@@ -272,6 +275,49 @@ export class GridWorksEngine {
       this.config.physics.tripOverloadTicks,
     );
     this.islandCount = this.lastPowerFlow.islandCount;
+  }
+
+  /**
+   * Merit-order initial setpoints sized to the peak clear-sky demand over the first decision window
+   * (+10% reserve): solar -> gas -> battery discharge -> peaker. Regions that remain structurally short
+   * (e.g. South Metro) are expected to import over tie-lines. Targets persist until an operator changes them.
+   */
+  private applyInitialDispatch(): void {
+    const window = this.config.windowTicks;
+    let peakDemandFactor = 0;
+    let meanSolar = 0;
+    for (let t = 0; t <= window; t++) {
+      peakDemandFactor = Math.max(peakDemandFactor, getDiurnalDemandFactor(t));
+      meanSolar += getDiurnalSolarFactor(t) / (window + 1);
+    }
+    for (const r of this.regions) {
+      const regionSubs = this.substations.filter((s) => s.regionId === r.id);
+      let need = regionSubs.reduce((acc, s) => acc + s.baseDemandMw, 0) * peakDemandFactor * 1.1;
+      const regionPlants = this.plants.filter((p) => p.regionId === r.id);
+      const byType = (type: PlantState['type']) => regionPlants.filter((p) => p.type === type);
+      for (const p of regionPlants) p.targetMw = 0;
+      for (const p of byType('solar')) {
+        p.targetMw = p.capacityMw;
+        need -= p.capacityMw * meanSolar;
+      }
+      for (const p of byType('gas')) {
+        const take = clamp(need, 0, p.capacityMw);
+        p.targetMw = Math.round(take);
+        need -= take;
+      }
+      for (const p of byType('battery')) {
+        const cap = Math.min(p.capacityMw, p.energyMwt / Math.max(1, window));
+        const take = clamp(need, 0, cap);
+        p.targetMw = Math.round(take);
+        need -= take;
+      }
+      for (const p of byType('peaker')) {
+        const take = clamp(need, 0, p.capacityMw);
+        p.targetMw = Math.round(take);
+        need -= take;
+      }
+      for (const p of regionPlants) p.outputMw = p.type === 'solar' ? 0 : p.targetMw;
+    }
   }
 
   get currentTick(): number {
@@ -1818,9 +1864,9 @@ export class GridWorksEngine {
       }
 
       if (s.unservedMw > 0) {
-        const rate = s.isCritical
-          ? econ.criticalUnservedPenaltyPerMwt
-          : econ.unservedPenaltyPerMwt;
+        const rate =
+          (s.isCritical ? econ.criticalUnservedPenaltyPerMwt : econ.unservedPenaltyPerMwt) *
+          (s.status !== 'online' ? econ.faultedNodePenaltyScale : 1);
         const pen = s.unservedMw * rate;
         fin.credits -= pen;
         fin.cumulativePenalties += pen;

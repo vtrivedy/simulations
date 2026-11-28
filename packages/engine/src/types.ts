@@ -59,6 +59,8 @@ export interface EconomicParams {
   unservedPenaltyPerMwt: number;
   criticalUnservedPenaltyPerMwt: number;
   blackoutPenaltyPerAgent: number;
+  /** Multiplier on shed/unserved penalty rates for faulted (offline) substations; 1.0 = v1 behavior */
+  faultedNodePenaltyScale: number;
 }
 
 export interface PhysicsParams {

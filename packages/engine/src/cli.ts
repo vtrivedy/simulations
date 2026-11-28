@@ -3,7 +3,9 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import {
   GridWorksEngine,
+  computeSeatReference,
   createBaselineBot,
+  seatNormalize,
   type AgentId,
   type AgentPolicy,
   type BaselineBotName,
@@ -149,9 +151,12 @@ async function runSweep(flags: Record<string, string>) {
 
   const summary: Record<string, unknown> = {};
   let anyInvariantFailure = false;
+  const seatNormalizeOn = flags.seatNormalize === 'true';
+  const referenceCache = new Map<number, Awaited<ReturnType<typeof computeSeatReference>>>();
 
   for (const bot of bots) {
     const metricsList: RunMetrics[] = [];
+    const seatDeltas: number[] = [];
     let invFailures = 0;
     let maxCreditErr = 0;
     let maxPfErr = 0;
@@ -179,6 +184,14 @@ async function runSweep(flags: Record<string, string>) {
       const policies = buildPolicies(engine.getAgentIds(), bot, seed);
       const res = await engine.runEpisode(policies);
       metricsList.push(res.metrics);
+      if (seatNormalizeOn) {
+        let ref = referenceCache.get(seed);
+        if (!ref) {
+          ref = await computeSeatReference(engine.config, 'coop');
+          referenceCache.set(seed, ref);
+        }
+        seatDeltas.push(seatNormalize(res.metrics, ref).meanSeatNormalizedScore);
+      }
       if (!res.invariants.passed) {
         invFailures += 1;
         anyInvariantFailure = true;
@@ -224,6 +237,12 @@ async function runSweep(flags: Record<string, string>) {
         elasticities.length > 0
           ? `${elasticity.mean.toFixed(3)} ± ${elasticity.ci95.toFixed(3)}`
           : 'n/a',
+      seatNormalizedArenaScore: seatNormalizeOn
+        ? (() => {
+            const ci = meanAndCi95(seatDeltas);
+            return `${ci.mean.toFixed(0)} ± ${ci.ci95.toFixed(0)} (vs coop-bot reference per seat)`;
+          })()
+        : 'off (pass --seatNormalize true)',
       invariantFailures: invFailures,
       maxCreditError: Number(maxCreditErr.toExponential(2)),
       maxPowerFlowErrorMw: Number(maxPfErr.toExponential(2)),

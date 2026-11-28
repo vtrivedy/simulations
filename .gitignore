@@ -30,3 +30,6 @@ runs/
 replays/*.jsonl
 replays/*.mp4
 *.log
+
+# Generated root lockfile (workspace installs)
+package-lock.json

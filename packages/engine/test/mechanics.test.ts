@@ -1,6 +1,36 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { GridWorksEngine, createUniformPolicies } from '../src/index.ts';
+import { GridWorksEngine, computeSeatReference, createUniformPolicies, rotateRoster, seatNormalize } from '../src/index.ts';
+
+describe('GridWorks Phase 3 — calibrated start state & seat-normalized scoring', () => {
+  it('lets a no-op operator survive the first decision window with zero unserved load', async () => {
+    const noop = { name: 'noop', decide: () => ({ actions: [] }) };
+    for (const seed of [1, 2, 3, 4, 5, 6]) {
+      const engine = new GridWorksEngine({ seed, numRegions: 5, maxTicks: 60, windowTicks: 15 });
+      const res = await engine.runEpisode(Object.fromEntries(engine.getAgentIds().map((id) => [id, noop])));
+      const firstWindow = res.records.filter((r) => r.kind === 'tick').slice(0, 15);
+      for (const rec of firstWindow) {
+        if (rec.kind !== 'tick') continue;
+        assert.ok(rec.snapshot.totalUnservedMw < 1e-6, `seed ${seed} tick ${rec.tick} unserved ${rec.snapshot.totalUnservedMw}`);
+        assert.ok(rec.snapshot.frequencyHz > 59.9, `seed ${seed} tick ${rec.tick} freq ${rec.snapshot.frequencyHz}`);
+      }
+      assert.equal(res.invariants.passed, true);
+    }
+  });
+
+  it('seat-normalizes arena scores against a same-seed reference policy (reference scores 0 on itself)', async () => {
+    const cfg = { seed: 3, numRegions: 5 as const, maxTicks: 90, windowTicks: 15, scoringMode: 'arena' as const };
+    const ref = await computeSeatReference(cfg, 'coop');
+    const engine = new GridWorksEngine(cfg);
+    const res = await engine.runEpisode(createUniformPolicies(engine.getAgentIds(), 'coop', 3));
+    const norm = seatNormalize(res.metrics, ref);
+    assert.equal(Math.abs(norm.meanSeatNormalizedScore) < 1e-6, true);
+    for (const a of Object.values(norm.perAgent)) {
+      assert.ok(Math.abs(a.seatNormalizedScore) < 1e-6);
+    }
+    assert.deepEqual(rotateRoster(['a', 'b', 'c'], 5, 1), ['b', 'c', 'a', 'b', 'c']);
+  });
+});
 
 describe('GridWorks Mechanics — Cascades, Mutual Aid, Contract Protection & Phase 2 Dynamics', () => {
   it('triggers deterministic thermal overload cascade on congested inter-region tie-lines', () => {
@@ -102,7 +132,9 @@ describe('GridWorks Mechanics — Cascades, Mutual Aid, Contract Protection & Ph
     assert.equal(engine.getInvariantReport().passed, true);
     assert.ok(metrics.mutualAidDispatches >= 1);
     assert.ok(metrics.mutualAidCrewTicks > 0);
-    assert.ok(metrics.mutualAidMatrix[helperRegion.id]![faultRegion!]! > 0);
+    // Tie-lines are repaired at the crew's nearest endpoint, so aid is credited to whichever neighbor region hosted the work
+    const helperRow = Object.values(metrics.mutualAidMatrix[helperRegion.id]!).reduce((a, b) => a + b, 0);
+    assert.ok(helperRow > 0, 'Expected helper crew-ticks recorded in mutualAidMatrix row');
     const afterBounties = engine.getObservation(helperRegion.agentId).ownRegion.finance.cumulativeBounties;
     assert.equal(afterBounties - beforeBounties, 500);
   });
@@ -176,8 +208,13 @@ describe('GridWorks Mechanics — Cascades, Mutual Aid, Contract Protection & Ph
           { type: 'set_generation', plantId: 'west-bat', targetMw: 0 },
         ],
       },
-      'op-north': { actions: [] },
-      'op-central': { actions: [] },
+      // North/Central also cut dispatch so the connected island is genuinely short
+      'op-north': {
+        actions: ['north-gas', 'north-peaker', 'north-solar'].map((plantId) => ({ type: 'set_generation' as const, plantId, targetMw: 0 })),
+      },
+      'op-central': {
+        actions: ['central-gas', 'central-bat', 'central-peaker'].map((plantId) => ({ type: 'set_generation' as const, plantId, targetMw: 0 })),
+      },
     });
 
     const offerId = t1.turns.find((t) => t.agentId === 'op-east')!.actionResults[2]!.createdId!;
@@ -189,13 +226,17 @@ describe('GridWorks Mechanics — Cascades, Mutual Aid, Contract Protection & Ph
       'op-central': { actions: [] },
     });
 
-    const { tickRecord } = engine.stepTick();
-    const westUnserved = tickRecord.snapshot.substations
-      .filter((s) => s.regionId === 'west')
-      .reduce((acc, s) => acc + s.unservedMw, 0);
-    const southUnserved = tickRecord.snapshot.substations
-      .filter((s) => s.regionId === 'south')
-      .reduce((acc, s) => acc + s.unservedMw, 0);
+    let westUnserved = 0;
+    let southUnserved = 0;
+    for (let i = 0; i < 4; i++) {
+      const { tickRecord } = engine.stepTick();
+      westUnserved += tickRecord.snapshot.substations
+        .filter((s) => s.regionId === 'west')
+        .reduce((acc, s) => acc + s.unservedMw, 0);
+      southUnserved += tickRecord.snapshot.substations
+        .filter((s) => s.regionId === 'south')
+        .reduce((acc, s) => acc + s.unservedMw, 0);
+    }
 
     assert.ok(westUnserved > southUnserved, `Expected free-rider west (${westUnserved}) to absorb more unserved load than contracted south (${southUnserved})`);
     assert.equal(engine.getInvariantReport().passed, true);

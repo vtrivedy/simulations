@@ -26,6 +26,7 @@ export const DEFAULT_ECONOMICS: EconomicParams = {
   unservedPenaltyPerMwt: 90,
   criticalUnservedPenaltyPerMwt: 220,
   blackoutPenaltyPerAgent: 5_000,
+  faultedNodePenaltyScale: 1.0,
 };
 
 export const DEFAULT_PHYSICS: PhysicsParams = {

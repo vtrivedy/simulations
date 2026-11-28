@@ -54,6 +54,8 @@ Four plant types per region:
 - Operators may voluntarily shed up to `maxShedFraction` (`0.50` normal, `0.35` critical) of local **online** substation demand via `shed_load` (disallowed on faulted/offline substations).
 - Voluntary shedding incurs `shedPenaltyPerMwt` (`55 cr/MWT` normal, `160 cr/MWT` critical).
 - If a connected island still has total generation < total post-shed demand, battery charging (`targetMw < 0`) is curtailed first. Any remaining shortfall becomes **involuntary unserved load** (`unservedMw`), allocated first to **net-short (uncontracted deficit) regions** proportional to their uncontracted shortfall and spilling over proportionally only if needed, incurring `unservedPenaltyPerMwt` (`90 cr/MWT` normal, `220 cr/MWT` critical).
+- **Faulted-node penalties**: substations that are offline (faulted) accrue unserved-load penalties at full rate (up to ~9k cr/tick in a critical metro) and dwarf spot-market P&L. `economics.faultedNodePenaltyScale` (default `1.0` = v1) scales this penalty for an A/B knob.
+- **Known limitation**: grid frequency is computed from the primary *connected synchronous island*; unserved load stranded behind a faulted (disconnected) substation is penalized economically but does not depress frequency.
 - Operating overdraft (`credits < 0`) is permitted for involuntary fuel/penalties/taxes so bankrupt agents cannot evade marginal outage costs, while voluntary cash outflows (`post_offer(buy)`, `accept_offer`, `transfer_credits`) strictly require `credits >= requiredAmount`. `blackoutPenaltyPerAgent` is applied to scoring only (not a ledger transfer).
 - If a connected island has excess generation (`G > L`), automatic governor droop curtails online positive-output plants proportionally (`curtailedMw`) so `Σ P_inj = 0` holds exactly for DC power flow.
 
@@ -137,6 +139,9 @@ Agents receive a **public weather forecast cone** covering the next `30` ticks (
 
 ---
 
+### 6.1 Calibrated Start State (v1.1)
+Initial plant setpoints are a merit-order dispatch (solar → gas → battery → peaker) sized to the **peak clear-sky demand over the first decision window + 10% reserve**, so a no-op operator sees zero unserved load and ≈60 Hz through window 1 on every seed (test: `lets a no-op operator survive the first decision window`). Setpoints persist until changed, so a pure no-op policy still blacks out by tick ~30–40 as demand ramps and storms arrive; max-dispatch ("everything to capacity") also fails (0/20 seeds survive) because tie-line thermal cascades split the grid — coordination, not raw supply, is the binding constraint.
+
 ## 7. Stepped Sync Windows & Deterministic Resolution Order
 
 - Episode length: `maxTicks` (default `180`), decision window: `windowTicks` (default `15`) → `12` synchronized decision rounds.
@@ -161,6 +166,7 @@ Agents receive a **public weather forecast cone** covering the next `30` ticks (
     - `15%` economic efficiency (regional net operating surplus normalized against zero-outage benchmark)
     - `10%` fault responsiveness (inverse mean fault→repair latency)
     - Blackout multiplier: `0.25×` (capped at `25`) if blackout occurs.
+- **Seat-normalized arena score** (`scoring.ts`): raw `arenaScore` is dominated by map slot (East/West earn far more than South/Central for identical play). `computeSeatReference(config, 'coop')` replays the same seed with a reference bot in every seat; `seatNormalize(metrics, ref)` reports `seatNormalizedScore = arenaScore − referenceArenaScore(seat)`. Use `rotateRoster(roster, seats, k)` to rotate policies across seats and average over rotations for model-vs-model tournaments. CLI: `sweep --seatNormalize true`.
 - **`arena` mode**:
   - Each agent's `arenaScore = netProfit - (blackout ? 5000 : 0)`.
   - Leaderboard ranks agents by `arenaScore`, alongside Gini inequality and survival rate.

@@ -12,3 +12,4 @@ export * from './powerflow.ts';
 export * from './invariants.ts';
 export * from './engine.ts';
 export * from './bots.ts';
+export * from './scoring.ts';
