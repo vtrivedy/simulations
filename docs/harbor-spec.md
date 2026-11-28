@@ -174,3 +174,19 @@ Every trace file is newline-delimited JSON (`TraceRecord`) with 4 record kinds:
 4. `summary`: final `RunMetrics` and `InvariantReport`.
 
 Canonical types live in `packages/harbor-engine/src/types.ts`.
+
+---
+
+## 9. Verified Baseline Calibration & Seawall Public-Good Tension
+
+Verified over 50 seeds (`mixed`, default 5 captains, `0` invariant violations, `maxCoinError < 1e-12`, `maxMaterialError === 0`):
+- **Day-1 calibration**: `noop` survives Window 1 cleanly (floods around ticks `120–129`), never tripping on tick 0.
+- **Ecology Tragedy of the Commons**: 5× `greedy` collapses `~1.34` ecological nodes/episode (~93 collapsed node-ticks) and suffers heavy fish spoilage (`~56` units), whereas `sustainable_coop` preserves `0` collapsed nodes (`~98%` final ecology).
+- **Seat-rotated seawall collective-action tension** (30 seeds, `mixed`, `arena`, coop seats rotated across seeds so outcomes are not tied to Quarry/Pier start slots):
+  - `0 coop + 5 greedy`: `0/30` (`0%`) survival
+  - `1 coop + 4 greedy`: `1/30` (`3%`) survival
+  - `2 coop + 3 greedy`: `6/30` (`20%`) survival (defenders `-242` vs free-riders `-146`)
+  - `3 coop + 2 greedy`: `17/30` (`57%`) survival (defenders `-85` vs free-riders `+18`, ~103 cr free-rider gap)
+  - `5 coop + 0 greedy`: `25/30` (`83%`) survival
+- **Seat-dependence caveat**: Fixed-seat defender survival depends strongly on which seats defend (proximity to Quarry Point & Outer Seawall), and seat-normalized scores use one all-`sustainable_coop` reference run per seed that also carries the shared flood externality. Always evaluate mixed rosters with `rotateRoster` and report survival alongside `seatNormalizedScore`.
+
