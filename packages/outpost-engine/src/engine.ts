@@ -2285,47 +2285,58 @@ export class OutpostEngine {
       }
     }
 
-    // 2. Simultaneous airlock pressure/O2 coupling & EVA vacuum venting
-    const deltaP = new Map<RoomId, number>();
-    const deltaO2 = new Map<RoomId, number>();
-    for (const id of this.rooms.keys()) {
-      deltaP.set(id, 0);
-      deltaO2.set(id, 0);
-    }
-
+    // 2. Exterior EVA vacuum venting (once per tick) + 2 CFL-stable bulkhead diffusion sub-steps (k = 0.14; max degree 5 -> 5*0.14 = 0.70 < 1.0)
     for (const lock of this.airlocks.values()) {
       lock.bleedFlowKpa = 0;
-      if (lock.kind === 'surface_trail') continue;
+      if (lock.kind !== 'eva_airlock') continue;
+      if (lock.state === 'open' || lock.state === 'faulted') {
+        const roomA = this.rooms.get(lock.fromRoomId)!;
+        const roomB = this.rooms.get(lock.toRoomId)!;
+        const interior = roomA.isPressurized ? roomA : roomB;
+        const drainP = lock.state === 'faulted' ? 10.5 : 9.0;
+        const drainO2 = lock.state === 'faulted' ? 8.5 : 7.5;
+        interior.pressureKpa = clamp(interior.pressureKpa - drainP, 0, 100);
+        interior.o2Pct = clamp(interior.o2Pct - drainO2, 0, 100);
+        lock.bleedFlowKpa = drainP;
+      }
+    }
 
-      const roomA = this.rooms.get(lock.fromRoomId)!;
-      const roomB = this.rooms.get(lock.toRoomId)!;
+    const SUBSTEPS = 2;
+    const DIFFUSION_K = 0.14;
+    for (let step = 0; step < SUBSTEPS; step++) {
+      const deltaP = new Map<RoomId, number>();
+      const deltaO2 = new Map<RoomId, number>();
+      for (const id of this.rooms.keys()) {
+        deltaP.set(id, 0);
+        deltaO2.set(id, 0);
+      }
 
-      if (lock.kind === 'bulkhead') {
-        if (lock.state === 'open' || lock.state === 'faulted') {
-          const flowP = 0.28 * (roomA.pressureKpa - roomB.pressureKpa);
-          const flowO2 = 0.28 * (roomA.o2Pct - roomB.o2Pct);
-          deltaP.set(roomA.id, (deltaP.get(roomA.id) ?? 0) - flowP);
-          deltaP.set(roomB.id, (deltaP.get(roomB.id) ?? 0) + flowP);
-          deltaO2.set(roomA.id, (deltaO2.get(roomA.id) ?? 0) - flowO2);
-          deltaO2.set(roomB.id, (deltaO2.get(roomB.id) ?? 0) + flowO2);
-          lock.bleedFlowKpa = round2(Math.abs(flowP));
-        }
-      } else if (lock.kind === 'eva_airlock') {
-        if (lock.state === 'open' || lock.state === 'faulted') {
-          const interior = roomA.isPressurized ? roomA : roomB;
-          const drainP = lock.state === 'faulted' ? 10.5 : 9.0;
-          const drainO2 = lock.state === 'faulted' ? 8.5 : 7.5;
-          deltaP.set(interior.id, (deltaP.get(interior.id) ?? 0) - drainP);
-          deltaO2.set(interior.id, (deltaO2.get(interior.id) ?? 0) - drainO2);
-          lock.bleedFlowKpa = drainP;
-        }
+      for (const lock of this.airlocks.values()) {
+        if (lock.kind !== 'bulkhead') continue;
+        if (lock.state !== 'open' && lock.state !== 'faulted') continue;
+
+        const roomA = this.rooms.get(lock.fromRoomId)!;
+        const roomB = this.rooms.get(lock.toRoomId)!;
+        const flowP = DIFFUSION_K * (roomA.pressureKpa - roomB.pressureKpa);
+        const flowO2 = DIFFUSION_K * (roomA.o2Pct - roomB.o2Pct);
+        deltaP.set(roomA.id, (deltaP.get(roomA.id) ?? 0) - flowP);
+        deltaP.set(roomB.id, (deltaP.get(roomB.id) ?? 0) + flowP);
+        deltaO2.set(roomA.id, (deltaO2.get(roomA.id) ?? 0) - flowO2);
+        deltaO2.set(roomB.id, (deltaO2.get(roomB.id) ?? 0) + flowO2);
+        lock.bleedFlowKpa = round2(lock.bleedFlowKpa + Math.abs(flowP));
+      }
+
+      for (const room of this.rooms.values()) {
+        if (!room.isPressurized) continue;
+        room.pressureKpa = clamp(room.pressureKpa + (deltaP.get(room.id) ?? 0), 0, 100);
+        room.o2Pct = clamp(room.o2Pct + (deltaO2.get(room.id) ?? 0), 0, 100);
       }
     }
 
     for (const room of this.rooms.values()) {
       if (!room.isPressurized) continue;
-      room.pressureKpa = round2(clamp(room.pressureKpa + (deltaP.get(room.id) ?? 0), 0, 100));
-      room.o2Pct = round2(clamp(room.o2Pct + (deltaO2.get(room.id) ?? 0), 0, 100));
+      room.pressureKpa = round2(room.pressureKpa);
+      room.o2Pct = round2(room.o2Pct);
       room.atmosphereBand = atmosphereBandFor(true, room.pressureKpa, room.o2Pct);
     }
   }
@@ -2396,10 +2407,10 @@ export class OutpostEngine {
   }
 
   private stepExpirationsAndPromises(events: SimEvent[]): void {
-    // Expire open orders
+    // Expire open orders (strict `>` so orders with expiresInTicks=15 remain open at the tick-15 turn boundary)
     for (let i = this.openOrders.length - 1; i >= 0; i--) {
       const o = this.openOrders[i]!;
-      if (this.tick >= o.expiresTick) {
+      if (this.tick > o.expiresTick) {
         this.openOrders.splice(i, 1);
         this.refundOrder(o, 'expired', events);
       }

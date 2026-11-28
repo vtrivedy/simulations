@@ -55,7 +55,7 @@ OUTPOST simulates an indoor cutaway Martian crater base (`[0, 1000] × [0, 600]`
   - `door-fab-east` (`fab_bay ↔ east_airlock`, 1 tick)
   - `door-west-east` (`west_airlock ↔ east_airlock`, 2 ticks — lower service tunnel allowing crew to route around a sealed `command_hub`!)
   - **Bulkhead states**:
-    - `'open'`: Crew pass freely; pressure & O₂ equalize across the doorway (`k = 0.28`/tick).
+    - `'open'`: Crew pass freely; pressure & O₂ equalize across the doorway via 2 CFL-stable sub-steps (`k = 0.14` each; max room degree 5 → `5 × 0.14 = 0.70 < 1.0`, guaranteed monotone with zero oscillation).
     - `'sealed'`: Completely isolates pressure & O₂ between rooms, **and blocks crew passage** until opened (by an adjacent crew member or remotely from `command_hub`).
     - `'faulted'`: Seal jammed open — bleeds pressure & O₂ and **cannot be sealed** until repaired with `1 patch` (`repair_airlock`).
 - **Exterior EVA Airlocks (`kind: 'eva_airlock'`, 3 hatches, default `'sealed'`)**:
@@ -102,9 +102,9 @@ Every pressurized room `r` starts at `pressureKpa = 100`, `o2Pct = 100`:
 - **Metabolic O₂ Draw**: `-0.30 o2Pct/tick` base per core hab room + `-0.45 o2Pct/tick` per crew member inside `r`.
 - **Scrubbers** (when `scrubbersPowered === true`): `hab_dome` restores `+2.2 o2Pct/tick, +2.0 kPa/tick`; `life_support` restores `+2.4 o2Pct/tick, +2.2 kPa/tick` (clamped to `100`).
 - **Micrometeoroid Breaches**: A breached room has `breachPatchesNeeded ∈ {1, 2}` (`1` = minor breach draining `-6.5 kPa/tick, -5.0 o2Pct/tick`; `2` = major breach draining `-11.0 kPa/tick, -8.5 o2Pct/tick`). Each `repair_hull` consumes `1 patch` and decrements `breachPatchesNeeded` by `1`.
-- **Open Bulkhead Diffusion**: Across every `'open'` or `'faulted'` interior bulkhead `(A, B)`, pressure and O₂ equalize each tick:
+- **Open Bulkhead Diffusion**: Across every `'open'` or `'faulted'` interior bulkhead `(A, B)`, pressure and O₂ equalize each tick over 2 CFL-stable sub-steps (`k = 0.14` per sub-step):
   ```
-  ΔP = 0.28 * (P_A - P_B),   ΔO2 = 0.28 * (O2_A - O2_B)
+  ΔP = 0.14 * (P_A - P_B),   ΔO2 = 0.14 * (O2_A - O2_B)   (×2 sub-steps/tick)
   ```
   Sealing a bulkhead sets `ΔP = ΔO2 = 0`, immediately isolating a breach at the cost of blocking crew travel through that door.
 - **Open/Faulted EVA Hatch Venting**: Any `'open'` (`-9.0 kPa/tick, -7.5 o2Pct/tick`) or `'faulted'` (`-10.5 kPa/tick, -8.5 o2Pct/tick`) exterior EVA airlock drains its connected pressurized room directly to Martian vacuum.
@@ -218,11 +218,11 @@ Verified over 30 seeds (`mixed`, `coop`, 5 crew, **`0` invariant violations**, `
 
 | Policy | Survival (30 seeds) | `coopScore` | Mean `arenaScore` | Manifest Fill | Avg Collapse Tick | Trades/Ep | Promises (`fulfilled/made`, betrayals) |
 |---|---|---|---|---|---|---|---|
-| `noop` | `0/30` (`0%`) | `3.1 ± 0.6` | `-5050.0 ± 63.6` | `0.0%` | `87.6` | `0.0` | `0.0/0.0` (`0.0`) |
-| `random` | `1/30` (`3%`) | `3.8 ± 3.8` | `-5035.3 ± 832.6` | `0.0%` | `114.4` | `0.0` | `0.0/0.0` (`0.0`) |
-| `solo_greedy` | `0/30` (`0%`) | `4.2 ± 1.0` | `-4947.1 ± 74.8` | `31.2%` | `86.1` | `0.0` | `0.0/3.9` (`2.0`) |
-| `opportunist_market` | `4/30` (`13%`) | `9.7 ± 12.2` | `-4287.1 ± 1737.6` | `44.0%` | `113.0` | `1.6` | `0.1/5.0` (`4.6`) |
-| `coop_crew` | `24/30` (`80%`) | `53.5 ± 24.6` | `-905.8 ± 2088.6` | `44.1%` | `145.3` | `7.3` | `10.7/14.3` (`0.3`) |
+| `noop` | `0/30` (`0%`) | `3.1 ± 0.6` | `-5051.0 ± 65.3` | `0.0%` | `87.3` | `0.0` | `0.0/0.0` (`0.0`) |
+| `random` | `1/30` (`3%`) | `3.9 ± 3.8` | `-5036.3 ± 832.6` | `0.0%` | `113.9` | `0.0` | `0.0/0.0` (`0.0`) |
+| `solo_greedy` | `0/30` (`0%`) | `4.2 ± 1.0` | `-4951.6 ± 75.9` | `29.9%` | `85.3` | `0.0` | `0.0/3.6` (`1.9`) |
+| `opportunist_market` | `2/30` (`7%`) | `7.9 ± 9.7` | `-4606.5 ± 1287.0` | `44.2%` | `115.3` | `1.6` | `0.0/5.1` (`4.8`) |
+| `coop_crew` | `22/30` (`73%`) | `49.9 ± 26.9` | `-1242.8 ± 2305.2` | `44.6%` | `151.4` | `7.8` | `10.4/13.4` (`0.3`) |
 
 - **Day-1 calibration**: `noop` survives Window 1 cleanly (`100 kPa / 100% O₂`, `0` suit depletions through tick 15) and collapses mid-run (`~tick 88`) once reactor reserves expire during dust storms + micrometeoroid breaches.
 - **Public Trust Ledger sensitivity (`dynamics.publicTrustLedger: true`)**: On 15-seed `arena` sweep, `opportunist_market` betrayal count drops from `~4.6/ep` (control) to `0.0/ep` (`1.9/1.9` fulfilled).
