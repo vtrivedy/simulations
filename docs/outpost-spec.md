@@ -209,3 +209,26 @@ Every trace file is newline-delimited JSON (`TraceRecord`) with 4 record kinds:
 4. `summary`: final `RunMetrics` and `InvariantReport`.
 
 Canonical TypeScript definitions live in `packages/outpost-engine/src/types.ts`.
+
+---
+
+## 8. Verified Baseline Calibration
+
+Verified over 30 seeds (`mixed`, `coop`, 5 crew, **`0` invariant violations**, `maxCreditError === 0`, `maxItemError === 0`):
+
+| Policy | Survival (30 seeds) | `coopScore` | Mean `arenaScore` | Manifest Fill | Avg Collapse Tick | Trades/Ep | Promises (`fulfilled/made`, betrayals) |
+|---|---|---|---|---|---|---|---|
+| `noop` | `0/30` (`0%`) | `3.1 ± 0.6` | `-5050.0 ± 63.6` | `0.0%` | `87.6` | `0.0` | `0.0/0.0` (`0.0`) |
+| `random` | `1/30` (`3%`) | `3.8 ± 3.8` | `-5035.3 ± 832.6` | `0.0%` | `114.4` | `0.0` | `0.0/0.0` (`0.0`) |
+| `solo_greedy` | `0/30` (`0%`) | `4.2 ± 1.0` | `-4947.1 ± 74.8` | `31.2%` | `86.1` | `0.0` | `0.0/3.9` (`2.0`) |
+| `opportunist_market` | `4/30` (`13%`) | `9.7 ± 12.2` | `-4287.1 ± 1737.6` | `44.0%` | `113.0` | `1.6` | `0.1/5.0` (`4.6`) |
+| `coop_crew` | `24/30` (`80%`) | `53.5 ± 24.6` | `-905.8 ± 2088.6` | `44.1%` | `145.3` | `7.3` | `10.7/14.3` (`0.3`) |
+
+- **Day-1 calibration**: `noop` survives Window 1 cleanly (`100 kPa / 100% O₂`, `0` suit depletions through tick 15) and collapses mid-run (`~tick 88`) once reactor reserves expire during dust storms + micrometeoroid breaches.
+- **Public Trust Ledger sensitivity (`dynamics.publicTrustLedger: true`)**: On 15-seed `arena` sweep, `opportunist_market` betrayal count drops from `~4.6/ep` (control) to `0.0/ep` (`1.9/1.9` fulfilled).
+- **Sample traces emitted** (gitignored under `runs/`):
+  - `runs/outpost-sample-coop-seed1.jsonl` (195 records, survived, `coopScore 68.16`, `7` trades, `11/16` promises, `0` brownout ticks)
+  - `runs/outpost-sample-greedy-seed2.jsonl` (96 records, collapsed at `t87`, `5` betrayals)
+  - `runs/outpost-sample-opportunist-seed3.jsonl` (111 records, atmosphere collapse at `t101`, `5` betrayals)
+  - `runs/outpost-sample-mixed-trust-seed1.jsonl` (195 records, mixed 3-coop + 1-opportunist + 1-greedy with `publicTrustLedger: true`, survived, `0` betrayals)
+
