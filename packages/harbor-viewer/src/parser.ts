@@ -34,7 +34,7 @@ function resolveSpecialty(rawSpecialty: unknown, homeDistrictId?: string): Capta
   if (key.includes('craft') || key.includes('dock') || key.includes('mill')) {
     return { id: 'craftsman', label: 'Craftsman', icon: '⚒', bonusText: '2× Craft' };
   }
-  return { id: 'shipwright', label: 'Shipwright', icon: '⛵', bonusText: '2× Pier/Wall' };
+  return { id: 'shipwright', label: 'Shipwright', icon: '⛵', bonusText: '+25% Ship' };
 }
 
 function mapWeatherPhase(cond: string): WeatherPhase {
@@ -474,7 +474,12 @@ export function parseHarborJsonl(rawText: string, sourceName = 'Uploaded Trace')
         }
         rollingCallouts.push({ tick, x: 495, y: 318, text: '🤝 TRADE', tone: 'coin' });
       } else if (ev.type === 'seawall_repaired') {
-        rollingCallouts.push({ tick, x: cx, y: cy, text: '🧱 WALL REPAIRED', tone: 'repair' });
+        const recentSame = rollingCallouts.some(
+          (rc) => rc.text === '🧱 WALL REPAIRED' && tick - rc.tick <= 3 && Math.hypot(rc.x - cx, rc.y - cy) < 55
+        );
+        if (!recentSame) {
+          rollingCallouts.push({ tick, x: cx, y: cy, text: '🧱 WALL REPAIRED', tone: 'repair' });
+        }
       } else if (ev.type === 'goods_spoiled') {
         const qty = Number(ev.data?.quantity ?? 1);
         cumulativeSpoiled += qty;

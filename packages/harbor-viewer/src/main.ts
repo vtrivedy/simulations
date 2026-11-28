@@ -207,6 +207,7 @@ function syncHud(frame: HarborTickFrame): void {
         .map(([g, q]) => `<span class="inv-chip">${getGoodMeta(g).short} ${q}</span>`)
         .join('');
       const sel = cap.id === selectedCaptainId ? 'selected' : '';
+      const shortName = cap.name.replace(/^Captain\s+/i, '');
       const specBadge = cap.specialty
         ? `<span class="specialty-pill" title="${escapeHtml(cap.specialty.bonusText)}">${cap.specialty.icon} ${escapeHtml(cap.specialty.label)}</span>`
         : '';
@@ -215,7 +216,7 @@ function syncHud(frame: HarborTickFrame): void {
           <div class="mind-head">
             <span class="mind-name">
               <span class="dot" style="background:${cap.color}"></span>
-              ${escapeHtml(cap.name)}
+              ${escapeHtml(cap.specialty ? shortName : cap.name)}
               ${specBadge}
             </span>
             <span class="mind-action">${escapeHtml(cap.actionLabel)}</span>
