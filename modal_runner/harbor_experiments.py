@@ -27,6 +27,12 @@ ARMS: dict[str, dict] = {
     "control": {},
     "expQ": {"harvestQuotas": True, "quotaLimitPerWindow": 4, "patrolFinePerUnit": 18, "publicReputation": True},
     "expS": {"stormInsurancePool": True, "seawallBountyPerIntegrity": 3},
+    "v1_1_hardcore": {
+        "stormIntensity": 1.4,
+        "spoilageRateScale": 1.5,
+        "ecologicalTippingPoint": 0.25,
+        "asymmetricSpecialties": True,
+    },
 }
 SWEEP_POLICIES = "noop,random,greedy,cartel_market,sustainable_coop"
 MODES = ("coop", "arena")
@@ -205,7 +211,11 @@ def cmd_report() -> int:
 
 
 def main() -> int:
+    global ROOT, REPORT, FINDINGS
     ap = argparse.ArgumentParser()
+    ap.add_argument("--root", default="")
+    ap.add_argument("--out", default="")
+    ap.add_argument("--findings", default="")
     sub = ap.add_subparsers(dest="cmd", required=True)
     r = sub.add_parser("run")
     r.add_argument("--sweep-seeds", type=int, default=50)
@@ -216,6 +226,12 @@ def main() -> int:
     r.add_argument("--mixed-seeds", default="1,2,3,4,5")
     sub.add_parser("report")
     a = ap.parse_args()
+    if a.root:
+        ROOT = REPO / a.root
+    if a.out:
+        REPORT = REPO / a.out
+    if a.findings:
+        FINDINGS = REPO / a.findings
     return cmd_run(a) if a.cmd == "run" else cmd_report()
 
 

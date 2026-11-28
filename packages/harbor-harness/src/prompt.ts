@@ -24,6 +24,11 @@ function activeDynamics(d: DynamicsConfig): string[] {
   if (d.spoilageRateScale !== 1) out.push(`- SPOILAGE SCALE: fish/provisions decay ${d.spoilageRateScale}x as fast as standard.`);
   if (d.ecologicalTippingPoint !== 0.2) out.push(`- ECOLOGICAL TIPPING POINT: nodes collapse below stock/capacity = ${d.ecologicalTippingPoint}.`);
   if (d.stormIntensity !== 1) out.push(`- STORM INTENSITY: surge erosion is ${d.stormIntensity}x standard.`);
+  if (d.asymmetricSpecialties) {
+    out.push(
+      "- ASYMMETRIC SPECIALTIES ACTIVE: Each captain has a 2x comparative advantage in their home specialty and 0.5x speed off-specialty (lumberjack=2 logs/t, fisher=2 fish/t, mason=2 stone/t + 1.5x repair, craftsman=1t/batch crafting vs 4t off-specialty, shipwright=+25% ship loading payout + 1.25x repair). Specializing and trading via post_order/accept_order or transfer_goods avoids 0.5x off-specialty penalties!",
+    );
+  }
   return out;
 }
 

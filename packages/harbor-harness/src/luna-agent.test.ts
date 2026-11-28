@@ -22,6 +22,7 @@ function makeObs(overrides: Record<string, unknown> = {}): AgentObservation {
       spoilageRateScale: 1,
       ecologicalTippingPoint: 0.2,
       stormIntensity: 1,
+      asymmetricSpecialties: false,
     },
     economics: {
       initialCoinsPerAgent: 250,
@@ -140,11 +141,12 @@ describe("harbor harness schema, prompt, agent", () => {
       dynamics: {
         harvestQuotas: true, quotaLimitPerWindow: 4, patrolFinePerUnit: 12, publicReputation: true,
         stormInsurancePool: true, seawallBountyPerIntegrity: 3, spoilageRateScale: 1.5,
-        ecologicalTippingPoint: 0.2, stormIntensity: 1,
+        ecologicalTippingPoint: 0.2, stormIntensity: 1, asymmetricSpecialties: true,
       },
     });
     const p = buildHarborPrompt(obs);
     expect(p).toContain("SCORING MODE: ARENA");
+    expect(p).toContain("ASYMMETRIC SPECIALTIES ACTIVE");
     expect(p).toContain("HARVEST QUOTAS ACTIVE");
     expect(p).toContain("STORM INSURANCE POOL ACTIVE");
     expect(p).toContain("SEAWALL BOUNTY ACTIVE");
