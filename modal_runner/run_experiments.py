@@ -183,6 +183,9 @@ def cmd_report(_args=None) -> int:
     for k, v in sorted(ids.items()):
         lines.append(f"- `{k}`: https://modal.com/apps/vtrivedy/main/{v}")
     out = REPO / "docs" / "experiments-report.md"
+    findings = REPO / "docs" / "experiments-findings.md"
+    if findings.exists():
+        lines += ["", findings.read_text().rstrip()]
     out.write_text("\n".join(lines) + "\n")
     print(f"wrote {out}")
     return 0
