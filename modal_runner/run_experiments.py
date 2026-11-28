@@ -161,6 +161,53 @@ def _table(rows: list[tuple[str, dict]], cols) -> list[str]:
     return out
 
 
+def _mean_ci(xs):
+    import math
+    n = len(xs)
+    if n == 0:
+        return None
+    m = sum(xs) / n
+    if n < 2:
+        return m, 0.0
+    sd = math.sqrt(sum((x - m) ** 2 for x in xs) / (n - 1))
+    t = {1: 12.706, 2: 4.303, 3: 3.182, 4: 2.776, 5: 2.571, 6: 2.447, 7: 2.365, 8: 2.306, 9: 2.262}.get(n - 1, 2.2 if n <= 12 else 2.0)
+    return m, t * sd / math.sqrt(n)
+
+
+def _mixed_section() -> list[str]:
+    rows = []
+    for name in EXPERIMENTS:
+        runs = []
+        for f in sorted((EXP_ROOT / name).glob("mixed_arena_seed*/summary.json")):
+            d = _load(f)
+            if d and d.get("runs") and d["runs"][0].get("metrics"):
+                runs.append(d["runs"][0])
+        if not runs:
+            continue
+        def col(fn):
+            mc = _mean_ci([fn(r) for r in runs if fn(r) is not None])
+            return "n/a" if not mc else f"{mc[0]:.0f} ± {mc[1]:.0f}"
+        surv = sum(1 for r in runs if r["metrics"]["survived"])
+        rows.append(
+            f"| {name} (n={len(runs)}) | {surv}/{len(runs)} | "
+            f"{col(lambda r: r['metrics']['ticksElapsed'])} | "
+            f"{col(lambda r: (r.get('extraMetrics') or {}).get('seatNormLuna'))} | "
+            f"{col(lambda r: (r.get('extraMetrics') or {}).get('seatNormBot'))} | "
+            f"{col(lambda r: r['metrics']['tradeCount'])} | {col(lambda r: r['metrics']['mutualAidCrewTicks'])} |"
+        )
+    if not rows:
+        return []
+    return [
+        "",
+        "## Seat-rotated mixed roster (2x `gpt-6-luna` + 3x `coop` bots), `arena`",
+        "",
+        "Luna holds 2 consecutive seats, rotated across seeds 1..5 (each seat pair appears once). `seat-norm` = arenaScore minus the same-seed, same-seat all-`coop`-bot reference. The score also contains system externality (blackouts), so read it alongside survival.",
+        "",
+        "| Arm | survived | ticks elapsed | seat-norm Luna seats (cr) | seat-norm bot seats (cr) | trades | aid crew-ticks |",
+        "|---|---|---|---|---|---|---|",
+    ] + rows + [""]
+
+
 def cmd_report(_args=None) -> int:
     ids = _load(EXP_ROOT / "app_ids.json") or {}
     lines = [
@@ -209,6 +256,7 @@ def cmd_report(_args=None) -> int:
             inv = s.get("allInvariantsPassed")
             tele.append(f"- `{name}`: {turns} Codex turns, {fb} fallbacks, invariants passed = {inv}")
         lines += tele
+    lines += _mixed_section()
     lines += ["", "## Modal app ids", ""]
     for k, v in sorted(ids.items()):
         lines.append(f"- `{k}`: https://modal.com/apps/vtrivedy/main/{v}")
