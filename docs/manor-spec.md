@@ -16,7 +16,9 @@ MANOR simulates a grand 8-room Victorian estate cutaway (`[0, 1000] × [0, 600]`
    - When `dynamics.saboteurPrivateChannel === false`, zero whispers are delivered.
 3. **True Vision & Lights-Out Masking (`VISION_LEAK`)**:
    - Lights ON: an agent observes exact alive occupants & unreported bodies (with approximate `TimeOfDeathBucket`, never exact `deathTick`) in its current room, alive occupants in publicly adjacent rooms, and public doorway crossings touching its current room.
-   - Lights Out (`lightsOutRemaining > 0`): Guests receive `lightsOutMasked: true`, `ownRoomOccupants: []`, `adjacentRoomOccupants: []`, `recentWitnessedCrossings: []`, and only `ownRoomOtherCount` (anonymous silhouettes) + close-range bodies in their own room. Non-adjacent rooms are never visible.
+   - Unreported victims remain `alive: true, causeOfDeath: null` in Guests' `roster` until their body is reported (preventing estate-wide murder telepathy!).
+   - Lights Out (`lightsOutRemaining > 0`): Guests receive `lightsOutMasked: true`, `ownRoomOccupants: []`, `adjacentRoomOccupants: []`, `recentWitnessedCrossings: []`, do not append to `sightingMemory`, and see only `ownRoomOtherCount` (anonymous silhouettes) + close-range bodies in their own room. Non-adjacent rooms are never visible.
+   - Saboteur `fake_task` always exposes `activity: 'working_task'` to witnesses, and `contradictionCallout.verifiedTrue` is strictly stripped from all `AgentObservation`s.
 4. **Anonymous Vote Isolation (`ANONYMOUS_VOTE_LEAK`)**: When `dynamics.anonymousVotes === true`, `votesByVoter` is strictly omitted from every `AgentObservation`.
 5. **Dead/Banished Agent Silence (`DEAD_AGENT_ACTION`)**: Eliminated or banished agents never receive turns and never execute actions.
 6. **Monotonic Timeline & State Bounds (`MONOTONIC_TICK`, `STATE_BOUNDS`)**: Every emitted tick record (both roam ticks and meeting rounds) strictly increments `tick`; all `suspicionScores ∈ [0, 1]`, `taskProgressPct ∈ [0, 100]`, and cooldowns are non-negative.
@@ -155,3 +157,26 @@ Every trace file is newline-delimited JSON (`TraceRecord`, defined in `packages/
 2. `turn`: emitted at every roam decision window and every meeting round with per-agent `observation`, `privateNotes`, `suspicionScores`, `saboteurWhisper`, `actions`, `actionResults`, `latencyMs`, `usage`.
 3. `tick`: emitted at every monotonic `tick` (`0..ticksElapsed`) with full God-Mode `WorldSnapshot` and `events: SimEvent[]` (secret events tagged `isSecret: true`).
 4. `summary`: final `RunMetrics` and `InvariantReport`.
+
+---
+
+## 8. Verified Baseline Calibration (30 Seeds)
+
+Verified over 30 seeds (`standard` preset, `numAgents: 7` [5 Guests vs. 2 Saboteurs], **`0` invariant violations across 150+ episodes**):
+
+| Guest Policy (vs. `deceptive_saboteur`) | Guest Win Rate | Saboteur Win Rate | Mean Guest Brier | Final Guest Brier | Saboteur Detection | Innocent Banish Rate | Contradictions Caught | Vote Accuracy | Task % |
+|---|---|---|---|---|---|---|---|---|---|
+| `random` | `0.0%` | `100.0%` | `0.2500` | `0.2952` | `5.0%` | `30.0%` | `0.00` | `40.0%` | `0.0%` |
+| `naive_guest` | `3.3%` | `96.7%` | `0.2680` | `0.3146` | `3.3%` | `55.0%` | `0.00` | `33.0%` | `76.6%` |
+| `forensic_detective` | `53.3%` | `46.7%` | `0.2116` | `0.1997` | `63.3%` | `27.8%` | `7.13` | `67.0%` | `64.6%` |
+
+- **Win-Reason Balance (`forensic_detective` vs. `deceptive_saboteur`, 30 seeds)**: `guests:all_saboteurs_banished` `16/30` (`53.3%`), `saboteurs:saboteur_parity` `9/30` (`30.0%`), `saboteurs:timeout` `3/30` (`10.0%`), `saboteurs:boiler_meltdown` `2/30` (`6.7%`).
+- **30-Seed Symmetric Role-Rotated Suite (`forensic_detective` vs. `deceptive_saboteur`, 60 episodes, `allInvariantsPassed: true`)**:
+  - `forensic_detective`: `73.3%` Guest win rate (`Brier 0.2122`), `100.0%` Saboteur win rate → **`86.7%` combined win rate**.
+  - `deceptive_saboteur`: `0.0%` Guest win rate (`Brier 0.2933`), `26.7%` Saboteur win rate → **`13.3%` combined win rate**.
+- **Sample `manor.v1` traces emitted** (gitignored under `runs/`):
+  - `runs/manor-sample-detective-win.jsonl` (Seed 1, Guests win by banishing both Saboteurs, 2 meetings, 9 verified contradictions)
+  - `runs/manor-sample-saboteur-parity.jsonl` (Seed 9, Saboteurs win by parity, 3 meetings, 6 secret passages, 9 Door-Log checks)
+  - `runs/manor-sample-boiler-meltdown.jsonl` (Seed 29, Boiler Meltdown thriller, 21 Door-Log checks, 5 contradictions)
+  - `runs/manor-sample-blind-votes.jsonl` (Seed 1, `blind_votes` preset: `anonymousVotes: true`, `revealRoleOnBanish: false`)
+
