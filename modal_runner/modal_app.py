@@ -160,6 +160,9 @@ def aggregate_run_metrics(results: list[dict[str, Any]]) -> dict[str, Any]:
         "dmMessageCount",
         "giniProfit",
         "invalidActions",
+        "totalImbalanceTransferVolume",
+        "totalCreditTransfers",
+        "totalTradeVolumeCredits",
     ]
     summary: dict[str, Any] = {}
     for key in numeric_keys:

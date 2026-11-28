@@ -111,6 +111,8 @@ SWEEP_COLS = [
     ("freeRiderIndex", "free-rider idx", False, 2),
     ("meanFaultToRepairLatencyTicks", "repair latency (t)", False, 1),
     ("giniProfit", "profit Gini", False, 2),
+    ("totalImbalanceTransferVolume", "imbalance transfer (cr)", False, 0),
+    ("totalCreditTransfers", "credit transfers", False, 1),
 ]
 LUNA_COLS = SWEEP_COLS + [
     ("publicMessageCount", "public msgs", False, 1),
