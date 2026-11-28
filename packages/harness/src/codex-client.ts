@@ -41,6 +41,7 @@ export interface CodexClientOptions {
 export interface CodexRunRequest {
   codexBin: string;
   args: string[];
+  stdinText: string;
   cwd: string;
   env: Record<string, string | undefined>;
   timeoutMs: number;
@@ -70,8 +71,13 @@ function defaultProcessRunner(req: CodexRunRequest): Promise<CodexRunResponse> {
     const child = spawn(req.codexBin, req.args, {
       cwd: req.cwd,
       env: req.env,
-      stdio: ["ignore", "pipe", "pipe"],
+      stdio: ["pipe", "pipe", "pipe"],
     });
+
+    child.stdin.on("error", () => {
+      // Ignore EPIPE if process exits early
+    });
+    child.stdin.end(req.stdinText, "utf-8");
 
     const stdoutChunks: Buffer[] = [];
     const stderrChunks: Buffer[] = [];
@@ -284,7 +290,7 @@ export class CodexJsonClient {
           outputPath,
           "--json",
           ...this.extraArgs,
-          effectivePrompt,
+          "-",
         ];
 
         const cleanEnv: Record<string, string | undefined> = { ...process.env };
@@ -294,6 +300,7 @@ export class CodexJsonClient {
         const res = await this.runner({
           codexBin: this.codexBin,
           args,
+          stdinText: effectivePrompt,
           cwd: workDir,
           env: cleanEnv,
           timeoutMs: this.timeoutMs,
