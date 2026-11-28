@@ -250,16 +250,21 @@ export function drawMerchantShips(
 
     ctx.restore();
 
-    // Floating Crisp Order Tag with cargo icons + countdown ring!
-    if (ship.state === 'docked' || ship.state === 'arriving' || ship.state === 'completed') {
-      const box = drawShipOrderCard(ctx, ship, tick);
+    // Floating Crisp Order Tag with cargo icons + countdown ring on docked/completed ships!
+    if (ship.state === 'docked' || ship.state === 'completed') {
+      const box = drawShipOrderCard(ctx, ship, tick, cardBoxes);
       cardBoxes.push(box);
     }
   }
   return cardBoxes;
 }
 
-function drawShipOrderCard(ctx: CanvasRenderingContext2D, ship: MerchantShip, tick: number): RectBox {
+function drawShipOrderCard(
+  ctx: CanvasRenderingContext2D,
+  ship: MerchantShip,
+  tick: number,
+  placedCards: RectBox[]
+): RectBox {
   const items = ship.manifest;
   const itemW = 54;
   ctx.save();
@@ -271,9 +276,15 @@ function drawShipOrderCard(ctx: CanvasRenderingContext2D, ship: MerchantShip, ti
   const headerMinW = nameWidth + payoutWidth + 56;
   const cardW = Math.max(128, headerMinW, items.length * itemW + 42);
   const cardH = 44;
-  // Position neatly above the ship, clamped inside world bounds
-  const cx = Math.min(WORLD_WIDTH - cardW * 0.5 - 8, ship.x + 2);
-  const cy = Math.max(46, ship.y - 44);
+  // Position neatly above the ship, clamped inside world bounds, avoiding overlap with other ship cards
+  const cx = Math.min(WORLD_WIDTH - cardW * 0.5 - 8, Math.max(cardW * 0.5 + 8, ship.x + 2));
+  let cy = Math.max(46, ship.y - 44);
+  for (const prev of placedCards) {
+    const candidate: RectBox = { x: cx - cardW * 0.5, y: cy - cardH * 0.5, w: cardW, h: cardH + 6 };
+    if (rectsOverlap(candidate, prev, 4)) {
+      cy = Math.max(36, prev.y - cardH * 0.5 - 8);
+    }
+  }
   const left = cx - cardW * 0.5;
   const top = cy - cardH * 0.5;
 
@@ -499,7 +510,8 @@ export function drawCaptains(
   const placedNameBoxes: RectBox[] = [];
   for (const cap of sorted) {
     const isSelected = cap.id === selectedCaptainId;
-    const label = shortCaptainName(cap.name);
+    const baseLabel = shortCaptainName(cap.name);
+    const label = cap.specialty ? `${cap.specialty.icon} ${baseLabel}` : baseLabel;
     ctx.save();
     ctx.font = '800 9.5px "Nunito", sans-serif';
     const nameW = ctx.measureText(label).width + 12;

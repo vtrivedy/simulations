@@ -125,6 +125,34 @@ body,
   border: 1px solid rgba(242, 193, 90, 0.45);
 }
 
+.badge-specialty {
+  background: rgba(75, 192, 207, 0.2);
+  color: #9be8f2;
+  border: 1px solid rgba(75, 192, 207, 0.48);
+}
+
+.badge-hardcore {
+  background: rgba(224, 99, 83, 0.22);
+  color: #ffb8ae;
+  border: 1px solid rgba(224, 99, 83, 0.5);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.specialty-pill {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(75, 192, 207, 0.16);
+  color: #9ee8f2;
+  border: 1px solid rgba(75, 192, 207, 0.36);
+  white-space: nowrap;
+}
+
 .hud-divider {
   width: 1px;
   height: 26px;

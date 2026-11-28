@@ -64,10 +64,18 @@ export interface CaptainSpeech {
   tick: number;
 }
 
+export interface CaptainSpecialty {
+  id: string;
+  label: string;
+  icon: string;
+  bonusText: string;
+}
+
 export interface CaptainState {
   id: string;
   name: string;
   role: string;
+  specialty?: CaptainSpecialty | null;
   color: string;
   hatColor: string;
   x: number;
@@ -196,6 +204,8 @@ export interface HarborTrace {
   seed: number;
   maxTicks: number;
   windowTicks: number;
+  asymmetricSpecialties?: boolean;
+  hardcoreStress?: boolean;
   topology?: TraceTopology;
   frames: HarborTickFrame[];
   allComms: CommMessage[];

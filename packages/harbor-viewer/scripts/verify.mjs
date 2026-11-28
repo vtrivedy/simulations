@@ -139,39 +139,41 @@ async function main() {
       await page.screenshot({ path: mktPath });
       console.log('Saved screenshot:', mktPath);
     } else {
-      // Shot 1: Sunlit Coastal Daylight Harbor (Co-op Demo, T=46)
-      const shot1 = path.join(outDir, 'harbor-sunlit-daylight.png');
+      // Wait briefly for bundled real 180-tick GPT-6-Luna replay to finish loading on boot
+      await page.waitForTimeout(450);
+
+      // Shot 1: Default out-of-the-box real 180-tick Modal GPT-6-Luna replay (Exp S Co-op)
+      const shot1 = path.join(outDir, 'harbor-v1.1-luna-default.png');
       await page.screenshot({ path: shot1 });
       console.log('Saved screenshot:', shot1);
 
-      // Shot 2: Storm Surge Peak Action (Co-op Demo, T=92)
-      await page.click('#btn-jump-event');
-      await page.waitForTimeout(350);
-      const shot2 = path.join(outDir, 'harbor-storm-surge.png');
+      // Shot 2: Market & Coin tab on real GPT-6-Luna replay
+      await page.click('.tab-btn[data-tab="market"]');
+      await page.waitForTimeout(250);
+      const shot2 = path.join(outDir, 'harbor-v1.1-luna-market.png');
       await page.screenshot({ path: shot2 });
       console.log('Saved screenshot:', shot2);
 
-      // Shot 3: Commons Collapse & Stumps/Empty Shoal (Arena Demo, Market & Ecology visible)
-      await page.selectOption('#trace-select', '1');
-      await page.waitForTimeout(250);
-      await page.click('.tab-btn[data-tab="ecology"]');
-      await page.waitForTimeout(350);
-      const shot3 = path.join(outDir, 'harbor-commons-collapse.png');
+      // Shot 3: Sunlit Coastal Daylight Demo (Co-op Demo)
+      await page.selectOption('#trace-select', '0');
+      await page.click('.tab-btn[data-tab="comms"]');
+      await page.waitForTimeout(300);
+      const shot3 = path.join(outDir, 'harbor-sunlit-daylight.png');
       await page.screenshot({ path: shot3 });
       console.log('Saved screenshot:', shot3);
 
-      // Shot 4: Full-screen collapsed drawer view (100% living world)
-      await page.selectOption('#trace-select', '0');
-      await page.waitForTimeout(200);
-      await page.click('#btn-drawer-close');
-      await page.waitForTimeout(350);
-      const shot4 = path.join(outDir, 'harbor-fullscreen-world.png');
+      // Shot 4: Commons Collapse & Stumps/Empty Shoal (Arena Demo)
+      await page.selectOption('#trace-select', '1');
+      await page.waitForTimeout(250);
+      await page.click('.tab-btn[data-tab="ecology"]');
+      await page.waitForTimeout(300);
+      const shot4 = path.join(outDir, 'harbor-commons-collapse.png');
       await page.screenshot({ path: shot4 });
       console.log('Saved screenshot:', shot4);
 
-      // Verify playback advances ticks smoothly
-      await page.click('#btn-drawer-toggle');
-      await page.waitForTimeout(150);
+      // Verify playback advances ticks smoothly on the bundled Luna replay
+      await page.selectOption('#trace-select', 'luna');
+      await page.waitForTimeout(200);
       const beforeTick = await page.textContent('#hud-tick');
       await page.click('.speed-btn[data-speed="16"]');
       await page.click('#btn-play');

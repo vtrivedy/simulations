@@ -11,6 +11,8 @@ const canvas = document.querySelector<HTMLCanvasElement>('#harbor-canvas')!;
 const ctx = canvas.getContext('2d')!;
 
 const hudMode = document.querySelector<HTMLElement>('#hud-mode')!;
+const hudSpecialtyBadge = document.querySelector<HTMLElement>('#hud-specialty-badge')!;
+const hudHardcoreBadge = document.querySelector<HTMLElement>('#hud-hardcore-badge')!;
 const hudTick = document.querySelector<HTMLElement>('#hud-tick')!;
 const hudWeatherIcon = document.querySelector<HTMLElement>('#hud-weather-icon')!;
 const hudWeather = document.querySelector<HTMLElement>('#hud-weather')!;
@@ -102,6 +104,8 @@ function loadTrace(trace: HarborTrace, startTick?: number): void {
 
   hudMode.textContent = trace.mode === 'arena' ? 'ARENA' : 'CO-OP';
   hudMode.className = `badge ${trace.mode === 'arena' ? 'badge-arena' : 'badge-coop'}`;
+  hudSpecialtyBadge.classList.toggle('hidden', !trace.asymmetricSpecialties);
+  hudHardcoreBadge.classList.toggle('hidden', !trace.hardcoreStress);
 
   renderEventPips();
   lastHudTickRendered = -1;
@@ -203,12 +207,16 @@ function syncHud(frame: HarborTickFrame): void {
         .map(([g, q]) => `<span class="inv-chip">${getGoodMeta(g).short} ${q}</span>`)
         .join('');
       const sel = cap.id === selectedCaptainId ? 'selected' : '';
+      const specBadge = cap.specialty
+        ? `<span class="specialty-pill" title="${escapeHtml(cap.specialty.bonusText)}">${cap.specialty.icon} ${escapeHtml(cap.specialty.label)}</span>`
+        : '';
       return `
         <div class="mind-card ${sel}" data-captain-id="${escapeHtml(cap.id)}">
           <div class="mind-head">
             <span class="mind-name">
               <span class="dot" style="background:${cap.color}"></span>
               ${escapeHtml(cap.name)}
+              ${specBadge}
             </span>
             <span class="mind-action">${escapeHtml(cap.actionLabel)}</span>
           </div>
@@ -237,6 +245,11 @@ function syncHud(frame: HarborTickFrame): void {
           <span class="mono" style="color:var(--ink-dim);font-size:10px;">#${idx + 1}</span>
           <span class="dot" style="background:${cap.color}"></span>
           <strong>${escapeHtml(cap.name)}</strong>
+          ${
+            cap.specialty
+              ? `<span class="specialty-pill">${cap.specialty.icon} ${escapeHtml(cap.specialty.bonusText)}</span>`
+              : ''
+          }
         </span>
         <span class="ledger-coin">${cap.coins}c</span>
       </div>`
@@ -369,10 +382,11 @@ function handleCanvasHover(e: MouseEvent): void {
   for (const cap of frame.captains) {
     if (Math.hypot(cap.x - x, cap.y - y) < 22) {
       canvas.style.cursor = 'pointer';
+      const specText = cap.specialty ? ` · ${cap.specialty.icon} ${cap.specialty.label} (${cap.specialty.bonusText})` : '';
       showTooltip(
         e.clientX,
         e.clientY,
-        `${cap.name} (${cap.role})`,
+        `${cap.name} (${cap.role})${specText}`,
         `${cap.actionLabel} · ${cap.coins}c · "${cap.privateNotes.slice(0, 88)}${cap.privateNotes.length > 88 ? '…' : ''}"`
       );
       return;
@@ -506,8 +520,31 @@ document.querySelectorAll<HTMLButtonElement>('.tab-btn').forEach((btn) => {
   });
 });
 
+// Embedded real 180-tick Modal GPT-6-Luna replay cache
+let embeddedLunaTrace: HarborTrace | null = null;
+
+async function loadEmbeddedLunaReplay(): Promise<HarborTrace | null> {
+  if (embeddedLunaTrace) return embeddedLunaTrace;
+  try {
+    const res = await fetch('./replays/luna-expS-coop-seed1.jsonl');
+    if (!res.ok) return null;
+    const text = await res.text();
+    embeddedLunaTrace = parseHarborJsonl(text, 'GPT-6-Luna: Exp S Co-op (180t)');
+    return embeddedLunaTrace;
+  } catch {
+    return null;
+  }
+}
+
 // Trace picker & file loading
-traceSelect.addEventListener('change', () => {
+traceSelect.addEventListener('change', async () => {
+  if (traceSelect.value === 'luna') {
+    const luna = await loadEmbeddedLunaReplay();
+    if (luna) {
+      loadTrace(luna);
+    }
+    return;
+  }
   const idx = Number(traceSelect.value);
   if (traces[idx]) loadTrace(traces[idx]);
 });
@@ -608,9 +645,9 @@ function loop(now: number): void {
   requestAnimationFrame(loop);
 }
 
-// Check ?trace=<url> query param on boot
+// Check ?trace=<url> query param on boot; otherwise load bundled real 180-tick GPT-6-Luna replay out of the box!
 async function boot(): Promise<void> {
-  loadTrace(traces[0], 46); // Start at sunlit bustling harbor tick before storm!
+  loadTrace(traces[0], 46);
   requestAnimationFrame(loop);
 
   const params = new URLSearchParams(window.location.search);
@@ -622,9 +659,19 @@ async function boot(): Promise<void> {
       const text = await res.text();
       const name = traceUrl.split('/').pop() || 'trace.jsonl';
       await handleJsonlText(text, name);
+      return;
     } catch (err) {
       console.error('Failed to fetch ?trace URL:', err);
     }
+  }
+
+  // Default out-of-the-box real 180-tick Modal GPT-6-Luna replay
+  const luna = await loadEmbeddedLunaReplay();
+  if (luna) {
+    traceSelect.value = 'luna';
+    loadTrace(luna);
+  } else {
+    traceSelect.value = '0';
   }
 }
 

@@ -1,4 +1,5 @@
 import {
+  CaptainSpecialty,
   CaptainState,
   CommMessage,
   FrameMetrics,
@@ -18,6 +19,23 @@ import {
   WorldCallout
 } from './types';
 import { CAPTAIN_COLORS } from './renderer/palette';
+
+function resolveSpecialty(rawSpecialty: unknown, homeDistrictId?: string): CaptainSpecialty {
+  const key = String(rawSpecialty ?? homeDistrictId ?? '').toLowerCase();
+  if (key.includes('lumber') || key.includes('pine') || key.includes('forest')) {
+    return { id: 'lumberjack', label: 'Lumberjack', icon: '🌲', bonusText: '2× Logs' };
+  }
+  if (key.includes('fish') || key.includes('shoal')) {
+    return { id: 'fisher', label: 'Fisher', icon: '🐟', bonusText: '2× Fish' };
+  }
+  if (key.includes('mason') || key.includes('quarry') || key.includes('stone')) {
+    return { id: 'mason', label: 'Mason', icon: '⛏', bonusText: '2× Stone' };
+  }
+  if (key.includes('craft') || key.includes('dock') || key.includes('mill')) {
+    return { id: 'craftsman', label: 'Craftsman', icon: '⚒', bonusText: '2× Craft' };
+  }
+  return { id: 'shipwright', label: 'Shipwright', icon: '⛵', bonusText: '2× Pier/Wall' };
+}
 
 function mapWeatherPhase(cond: string): WeatherPhase {
   if (cond === 'storm_surge') return 'storm_surge';
@@ -109,6 +127,12 @@ export function parseHarborJsonl(rawText: string, sourceName = 'Uploaded Trace')
   const maxTicks: number =
     header?.config?.maxTicks ?? tickRecords[tickRecords.length - 1]?.tick ?? 180;
   const windowTicks: number = header?.config?.windowTicks ?? 15;
+  const dynamics = header?.config?.dynamics ?? {};
+  const asymmetricSpecialties = Boolean(dynamics.asymmetricSpecialties);
+  const hardcoreStress =
+    Number(dynamics.stormIntensity ?? 1) >= 1.25 ||
+    Number(dynamics.spoilageRateScale ?? 1) >= 1.25 ||
+    header?.config?.scenarioType === 'hardcore';
 
   const topology: TraceTopology | undefined = header?.topology
     ? {
@@ -138,14 +162,22 @@ export function parseHarborJsonl(rawText: string, sourceName = 'Uploaded Trace')
     : undefined;
 
   // Build captain metadata lookup
-  const agentMetaMap = new Map<string, { name: string; color: string; hatColor: string; role: string }>();
+  const agentMetaMap = new Map<
+    string,
+    { name: string; color: string; hatColor: string; role: string; specialty: CaptainSpecialty | null }
+  >();
   (header?.agents ?? []).forEach((a: any, idx: number) => {
     const fallback = CAPTAIN_COLORS[idx % CAPTAIN_COLORS.length];
+    const spec =
+      asymmetricSpecialties || a.specialty
+        ? resolveSpecialty(a.specialty, a.homeDistrictId)
+        : null;
     agentMetaMap.set(a.agentId, {
       name: a.name ?? a.agentId,
       color: a.color ?? fallback.coat,
       hatColor: fallback.hat,
-      role: a.policyName ?? a.homeDistrictId ?? 'Captain'
+      role: a.policyName ?? a.homeDistrictId ?? 'Captain',
+      specialty: spec
     });
   });
 
@@ -329,7 +361,11 @@ export function parseHarborJsonl(rawText: string, sourceName = 'Uploaded Trace')
         name: a.name ?? a.agentId,
         color: a.color ?? CAPTAIN_COLORS[idx % CAPTAIN_COLORS.length].coat,
         hatColor: CAPTAIN_COLORS[idx % CAPTAIN_COLORS.length].hat,
-        role: a.homeDistrictId ?? 'Captain'
+        role: a.homeDistrictId ?? 'Captain',
+        specialty:
+          asymmetricSpecialties || a.specialty
+            ? resolveSpecialty(a.specialty, a.homeDistrictId)
+            : null
       };
 
       let speech: CaptainState['speech'] = null;
@@ -364,6 +400,9 @@ export function parseHarborJsonl(rawText: string, sourceName = 'Uploaded Trace')
         id: a.agentId,
         name: meta.name,
         role: meta.role,
+        specialty: a.specialty
+          ? resolveSpecialty(a.specialty, a.homeDistrictId)
+          : meta.specialty,
         color: a.color ?? meta.color,
         hatColor: meta.hatColor,
         x: Number(a.x ?? 485),
@@ -539,6 +578,8 @@ export function parseHarborJsonl(rawText: string, sourceName = 'Uploaded Trace')
     seed,
     maxTicks,
     windowTicks,
+    asymmetricSpecialties,
+    hardcoreStress,
     topology,
     frames,
     allComms,
