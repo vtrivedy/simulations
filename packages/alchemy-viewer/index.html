@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ALCHEMY — Renaissance Alchemist Workshop &amp; Automaton Replay</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235b3a22'/%3E%3Cpath d='M13 6h6v4.5l5.5 10.2A4 4 0 0 1 21 26.5H11a4 4 0 0 1-3.5-5.8L13 10.5Z' fill='%23f2e6cf' stroke='%23d4a24c' stroke-width='1.8'/%3E%3Cpath d='M10.4 20.5h11.2l1.6 3a2.2 2.2 0 0 1-1.9 3.2H10.7a2.2 2.2 0 0 1-1.9-3.2Z' fill='%237e57c2'/%3E%3Ccircle cx='15' cy='22.5' r='1.3' fill='%23f8d775'/%3E%3Ccircle cx='18.5' cy='19.5' r='1' fill='%237ad2f7'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Full-bleed Sunlit Renaissance Alchemist Workshop Canvas -->
+      <canvas id="alchemy-canvas"></canvas>
+
+      <!-- Minimal Floating Top Game HUD (Warm Espresso & Burnished Brass) -->
+      <header class="hud-top">
+        <div class="hud-brand">
+          <div class="brand-emblem" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+              <path
+                d="M11 4.5h6v4.4l4.8 9.2a3.3 3.3 0 0 1-2.9 4.9H9.1a3.3 3.3 0 0 1-2.9-4.9L11 8.9Z"
+                fill="#f6ebd6"
+                stroke="#e0ae53"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M8.7 16.5h10.6l1.3 2.5a1.9 1.9 0 0 1-1.7 2.8H9.1a1.9 1.9 0 0 1-1.7-2.8Z"
+                fill="#8e5cc9"
+              />
+              <path d="M9.5 4.5h9" stroke="#e0ae53" stroke-width="1.8" stroke-linecap="round" />
+              <circle cx="13.2" cy="18.6" r="1.2" fill="#f9d876" />
+              <circle cx="16.4" cy="15.2" r="0.9" fill="#82d6fa" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">ALCHEMY</span>
+            <span id="hud-mode" class="badge badge-solo">SOLO</span>
+          </div>
+        </div>
+
+        <div class="hud-divider"></div>
+
+        <div class="hud-vitals">
+          <div class="vital-pill" title="Permuted-Law World Seed">
+            <span class="vital-label">SEED</span>
+            <span id="hud-seed" class="vital-value mono">#101</span>
+          </div>
+
+          <div class="vital-pill" title="Simulation Tick / Episode Length">
+            <span class="vital-label">TICK</span>
+            <span id="hud-tick" class="vital-value mono">T000/180</span>
+          </div>
+
+          <div class="vital-pill peak-pill" title="Primary Anti-Grind Metric: Best 15-Tick Rolling Value Rate">
+            <span class="vital-label">PEAK 15t RATE</span>
+            <span id="hud-peak-rate" class="vital-value mono">0.0/t</span>
+          </div>
+
+          <div class="vital-pill" title="Verified Hidden Natural Laws Discovered">
+            <span class="vital-label">LAWS</span>
+            <span id="hud-laws" class="vital-value mono">0/12</span>
+          </div>
+
+          <div class="vital-pill" title="False Archivist Folk Myths Refuted">
+            <span class="vital-label">MYTHS</span>
+            <span id="hud-myths" class="vital-value mono">0/2</span>
+          </div>
+
+          <div class="vital-pill gold-pill" title="Workshop Treasury Gold">
+            <span class="vital-label">GOLD</span>
+            <span id="hud-gold" class="vital-value mono">100g</span>
+          </div>
+        </div>
+
+        <div class="hud-divider"></div>
+
+        <div class="hud-actions">
+          <select id="trace-select" class="hud-select" aria-label="Select trace">
+            <option value="0">Demo: Master Discovery &amp; Automaton</option>
+            <option value="1">Demo: Gen 1→2 Knowledge Transfer</option>
+            <option value="2">Demo: Wiki Truster &amp; Blowout Crisis</option>
+          </select>
+          <label class="hud-btn hud-btn-ghost" title="Load an alchemy.v1 JSONL trace">
+            <span>Load .jsonl</span>
+            <input id="file-input" type="file" accept=".jsonl,.ndjson,.json,.txt" hidden />
+          </label>
+          <button id="btn-drawer-toggle" class="hud-btn hud-btn-brass" title="Toggle Alchemist Journal (J)">
+            Journal
+          </button>
+        </div>
+      </header>
+
+      <!-- Collapsible Right-Hand "Alchemist Journal" Drawer -->
+      <aside id="journal-drawer" class="journal-drawer">
+        <div class="drawer-header">
+          <div class="drawer-tabs" role="tablist">
+            <button class="tab-btn active" data-tab="discovery" role="tab">Discovery &amp; Notes</button>
+            <button class="tab-btn" data-tab="automaton" role="tab">Automaton JS</button>
+            <button class="tab-btn" data-tab="transfer" role="tab">Transfer &amp; Metrics</button>
+          </div>
+          <button id="btn-drawer-close" class="icon-btn" title="Collapse Alchemist Journal (J)" aria-label="Collapse drawer">✕</button>
+        </div>
+
+        <div id="drawer-body" class="drawer-body">
+          <!-- Tab 1: Discovery & Experiments -->
+          <section id="tab-discovery" class="tab-panel active">
+            <div class="panel-subhead">
+              <span>LIVE REACTION TELEMETRY</span>
+              <span id="rx-count" class="count-pill">0</span>
+            </div>
+            <div id="reaction-feed" class="reaction-feed"></div>
+
+            <div class="panel-subhead" style="margin-top: 12px;">
+              <span>VERIFIED HYPOTHESES</span>
+              <span id="hyp-count" class="count-pill gold-count">0/12</span>
+            </div>
+            <div id="hypothesis-list" class="hypothesis-list"></div>
+
+            <div class="panel-subhead" style="margin-top: 12px;">
+              <span>ARCHIVIST FIELD MANUAL</span>
+              <span id="myth-badge" class="count-pill myth-count">0 refuted</span>
+            </div>
+            <div id="archivist-notes" class="archivist-notes"></div>
+          </section>
+
+          <!-- Tab 2: Automaton JS Code & Execution Log -->
+          <section id="tab-automaton" class="tab-panel">
+            <div class="panel-subhead">
+              <span>DEPLOYED JS AUTOMATA</span>
+              <span id="auto-status-pill" class="count-pill teal-count">Idle</span>
+            </div>
+            <div id="automaton-scripts" class="automaton-scripts"></div>
+
+            <div class="panel-subhead" style="margin-top: 12px;">
+              <span>PER-TICK EXECUTION LOG</span>
+              <span id="auto-log-count" class="count-pill">0</span>
+            </div>
+            <div id="automaton-log" class="automaton-log"></div>
+          </section>
+
+          <!-- Tab 3: Knowledge Transfer & Metrics -->
+          <section id="tab-transfer" class="tab-panel">
+            <div class="panel-subhead">
+              <span>ROLLING 15-TICK VALUE RATE</span>
+              <span id="hud-conserved" class="conserved-pill">✓ Conserved</span>
+            </div>
+            <div id="rate-sparkline" class="rate-sparkline"></div>
+
+            <div class="panel-subhead" style="margin-top: 12px;">
+              <span>SCORE BREAKDOWN</span>
+              <span id="total-score-pill" class="count-pill gold-count">0.0 pts</span>
+            </div>
+            <div id="score-breakdown" class="score-breakdown"></div>
+
+            <div class="panel-subhead" style="margin-top: 12px;">
+              <span>GEN 1 → GEN 2 FIELD GUIDE</span>
+              <span id="transfer-delta-pill" class="count-pill teal-count">Solo</span>
+            </div>
+            <div id="field-guide-panel" class="field-guide-panel"></div>
+          </section>
+        </div>
+      </aside>
+
+      <!-- Floating Bottom Timeline Scrubber -->
+      <footer id="hud-bottom" class="hud-bottom">
+        <div class="transport-controls">
+          <button id="btn-step-back" class="icon-btn" title="Previous tick (←)">⏮</button>
+          <button id="btn-play" class="play-btn" title="Play / Pause (Space)">▶</button>
+          <button id="btn-step-fwd" class="icon-btn" title="Next tick (→)">⏭</button>
+        </div>
+
+        <div class="speed-group" aria-label="Playback speed">
+          <button class="speed-btn" data-speed="1">1×</button>
+          <button class="speed-btn active" data-speed="4">4×</button>
+          <button class="speed-btn" data-speed="8">8×</button>
+          <button class="speed-btn" data-speed="16">16×</button>
+        </div>
+
+        <div class="scrubber-wrap">
+          <div id="event-pips" class="event-pips"></div>
+          <input id="tick-slider" type="range" min="0" max="180" value="0" aria-label="Simulation timeline" />
+        </div>
+
+        <div class="jump-group">
+          <button id="btn-jump-blowout" class="hud-btn hud-btn-crimson" title="Jump to Exothermic Blowout / Myth Refutation">
+            💥 Blowout
+          </button>
+          <button id="btn-jump-auto" class="hud-btn hud-btn-teal" title="Jump to Live Automaton / Tier-4 Peak">
+            ⚙ Automaton
+          </button>
+        </div>
+      </footer>
+
+      <!-- Floating World Tooltip -->
+      <div id="world-tooltip" class="world-tooltip hidden"></div>
+
+      <!-- Drag-and-Drop Overlay -->
+      <div id="drop-overlay" class="drop-overlay hidden">
+        <div class="drop-card">
+          <div class="drop-icon">⚗️</div>
+          <div class="drop-title">Drop ALCHEMY Trace (.jsonl)</div>
+          <div class="drop-sub">Supports canonical <code>alchemy.v1</code> JSONL traces</div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
