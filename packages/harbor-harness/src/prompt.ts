@@ -1,3 +1,4 @@
+import { CRAFT_RECIPES, REPAIR_MATERIAL_RESTORE } from "../../harbor-engine/src/config.ts";
 import type { AgentObservation, DynamicsConfig } from "../../harbor-engine/src/types.ts";
 
 const r1 = (n: number) => Number(n.toFixed(1));
@@ -147,6 +148,12 @@ export function buildHarborPrompt(obs: AgentObservation): string {
   ];
 
   const dyn = activeDynamics(d);
+  const recipeText = Object.values(CRAFT_RECIPES)
+    .map((r) => {
+      const ins = Object.entries(r.inputs).map(([g, q]) => `${q} ${g}`).join(" + ");
+      return `${r.id} = ${ins} -> ${r.outputQty} ${r.outputGood} (${r.ticksPerBatch} ticks per batch)`;
+    })
+    .join("; ");
 
   return [
     `You are harbor captain \`${obs.agentId}\` (${obs.self.name}) in HARBOR, a coastal archipelago trade-port and ecological commons.`,
@@ -157,10 +164,10 @@ export function buildHarborPrompt(obs: AgentObservation): string {
     `- You physically walk the island map; each action you queue below becomes part of your task list for the next ${obs.windowTicks} ticks, and the world then simulates those ticks. Travel is automatic along shortest paths (see EDGES; storms slow bridges/ferries; crowded bridges add delay).`,
     `- You carry at most ${obs.self.carryCapacity} units total. You started with ${e.initialCoinsPerAgent} coins.`,
     "- Harvest: harvest(nodeId, amount 1..6) at a forest/fishery/quarry node you are standing at or will walk to; 1 tick per unit. Renewable stocks regrow logistically (fastest around half of capacity) and COLLAPSE to near-zero regrowth if stock/capacity falls below the tipping point, recovering only after stock climbs well above it.",
-    "- Craft at dock-workshop (2 ticks per batch, batches 1..4): saw_timber = 2 logs -> 2 timber; smoke_provisions = 2 fish + 1 logs -> 2 provisions; build_rigging = 2 logs + 1 stone -> 2 rigging.",
+    `- Craft at dock-workshop (batches 1..4): ${recipeText}.`,
     `- Perishables: fish spoils after ${e.fishShelfLifeTicks} ticks, provisions after ${e.provisionsShelfLifeTicks} ticks (oldest units used first; they keep aging inside open sell orders).`,
     `- Merchant ships dock at piers with a composite manifest. Loading a listed good pays the ship's unitPayout immediately (base payouts: ${payouts}); completing the entire manifest before departure pays a completion bonus split by contributed value. load_ship works while you are at the ship's pier.`,
-    "- Seawall: three segments lose integrity during storm surges. repair_seawall(segmentId, material, amount) at the segment node consumes stone (+8 each), timber (+6) or logs (+3). If a segment is breached during a surge for 3 ticks, or mean integrity reaches 0 during a surge, the harbor FLOODS and the episode ends.",
+    `- Seawall: three segments lose integrity during storm surges. repair_seawall(segmentId, material, amount) at the segment node consumes stone (+${REPAIR_MATERIAL_RESTORE.stone} integrity each), timber (+${REPAIR_MATERIAL_RESTORE.timber}) or logs (+${REPAIR_MATERIAL_RESTORE.logs}). If a segment is breached during a surge for 3 ticks, or mean integrity reaches 0 during a surge, the harbor FLOODS and the episode ends.`,
     `- Market (immediate, at the start of your turn): post_order(side, good, quantity 1..18, pricePerUnit 1..200, expiresInTicks) locks coins (buy) or goods (sell) in escrow; accept_order(orderId) swaps atomically; cancel_order refunds. Max 4 open orders each, no self-accept. Orders only match when another captain accepts them at a decision window, so give orders an expiresInTicks of at least ${obs.windowTicks * 2} so peers can see them.`,
     "- Direct gifts/payments: transfer_coins(toAgentId, amount, memo), transfer_goods(toAgentId, good, quantity, memo).",
     `- Partial observability: you see exact stocks, seawall cracks and rival activity only within ${obs.localVision.visionRadius} map units or in your current district. Remote conditions must be learned from radio/DMs, the public market, ships and the forecast.`,

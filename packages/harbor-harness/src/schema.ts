@@ -39,7 +39,7 @@ export const HARBOR_TURN_JSON_SCHEMA: Record<string, unknown> = {
         properties: {
           channel: { type: "string", enum: ["public", "dm"] },
           toAgentId: { type: ["string", "null"], description: "agentId when channel is 'dm', else null." },
-          text: { type: "string", description: "Message text (max 400 chars)." },
+          text: { type: "string", description: "Message text (max 420 chars)." },
         },
       },
     },
@@ -253,7 +253,7 @@ export function validateHarborTurnPayload(
 ): JsonValidationResult<AgentTurnResponse> {
   if (!isRecord(raw)) return { ok: false, error: "root value must be a JSON object" };
   const maxMessages = limits.maxMessages ?? 4;
-  const maxMessageLength = limits.maxMessageLength ?? 400;
+  const maxMessageLength = limits.maxMessageLength ?? 420;
   const maxNotesLength = limits.maxNotesLength ?? 1500;
   const maxActions = limits.maxActions ?? 6;
 
