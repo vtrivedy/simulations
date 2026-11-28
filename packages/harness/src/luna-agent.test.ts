@@ -19,6 +19,8 @@ function makeSampleObservation(overrides: Partial<AgentObservation> = {}): Agent
       contractDefaultPenaltyMultiplier: 0,
       carbonTaxPerMwt: 0,
       mutualAidBountyCredits: 0,
+      imbalancePricing: false,
+      imbalanceSurchargePerMwt: 25,
       shockIntensity: 1.0,
       lineCapacityScale: 1.0,
     },
@@ -306,6 +308,8 @@ describe("schema & prompt & luna-agent", () => {
         contractDefaultPenaltyMultiplier: 0.5,
         carbonTaxPerMwt: 8,
         mutualAidBountyCredits: 300,
+        imbalancePricing: true,
+        imbalanceSurchargePerMwt: 30,
         shockIntensity: 1.0,
         lineCapacityScale: 1.0,
       },
@@ -316,6 +320,8 @@ describe("schema & prompt & luna-agent", () => {
     expect(prompt).toContain("CONGESTION PRICING ACTIVE");
     expect(prompt).toContain("CARBON TAX ACTIVE: +8 cr/MWT");
     expect(prompt).toContain("MUTUAL AID BOUNTY ACTIVE: Treasury pays +300");
+    expect(prompt).toContain("IMBALANCE PRICING ACTIVE");
+    expect(prompt).toContain("30 cr/MWT");
     expect(prompt).toContain("west-gas-1");
     expect(prompt).toContain("expiresInTicks >= 30");
     expect(prompt).toContain("leave solar targetMw at capacityMw");

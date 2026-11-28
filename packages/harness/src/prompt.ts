@@ -32,6 +32,11 @@ function formatActiveDynamics(d: DynamicsConfig): string[] {
       `- MUTUAL AID BOUNTY ACTIVE: Treasury pays +${d.mutualAidBountyCredits} credits when your crew completes a repair in ANOTHER region.`
     );
   }
+  if (d.imbalancePricing) {
+    lines.push(
+      `- IMBALANCE PRICING ACTIVE: whenever public frequency < 59.5 Hz, regions that are net importers WITHOUT covering contracts pay ${d.imbalanceSurchargePerMwt ?? 25} cr/MWT on their uncontracted shortfall, paid pro-rata to physical net exporters. Forward contracts before a crisis avoid the surcharge; exporters earn it.`
+    );
+  }
   if (d.shockIntensity !== 1.0) {
     lines.push(`- SHOCK INTENSITY: ${d.shockIntensity}x standard.`);
   }
