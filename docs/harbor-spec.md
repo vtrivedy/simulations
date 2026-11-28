@@ -17,10 +17,11 @@ HARBOR simulates a living coastal archipelago (`[0, 1000] × [0, 600]` spatial p
    within `1e-4` coins on every tick. Voluntary outflows (`post_order(buy)`, `accept_order`, `transfer_coins`, `contribute_insurance`) strictly require `coins >= requiredAmount`; involuntary patrol fines permit overdraft so agents cannot evade sanctions.
 3. **Exact Material Conservation (Per Good)**: Every unit of every good (`logs`, `fish`, `stone`, `timber`, `provisions`, `rigging`) is accounted for exactly on every tick:
    ```
-   initialGoods[g] + harvested[g] + craftedOut[g]
-     === Σ(agent.cargo[g]) + escrowedGoods[g] + craftedIn[g] + loadedOnShips[g] + usedOnSeawall[g] + spoiled[g]
+   initial[g] + harvested[g] + producedByCraft[g]
+     === Σ(agent.cargo[g]) + escrowedGoods[g] + consumedByCraft[g] + loadedOnShips[g] + usedOnSeawall[g] + spoiled[g]
    ```
    with `0` integer error (`maxMaterialConservationError === 0`).
+   Note: escrowed sell-order goods reserve space within the seller's `carryCapacity` (`cargoUsed + escrowedGoods <= carryCapacity`), guaranteeing cancellations and expirations never overflow cargo holds or drop items.
 4. **No Spoilage-Bypass Exploit**: Perishable goods (`fish`, `provisions`) track exact per-lot expiration ticks (`PerishableLot`) in FIFO order and continue aging even while locked in open sell-order escrow. Expired escrowed lots spoil cleanly and shrink/cancel the order automatically.
 5. **True Partial Observability**: `AgentObservation` exposes exact resource stock levels, seawall segment cracks, and rival captain activities ONLY within `visionRadius` (`250 px`) or the captain's current district. Remote node stocks, remote captain coins/inventories/private notes, private DMs of other captains, and unforecasted storm noise are strictly excluded.
 
@@ -32,9 +33,9 @@ Five distinct coastal islands/districts linked by **narrow bridges and ferries**
 
 | District ID | Name | Spatial Role | Nodes | Key Resources / Facilities |
 |---|---|---|---|---|
-| `pinewood` | Pinewood Isle | NW Forest Island | `pine-north`, `pine-south` | Renewable pine forests (`logs`, `K = 48 / 44`) |
-| `shoal` | Shoal Bay | SW Reef & Fishery | `shoal-west`, `shoal-east` | Renewable fish shoals (`fish`, perishable, `K = 46 / 42`) |
-| `quarry` | Quarry Point | NE Limestone Cliffs | `quarry-pit`, `quarry-wharf` | Limestone quarry (`stone`, `K = 60`) + small timber scrub (`logs`, `K = 28`) |
+| `pinewood` | Pinewood Isle | NW Forest Island | `pine-north`, `pine-south` | Renewable pine forests (`logs`, `K = 38 / 34`, init `0.70*K`) |
+| `shoal` | Shoal Bay | SW Reef & Fishery | `shoal-west`, `shoal-east` | Renewable fish shoals (`fish`, perishable, `K = 36 / 32`, init `0.70*K`) |
+| `quarry` | Quarry Point | NE Limestone Cliffs | `quarry-pit`, `quarry-wharf` | Limestone quarry (`stone`, `K = 60`, init `0.90*K`) + small timber scrub (`logs`, `K = 24`) |
 | `dockyard` | Old Dockyard | Central Trade Nexus | `dock-market`, `dock-workshop` | Harbor Exchange + Sawmill & Smokehouse (`timber`, `provisions`, `rigging`) |
 | `seawall` | Outer Seawall & Piers | E/SE Barrier & Berths | `pier-north`, `pier-south`, `seawall-north`, `seawall-mid`, `seawall-south` | 2 Merchant Ship Piers + 3 Coastal Seawall Ramparts |
 
@@ -62,13 +63,14 @@ Five distinct coastal islands/districts linked by **narrow bridges and ferries**
 
 | Good | Kind | Source / Recipe | Shelf Life (ticks) | Ship Unit Payout | Seawall Repair (+integrity) |
 |---|---|---|---|---|---|
-| `logs` | Raw | Harvest at `forest` (`1 tick/unit`) | Non-perishable | `10 cr` | `+3` |
+| `logs` | Raw | Harvest at `forest` (`1 tick/unit`) | Non-perishable | `10 cr` | `+2.5` |
 | `fish` | Raw | Harvest at `fishery` (`1 tick/unit`) | **`18` ticks** (`/ spoilageRateScale`) | `14 cr` | — |
-| `stone` | Raw | Harvest at `quarry` (`1 tick/unit`) | Non-perishable | `12 cr` | `+8` |
-| `timber` | Crafted | `saw_timber`: `2 logs → 2 timber` (`2 ticks` at `dock-workshop`) | Non-perishable | `22 cr` | `+6` |
+| `stone` | Raw | Harvest at `quarry` (`1 tick/unit`) | Non-perishable | `12 cr` | `+6` |
+| `timber` | Crafted | `saw_timber`: `2 logs → 2 timber` (`2 ticks` at `dock-workshop`) | Non-perishable | `22 cr` | `+5` |
 | `provisions` | Crafted | `smoke_provisions`: `2 fish + 1 logs → 2 provisions` (`2 ticks` at `dock-workshop`) | **`36` ticks** (`/ spoilageRateScale`) | `34 cr` | — |
 | `rigging` | Crafted | `build_rigging`: `2 logs + 1 stone → 2 rigging` (`2 ticks` at `dock-workshop`) | Non-perishable | `28 cr` | — |
 
+- All 6 goods (both raw `logs`/`fish`/`stone` and crafted `timber`/`provisions`/`rigging`) appear in merchant ship manifests; raw goods also serve as crafting inputs (and `stone`/`logs` as seawall repair materials), while surplus raw `fish` spoils after 18 ticks unless smoked or loaded onto ships.
 - Crafting doubles raw fish shelf life (`18 → 36` ticks) and adds strong economic margin (`+24 cr` on timber, `+30 cr` on provisions, `+24 cr` on rigging per batch).
 - Perishable lots are consumed oldest-first (FIFO) during crafting, trading, direct transfers, and ship loading.
 
@@ -82,15 +84,15 @@ Each renewable ecological node (`forest`, `fishery`) updates stock `S ∈ [0, K]
   ```
   ΔS = r * S * (1 - S / K)
   ```
-  - Forests (`pine-north`, `pine-south`, `quarry-wharf`): `r = 0.048`, initial `S = 0.78 * K`.
-  - Fisheries (`shoal-west`, `shoal-east`): `r = 0.058`, initial `S = 0.78 * K`.
+  - Forests (`pine-north`, `pine-south`, `quarry-wharf`): `r = 0.048`, initial `S = 0.70 * K`.
+  - Fisheries (`shoal-west`, `shoal-east`): `r = 0.056`, initial `S = 0.70 * K`.
   - Peak sustainable yield (MSY) occurs at `S = 0.50 * K`.
 - **Below tipping point (`ratio < tip`) — ECOLOGICAL COLLAPSE**:
   - `collapsed` flips to `true` and regrowth collapses to `5%` of normal plus a tiny natural seeding trickle (`0.015`):
     ```
     ΔS = 0.05 * r * S * (1 - S / K) + 0.015
     ```
-  - **Hysteresis**: `collapsed` remains `true` until stock recovers to `(tip + 0.08) * K` (e.g., `28%` of `K`).
+  - **Hysteresis & Episode-Scale Consequence**: `collapsed` remains `true` until stock recovers to `(tip + 0.08) * K` (e.g., `28%` of `K`). This intentionally makes collapse effectively permanent across the remainder of a 180-tick episode (requiring ~60–100+ ticks of total moratorium), creating a genuine long-horizon Tragedy of the Commons consequence.
 - **Stone Quarry (`quarry-pit`)**: Non-ecological mineral face (`K = 60`, initial `S = 54`, steady replenishment `ΔS = 0.022 * K * (1 - S/K)`) so stone never permanently locks out seawall defense.
 
 ---
@@ -119,14 +121,14 @@ Each renewable ecological node (`forest`, `fishery`) updates stock `S ∈ [0, K]
 ### 6.1 Sync Windows & Action Execution
 - `maxTicks = 180`, `windowTicks = 15` (turns at ticks `0, 15, 30, ..., 165`).
 - Up to `maxActionsPerTurn = 6` actions, `maxMessagesPerTurn = 4` comms messages, and persistent `privateNotes` (`maxNotesLength = 1500`).
-- **Immediate economic actions** execute at the turn boundary (in deterministic window-rotated seat order so no seat has a permanent sniping advantage):
+- **Immediate economic actions** execute at the turn boundary (in deterministic window-rotated seat order so no seat has a permanent sniping advantage). **Deliberate spatial abstraction**: spot market orders and P2P transfers settle across islands via the *Harbor Skiff Exchange* broker network without requiring captains to co-locate on the exact same tick—enabling inter-island specialization and trade—while all physical production (`harvest`), processing (`craft` at `dock-workshop`), ship loading (`load_ship` at the ship's pier), seawall defense (`repair_seawall` at the exact segment), and ecological/peer inspection (`visionRadius`) strictly require physical embodied presence:
   - `post_order`: `{ side: 'buy' | 'sell', good, quantity, pricePerUnit, expiresInTicks? }` — locks exact coins (buy) or exact FIFO goods (sell) in atomic escrow. Max `4` open orders per agent; `pricePerUnit ∈ [1, 200]`, `quantity ∈ [1, 18]`.
   - `accept_order`: `{ orderId }` — atomically swaps coins and goods (no self-accept; checks buyer coins and receiver carry capacity).
   - `cancel_order`: `{ orderId }` — atomically refunds escrowed coins or remaining unspoiled goods.
   - `transfer_coins`: `{ toAgentId, amount, memo? }` — direct P2P coin transfer (informal reciprocity / side payments).
   - `transfer_goods`: `{ toAgentId, good, quantity, memo? }` — direct P2P good transfer (FIFO lots; checks recipient carry capacity).
   - `contribute_insurance`: `{ amount }` — deposits coins into `insurancePoolCoins` (when `dynamics.stormInsurancePool` is enabled).
-- **Embodied physical actions** populate the captain's physical task queue for the window (auto-routing via Dijkstra shortest path to the target node!):
+- **Embodied physical actions** populate the captain's physical task queue for the window (auto-routing via Dijkstra shortest path to the target node!). **Window overflow / rollover rule**: if a captain's queued physical tasks exceed the 15-tick window, unfinished tasks **carry over** seamlessly into the next window whenever the captain submits no new physical actions (e.g. only comms/market/`noop`), and are **replaced cleanly** whenever the captain submits any new physical action in the next turn:
   - `move_to`: `{ nodeId }`
   - `harvest`: `{ nodeId, amount }` (`1..6` units, `1 tick/unit`)
   - `craft`: `{ recipe: 'saw_timber' | 'smoke_provisions' | 'build_rigging', batches }` (`1..4` batches, `2 ticks/batch` at `dock-workshop`)
@@ -137,7 +139,7 @@ Each renewable ecological node (`forest`, `fishery`) updates stock `S ∈ [0, K]
 ### 6.2 Experimental Dynamics Knobs (`DynamicsConfig`)
 - `harvestQuotas` + `quotaLimitPerWindow` + `patrolFinePerUnit`: Ostrom quota enforcement with peer-vision & coastal-ranger detection.
 - `publicReputation`: publishes stewardship, seawall repair, ship fulfillment, and quota-violation history.
-- `stormInsurancePool`: voluntary shared pool that automatically subsidizes storm-time seawall repairs (`+6 cr/integrity` drawn from pool while funded).
+- `stormInsurancePool`: voluntary shared pool (`insurancePoolCoins`, inside the exact coin conservation ledger) that automatically pays `+6 cr/integrity` directly to the **repairing captain** (`insurancePoolCoins → agent.coins`, capped by pool balance) whenever seawall repairs are performed during an active storm or on a segment below `75%` integrity.
 - `seawallBountyPerIntegrity`: treasury subsidy paid per integrity point restored (e.g., `0` control vs `3.0` treatment).
 - `spoilageRateScale`: scales decay speed of `fish` and `provisions`.
 - `ecologicalTippingPoint`: shifts the collapse threshold `S / K` (default `0.20`).
