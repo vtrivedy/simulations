@@ -297,7 +297,7 @@ def _run_codex_json_call(
 @app.function(image=base_image, timeout=180, cpu=2.0, memory=2048)
 def smoke_codex_luna(model: str = LUNA_MODEL_SLUG, reasoning_effort: str = "low") -> dict[str, Any]:
     """Smoke-test Node 22, Bun, Codex CLI, and GPT-6-Luna OAuth + parallel calls inside Modal."""
-    b64 = os.environ.pop("CODEX_AUTH_JSON_B64", "")
+    b64 = os.environ.get("CODEX_AUTH_JSON_B64", "")
     if not b64:
         return {"ok": False, "error": "CODEX_AUTH_JSON_B64 secret missing in container."}
     auth_bytes = base64.b64decode(b64)
@@ -491,7 +491,7 @@ def run_baseline_sweep_seed(job: dict[str, Any]) -> dict[str, Any]:
 def run_agent_eval_seed(job: dict[str, Any]) -> dict[str, Any]:
     """Run one real GPT-6-Luna multi-agent GridWorks episode inside Modal (parallelized via .map())."""
     t0 = time.monotonic()
-    b64 = os.environ.pop("CODEX_AUTH_JSON_B64", "")
+    b64 = os.environ.get("CODEX_AUTH_JSON_B64", "")
     if not b64:
         return {"ok": False, "seed": job["seed"], "error": "CODEX_AUTH_JSON_B64 secret missing in container."}
     auth_bytes = base64.b64decode(b64)
