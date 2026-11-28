@@ -1,0 +1,32 @@
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Node / TypeScript / Bun
+node_modules/
+dist/
+build/
+.next/
+*.tsbuildinfo
+
+# Rust
+target/
+
+# Eval runs, traces & secrets
+.env
+.env.*
+runs/
+replays/*.jsonl
+replays/*.mp4
+*.log
