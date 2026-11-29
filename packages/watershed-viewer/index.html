@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WATERSHED — Alpine Frontier Teamwork Replay</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234F7B8E'/%3E%3Cpath d='M4 23 L13 10 L19 17 L23 12 L28 23 Z' fill='%23D6B892'/%3E%3Ccircle cx='23' cy='10' r='3' fill='%23FFB830'/%3E%3Cpath d='M13 10 Q18 6 23 10' fill='none' stroke='%2318A999' stroke-width='1.8' stroke-dasharray='2 2'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <!-- 100vw x 100vh Full-Bleed Living Alpine Valley Canvas -->
+      <canvas id="watershed-canvas" aria-label="WATERSHED Alpine Frontier Map"></canvas>
+
+      <!-- Floating HUD #1 (Top-Left): Single Ultra-Clean Minimal Pill Bar -->
+      <header id="hud-pill" class="hud-pill" role="banner">
+        <div class="pill-brand" title="WATERSHED Alpine Frontier Teamwork Benchmark">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span class="brand-name">WATERSHED</span>
+        </div>
+
+        <span class="pill-sep" aria-hidden="true"></span>
+
+        <div class="pill-clock mono" id="hud-clock" title="Round and Tick">R01 · T000/200</div>
+
+        <span class="pill-sep" aria-hidden="true"></span>
+
+        <div class="pill-goal" title="Active Online Beacons and Omniscient Reference Score">
+          <div class="goal-track">
+            <div class="goal-fill" id="hud-goal-fill" style="width: 0%"></div>
+          </div>
+          <span class="goal-text mono" id="hud-goal-text">0/12 · 0%</span>
+        </div>
+
+        <span class="pill-sep" aria-hidden="true"></span>
+
+        <div class="pill-controls">
+          <button id="btn-play" class="icon-btn" type="button" title="Play / Pause (Space)" aria-label="Play or Pause">
+            <svg id="icon-play" viewBox="0 0 16 16" width="13" height="13" fill="currentColor" style="display: none">
+              <path d="M4.2 2.6a.6.6 0 0 1 .9-.52l8.1 4.9a.6.6 0 0 1 0 1.04l-8.1 4.9a.6.6 0 0 1-.9-.52V2.6Z" />
+            </svg>
+            <svg id="icon-pause" viewBox="0 0 16 16" width="13" height="13" fill="currentColor">
+              <rect x="3.5" y="2.5" width="3.2" height="11" rx="1" />
+              <rect x="9.3" y="2.5" width="3.2" height="11" rx="1" />
+            </svg>
+          </button>
+
+          <button id="btn-speed" class="speed-btn mono" type="button" title="Playback Speed (1 / 2 / 3)">1×</button>
+
+          <button id="btn-fog" class="icon-btn" type="button" title="Toggle Full Valley Peek (V)" aria-label="Toggle Fog of War Peek" aria-pressed="false">
+            <svg viewBox="0 0 18 18" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1.8 9s2.7-4.8 7.2-4.8S16.2 9 16.2 9s-2.7 4.8-7.2 4.8S1.8 9 1.8 9Z" />
+              <circle cx="9" cy="9" r="2.2" />
+            </svg>
+          </button>
+
+          <button id="btn-details" class="details-btn" type="button" aria-expanded="false">
+            <span>Details</span>
+            <span class="caret" aria-hidden="true">▸</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Floating HUD #2 (Bottom-Center): 1-Line Plain-English Story Caption + Milestone Scrubber -->
+      <footer id="story-dock" class="story-dock" role="region" aria-label="Timeline and Story Caption">
+        <button id="story-caption-btn" class="story-caption" type="button" title="Click to gently focus on this event">
+          <span id="story-dot" class="story-dot" aria-hidden="true"></span>
+          <span id="story-text" class="story-text">Expedition launched from Base Camp — 5 Rangers fanning into the uncharted watershed.</span>
+        </button>
+
+        <div class="scrubber-wrap">
+          <div id="milestone-track" class="milestone-track" aria-hidden="true"></div>
+          <input
+            id="scrubber"
+            class="scrubber"
+            type="range"
+            min="0"
+            max="200"
+            step="1"
+            value="0"
+            aria-label="Simulation Tick"
+          />
+        </div>
+      </footer>
+
+      <!-- Click-to-Inspect Contextual Drawer (Hidden by Default) -->
+      <aside id="inspector-drawer" class="drawer inspector-drawer" hidden aria-label="Entity Inspector">
+        <div class="drawer-head">
+          <div class="drawer-title-group">
+            <span id="inspector-badge" class="entity-dot" aria-hidden="true"></span>
+            <div>
+              <h2 id="inspector-title" class="drawer-title">Ranger</h2>
+              <div id="inspector-sub" class="drawer-sub"></div>
+            </div>
+          </div>
+          <button id="btn-close-inspector" class="close-btn" type="button" title="Close (Esc)" aria-label="Close Inspector">×</button>
+        </div>
+        <div id="inspector-body" class="drawer-body"></div>
+      </aside>
+
+      <!-- Details & Replay Sheet (Hidden by Default — Opened via Top-Left Details button) -->
+      <aside id="details-sheet" class="drawer details-sheet" hidden aria-label="Mission Details and Replays">
+        <div class="drawer-head">
+          <div class="drawer-title-group">
+            <span class="brand-dot" aria-hidden="true"></span>
+            <div>
+              <h2 class="drawer-title">Expedition Details</h2>
+              <div id="details-subtitle" class="drawer-sub">Seed 42 · Embedded Demo</div>
+            </div>
+          </div>
+          <button id="btn-close-details" class="close-btn" type="button" title="Close (Esc)" aria-label="Close Details">×</button>
+        </div>
+
+        <div class="drawer-body">
+          <section class="sheet-section">
+            <div class="section-label">REPLAY TRACE</div>
+            <select id="replay-select" class="replay-select" aria-label="Select Replay"></select>
+            <div class="upload-row">
+              <label class="file-btn" for="trace-file-input">Load .jsonl Trace</label>
+              <input id="trace-file-input" type="file" accept=".jsonl,.json,.txt" hidden />
+              <button id="btn-reset-view" class="ghost-btn" type="button" title="Reset Camera (R)">Reset View</button>
+            </div>
+            <p class="drop-hint">Tip: Drag &amp; drop any <code>watershed-1.0</code> <code>.jsonl</code> file onto the valley.</p>
+          </section>
+
+          <section class="sheet-section">
+            <div class="section-label">TEAMWORK DIAGNOSTICS</div>
+            <div id="diagnostics-list" class="diagnostics-list"></div>
+          </section>
+
+          <section class="sheet-section">
+            <div class="section-label">CAMERA &amp; KEYS</div>
+            <div class="key-grid">
+              <span><kbd>Scroll</kbd> Zoom</span>
+              <span><kbd>Drag</kbd> Pan</span>
+              <span><kbd>Space</kbd> Play</span>
+              <span><kbd>←</kbd><kbd>→</kbd> Step</span>
+              <span><kbd>V</kbd> Fog Peek</span>
+              <span><kbd>R</kbd> Fit Valley</span>
+              <span><kbd>F</kbd> Follow</span>
+              <span><kbd>Esc</kbd> Pure World</span>
+            </div>
+          </section>
+        </div>
+      </aside>
+
+      <!-- Quiet Hover Whisper (Appears ONLY on active pointer hover over an entity) -->
+      <div id="hover-whisper" class="hover-whisper" hidden></div>
+
+      <!-- Drag-and-Drop Overlay (Appears ONLY while dragging a file over window) -->
+      <div id="drop-overlay" class="drop-overlay" hidden>
+        <div class="drop-card">Drop <strong>WATERSHED .jsonl</strong> replay trace to load</div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
