@@ -224,7 +224,7 @@ export function drawMeetingOverlay(ctx: CanvasRenderingContext2D, opts: MeetingO
       ctx.lineWidth = 1.6;
       ctx.stroke();
 
-      ctx.fillStyle = '#fff7e6';
+      ctx.fillStyle = voterProfile.coat === 'ivory' ? '#2c1e15' : '#fff7e6';
       ctx.font = '700 7.5px system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -458,8 +458,8 @@ function drawTestimonyBubble(
   ctx.lineWidth = 2.2;
   ctx.stroke();
 
-  // Speaker header bar inside bubble
-  ctx.fillStyle = style.fill;
+  // Speaker header bar inside bubble (high contrast on light parchment!)
+  ctx.fillStyle = speaker.coat === 'ivory' ? '#6b5332' : style.shade;
   ctx.font = '700 10.5px system-ui, -apple-system, sans-serif';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'top';

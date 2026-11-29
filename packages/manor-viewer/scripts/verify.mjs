@@ -153,21 +153,26 @@ async function main() {
       await page.screenshot({ path: shotEngineMeeting });
       console.log('Saved screenshot:', shotEngineMeeting);
     } else {
-      // Shot 1: Candlelit Roam Phase (God-Mode with Secret Passages + Forensics Tab)
-      await setScrubber(page, 2);
-      await page.click('.tab-btn[data-tab="forensics"]');
-      await page.waitForTimeout(300);
-      const shotRoam = path.join(outDir, 'manor-roam-phase.png');
-      await page.screenshot({ path: shotRoam });
-      console.log('Saved screenshot:', shotRoam);
+      // Shot 1: Default Out-of-the-Box Real Modal GPT-6-Luna Replay (T=8 Lights Out + Clockwork Crime Scene + Saboteur Whispers)
+      const shotLunaLights = path.join(outDir, 'manor-luna-default-blackout.png');
+      await page.screenshot({ path: shotLunaLights });
+      console.log('Saved screenshot:', shotLunaLights);
 
-      // Shot 2: Lights Out + Secret Passage + Incapacitated Body (T=5, Testimony & Whispers Tab)
-      await setScrubber(page, 5);
+      // Shot 2: Real GPT-6-Luna Meeting #2 Cross-Exam Contradiction Callout + Bayesian Suspicion Matrix (Frame 34)
+      await setScrubber(page, 34);
+      await page.click('.tab-btn[data-tab="suspicion"]');
+      await page.waitForTimeout(350);
+      const shotLunaM2 = path.join(outDir, 'manor-luna-m2-contradiction.png');
+      await page.screenshot({ path: shotLunaM2 });
+      console.log('Saved screenshot:', shotLunaM2);
+
+      // Shot 3: Real GPT-6-Luna Meeting #2 Counter-Framing Gavel Verdict (Frame 35: Ivory frames Cobalt 2-1!)
+      await setScrubber(page, 35);
       await page.click('.tab-btn[data-tab="minds"]');
       await page.waitForTimeout(350);
-      const shotLights = path.join(outDir, 'manor-lights-out-secret.png');
-      await page.screenshot({ path: shotLights });
-      console.log('Saved screenshot:', shotLights);
+      const shotLunaVerdict = path.join(outDir, 'manor-luna-m2-verdict.png');
+      await page.screenshot({ path: shotLunaVerdict });
+      console.log('Saved screenshot:', shotLunaVerdict);
 
       // Verify God-Mode vs Guest-POV toggle cleanly hides secrets and restores them
       await page.click('#btn-pov-toggle');
@@ -179,23 +184,7 @@ async function main() {
       await page.click('#btn-pov-toggle');
       await page.waitForTimeout(200);
 
-      // Shot 3: Emergency Meeting Cross-Exam + Bayesian Suspicion Matrix (T=8)
-      await setScrubber(page, 8);
-      await page.click('.tab-btn[data-tab="suspicion"]');
-      await page.waitForTimeout(350);
-      const shotMeeting = path.join(outDir, 'manor-meeting-suspicion.png');
-      await page.screenshot({ path: shotMeeting });
-      console.log('Saved screenshot:', shotMeeting);
-
-      // Shot 4: Coalition Vote & Banish Gavel Verdict (T=9)
-      await setScrubber(page, 9);
-      await page.click('.tab-btn[data-tab="minds"]');
-      await page.waitForTimeout(350);
-      const shotVerdict = path.join(outDir, 'manor-meeting-verdict.png');
-      await page.screenshot({ path: shotVerdict });
-      console.log('Saved screenshot:', shotVerdict);
-
-      // Verify playback smoothly advances frames
+      // Verify playback smoothly advances frames on the default bundled Luna replay
       await setScrubber(page, 0);
       const beforeTick = await page.textContent('#hud-tick');
       await page.click('.speed-btn[data-speed="8"]');
@@ -203,10 +192,16 @@ async function main() {
       await page.waitForTimeout(450);
       await page.click('#btn-play');
       const afterTick = await page.textContent('#hud-tick');
-      console.log(`Playback check: ${beforeTick} -> ${afterTick}`);
+      console.log(`Playback check (Luna replay): ${beforeTick} -> ${afterTick}`);
       if (beforeTick === afterTick) {
         throw new Error('Playback did not advance tick counter');
       }
+
+      // Verify switching to Embedded Demo #1 also renders cleanly
+      await page.selectOption('#trace-select', '1');
+      await page.waitForTimeout(300);
+      const demoTick = await page.textContent('#hud-tick');
+      console.log('Embedded demo switch check:', demoTick);
     }
 
     if (consoleErrors.length > 0 || pageErrors.length > 0) {
