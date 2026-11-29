@@ -19,10 +19,64 @@ function escapeHtml(s: string): string {
 }
 
 /**
+ * Pretty-prints compact single-line JS scripts (such as real LLM-authored automaton
+ * code emitted inside JSON tool calls) while leaving already formatted scripts untouched.
+ */
+function prettyFormatJs(code: string): string {
+  const trimmed = code.trim();
+  const lineCount = trimmed.split('\n').length;
+  if (lineCount > 3 || trimmed.length <= 85) return trimmed;
+
+  let out = '';
+  let indent = 0;
+  let inStr: '"' | "'" | null = null;
+  let parenDepth = 0;
+
+  for (let i = 0; i < trimmed.length; i++) {
+    const ch = trimmed[i];
+    const prev = i > 0 ? trimmed[i - 1] : '';
+
+    if (inStr) {
+      out += ch;
+      if (ch === inStr && prev !== '\\') inStr = null;
+      continue;
+    }
+
+    if (ch === '"' || ch === "'") {
+      inStr = ch;
+      out += ch;
+      continue;
+    }
+
+    if (ch === '(') parenDepth++;
+    if (ch === ')') parenDepth = Math.max(0, parenDepth - 1);
+
+    if (ch === '{') {
+      out = out.trimEnd() + ' {\n' + '  '.repeat(++indent);
+      while (trimmed[i + 1] === ' ') i++;
+    } else if (ch === '}') {
+      indent = Math.max(0, indent - 1);
+      out = out.trimEnd() + '\n' + '  '.repeat(indent) + '}';
+      const next = trimmed[i + 1];
+      if (next && next !== ';' && next !== ',' && next !== ')' && next !== ']') {
+        out += '\n' + '  '.repeat(indent);
+        while (trimmed[i + 1] === ' ') i++;
+      }
+    } else if (ch === ';' && parenDepth === 0) {
+      out += ';\n' + '  '.repeat(indent);
+      while (trimmed[i + 1] === ' ') i++;
+    } else {
+      out += ch;
+    }
+  }
+  return out.replace(/\n{3,}/g, '\n\n').trim();
+}
+
+/**
  * Lightweight syntax highlighter for the live JS automaton script drawer.
  */
 function highlightJs(code: string): string {
-  const escaped = escapeHtml(code);
+  const escaped = escapeHtml(prettyFormatJs(code));
   const lines = escaped.split('\n');
   return lines
     .map((line) => {
@@ -34,7 +88,7 @@ function highlightJs(code: string): string {
         .replace(/('[^']*'|"[^"]*")/g, '<span class="tok-str">$1</span>')
         .replace(/\b(function|const|let|var|if|else|for|of|return|true|false|null)\b/g, '<span class="tok-kw">$1</span>')
         .replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="tok-num">$1</span>')
-        .replace(/\b(step|push|slice|Math|Object|Array)\b/g, '<span class="tok-fn">$1</span>');
+        .replace(/\b(step|tick|push|slice|min|max|Math|Object|Array)\b/g, '<span class="tok-fn">$1</span>');
       return head + tail;
     })
     .join('\n');
@@ -147,7 +201,25 @@ class AlchemyViewerApp {
         console.error('Failed to fetch ?trace= URL:', err);
       }
     }
-    // Default demo: jump directly to live brass automaton + Tier-3/4 active showcase tick
+
+    // Load the bundled real Modal GPT-6-Luna Gen 2 Transfer replay out of the box!
+    try {
+      const res = await fetch('./replays/luna-gen2-seed7.jsonl');
+      if (res.ok) {
+        const text = await res.text();
+        const parsed = parseAlchemyJsonl(text, 'GPT-6-Luna: Gen 2 Transfer');
+        parsed.title = 'GPT-6-Luna: Gen 2 Transfer & JS Automata (Seed 7)';
+        this.traces.unshift(parsed);
+        this.activeTraceIdx = 0;
+        this.populateTraceSelect();
+        this.setFrame(this.findInterestingTick(parsed));
+        return;
+      }
+    } catch {
+      // Fall back silently to embedded demos when bundled replay is unavailable
+    }
+
+    // Fallback: embedded demo at live brass automaton + Tier-3/4 active showcase tick
     this.setFrame(this.findInterestingTick(this.trace));
   }
 
