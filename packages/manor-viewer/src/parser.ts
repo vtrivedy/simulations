@@ -560,7 +560,11 @@ export function parseManorJsonl(rawText: string, fallbackTitle = 'Loaded MANOR T
         }
       }
 
-      const latestSpeech = mSpeeches[mSpeeches.length - 1];
+      const thisTickSpeeches = mSpeeches.filter((s) => s.tick === tick);
+      const featuredSpeech =
+        [...thisTickSpeeches].reverse().find((s) => s.contradictionCaught) ??
+        thisTickSpeeches[thisTickSpeeches.length - 1] ??
+        mSpeeches[mSpeeches.length - 1];
       let resultText: string | undefined;
       if (hasOutcome) {
         if (mRec.banishedAgentId) {
@@ -586,9 +590,9 @@ export function parseManorJsonl(rawText: string, fallbackTitle = 'Loaded MANOR T
         bodyRoomId: typeof mRec.bodyRoomId === 'string' ? mRec.bodyRoomId : undefined,
         round: hasOutcome ? 3 : mappedRound ?? 1,
         stage,
-        activeSpeakerId: latestSpeech?.speakerId,
-        activeSpeech: latestSpeech?.text,
-        activeContradiction: latestSpeech?.contradictionCaught,
+        activeSpeakerId: featuredSpeech?.speakerId,
+        activeSpeech: featuredSpeech?.text,
+        activeContradiction: featuredSpeech?.contradictionCaught,
         statements: mSpeeches,
         votes,
         banishedId: mRec.banishedAgentId ?? null,

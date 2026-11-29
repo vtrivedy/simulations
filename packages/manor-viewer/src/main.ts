@@ -75,6 +75,7 @@ let drawerOpen = true;
 let showMeetingTable = true;
 let selectedAgentId: string | null = null;
 let highlightedRoomId: string | null = null;
+let spotlightStatementId: string | null = null;
 let bellPulse = 0;
 let meetingAnimProgress = 1;
 let lastHitboxes: RenderedAgentHitbox[] = [];
@@ -163,6 +164,7 @@ function setFrame(newIdx: number, animate = false): void {
   frameIdx = clamped;
   scrubber.value = String(frameIdx);
   stepAccumulator = animate ? 0 : 1;
+  if (changed) spotlightStatementId = null;
 
   const fr = getCurrentFrame();
   if (changed && fr.events.some((e) => e.kind === 'bell')) {
@@ -320,7 +322,7 @@ function renderTestimonyAndMinds(fr: ManorFrame): void {
             }</div>`
           : '';
         return `
-          <div class="feed-card ${item.contradictionCaught ? 'contradiction' : ''}" style="border-left-color:${dotColor}">
+          <div class="feed-card ${item.contradictionCaught ? 'contradiction' : ''}" data-stmt-id="${escapeHtml(item.id)}" style="border-left-color:${dotColor};cursor:pointer" title="Click to spotlight this testimony on the Roundtable">
             <div class="feed-meta">
               <span class="speaker-tag"><span class="coat-dot" style="background:${dotColor}"></span>${escapeHtml(item.speakerName)}</span>
               <span class="round-tag mono">T${item.tick} · ${roundLabel}</span>
@@ -330,6 +332,12 @@ function renderTestimonyAndMinds(fr: ManorFrame): void {
           </div>`;
       })
       .join('');
+    testimonyFeed.querySelectorAll<HTMLElement>('.feed-card[data-stmt-id]').forEach((card) => {
+      card.addEventListener('click', () => {
+        const sid = card.dataset.stmtId ?? null;
+        spotlightStatementId = spotlightStatementId === sid ? null : sid;
+      });
+    });
   }
 
   // 2. Secret Saboteur Whispers (Visible in God-Mode; sealed in Guest-POV!)
@@ -713,8 +721,20 @@ function renderLoop(now: number): void {
 
   // 4. Emergency Meeting Roundtable Spotlight Overlay
   if (fr.meeting && showMeetingTable) {
+    let displayMeeting = fr.meeting;
+    if (spotlightStatementId) {
+      const picked = fr.meeting.statements.find((s) => s.id === spotlightStatementId);
+      if (picked) {
+        displayMeeting = {
+          ...fr.meeting,
+          activeSpeakerId: picked.speakerId,
+          activeSpeech: picked.text,
+          activeContradiction: picked.contradictionCaught,
+        };
+      }
+    }
     drawMeetingOverlay(ctx, {
-      meeting: fr.meeting,
+      meeting: displayMeeting,
       agents: fr.agents,
       profiles: activeTrace.agents,
       timeSec,
@@ -900,7 +920,8 @@ async function init(): Promise<void> {
   populateTraceDropdown();
   setActiveTrace(traces[0], 2);
 
-  // Optional `?trace=<url>` query param for instant real engine trace loading!
+  // Optional `?trace=<url>` query param for instant real engine trace loading,
+  // otherwise bundle & load the standout real Modal GPT-6-Luna replay out of the box!
   const params = new URLSearchParams(window.location.search);
   const traceUrl = params.get('trace');
   if (traceUrl) {
@@ -913,6 +934,22 @@ async function init(): Promise<void> {
       }
     } catch (err) {
       console.error('Failed to fetch ?trace= URL:', err);
+    }
+  } else {
+    try {
+      const resp = await fetch('./replays/luna-all-seed2.jsonl');
+      if (resp.ok) {
+        const text = await resp.text();
+        const parsed = parseManorJsonl(text, 'GPT-6-Luna: 7-Agent Counter-Framing Drama (Seed 2)');
+        traces.unshift(parsed);
+        populateTraceDropdown();
+        traceSelect.value = '0';
+        // Start right at T=8 (Lights Out + Clockwork Crime Scene + Secret Whispers)
+        const startIdx = Math.min(8, Math.max(0, parsed.frames.length - 1));
+        setActiveTrace(parsed, startIdx);
+      }
+    } catch {
+      // Fall back cleanly to embedded demo trace already loaded
     }
   }
 
