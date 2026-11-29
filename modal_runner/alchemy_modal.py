@@ -23,6 +23,7 @@ import shutil
 import subprocess
 import tempfile
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -34,6 +35,7 @@ LUNA_MODEL_SLUG = "gpt-6-luna"
 CODEX_NPM_VERSION = "0.172.0"
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SECRET_ENV = "CODEX_AUTH_JSON_B64"
+RESULTS_VOL_NAME = "simulations-eval-results"
 
 WORKSPACE_IGNORE = [
     ".git", ".git/**", "**/node_modules", "**/node_modules/**", "runs", "runs/**", "replays", "replays/**",
@@ -42,6 +44,7 @@ WORKSPACE_IGNORE = [
 ]
 
 app = modal.App(APP_NAME)
+results_vol = modal.Volume.from_name(RESULTS_VOL_NAME, create_if_missing=True)
 
 base_image = (
     modal.Image.debian_slim(python_version="3.12")
@@ -274,6 +277,108 @@ def run_eval_seed(job: dict[str, Any]) -> dict[str, Any]:
         return out
 
 
+@app.function(image=workspace_image, timeout=3600, cpu=8.0, memory=8192, volumes={"/results": results_vol})
+def run_eval_batch_remote(
+    jobs: list[dict[str, Any]],
+    meta: dict[str, Any],
+    vol_subdir: str,
+    is_transfer: bool,
+    max_workers: int = 5,
+) -> dict[str, Any]:
+    """Sleep-proof detached Modal Cloud batch runner: saves each seed + summary.json to persistent Volume."""
+    b64 = os.environ.get(SECRET_ENV, "")
+    if not b64:
+        raise RuntimeError(f"{SECRET_ENV} secret missing in container.")
+    auth_bytes = base64.b64decode(b64)
+    out_dir = Path("/results") / vol_subdir
+    ckpt_dir = out_dir / "_seeds"
+    ckpt_dir.mkdir(parents=True, exist_ok=True)
+    results_vol.reload()
+
+    results_by_seed: dict[int, dict[str, Any]] = {}
+    pending: list[dict[str, Any]] = []
+    for job in jobs:
+        s = int(job["seed"])
+        ck = ckpt_dir / f"seed_{s}.json"
+        if ck.is_file():
+            try:
+                cached = json.loads(ck.read_text(encoding="utf-8"))
+                if cached.get("ok"):
+                    results_by_seed[s] = cached
+                    print(f"[vol-resume] {vol_subdir} seed {s} already OK", flush=True)
+                    continue
+            except Exception:
+                pass
+        pending.append(job)
+
+    def _run_one(job: dict[str, Any]) -> dict[str, Any]:
+        with tempfile.TemporaryDirectory(prefix=f"alc_s{job['seed']}_") as tmp:
+            tmp_path = Path(tmp)
+            home = _materialize_codex_home(tmp_path, auth_bytes)
+            env = {k: v for k, v in os.environ.items() if k != SECRET_ENV}
+            env["CODEX_HOME"] = str(home)
+            if job.get("transfer"):
+                g1 = _run_cli_episode(job, 1, tmp_path / "gen1", env=env, save_trace=True)
+                if not g1["ok"]:
+                    return {"ok": False, "seed": job["seed"], "policy": "luna", "gen1": g1}
+                guide = str((g1.get("metrics") or {}).get("fieldGuide") or "")
+                g2 = _run_cli_episode(job, 2, tmp_path / "gen2", env=env, prior_guide=guide, save_trace=True)
+                return {
+                    "ok": bool(g2["ok"]),
+                    "seed": job["seed"],
+                    "policy": "luna",
+                    "model": job.get("model", LUNA_MODEL_SLUG),
+                    "gen1": g1,
+                    "gen2": g2,
+                    "transferDelta": _compute_transfer_delta(g1, g2) if g2["ok"] else None,
+                }
+            out = _run_cli_episode(job, int(job.get("generation", 1)), tmp_path / "run", env=env, save_trace=True)
+            out["model"] = job.get("model", LUNA_MODEL_SLUG)
+            return out
+
+    if pending:
+        with ThreadPoolExecutor(max_workers=max(1, min(max_workers, len(pending)))) as pool:
+            futs = {pool.submit(_run_one, j): j["seed"] for j in pending}
+            for fut in as_completed(futs):
+                r = fut.result()
+                s = int(r["seed"])
+                if is_transfer:
+                    c = {k: v for k, v in r.items() if k not in ("gen1", "gen2")}
+                    for gk in ("gen1", "gen2"):
+                        sub = r.get(gk)
+                        if isinstance(sub, dict):
+                            trace = sub.get("trace_jsonl")
+                            rel = None
+                            if isinstance(trace, str) and trace.strip():
+                                rel = f"seed_{s}_{r['policy']}_{gk}.jsonl"
+                                (out_dir / rel).write_text(trace, encoding="utf-8")
+                            sub_c = {k: v for k, v in sub.items() if k != "trace_jsonl"}
+                            if rel:
+                                sub_c["traceFile"] = rel
+                            c[gk] = sub_c
+                    compact = c
+                else:
+                    trace = r.get("trace_jsonl")
+                    rel = None
+                    if isinstance(trace, str) and trace.strip():
+                        rel = f"seed_{s}_{r['policy']}_gen{r.get('generation', 1)}.jsonl"
+                        (out_dir / rel).write_text(trace, encoding="utf-8")
+                    compact = {k: v for k, v in r.items() if k != "trace_jsonl"}
+                    if rel:
+                        compact["traceFile"] = rel
+                (ckpt_dir / f"seed_{s}.json").write_text(json.dumps(compact, indent=2), encoding="utf-8")
+                results_by_seed[s] = compact
+                results_vol.commit()
+                print(f"[vol-saved] {vol_subdir} seed {s} ok={compact.get('ok')}", flush=True)
+
+    ordered = [results_by_seed[int(j["seed"])] for j in jobs]
+    path = _save_batch(out_dir, meta, ordered, is_transfer)
+    results_vol.commit()
+    summary = json.loads(path.read_text(encoding="utf-8"))
+    print(f"[vol-done] {vol_subdir} allOk={summary['allOk']} inv={summary['allInvariantsPassed']}", flush=True)
+    return {"vol_subdir": vol_subdir, "allOk": summary["allOk"], "allInvariantsPassed": summary["allInvariantsPassed"]}
+
+
 def _parse_seeds(seeds: str, seed_start: int, num_seeds: int) -> list[int]:
     if seeds.strip():
         return [int(x) for x in seeds.split(",") if x.strip()]
@@ -355,6 +460,7 @@ def main(
     save_traces: bool = False,
     out_dir: str = "",
     max_containers: int = 5,
+    vol_subdir: str = "",
 ) -> None:
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
@@ -394,11 +500,18 @@ def main(
     if task in ("eval", "transfer"):
         secret = _make_codex_auth_secret()
         jobs = [{**common, "seed": s, "policy": "luna", "model": model, "reasoning_effort": reasoning_effort} for s in seed_list]
+        meta = {"task": task, "game": "alchemy", "policy": "luna", "model": model,
+                "reasoningEffort": reasoning_effort, "seeds": seed_list,
+                "timestampUtc": stamp, **common}
+        if vol_subdir.strip():
+            call = run_eval_batch_remote.with_options(secrets=[secret]).spawn(
+                jobs=jobs, meta=meta, vol_subdir=vol_subdir.strip(), is_transfer=is_transfer, max_workers=max_containers
+            )
+            print(json.dumps({"spawned": True, "callId": call.object_id, "volSubdir": vol_subdir.strip()}, indent=2))
+            return
         results = list(run_eval_seed.with_options(secrets=[secret], max_containers=max_containers).map(jobs))
         target = Path(out_dir) if out_dir else REPO_ROOT / "runs" / f"alchemy_{task}_luna_{stamp}"
-        path = _save_batch(target, {"task": task, "game": "alchemy", "policy": "luna", "model": model,
-                                    "reasoningEffort": reasoning_effort, "seeds": seed_list,
-                                    "timestampUtc": stamp, **common}, results, is_transfer)
+        path = _save_batch(target, meta, results, is_transfer)
         s = json.loads(path.read_text(encoding="utf-8"))
         print(json.dumps({"reportFile": str(path), "allOk": s["allOk"], "allInvariantsPassed": s["allInvariantsPassed"]}, indent=2))
         if not s["allOk"] or not s["allInvariantsPassed"]:
