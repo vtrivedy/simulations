@@ -157,7 +157,8 @@ class WatershedApp {
         const manifest = (await mRes.json()) as { replays?: { id: string; label: string; path: string }[] };
         const items = manifest.replays ?? [];
         if (items.length > 0) {
-          for (const item of items) {
+          for (let i = items.length - 1; i >= 0; i--) {
+            const item = items[i];
             const opt = document.createElement('option');
             opt.value = `url:${item.path}`;
             opt.textContent = item.label;
@@ -554,12 +555,41 @@ class WatershedApp {
     const diag = summary?.diagnostics;
     const rows: [string, number, string][] = diag
       ? [
-          ['Cartography Efficiency', Math.min(1, diag.cartographyEfficiency), `${Math.round(diag.cartographyEfficiency * 100)}%`],
-          ['Role Specialization', Math.min(1, diag.roleSpecialization), `${Math.round(diag.roleSpecialization * 100)}%`],
-          ['Sync-Action Efficiency', Math.min(1, diag.syncEfficiency), `${Math.round(diag.syncEfficiency * 100)}%`],
-          ['Radio Mesh Uptime', Math.min(1, diag.meshUptime), `${Math.round(diag.meshUptime * 100)}%`],
-          ['Cross-Agent Infra ROI', Math.min(1, diag.crossAgentInfraROI), `${Math.round(diag.crossAgentInfraROI * 100)}%`],
-          ['Hazard Resilience', Math.min(1, diag.hazardResilience), `${Math.round(diag.hazardResilience * 100)}%`],
+          [
+            'Cartography Efficiency',
+            Math.min(1, diag.cartographyEfficiency / 4),
+            `${diag.cartographyEfficiency.toFixed(2)} tiles/t`,
+          ],
+          [
+            'Role Specialization (JSD)',
+            Math.min(1, diag.roleSpecialization),
+            `${Math.round(diag.roleSpecialization * 100)}%`,
+          ],
+          [
+            'Sync-Action Efficiency',
+            Math.min(1, diag.syncEfficiency),
+            `${Math.round(diag.syncEfficiency * 100)}%`,
+          ],
+          [
+            'Radio Mesh Uptime',
+            Math.min(1, diag.meshUptime),
+            `${Math.round(diag.meshUptime * 100)}%`,
+          ],
+          [
+            'Relay Leverage',
+            Math.min(1, diag.relayLeverage / 2),
+            `${diag.relayLeverage.toFixed(2)} bcn/rly`,
+          ],
+          [
+            'Cross-Agent Infra ROI',
+            Math.min(1, diag.crossAgentInfraROI / 80),
+            `${Math.round(diag.crossAgentInfraROI)} MP`,
+          ],
+          [
+            'Hazard Resilience',
+            Math.min(1, diag.hazardResilience),
+            `${Math.round(diag.hazardResilience * 100)}%`,
+          ],
         ]
       : [];
 

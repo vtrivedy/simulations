@@ -1,3 +1,14 @@
 {
-  "replays": []
+  "replays": [
+    {
+      "id": "luna-standard-seed5",
+      "label": "GPT-6-Luna (Standard · Seed 5 · 53.2% ORS · Peak Score)",
+      "path": "./replays/luna-standard-seed5.jsonl"
+    },
+    {
+      "id": "luna-standard-seed2",
+      "label": "GPT-6-Luna (Standard · Seed 2 · 41.2% ORS · Storm Washout vs Braced)",
+      "path": "./replays/luna-standard-seed2.jsonl"
+    }
+  ]
 }

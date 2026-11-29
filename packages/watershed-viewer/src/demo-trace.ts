@@ -903,13 +903,13 @@ export function createEmbeddedDemoTrace(): LoadedTrace {
     invalidActionCount: 0,
     maxSupplyConservationError: 0,
     diagnostics: {
-      cartographyEfficiency: 0.91,
+      cartographyEfficiency: 3.12,
       overlapWaste: 0.08,
       roleSpecialization: 0.84,
       syncEfficiency: 0.89,
       meshUptime: 0.96,
       relayLeverage: 1.83,
-      crossAgentInfraROI: 0.78,
+      crossAgentInfraROI: 74,
       hazardResilience: 1.0,
     },
   };
