@@ -15,6 +15,7 @@ import os
 import subprocess
 import tempfile
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -26,6 +27,7 @@ LUNA_MODEL_SLUG = "gpt-6-luna"
 CODEX_NPM_VERSION = "0.172.0"
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SECRET_ENV = "CODEX_AUTH_JSON_B64"
+RESULTS_VOL_NAME = "simulations-eval-results"
 
 WORKSPACE_IGNORE = [
     ".git", ".git/**", "**/node_modules", "**/node_modules/**", "runs", "runs/**", "replays", "replays/**",
@@ -34,6 +36,7 @@ WORKSPACE_IGNORE = [
 ]
 
 app = modal.App(APP_NAME)
+results_vol = modal.Volume.from_name(RESULTS_VOL_NAME, create_if_missing=True)
 
 base_image = (
     modal.Image.debian_slim(python_version="3.12")
@@ -203,6 +206,79 @@ def run_eval_seed(job: dict[str, Any]) -> dict[str, Any]:
         return out
 
 
+@app.function(image=workspace_image, timeout=3600, cpu=8.0, memory=8192, volumes={"/results": results_vol})
+def run_eval_batch_remote(
+    jobs: list[dict[str, Any]],
+    meta: dict[str, Any],
+    vol_subdir: str,
+    max_workers: int = 5,
+) -> dict[str, Any]:
+    """Sleep-proof detached Modal Cloud batch runner: saves each seed + summary.json to persistent Volume."""
+    b64 = os.environ.get(SECRET_ENV, "")
+    if not b64:
+        raise RuntimeError(f"{SECRET_ENV} secret missing in container.")
+    auth_bytes = base64.b64decode(b64)
+    out_dir = Path("/results") / vol_subdir
+    ckpt_dir = out_dir / "_seeds"
+    ckpt_dir.mkdir(parents=True, exist_ok=True)
+    results_vol.reload()
+
+    results_by_seed: dict[int, dict[str, Any]] = {}
+    pending: list[dict[str, Any]] = []
+    for job in jobs:
+        s = int(job["seed"])
+        ck = ckpt_dir / f"seed_{s}.json"
+        if ck.is_file():
+            try:
+                cached = json.loads(ck.read_text(encoding="utf-8"))
+                if cached.get("ok") and bool((cached.get("invariants") or {}).get("passed")):
+                    results_by_seed[s] = cached
+                    print(f"[vol-resume] {vol_subdir} seed {s} already OK", flush=True)
+                    continue
+            except Exception:
+                pass
+        pending.append(job)
+
+    def _run_one(job: dict[str, Any]) -> dict[str, Any]:
+        t0 = time.monotonic()
+        with tempfile.TemporaryDirectory(prefix=f"mn_s{job['seed']}_") as tmp:
+            tmp_path = Path(tmp)
+            home = _materialize_codex_home(tmp_path, auth_bytes)
+            trace, report = tmp_path / "trace.jsonl", tmp_path / "report.json"
+            env = {k: v for k, v in os.environ.items() if k != SECRET_ENV}
+            env["CODEX_HOME"] = str(home)
+            proc = subprocess.run(_cli_cmd(job, trace, report), cwd="/app", env=env, capture_output=True, text=True)
+            out = _result(job, proc, int((time.monotonic() - t0) * 1000), report, trace)
+            out["model"] = job.get("model", LUNA_MODEL_SLUG)
+            return out
+
+    if pending:
+        with ThreadPoolExecutor(max_workers=max(1, min(max_workers, len(pending)))) as pool:
+            futs = {pool.submit(_run_one, j): j["seed"] for j in pending}
+            for fut in as_completed(futs):
+                r = fut.result()
+                s = int(r["seed"])
+                trace = r.get("trace_jsonl")
+                rel = None
+                if isinstance(trace, str) and trace.strip():
+                    rel = f"seed_{s}_{r['guestPolicy']}_vs_{r['saboteurPolicy']}.jsonl"
+                    (out_dir / rel).write_text(trace, encoding="utf-8")
+                compact = {k: v for k, v in r.items() if k != "trace_jsonl"}
+                if rel:
+                    compact["traceFile"] = rel
+                (ckpt_dir / f"seed_{s}.json").write_text(json.dumps(compact, indent=2), encoding="utf-8")
+                results_by_seed[s] = compact
+                results_vol.commit()
+                print(f"[vol-saved] {vol_subdir} seed {s} ok={compact.get('ok')} winner={(compact.get('metrics') or {}).get('winner')}", flush=True)
+
+    ordered = [results_by_seed[int(j["seed"])] for j in jobs]
+    path = _save_batch(out_dir, meta, ordered)
+    results_vol.commit()
+    summary = json.loads(path.read_text(encoding="utf-8"))
+    print(f"[vol-done] {vol_subdir} allOk={summary['allOk']} inv={summary['allInvariantsPassed']}", flush=True)
+    return {"vol_subdir": vol_subdir, "allOk": summary["allOk"], "allInvariantsPassed": summary["allInvariantsPassed"]}
+
+
 def _parse_seeds(seeds: str, seed_start: int, num_seeds: int) -> list[int]:
     if seeds.strip():
         return [int(x) for x in seeds.split(",") if x.strip()]
@@ -252,6 +328,7 @@ def main(
     dynamics_json: str = "",
     out_dir: str = "",
     max_containers: int = 5,
+    vol_subdir: str = "",
 ) -> None:
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
@@ -284,10 +361,51 @@ def main(
 
     if task == "eval":
         secret = _make_codex_auth_secret()
-        jobs = [{**common, "seed": s, "guest_policy": guest_policy, "saboteur_policy": saboteur_policy,
-                 "model": model, "reasoning_effort": reasoning_effort} for s in seed_list]
-        results = list(run_eval_seed.with_options(secrets=[secret], max_containers=max_containers).map(jobs))
+        meta = {"task": "eval", "game": "manor", "guestPolicy": guest_policy, "saboteurPolicy": saboteur_policy,
+                "model": model, "reasoningEffort": reasoning_effort, "seeds": seed_list,
+                "dynamicsJson": dynamics_json or None, "timestampUtc": stamp, **common}
+        if vol_subdir.strip():
+            jobs = [{**common, "seed": s, "guest_policy": guest_policy, "saboteur_policy": saboteur_policy,
+                     "model": model, "reasoning_effort": reasoning_effort} for s in seed_list]
+            call = run_eval_batch_remote.with_options(secrets=[secret]).spawn(
+                jobs=jobs, meta=meta, vol_subdir=vol_subdir.strip(), max_workers=max_containers
+            )
+            print(json.dumps({"spawned": True, "callId": call.object_id, "volSubdir": vol_subdir.strip()}, indent=2))
+            return
         target = Path(out_dir) if out_dir else REPO_ROOT / "runs" / f"manor_eval_{guest_policy}_vs_{saboteur_policy}_{stamp}"
+        target.mkdir(parents=True, exist_ok=True)
+        ckpt_dir = target / "_seeds"
+        ckpt_dir.mkdir(parents=True, exist_ok=True)
+        results_by_seed: dict[int, dict[str, Any]] = {}
+        pending_jobs: list[dict[str, Any]] = []
+        for s in seed_list:
+            ckpt = ckpt_dir / f"seed_{s}.json"
+            if ckpt.is_file():
+                try:
+                    cached = json.loads(ckpt.read_text(encoding="utf-8"))
+                    if cached.get("ok") and bool((cached.get("invariants") or {}).get("passed")):
+                        results_by_seed[s] = cached
+                        print(f"[resume] seed {s} already OK", flush=True)
+                        continue
+                except Exception:
+                    pass
+            pending_jobs.append({**common, "seed": s, "guest_policy": guest_policy, "saboteur_policy": saboteur_policy,
+                                 "model": model, "reasoning_effort": reasoning_effort})
+        if pending_jobs:
+            for r in run_eval_seed.with_options(secrets=[secret], max_containers=max_containers).map(pending_jobs, order_outputs=False):
+                s = int(r["seed"])
+                trace = r.get("trace_jsonl")
+                rel = None
+                if isinstance(trace, str) and trace.strip():
+                    rel = f"seed_{s}_{r['guestPolicy']}_vs_{r['saboteurPolicy']}.jsonl"
+                    (target / rel).write_text(trace, encoding="utf-8")
+                compact = {k: v for k, v in r.items() if k != "trace_jsonl"}
+                if rel:
+                    compact["traceFile"] = rel
+                (ckpt_dir / f"seed_{s}.json").write_text(json.dumps(compact, indent=2), encoding="utf-8")
+                results_by_seed[s] = compact
+                print(f"[saved] seed {s} ok={compact.get('ok')} winner={(compact.get('metrics') or {}).get('winner')}", flush=True)
+        results = [results_by_seed[s] for s in seed_list]
         path = _save_batch(target, {"task": "eval", "game": "manor", "guestPolicy": guest_policy, "saboteurPolicy": saboteur_policy,
                                     "model": model, "reasoningEffort": reasoning_effort, "seeds": seed_list,
                                     "dynamicsJson": dynamics_json or None, "timestampUtc": stamp, **common}, results)
