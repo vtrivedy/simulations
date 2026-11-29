@@ -141,38 +141,49 @@ async function main() {
       await page.screenshot({ path: outDisc });
       console.log('Saved screenshot:', outDisc);
     } else {
-      // Shot 1: Workshop & Live Automaton (drawer collapsed -> full sunlit workshop showcase!)
+      // Shot 1: Default Out-of-the-Box Real Modal GPT-6-Luna Gen 2 Replay (Live JS Automata + Formatted Code!)
       await page.click('#btn-jump-auto');
-      await page.waitForTimeout(300);
-      await page.click('#btn-drawer-close');
-      await page.waitForTimeout(380);
-      const shot1 = path.join(outDir, 'alchemy-workshop-automaton.png');
-      await page.screenshot({ path: shot1 });
-      console.log('Saved screenshot:', shot1);
-
-      // Re-open drawer for Shot 2: Automaton JS Code & Discovery Journal (Gen 1->2 Transfer Demo)
-      await page.click('#btn-drawer-toggle');
       await page.waitForTimeout(320);
       await page.click('.tab-btn[data-tab="automaton"]');
-      await page.waitForTimeout(300);
-      const shot2 = path.join(outDir, 'alchemy-automaton-journal.png');
-      await page.screenshot({ path: shot2 });
-      console.log('Saved screenshot:', shot2);
+      await page.waitForTimeout(320);
+      const shotLunaAuto = path.join(outDir, 'alchemy-luna-default-automaton.png');
+      await page.screenshot({ path: shotLunaAuto });
+      console.log('Saved screenshot:', shotLunaAuto);
 
-      // Verify playback advances ticks smoothly
+      // Shot 2: Default GPT-6-Luna Gen 2 Replay Transfer & Metrics Tab (Gen 1 Field Guide + Peak Rate Sparkline!)
+      await page.click('.tab-btn[data-tab="transfer"]');
+      await page.waitForTimeout(320);
+      const shotLunaTransfer = path.join(outDir, 'alchemy-luna-default-transfer.png');
+      await page.screenshot({ path: shotLunaTransfer });
+      console.log('Saved screenshot:', shotLunaTransfer);
+
+      // Verify playback advances ticks smoothly on the bundled 180-tick GPT-6-Luna replay
+      await page.click('.tab-btn[data-tab="discovery"]');
       const beforeTick = await page.textContent('#hud-tick');
       await page.click('.speed-btn[data-speed="16"]');
       await page.click('#btn-play');
       await page.waitForTimeout(420);
       await page.click('#btn-play');
       const afterTick = await page.textContent('#hud-tick');
-      console.log(`Playback check: ${beforeTick} -> ${afterTick}`);
+      console.log(`Playback check (Luna replay): ${beforeTick} -> ${afterTick}`);
       if (beforeTick === afterTick) {
         throw new Error('Playback did not advance tick counter');
       }
 
-      // Shot 3: Exothermic Blowout & Myth Refutation (Wiki Truster Demo @ T88: live blowout + Myth #1 refuted!)
-      await page.selectOption('#trace-select', '2');
+      // Shot 3: Embedded Master Discovery Full-Viewport Workshop (drawer collapsed)
+      await page.selectOption('#trace-select', '1');
+      await page.waitForTimeout(250);
+      await page.click('#btn-jump-auto');
+      await page.click('#btn-drawer-close');
+      await page.waitForTimeout(380);
+      const shot3 = path.join(outDir, 'alchemy-workshop-automaton.png');
+      await page.screenshot({ path: shot3 });
+      console.log('Saved screenshot:', shot3);
+
+      // Shot 4: Exothermic Blowout & Myth Refutation (Wiki Truster Demo @ T88)
+      await page.click('#btn-drawer-toggle');
+      await page.waitForTimeout(250);
+      await page.selectOption('#trace-select', '3');
       await page.waitForTimeout(250);
       await page.click('.tab-btn[data-tab="discovery"]');
       await page.evaluate(() => {
@@ -183,16 +194,7 @@ async function main() {
         }
       });
       await page.waitForTimeout(380);
-      const shot3 = path.join(outDir, 'alchemy-blowout-myth.png');
-      await page.screenshot({ path: shot3 });
-      console.log('Saved screenshot:', shot3);
-
-      // Shot 4: Gen 1->2 Knowledge Transfer & Metrics Tab
-      await page.selectOption('#trace-select', '1');
-      await page.waitForTimeout(250);
-      await page.click('.tab-btn[data-tab="transfer"]');
-      await page.waitForTimeout(350);
-      const shot4 = path.join(outDir, 'alchemy-transfer-metrics.png');
+      const shot4 = path.join(outDir, 'alchemy-blowout-myth.png');
       await page.screenshot({ path: shot4 });
       console.log('Saved screenshot:', shot4);
     }
