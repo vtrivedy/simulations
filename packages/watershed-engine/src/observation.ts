@@ -153,15 +153,19 @@ export function buildAgentObservation(src: ObservationSourceState): AgentObserva
   };
 
   const activeStorms = activeStormsForRound(map.storms, round, src.staticWorld);
+  const selfVisRad = src.terrain[agent.y]![agent.x] === 'ridge' ? 8 : 5;
 
   // Known Beacons
   const knownBeacons = Object.values(agent.memory.beacons)
     .sort((a, b) => a.id.localeCompare(b.id))
     .map((b) => {
       const mg = meshGapFor({ x: b.x, y: b.y });
-      // Only show readyAgents currently visible or in connected radio component
+      // Only show readyAgents currently visible within own vision radius or in connected radio component
       const visibleReady = (src.liveReadyBySite[b.id] ?? []).filter(
-        (rid) => rid === agent.id || agent.connectedTeammates.includes(rid) || euclid(selfPos, src.allAgents[rid]) <= 8,
+        (rid) =>
+          rid === agent.id ||
+          agent.connectedTeammates.includes(rid) ||
+          euclid(selfPos, src.allAgents[rid]) <= selfVisRad + 1e-9,
       );
       return {
         id: b.id,
@@ -189,7 +193,10 @@ export function buildAgentObservation(src: ObservationSourceState): AgentObserva
         !c.braced &&
         activeStorms.some((st) => c.waterTiles.some((wt) => inStormCorridor(wt, st.corridor)));
       const visibleReady = (src.liveReadyBySite[c.id] ?? []).filter(
-        (rid) => rid === agent.id || agent.connectedTeammates.includes(rid) || euclid(selfPos, src.allAgents[rid]) <= 8,
+        (rid) =>
+          rid === agent.id ||
+          agent.connectedTeammates.includes(rid) ||
+          euclid(selfPos, src.allAgents[rid]) <= selfVisRad + 1e-9,
       );
       return {
         id: c.id,
