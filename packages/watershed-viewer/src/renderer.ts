@@ -1860,12 +1860,12 @@ export class WatershedRenderer {
       let spreadY = 0;
       if (slot.total > 1 && a.x === next.x && a.y === next.y) {
         if (slot.total === 2) {
-          spreadX = slot.idx === 0 ? -9.5 : 9.5;
+          spreadX = slot.idx === 0 ? -12.0 : 12.0;
           spreadY = 1.5;
         } else {
           const ang = (slot.idx / slot.total) * Math.PI * 2 - Math.PI * 0.5;
-          spreadX = Math.cos(ang) * 9.5;
-          spreadY = Math.sin(ang) * 9.5;
+          spreadX = Math.cos(ang) * 11.5;
+          spreadY = Math.sin(ang) * 11.5;
         }
       }
 
