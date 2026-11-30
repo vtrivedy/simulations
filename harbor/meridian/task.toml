@@ -1,0 +1,78 @@
+# Harbor Task Manifest for MERIDIAN (meridian.v1)
+# Compatible with laude-institute/harbor task specification v1.0.
+
+version = "1.0"
+
+[metadata]
+name = "meridian-supply-chain-ops"
+benchmark = "meridian.v1"
+author_name = "MERIDIAN Benchmark Authors"
+difficulty = "hard"
+category = "multi-agent-simulation"
+tags = [
+  "meridian",
+  "simulation",
+  "multi-agent",
+  "supply-chain",
+  "contracting",
+  "live-bot-patching",
+  "long-horizon",
+  "mcp",
+]
+description = "168-day (24 weekly epochs x 7 daily bot ticks) multi-agent supply-chain, bilateral contracting, and live sandboxed ops_bot.js operations benchmark on a procedural 12-hub coastal river basin."
+
+[verifier]
+timeout_sec = 180.0
+test_script = "tests/test.sh"
+reward_file = "/logs/verifier/reward.txt"
+metrics_file = "/logs/verifier/metrics.json"
+
+[agent]
+timeout_sec = 1800.0
+instruction_file = "instruction.md"
+
+[environment]
+dockerfile = "Dockerfile"
+build_timeout_sec = 300.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 4096
+allow_internet = false
+
+[[environment.mcp_servers]]
+name = "meridian"
+transport = "stdio"
+protocol_version = "2024-11-05"
+command = "node"
+args = [
+  "/app/packages/meridian-harness/src/mcp-server.ts",
+  "--seed",
+  "1",
+  "--firm",
+  "NORTHWIND",
+  "--regime",
+  "clearinghouse_escrow",
+]
+tools = [
+  "read_docs",
+  "inspect_state",
+  "read_inbox",
+  "run_repl",
+  "test_bot",
+  "deploy_bot",
+  "capital_action",
+  "send_message",
+  "contract_op",
+  "update_memory",
+]
+
+[meridian]
+seed = 1
+candidate_seat = "NORTHWIND"
+regime = "clearinghouse_escrow"
+study_mode = "market_contracts"
+total_days = 168
+days_per_epoch = 7
+anchor_mix_weak = 0.2
+anchor_mix_mid = 0.2
+anchor_mix_strong = 0.6
