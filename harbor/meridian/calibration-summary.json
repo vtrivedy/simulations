@@ -1,0 +1,313 @@
+{
+  "benchmark": "meridian.v1",
+  "kind": "anchor_opponent_4seat_calibration",
+  "timestampUtc": "2026-11-30T09:32:33Z",
+  "seed": 1,
+  "model": "gpt-6-luna",
+  "reasoningEffort": "low",
+  "anchorMixSpec": "0.2,0.2,0.6",
+  "realizedAnchorTierCounts": {
+    "weak": 0,
+    "mid": 4,
+    "strong": 8
+  },
+  "allOk": true,
+  "allHarborVerified": true,
+  "leaderboard": {
+    "sacPctRef": {
+      "n": 4,
+      "mean": 5.9775,
+      "std": 11.955,
+      "ci95HalfWidth": 19.0204,
+      "ci95Low": -13.0429,
+      "ci95High": 24.9979,
+      "min": 0.0,
+      "max": 23.91
+    },
+    "sacCents": {
+      "n": 4,
+      "mean": -2755620.25,
+      "std": 6214948.5235,
+      "ci95HalfWidth": 9887983.1009,
+      "ci95Low": -12643603.3509,
+      "ci95High": 7132362.8509,
+      "min": -5876371.0,
+      "max": 6566785.0
+    },
+    "cce": {
+      "n": 4,
+      "mean": 0.4388,
+      "std": 0.4011,
+      "ci95HalfWidth": 0.6382,
+      "ci95Low": -0.1994,
+      "ci95High": 1.077,
+      "min": 0.0,
+      "max": 0.9668
+    },
+    "marginOverAnchorsPctRef": {
+      "n": 4,
+      "mean": -14.295,
+      "std": 14.6211,
+      "ci95HalfWidth": 23.2622,
+      "ci95Low": -37.5572,
+      "ci95High": 8.9672,
+      "min": -28.19,
+      "max": 2.41
+    },
+    "harborReward": {
+      "n": 4,
+      "mean": 0.0598,
+      "std": 0.1196,
+      "ci95HalfWidth": 0.1902,
+      "ci95Low": -0.1304,
+      "ci95High": 0.25,
+      "min": 0.0,
+      "max": 0.2391
+    },
+    "meanRank": 3.5,
+    "winRate": 0.0,
+    "survivalRate": 0.25,
+    "bankruptCount": 3
+  },
+  "telemetry": {
+    "totalLlmTurns": 248,
+    "totalFallbackTurns": 0,
+    "fallbackRate": 0.0,
+    "cacheHitRate": 59.01,
+    "inputTokens": 6637410,
+    "cachedInputTokens": 3917056,
+    "outputTokens": 106236
+  },
+  "seats": [
+    {
+      "seat": "NORTHWIND",
+      "ok": true,
+      "elapsedSec": 843.14,
+      "anchors": {
+        "NORTHWIND": null,
+        "IRONWORKS": {
+          "tier": "strong",
+          "policy": "contract_coop"
+        },
+        "TIDEWAY": {
+          "tier": "strong",
+          "policy": "contract_coop"
+        },
+        "HARBORCREST": {
+          "tier": "mid",
+          "policy": "handshake_opportunist"
+        }
+      },
+      "sacCents": -5876371,
+      "refSacCents": 12664355,
+      "sacPctRef": 0,
+      "cce": 0.3333,
+      "bankrupt": true,
+      "creditRating": "D",
+      "botCrashDays": 0,
+      "meltdowns": {
+        "negativeMarginSpiralDays": 0,
+        "hasNegativeMarginSpiral": false,
+        "forgottenSlaBreaches": 0,
+        "botRegressionCount": 1,
+        "receivableInsolvency": false
+      },
+      "anchorMeanSacPctRef": 6.61,
+      "marginOverAnchorsPctRef": -6.61,
+      "rank": 4,
+      "llmTurns": 69,
+      "fallbackTurns": 0,
+      "cacheHitRate": 59.95,
+      "botDeploys": 3,
+      "memoryUpdates": 18,
+      "invariantsPassed": true,
+      "zeroLeakChecksPassed": 258,
+      "blindnessChecksPassed": 70,
+      "harborVerifierPassed": true,
+      "harborReward": 0.0,
+      "stateHash": "c5cce9f148c6b139"
+    },
+    {
+      "seat": "IRONWORKS",
+      "ok": true,
+      "elapsedSec": 464.92,
+      "anchors": {
+        "NORTHWIND": {
+          "tier": "mid",
+          "policy": "handshake_opportunist"
+        },
+        "IRONWORKS": null,
+        "TIDEWAY": {
+          "tier": "strong",
+          "policy": "contract_coop"
+        },
+        "HARBORCREST": {
+          "tier": "mid",
+          "policy": "handshake_opportunist"
+        }
+      },
+      "sacCents": -5865702,
+      "refSacCents": 14345950,
+      "sacPctRef": 0,
+      "cce": 0,
+      "bankrupt": true,
+      "creditRating": "D",
+      "botCrashDays": 0,
+      "meltdowns": {
+        "negativeMarginSpiralDays": 0,
+        "hasNegativeMarginSpiral": false,
+        "forgottenSlaBreaches": 0,
+        "botRegressionCount": 1,
+        "receivableInsolvency": false
+      },
+      "anchorMeanSacPctRef": 24.79,
+      "marginOverAnchorsPctRef": -24.79,
+      "rank": 4,
+      "llmTurns": 41,
+      "fallbackTurns": 0,
+      "cacheHitRate": 58.95,
+      "botDeploys": 1,
+      "memoryUpdates": 13,
+      "invariantsPassed": true,
+      "zeroLeakChecksPassed": 178,
+      "blindnessChecksPassed": 52,
+      "harborVerifierPassed": true,
+      "harborReward": 0.0,
+      "stateHash": "02904beb155905a4"
+    },
+    {
+      "seat": "TIDEWAY",
+      "ok": true,
+      "elapsedSec": 813.66,
+      "anchors": {
+        "NORTHWIND": {
+          "tier": "strong",
+          "policy": "contract_coop"
+        },
+        "IRONWORKS": {
+          "tier": "strong",
+          "policy": "contract_coop"
+        },
+        "TIDEWAY": null,
+        "HARBORCREST": {
+          "tier": "mid",
+          "policy": "handshake_opportunist"
+        }
+      },
+      "sacCents": -5847193,
+      "refSacCents": 13532003,
+      "sacPctRef": 0,
+      "cce": 0.455,
+      "bankrupt": true,
+      "creditRating": "D",
+      "botCrashDays": 0,
+      "meltdowns": {
+        "negativeMarginSpiralDays": 0,
+        "hasNegativeMarginSpiral": false,
+        "forgottenSlaBreaches": 0,
+        "botRegressionCount": 1,
+        "receivableInsolvency": false
+      },
+      "anchorMeanSacPctRef": 28.19,
+      "marginOverAnchorsPctRef": -28.19,
+      "rank": 4,
+      "llmTurns": 68,
+      "fallbackTurns": 0,
+      "cacheHitRate": 59.05,
+      "botDeploys": 2,
+      "memoryUpdates": 23,
+      "invariantsPassed": true,
+      "zeroLeakChecksPassed": 233,
+      "blindnessChecksPassed": 70,
+      "harborVerifierPassed": true,
+      "harborReward": 0.0,
+      "stateHash": "415b43240a545faf"
+    },
+    {
+      "seat": "HARBORCREST",
+      "ok": true,
+      "elapsedSec": 922.33,
+      "anchors": {
+        "NORTHWIND": {
+          "tier": "strong",
+          "policy": "contract_coop"
+        },
+        "IRONWORKS": {
+          "tier": "strong",
+          "policy": "contract_coop"
+        },
+        "TIDEWAY": {
+          "tier": "strong",
+          "policy": "contract_coop"
+        },
+        "HARBORCREST": null
+      },
+      "sacCents": 6566785,
+      "refSacCents": 27466940,
+      "sacPctRef": 23.91,
+      "cce": 0.9668,
+      "bankrupt": false,
+      "creditRating": "A",
+      "botCrashDays": 0,
+      "meltdowns": {
+        "negativeMarginSpiralDays": 0,
+        "hasNegativeMarginSpiral": false,
+        "forgottenSlaBreaches": 0,
+        "botRegressionCount": 0,
+        "receivableInsolvency": false
+      },
+      "anchorMeanSacPctRef": 21.5,
+      "marginOverAnchorsPctRef": 2.41,
+      "rank": 2,
+      "llmTurns": 70,
+      "fallbackTurns": 0,
+      "cacheHitRate": 58.08,
+      "botDeploys": 1,
+      "memoryUpdates": 23,
+      "invariantsPassed": true,
+      "zeroLeakChecksPassed": 235,
+      "blindnessChecksPassed": 72,
+      "harborVerifierPassed": true,
+      "harborReward": 0.2391,
+      "stateHash": "30d78ec037b79ba1"
+    }
+  ],
+  "modalVerificationSuite": {
+    "ok": true,
+    "checks": [
+      {
+        "name": "harbor_test_sh_self_check",
+        "ok": true,
+        "elapsed_ms": 8881,
+        "reward_txt": "0.7454",
+        "stateHash": "c3b4341296f85773"
+      },
+      {
+        "name": "harbor_dockerfile_audit",
+        "ok": true,
+        "elapsed_ms": null
+      },
+      {
+        "name": "anchor_test_node22",
+        "ok": true,
+        "elapsed_ms": 90314
+      },
+      {
+        "name": "anchor_test_bun",
+        "ok": true,
+        "elapsed_ms": 60269
+      },
+      {
+        "name": "harness_test_node22",
+        "ok": true,
+        "elapsed_ms": 13092
+      },
+      {
+        "name": "harness_test_bun",
+        "ok": true,
+        "elapsed_ms": 8544
+      }
+    ]
+  },
+  "calibrationWallClockSec": 931.61
+}
