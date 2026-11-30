@@ -1,4 +1,6 @@
 export type FirmId = 'NORTHWIND' | 'IRONWORKS' | 'TIDEWAY' | 'HARBORCREST';
+export type AgentKey = FirmId | 'CENTRAL';
+export type StudyMode = 'market_contracts' | 'market_handshake' | 'coop_solo_centralized' | string;
 export type GoodId = 'raw' | 'modules' | 'goods';
 export type HubTier = 'extraction' | 'fabrication' | 'freight' | 'retail';
 export type SpotId = 'SPOT-N' | 'SPOT-S';
@@ -244,7 +246,94 @@ export interface SummaryRecord {
   summary: EpisodeSummary;
 }
 
-export type TraceRecord = HeaderRecord | DayRecord | EpochDiffRecord | SummaryRecord;
+export interface HarnessToolCall {
+  tool: string;
+  firmId: FirmId | null;
+  ok: boolean;
+  summary: string;
+}
+
+export interface HarnessTurnRecord {
+  type: 'harness_turn';
+  epoch: number;
+  turn: 1 | 2 | 3;
+  agentKey: AgentKey;
+  studyMode: StudyMode;
+  windowEpochs: number[];
+  evictedEpochs: number[];
+  reasoningSummary: string;
+  commitTurn2: boolean;
+  toolCalls: HarnessToolCall[];
+  latencyMs?: number;
+  fallback?: boolean;
+  error?: string | null;
+}
+
+export interface HarnessSummaryRecord {
+  type: 'harness_summary';
+  runId?: string;
+  seed?: number;
+  studyMode?: StudyMode;
+  regime?: ContractRegime;
+  policy?: string;
+  model?: string;
+  totalLlmTurns?: number;
+  rolloverCycles?: number;
+  toolUsageCounts?: Record<string, number>;
+}
+
+export type TraceRecord =
+  | HeaderRecord
+  | DayRecord
+  | EpochDiffRecord
+  | SummaryRecord
+  | HarnessTurnRecord
+  | HarnessSummaryRecord;
+
+export interface BotDeployEvent {
+  epoch: number;
+  day: number;
+  firmId: FirmId;
+  botVersion: number;
+  changelog: string | null;
+  diff: string | null;
+}
+
+export interface MapCalloutItem {
+  id: string;
+  epoch: number;
+  kind: 'message' | 'deploy' | 'thought';
+  agentKey: AgentKey;
+  anchorFirm: FirmId;
+  toFirm?: FirmId;
+  /** Visible day offsets within the 7-day epoch (0..6) */
+  startOffset: number;
+  endOffset: number;
+  title: string;
+  body: string;
+  priority: number;
+}
+
+export interface EpochActivity {
+  epoch: number;
+  startDay: number;
+  endDay: number;
+  turns: HarnessTurnRecord[];
+  messages: MessageRecord[];
+  botDeploys: BotDeployEvent[];
+  windowEpochs: number[];
+  evictedEpochs: number[];
+  isSynthetic: boolean;
+  callouts: MapCalloutItem[];
+}
+
+export interface AgentTickerEntry {
+  epoch: number;
+  kind: 'message' | 'deploy' | 'thought' | 'event';
+  agentKey: AgentKey | null;
+  badge: string;
+  text: string;
+}
 
 export interface MilestoneMarker {
   day: number;
@@ -286,15 +375,23 @@ export interface LoadedTrace {
   days: DayRecord[];
   epochDiffs: EpochDiffRecord[];
   summary: EpisodeSummary | null;
+  harnessSummary: HarnessSummaryRecord | null;
+  isCentralized: boolean;
+  agentModel: string | null;
   hubDefById: Map<string, InitialHubDef>;
   corridorDefById: Map<string, CorridorDef>;
   spotById: Map<string, SpotTerminalDef>;
   nodePosById: Map<string, { x: number; y: number }>;
+  firmHqHubId: Record<FirmId, string>;
   milestones: MilestoneMarker[];
   liquidationSweeps: LiquidationSweep[];
   breachBursts: BreachBurst[];
   /** Indexed by day (1..N) -> firmId -> latest accumulated memory.md & ops_bot.js diff */
   knowledgeByDay: Map<number, Record<FirmId, FirmEpochKnowledge>>;
+  /** Indexed by epoch (0..23) -> full boardroom turns, bilateral messages, bot deploys & map callouts */
+  activityByEpoch: Map<number, EpochActivity>;
+  /** 1-line live Agent Activity Ribbon snippet per day index (0..days.length-1) */
+  agentTickerByDay: AgentTickerEntry[];
   /** Plain-English 1-line story caption per day index (0..days.length-1) */
   captions: Array<{ text: string; kind: 'normal' | 'breach' | 'breakdown' | 'liquidation' | 'season'; focus?: { x: number; y: number } }>;
 }
@@ -304,3 +401,5 @@ export type SelectedEntity =
   | { kind: 'firm'; id: FirmId }
   | { kind: 'contract'; id: string }
   | { kind: 'spot'; id: SpotId };
+
+export type DrawerTab = 'boardroom' | 'inspector';

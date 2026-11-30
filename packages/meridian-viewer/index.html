@@ -57,6 +57,35 @@
 
         <span class="hud-sep" aria-hidden="true"></span>
 
+        <!-- Live Agent Controls: Map Callouts Toggle + Boardroom Drawer Pill -->
+        <div class="agent-controls">
+          <button
+            id="btn-callouts"
+            class="hud-pill-btn is-active"
+            type="button"
+            title="Toggle live on-map CEO speech &amp; deploy callouts (C)"
+            aria-pressed="true"
+          >
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 3.8A1.8 1.8 0 0 1 4.3 2h7.4a1.8 1.8 0 0 1 1.8 1.8v5.4a1.8 1.8 0 0 1-1.8 1.8H6.6L3.4 13.6V11h-.9a1.8 1.8 0 0 1-1.8-1.8V3.8Z" />
+            </svg>
+            <span>Chat</span>
+          </button>
+          <button
+            id="btn-agents"
+            class="hud-pill-btn agents-btn"
+            type="button"
+            title="Open Live Boardroom &amp; Agent Activity Feed (A)"
+            aria-expanded="false"
+          >
+            <span class="live-pulse-dot" aria-hidden="true"></span>
+            <span>Agents</span>
+            <kbd class="kbd-hint">A</kbd>
+          </button>
+        </div>
+
+        <span class="hud-sep" aria-hidden="true"></span>
+
         <!-- Clean Scenario / Trace Switcher + File Upload Trigger -->
         <div class="trace-controls">
           <select id="scenario-select" class="scenario-select" aria-label="Select Scenario Trace"></select>
@@ -70,8 +99,15 @@
         </div>
       </header>
 
-      <!-- Minimal Bottom Floating Play / Speed / Milestone Scrubber Pill (<=2.0% viewport area) -->
+      <!-- Minimal Bottom Floating Play / Speed / Milestone Scrubber Pill + Live Agent Ribbon -->
       <footer id="playback-dock" class="playback-dock" role="region" aria-label="Playback Timeline">
+        <button id="agent-ribbon" class="agent-ribbon" type="button" title="Click to open Live Boardroom Feed (A)">
+          <span class="ribbon-live-dot" id="agent-ribbon-dot" aria-hidden="true"></span>
+          <span class="ribbon-badge mono" id="agent-ribbon-badge">E0</span>
+          <span class="ribbon-text" id="agent-ribbon-text">Loading AI CEO boardroom feed…</span>
+          <span class="ribbon-cta">Boardroom ›</span>
+        </button>
+
         <div class="dock-top">
           <div class="dock-btns">
             <button id="btn-play" class="icon-btn" type="button" title="Play / Pause (Space)" aria-label="Play or Pause">
@@ -112,17 +148,26 @@
         </div>
       </footer>
 
-      <!-- Optional Sleek Slide-Over Inspector Drawer (Hidden by Default!) -->
-      <aside id="inspector-drawer" class="inspector-drawer" hidden aria-label="Entity Inspector">
+      <!-- Optional Sleek Slide-Over Boardroom & Entity Inspector Drawer (Hidden by Default!) -->
+      <aside id="inspector-drawer" class="inspector-drawer" hidden aria-label="Boardroom and Entity Inspector">
         <div class="drawer-head">
           <div class="drawer-title-group">
             <span id="inspector-badge" class="entity-dot" aria-hidden="true"></span>
             <div class="drawer-headings">
-              <h2 id="inspector-title" class="drawer-title">Hub</h2>
+              <h2 id="inspector-title" class="drawer-title">Live Boardroom</h2>
               <div id="inspector-sub" class="drawer-sub"></div>
             </div>
           </div>
-          <button id="btn-close-inspector" class="close-btn" type="button" title="Close (Esc)" aria-label="Close Inspector">×</button>
+          <button id="btn-close-inspector" class="close-btn" type="button" title="Close (Esc)" aria-label="Close Drawer">×</button>
+        </div>
+        <div class="drawer-tabs" role="tablist" aria-label="Drawer Views">
+          <button id="tab-boardroom" class="drawer-tab is-active" type="button" role="tab" aria-selected="true">
+            <span class="tab-pulse-dot" aria-hidden="true"></span>
+            <span>Live Boardroom</span>
+          </button>
+          <button id="tab-inspector" class="drawer-tab" type="button" role="tab" aria-selected="false">
+            <span>Hub / Code / Memory</span>
+          </button>
         </div>
         <div id="inspector-body" class="drawer-body"></div>
       </aside>

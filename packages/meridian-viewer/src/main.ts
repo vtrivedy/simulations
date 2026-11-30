@@ -6,8 +6,11 @@ import { firmCentroid, formatMoney, formatMoneyCompact, parseMeridianJsonl } fro
 import {
   FIRM_IDS,
   GOOD_IDS,
+  type AgentKey,
   type DayRecord,
+  type DrawerTab,
   type FirmId,
+  type HarnessToolCall,
   type LoadedTrace,
   type SelectedEntity,
 } from './types';
@@ -68,6 +71,11 @@ class MeridianApp {
 
   private selected: SelectedEntity | null = null;
   private hovered: SelectedEntity | null = null;
+  private showCallouts = true;
+  private drawerOpen = false;
+  private drawerTab: DrawerTab = 'boardroom';
+  private boardroomFilter: 'ALL' | FirmId = 'ALL';
+  private scrollToDiffAfterRender = false;
 
   // Pointer drag state
   private isDragging = false;
@@ -81,8 +89,15 @@ class MeridianApp {
   private hudDay = el<HTMLSpanElement>('hud-day');
   private hudSeason = el<HTMLSpanElement>('hud-season');
   private firmPills = el<HTMLDivElement>('firm-pills');
+  private btnCallouts = el<HTMLButtonElement>('btn-callouts');
+  private btnAgents = el<HTMLButtonElement>('btn-agents');
   private scenarioSelect = el<HTMLSelectElement>('scenario-select');
   private traceFileInput = el<HTMLInputElement>('trace-file-input');
+
+  private agentRibbon = el<HTMLButtonElement>('agent-ribbon');
+  private agentRibbonDot = el<HTMLSpanElement>('agent-ribbon-dot');
+  private agentRibbonBadge = el<HTMLSpanElement>('agent-ribbon-badge');
+  private agentRibbonText = el<HTMLSpanElement>('agent-ribbon-text');
 
   private btnPlay = el<HTMLButtonElement>('btn-play');
   private iconPlay = el<SVGSVGElement>('icon-play');
@@ -101,6 +116,8 @@ class MeridianApp {
   private inspectorSub = el<HTMLDivElement>('inspector-sub');
   private inspectorBody = el<HTMLDivElement>('inspector-body');
   private btnCloseInspector = el<HTMLButtonElement>('btn-close-inspector');
+  private tabBoardroom = el<HTMLButtonElement>('tab-boardroom');
+  private tabInspector = el<HTMLButtonElement>('tab-inspector');
 
   private hoverWhisper = el<HTMLDivElement>('hover-whisper');
   private dropOverlay = el<HTMLDivElement>('drop-overlay');
@@ -144,12 +161,18 @@ class MeridianApp {
         this.camera.zoom = this.camera.targetZoom;
       },
       selectEntity: (entity: SelectedEntity | null) => this.selectEntity(entity),
+      setCallouts: (enabled: boolean) => this.setCallouts(enabled),
+      openBoardroom: (filter?: 'ALL' | FirmId) => this.openBoardroom(filter),
+      setDrawerTab: (tab: DrawerTab) => this.setDrawerTab(tab),
+      closeDrawer: () => this.closeDrawer(),
       getState: () => {
         const day = this.trace?.days[this.dayIndex];
+        const act = day ? this.trace?.activityByEpoch.get(day.epoch) : undefined;
         return {
           loaded: Boolean(this.trace),
           scenarioId: this.activeScenarioId,
           day: day?.day ?? 0,
+          epoch: day?.epoch ?? 0,
           totalDays: this.trace?.days.length ?? 0,
           season: day?.season ?? 'spring',
           playing: this.playing,
@@ -157,7 +180,14 @@ class MeridianApp {
           camX: this.camera.x,
           camY: this.camera.y,
           selected: this.selected,
-          drawerOpen: !this.inspectorDrawer.hidden,
+          drawerOpen: this.drawerOpen && !this.inspectorDrawer.hidden,
+          drawerTab: this.drawerTab,
+          showCallouts: this.showCallouts,
+          isCentralized: Boolean(this.trace?.isCentralized),
+          agentModel: this.trace?.agentModel ?? null,
+          activeCalloutCount: this.renderer.getRenderedCallouts().length,
+          epochTurnCount: act?.turns.length ?? 0,
+          epochMessageCount: act?.messages.length ?? 0,
         };
       },
     };
@@ -200,7 +230,16 @@ class MeridianApp {
     for (const r of this.replays) {
       const opt = document.createElement('option');
       opt.value = r.id;
-      opt.textContent = r.label.replace(/\s*·.*$/, '') + ` (s${r.seed})`;
+      const parts = r.label.split('·').map((s) => s.trim());
+      if (parts.length >= 2 && r.policy === 'luna') {
+        const modeShort = parts[1]
+          .replace(/Coop Solo Centralized/i, 'Solo Central')
+          .replace(/Market Contracts/i, 'Market Escrow')
+          .replace(/Market Handshake/i, 'Handshake');
+        opt.textContent = `Luna · ${modeShort} (s${r.seed})`;
+      } else {
+        opt.textContent = `${parts[0].replace(/^Baseline:\s*/i, 'Scripted: ')} (s${r.seed})`;
+      }
       this.scenarioSelect.appendChild(opt);
     }
   }
@@ -238,8 +277,11 @@ class MeridianApp {
     this.subDayAlpha = 0;
     this.selected = null;
     this.hovered = null;
+    this.drawerOpen = false;
+    this.boardroomFilter = 'ALL';
     this.lastInspectorKey = '';
     this.inspectorDrawer.hidden = true;
+    this.syncDrawerChromeState();
 
     this.renderer.setTrace(trace);
     this.camera = new Camera(trace.header.topology.width, trace.header.topology.height);
@@ -267,9 +309,10 @@ class MeridianApp {
         <span class="fp-runway" data-role="runway" style="background:${BASIN_PALETTE.runwayEmerald}"></span>
       `;
       btn.addEventListener('click', () => {
-        if (this.selected?.kind === 'firm' && this.selected.id === fId) {
-          this.selectEntity(null);
+        if (this.drawerOpen && this.drawerTab === 'inspector' && this.selected?.kind === 'firm' && this.selected.id === fId) {
+          this.closeDrawer();
         } else {
+          this.boardroomFilter = fId;
           this.selectEntity({ kind: 'firm', id: fId });
         }
       });
@@ -310,15 +353,74 @@ class MeridianApp {
     this.iconPause.style.display = playing ? '' : 'none';
   }
 
+  private setCallouts(enabled: boolean): void {
+    this.showCallouts = enabled;
+    this.btnCallouts.classList.toggle('is-active', enabled);
+    this.btnCallouts.setAttribute('aria-pressed', String(enabled));
+  }
+
+  private openBoardroom(filter?: 'ALL' | FirmId): void {
+    if (filter !== undefined) {
+      this.boardroomFilter = filter;
+    }
+    this.drawerOpen = true;
+    this.drawerTab = 'boardroom';
+    this.inspectorDrawer.hidden = false;
+    this.lastInspectorKey = '';
+    this.syncDrawerChromeState();
+    this.syncDrawer();
+  }
+
+  private setDrawerTab(tab: DrawerTab): void {
+    this.drawerTab = tab;
+    this.drawerOpen = true;
+    this.inspectorDrawer.hidden = false;
+    if (tab === 'inspector' && !this.selected) {
+      const defaultFirm: FirmId = this.boardroomFilter === 'ALL' ? 'NORTHWIND' : this.boardroomFilter;
+      this.selected = { kind: 'firm', id: defaultFirm };
+    }
+    this.lastInspectorKey = '';
+    this.syncDrawerChromeState();
+    this.syncFirmPillSelection();
+    this.syncDrawer();
+  }
+
+  private closeDrawer(): void {
+    this.drawerOpen = false;
+    this.selected = null;
+    this.lastInspectorKey = '';
+    this.inspectorDrawer.hidden = true;
+    this.syncDrawerChromeState();
+    this.syncFirmPillSelection();
+  }
+
+  private syncDrawerChromeState(): void {
+    this.btnAgents.classList.toggle('is-active', this.drawerOpen && this.drawerTab === 'boardroom');
+    this.btnAgents.setAttribute('aria-expanded', String(this.drawerOpen));
+    this.tabBoardroom.classList.toggle('is-active', this.drawerTab === 'boardroom');
+    this.tabBoardroom.setAttribute('aria-selected', String(this.drawerTab === 'boardroom'));
+    this.tabInspector.classList.toggle('is-active', this.drawerTab === 'inspector');
+    this.tabInspector.setAttribute('aria-selected', String(this.drawerTab === 'inspector'));
+  }
+
   private selectEntity(entity: SelectedEntity | null): void {
     this.selected = entity;
     this.lastInspectorKey = '';
     if (!entity) {
-      this.inspectorDrawer.hidden = true;
-    } else {
-      this.inspectorDrawer.hidden = false;
-      this.syncInspector();
+      this.closeDrawer();
+      return;
     }
+    if (entity.kind === 'firm') {
+      this.boardroomFilter = entity.id;
+    } else if (entity.kind === 'hub' && this.trace) {
+      const owner = this.trace.days[this.dayIndex]?.hubs.find((h) => h.id === entity.id)?.owner;
+      if (owner) this.boardroomFilter = owner;
+    }
+    this.drawerOpen = true;
+    this.drawerTab = 'inspector';
+    this.inspectorDrawer.hidden = false;
+    this.syncDrawerChromeState();
+    this.syncDrawer();
     this.syncFirmPillSelection();
   }
 
@@ -387,18 +489,47 @@ class MeridianApp {
       this.storyText.textContent = cap.text;
     }
 
+    // Update 1-line Live Agent Activity Ribbon
+    const ticker = this.trace.agentTickerByDay[this.dayIndex];
+    if (ticker) {
+      this.agentRibbonBadge.textContent = ticker.badge;
+      this.agentRibbonText.textContent = ticker.text;
+      const dotColor =
+        ticker.kind === 'deploy'
+          ? '#16875F'
+          : ticker.agentKey === 'CENTRAL'
+            ? '#5C4B99'
+            : ticker.agentKey
+              ? FIRM_PALETTES[ticker.agentKey].primary
+              : '#E6A922';
+      this.agentRibbonDot.style.background = dotColor;
+    }
+
     this.syncFirmPillSelection();
-    if (this.selected && !this.inspectorDrawer.hidden) {
-      this.syncInspector();
+    if (this.drawerOpen && !this.inspectorDrawer.hidden) {
+      this.syncDrawer();
     }
   }
 
-  private syncInspector(): void {
-    if (!this.trace || !this.selected) return;
+  private syncDrawer(): void {
+    if (!this.trace || !this.drawerOpen) return;
     const day = this.trace.days[this.dayIndex];
     if (!day) return;
 
-    const key = `${this.selected.kind}:${this.selected.id}:d${day.day}`;
+    if (this.drawerTab === 'boardroom') {
+      const key = `boardroom:e${day.epoch}:f${this.boardroomFilter}`;
+      if (key === this.lastInspectorKey) return;
+      this.lastInspectorKey = key;
+      this.renderBoardroomFeed(day);
+      return;
+    }
+
+    if (!this.selected) {
+      const fallbackFirm: FirmId = this.boardroomFilter === 'ALL' ? 'NORTHWIND' : this.boardroomFilter;
+      this.selected = { kind: 'firm', id: fallbackFirm };
+    }
+
+    const key = `inspector:${this.selected.kind}:${this.selected.id}:d${day.day}`;
     if (key === this.lastInspectorKey) return;
     this.lastInspectorKey = key;
 
@@ -411,6 +542,211 @@ class MeridianApp {
     } else if (this.selected.kind === 'spot') {
       this.renderSpotInspector(day, this.selected.id);
     }
+
+    if (this.scrollToDiffAfterRender) {
+      this.scrollToDiffAfterRender = false;
+      const diffEl = this.inspectorBody.querySelector('.diff-box');
+      if (diffEl) diffEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+
+  private renderBoardroomFeed(day: DayRecord): void {
+    const trace = this.trace!;
+    const act = trace.activityByEpoch.get(day.epoch);
+    const weekNum = day.epoch + 1;
+    const modelLabel = trace.agentModel ?? 'Scripted Policy';
+    const modeLabel = trace.isCentralized ? 'Centralized Solo AI' : trace.agentModel ? '4 Autonomous CEOs' : 'Scripted Baseline';
+
+    this.inspectorBadge.style.background = trace.isCentralized ? '#5C4B99' : '#22A378';
+    this.inspectorTitle.textContent = `Boardroom · Week ${weekNum} (E${day.epoch})`;
+    this.inspectorSub.textContent = `${modelLabel} · ${modeLabel} · Days ${act?.startDay ?? day.day}–${act?.endDay ?? day.day}`;
+
+    // 1. Context Rollover Bar
+    let rolloverHtml = '';
+    if (act && !act.isSynthetic) {
+      const winList = act.windowEpochs.length > 0 ? act.windowEpochs.join(', ') : String(day.epoch);
+      const evictedText = formatEvictedRange(act.evictedEpochs);
+      rolloverHtml = `
+        <div class="rollover-bar">
+          <div class="rollover-row">
+            <span class="rollover-tag">Context Rollover</span>
+            <span class="mono">Sliding Window: W[${winList}]</span>
+          </div>
+          <div class="rollover-meta">
+            ${
+              act.evictedEpochs.length > 0
+                ? `<span class="rollover-evicted">Evicted: ${evictedText}</span> (persisted in <code>memory.md</code> only)`
+                : `Evicted: None yet (full early context in window)`
+            }
+          </div>
+        </div>
+      `;
+    } else {
+      rolloverHtml = `
+        <div class="rollover-bar">
+          <div class="rollover-row">
+            <span class="rollover-tag">Scripted Baseline</span>
+            <span class="mono">Week ${weekNum}</span>
+          </div>
+          <div class="rollover-meta">Deterministic weekly policy (load a <code>luna_*.jsonl</code> trace for full LLM thoughts &amp; chat).</div>
+        </div>
+      `;
+    }
+
+    // 2. Firm Filter Pills
+    const filterBarHtml = `
+      <div class="filter-bar" role="group" aria-label="Filter Boardroom by Firm">
+        <button type="button" class="filter-pill ${this.boardroomFilter === 'ALL' ? 'is-active' : ''}" data-br-filter="ALL">All</button>
+        ${FIRM_IDS.map((fid) => {
+          const fp = FIRM_PALETTES[fid];
+          const active = this.boardroomFilter === fid ? 'is-active' : '';
+          return `<button type="button" class="filter-pill ${active}" data-br-filter="${fid}"><span class="filter-dot" style="background:${fp.primary}"></span>${FIRM_CODES[fid]}</button>`;
+        }).join('')}
+      </div>
+    `;
+
+    const filter = this.boardroomFilter;
+
+    // 3. Bot Deploy Banners (filtered)
+    const deploys = (act?.botDeploys ?? []).filter((d) => filter === 'ALL' || d.firmId === filter);
+    const deploysHtml =
+      deploys.length > 0
+        ? `
+          <div class="drawer-section">
+            <div class="section-label"><span>LIVE BOT DEPLOYMENTS</span><span class="mono">${deploys.length}</span></div>
+            ${deploys
+              .map((dep) => {
+                const fp = FIRM_PALETTES[dep.firmId];
+                return `
+                  <div class="deploy-banner">
+                    <div class="deploy-banner-head">
+                      <span class="deploy-title">⚡ ${fp.shortName} deployed ops_bot v${dep.botVersion}</span>
+                      <button type="button" class="deploy-diff-btn" data-open-diff="${dep.firmId}">View Code Diff →</button>
+                    </div>
+                    ${dep.changelog ? `<div class="deploy-desc">${escapeHtml(dep.changelog)}</div>` : ''}
+                  </div>
+                `;
+              })
+              .join('')}
+          </div>
+        `
+        : '';
+
+    // 4. Bilateral Negotiation Chat Bubbles (filtered)
+    const msgs = (act?.messages ?? []).filter(
+      (m) => filter === 'ALL' || m.from === filter || m.to === filter || m.to === 'ALL',
+    );
+    const msgsHtml =
+      msgs.length > 0
+        ? `
+          <div class="drawer-section">
+            <div class="section-label"><span>BILATERAL NEGOTIATION CHAT</span><span class="mono">${msgs.length} msg${msgs.length === 1 ? '' : 's'}</span></div>
+            <div class="chat-list">
+              ${msgs
+                .map((m) => {
+                  const fromColor = m.from === 'SYSTEM' ? '#756D60' : FIRM_PALETTES[m.from].primary;
+                  const fromName = m.from === 'SYSTEM' ? 'SYS' : FIRM_CODES[m.from];
+                  const toName = m.to === 'ALL' ? 'ALL FIRMS' : FIRM_CODES[m.to];
+                  const toDot = m.to === 'ALL' ? '#5C4B99' : FIRM_PALETTES[m.to].primary;
+                  return `
+                    <div class="chat-bubble" style="border-left-color:${fromColor}">
+                      <div class="chat-head">
+                        <span class="chat-route">
+                          <span class="chat-party"><span class="filter-dot" style="background:${fromColor}"></span>${fromName}</span>
+                          <span>→</span>
+                          <span class="chat-party"><span class="filter-dot" style="background:${toDot}"></span>${toName}</span>
+                        </span>
+                        <span class="chat-turn-tag mono">T${m.turn}</span>
+                      </div>
+                      <div class="chat-text">“${escapeHtml(m.text)}”</div>
+                    </div>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+        `
+        : '';
+
+    // 5. Real Harness Turns (T1 / T2 / T3)
+    const turns = (act?.turns ?? []).filter((t) => {
+      if (filter === 'ALL') return true;
+      if (t.agentKey === filter) return true;
+      if (t.agentKey === 'CENTRAL') {
+        return (t.toolCalls ?? []).some((tc) => tc.firmId === filter) || (t.toolCalls ?? []).length === 0;
+      }
+      return false;
+    });
+
+    const turnsHtml =
+      turns.length > 0
+        ? `
+          <div class="drawer-section">
+            <div class="section-label"><span>${act?.isSynthetic ? 'WEEKLY POLICY ACTIONS' : 'AI CEO TURNS & TOOL CALLS'}</span><span class="mono">${turns.length} turn${turns.length === 1 ? '' : 's'}</span></div>
+            <div class="turn-list">
+              ${turns
+                .map((t) => {
+                  const actorColor = agentColor(t.agentKey);
+                  const actorName = t.agentKey === 'CENTRAL' ? 'CENTRAL AI' : `${FIRM_CODES[t.agentKey]} · ${FIRM_PALETTES[t.agentKey].shortName}`;
+                  const failedCalls = (t.toolCalls ?? []).filter((tc) => !tc.ok);
+                  const hasErr = failedCalls.length > 0 || Boolean(t.error);
+                  const toolPills = summarizeToolCalls(t.toolCalls ?? []);
+
+                  return `
+                    <div class="turn-card ${hasErr ? 'has-error' : ''}">
+                      <div class="turn-head">
+                        <span class="turn-actor">
+                          <span class="turn-badge mono">T${t.turn}</span>
+                          <span class="filter-dot" style="background:${actorColor}"></span>
+                          <span>${actorName}</span>
+                        </span>
+                        <span class="turn-model mono">${trace.agentModel ? escapeHtml(trace.agentModel) : 'scripted'}</span>
+                      </div>
+                      <div class="turn-reasoning">${escapeHtml(t.reasoningSummary || '(No reasoning summary)')}</div>
+                      ${
+                        toolPills.length > 0
+                          ? `<div class="tool-pills">${toolPills
+                              .map(
+                                (p) =>
+                                  `<span class="tool-pill ${p.cls}" title="${escapeHtml(p.tooltip)}">${p.ok ? '' : '⚠ '}${escapeHtml(p.label)}</span>`,
+                              )
+                              .join('')}</div>`
+                          : ''
+                      }
+                      ${
+                        failedCalls.length > 0
+                          ? `<div class="turn-err-note">${escapeHtml(failedCalls[0].summary.slice(0, 150))}</div>`
+                          : ''
+                      }
+                    </div>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+        `
+        : `<div class="empty-feed-note">No boardroom turns recorded for ${filter === 'ALL' ? `Week ${weekNum}` : FIRM_PALETTES[filter].shortName} in Week ${weekNum}.</div>`;
+
+    this.inspectorBody.innerHTML = `${rolloverHtml}${filterBarHtml}${deploysHtml}${msgsHtml}${turnsHtml}`;
+
+    // Bind filter clicks & View Code Diff buttons
+    this.inspectorBody.querySelectorAll<HTMLButtonElement>('[data-br-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.brFilter as 'ALL' | FirmId;
+        this.boardroomFilter = val;
+        this.lastInspectorKey = '';
+        this.syncDrawer();
+      });
+    });
+
+    this.inspectorBody.querySelectorAll<HTMLButtonElement>('[data-open-diff]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const fid = btn.dataset.openDiff as FirmId;
+        if (!fid) return;
+        this.scrollToDiffAfterRender = true;
+        this.selectEntity({ kind: 'firm', id: fid });
+      });
+    });
   }
 
   private renderHubInspector(day: DayRecord, hubId: string): void {
@@ -709,7 +1045,26 @@ class MeridianApp {
       }
     });
 
-    this.btnCloseInspector.addEventListener('click', () => this.selectEntity(null));
+    this.btnCallouts.addEventListener('click', () => {
+      this.setCallouts(!this.showCallouts);
+    });
+
+    this.btnAgents.addEventListener('click', () => {
+      if (this.drawerOpen && this.drawerTab === 'boardroom') {
+        this.closeDrawer();
+      } else {
+        this.openBoardroom();
+      }
+    });
+
+    this.agentRibbon.addEventListener('click', () => {
+      this.openBoardroom('ALL');
+    });
+
+    this.tabBoardroom.addEventListener('click', () => this.setDrawerTab('boardroom'));
+    this.tabInspector.addEventListener('click', () => this.setDrawerTab('inspector'));
+
+    this.btnCloseInspector.addEventListener('click', () => this.closeDrawer());
 
     // Canvas pan, zoom, hover & click-to-inspect
     this.canvas.addEventListener('pointerdown', (e) => {
@@ -734,6 +1089,17 @@ class MeridianApp {
         return;
       }
 
+      const hitCallout = this.showCallouts ? this.renderer.hitTestCallout(e.clientX, e.clientY) : null;
+      if (hitCallout) {
+        this.hovered = null;
+        this.canvas.classList.add('is-pointer');
+        this.hoverWhisper.textContent = `${hitCallout.title} — Click to open Live Boardroom`;
+        this.hoverWhisper.style.left = `${Math.min(window.innerWidth - 280, e.clientX + 14)}px`;
+        this.hoverWhisper.style.top = `${Math.max(58, e.clientY - 30)}px`;
+        this.hoverWhisper.hidden = false;
+        return;
+      }
+
       const w = this.camera.screenToWorld(e.clientX, e.clientY, window.innerWidth, window.innerHeight);
       const hit = this.renderer.hitTest(w.x, w.y, this.dayIndex);
       this.hovered = hit;
@@ -746,6 +1112,11 @@ class MeridianApp {
       this.isDragging = false;
       this.canvas.classList.remove('is-dragging');
       if (!this.dragMoved) {
+        const hitCallout = this.showCallouts ? this.renderer.hitTestCallout(e.clientX, e.clientY) : null;
+        if (hitCallout) {
+          this.openBoardroom(hitCallout.agentKey === 'CENTRAL' ? 'ALL' : hitCallout.anchorFirm);
+          return;
+        }
         const w = this.camera.screenToWorld(e.clientX, e.clientY, window.innerWidth, window.innerHeight);
         const hit = this.renderer.hitTest(w.x, w.y, this.dayIndex);
         this.selectEntity(hit);
@@ -769,7 +1140,15 @@ class MeridianApp {
         e.preventDefault();
         this.setPlaying(!this.playing);
       } else if (e.key === 'Escape') {
-        this.selectEntity(null);
+        this.closeDrawer();
+      } else if (e.key === 'a' || e.key === 'A') {
+        if (this.drawerOpen && this.drawerTab === 'boardroom') {
+          this.closeDrawer();
+        } else {
+          this.openBoardroom();
+        }
+      } else if (e.key === 'c' || e.key === 'C') {
+        this.setCallouts(!this.showCallouts);
       } else if (e.key === 'r' || e.key === 'R') {
         this.camera.fitBasin(window.innerWidth, window.innerHeight, false);
       } else if (e.key === 'ArrowRight') {
@@ -907,6 +1286,8 @@ class MeridianApp {
       timeSec: this.elapsedSec,
       selected: this.selected,
       hovered: this.hovered,
+      showCallouts: this.showCallouts,
+      drawerOpen: this.drawerOpen && !this.inspectorDrawer.hidden,
     });
 
     requestAnimationFrame((nextTs) => this.loop(nextTs));
@@ -941,6 +1322,61 @@ function renderUnifiedDiff(diff: string): string {
       return `<div class="diff-line ${cls}">${escapeHtml(line)}</div>`;
     })
     .join('');
+}
+
+function agentColor(key: AgentKey): string {
+  return key === 'CENTRAL' ? '#5C4B99' : FIRM_PALETTES[key].primary;
+}
+
+function formatEvictedRange(epochs: number[]): string {
+  if (epochs.length === 0) return 'None';
+  const sorted = Array.from(new Set(epochs)).sort((a, b) => a - b);
+  if (sorted.length === 1) return `W${sorted[0]}`;
+  const isContiguous = sorted[sorted.length - 1] - sorted[0] === sorted.length - 1;
+  if (isContiguous) return `W${sorted[0]}–W${sorted[sorted.length - 1]}`;
+  return sorted.map((e) => `W${e}`).join(', ');
+}
+
+function summarizeToolCalls(
+  calls: HarnessToolCall[],
+): Array<{ label: string; cls: string; ok: boolean; tooltip: string }> {
+  const grouped = new Map<string, { tool: string; ok: boolean; count: number; summary: string }>();
+  for (const tc of calls) {
+    const key = `${tc.tool}:${tc.ok ? 'ok' : 'err'}`;
+    const existing = grouped.get(key);
+    if (existing) {
+      existing.count++;
+    } else {
+      grouped.set(key, { tool: tc.tool, ok: tc.ok, count: 1, summary: tc.summary ?? '' });
+    }
+  }
+  const out: Array<{ label: string; cls: string; ok: boolean; tooltip: string }> = [];
+  for (const g of grouped.values()) {
+    const cls = !g.ok
+      ? 't-err'
+      : g.tool === 'run_repl'
+        ? 't-repl'
+        : g.tool === 'test_bot'
+          ? 't-test'
+          : g.tool === 'deploy_bot'
+            ? 't-deploy'
+            : g.tool === 'contract_op'
+              ? 't-contract'
+              : g.tool === 'send_message'
+                ? 't-msg'
+                : g.tool === 'update_memory'
+                  ? 't-mem'
+                  : g.tool === 'capital_action'
+                    ? 't-cap'
+                    : '';
+    out.push({
+      label: g.count > 1 ? `${g.tool} ×${g.count}` : g.tool,
+      cls,
+      ok: g.ok,
+      tooltip: g.summary.slice(0, 180),
+    });
+  }
+  return out;
 }
 
 new MeridianApp();
