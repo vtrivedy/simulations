@@ -1,6 +1,7 @@
 import { Camera } from './camera';
 import { BASIN_PALETTE, FIRM_PALETTES, GOOD_COLORS, SEASON_THEMES } from './palette';
 import {
+  FIRM_IDS,
   GOOD_IDS,
   type CorridorDef,
   type DailyContractSnapshot,
@@ -12,6 +13,7 @@ import {
   type GoodId,
   type InitialHubDef,
   type LoadedTrace,
+  type MapCalloutItem,
   type SeasonId,
   type SelectedEntity,
 } from './types';
@@ -22,7 +24,26 @@ export interface RenderOptions {
   timeSec: number;
   selected: SelectedEntity | null;
   hovered: SelectedEntity | null;
+  showCallouts: boolean;
+  drawerOpen: boolean;
 }
+
+export interface RenderedCalloutRect {
+  callout: MapCalloutItem;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+const CEO_ROLE_BADGES: Record<FirmId, { code: string; role: string }> = {
+  NORTHWIND: { code: 'NW', role: 'Extract' },
+  IRONWORKS: { code: 'IW', role: 'Fab' },
+  TIDEWAY: { code: 'TW', role: 'Freight' },
+  HARBORCREST: { code: 'HC', role: 'Retail' },
+};
+
+const CENTRAL_COLOR = '#5C4B99';
 
 interface RibbonGeometry {
   contract: DailyContractSnapshot;
@@ -46,6 +67,7 @@ export class MeridianRenderer {
   private terrainW = 1000 + TERRAIN_PAD_X * 2;
   private terrainH = 650 + TERRAIN_PAD_Y * 2;
   private lastRibbons: RibbonGeometry[] = [];
+  private lastCalloutRects: RenderedCalloutRect[] = [];
   private pathCache = new Map<string, Array<{ cor: CorridorDef; forward: boolean }>>();
 
   constructor() {
@@ -56,8 +78,23 @@ export class MeridianRenderer {
   setTrace(trace: LoadedTrace): void {
     this.trace = trace;
     this.lastRibbons = [];
+    this.lastCalloutRects = [];
     this.pathCache.clear();
     this.bakeStaticBasin(trace);
+  }
+
+  hitTestCallout(screenX: number, screenY: number): MapCalloutItem | null {
+    for (let i = this.lastCalloutRects.length - 1; i >= 0; i--) {
+      const r = this.lastCalloutRects[i];
+      if (screenX >= r.x && screenX <= r.x + r.w && screenY >= r.y && screenY <= r.y + r.h) {
+        return r.callout;
+      }
+    }
+    return null;
+  }
+
+  getRenderedCallouts(): RenderedCalloutRect[] {
+    return this.lastCalloutRects;
   }
 
   private getCorridorPath(
@@ -552,14 +589,23 @@ export class MeridianRenderer {
     // Layer 6: 2 Neutral Spot Terminals (`SPOT-N`, `SPOT-S`)
     this.drawSpotTerminals(ctx, trace, day, opts.selected, opts.hovered);
 
+    // Resolve active map callouts for this day (max 2-3 crisp items)
+    const activeCallouts = opts.showCallouts ? this.selectActiveCallouts(trace, day) : [];
+    const activeSpeakingFirms = new Set<FirmId>(activeCallouts.map((c) => c.anchorFirm));
+
     // Layer 7: 12 Architectural Hub Silhouettes + Vault Runway Halos + Stacked Cargo + Smoke/Liquidation
-    this.drawHubs(ctx, trace, day, firmById, hubSnapById, opts);
+    this.drawHubs(ctx, trace, day, firmById, hubSnapById, opts, activeSpeakingFirms);
 
     // Layer 8: Overhead Arched Contract Ribbons (Gold -> Amber -> Snapping Crimson Shockwave)
     this.lastRibbons = this.computeRibbons(trace, day, hubSnapById);
     this.drawContractRibbons(ctx, this.lastRibbons, opts);
 
-    // Layer 8.5: Crisp Hub & Spot Name Labels on topmost pass so ribbons never overlap text
+    // Layer 8.2: Subtle animated dotted message-signal arcs between communicating CEO HQs
+    if (opts.showCallouts && activeCallouts.length > 0) {
+      this.drawMessageSignalArcs(ctx, trace, day, hubSnapById, activeCallouts, opts.timeSec);
+    }
+
+    // Layer 8.5: Crisp Hub, Spot & CEO HQ Badges on topmost world pass so ribbons never overlap text
     this.drawTopLabels(ctx, trace, day, firmById, hubSnapById);
 
     ctx.restore();
@@ -572,6 +618,13 @@ export class MeridianRenderer {
       ctx.globalAlpha = theme.washAlpha;
       ctx.fillRect(0, 0, viewW, viewH);
       ctx.restore();
+    }
+
+    // Layer 10: Screen-space crisp anti-overlap Speech & Action Callout Bubbles
+    if (opts.showCallouts && activeCallouts.length > 0) {
+      this.drawScreenCalloutBubbles(ctx, camera, viewW, viewH, trace, day, hubSnapById, activeCallouts, opts);
+    } else {
+      this.lastCalloutRects = [];
     }
   }
 
@@ -944,7 +997,15 @@ export class MeridianRenderer {
     firmById: Map<FirmId, DailyFirmSnapshot>,
     hubSnapById: Map<string, DailyHubSnapshot>,
     opts: RenderOptions,
+    activeSpeakingFirms: Set<FirmId>,
   ): void {
+    // Map each firm's live HQ hub ID for subtle live CEO pulse ring
+    const activeHqHubIds = new Set<string>();
+    for (const fid of activeSpeakingFirms) {
+      const hqDef = this.resolveFirmHqDef(trace, hubSnapById, fid);
+      if (hqDef) activeHqHubIds.add(hqDef.id);
+    }
+
     // Identify firms with fleet breakdown today so primary hubs also reflect mechanical distress
     const fleetBreakdownFirms = new Set<FirmId>();
     for (const ev of day.events) {
@@ -1016,7 +1077,19 @@ export class MeridianRenderer {
         ctx.restore();
       }
 
-      // 2. Selection / Hover Ring
+      // 2. Selection / Hover Ring + Subtle Active CEO Activity Pulse
+      if (activeHqHubIds.has(def.id) && !isBankrupt) {
+        const wave = (opts.timeSec * 0.72 + (def.x * 0.003)) % 1;
+        const pulseColor = trace.isCentralized ? CENTRAL_COLOR : primaryColor;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, 26 + wave * 12, 0, Math.PI * 2);
+        ctx.strokeStyle = pulseColor;
+        ctx.globalAlpha = (1 - wave) * 0.42;
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+        ctx.restore();
+      }
       if (isSelected || isHovered) {
         ctx.beginPath();
         ctx.arc(0, 0, 31, 0, Math.PI * 2);
@@ -1161,6 +1234,428 @@ export class MeridianRenderer {
       const labelBg = isBankrupt ? 'rgba(225, 228, 232, 0.92)' : 'rgba(251, 247, 238, 0.93)';
       this.drawLabelPill(ctx, def.x, def.y + padR + 13.5, def.name, labelColor, labelBg);
     }
+
+    // Crisp CEO HQ Role Badges directly above each firm's canonical primary HQ hub
+    for (const fid of FIRM_IDS) {
+      const hqDef = this.resolveFirmHqDef(trace, hubSnapById, fid);
+      if (!hqDef) continue;
+      const firmSnap = firmById.get(fid);
+      const isBankrupt = Boolean(firmSnap?.bankrupt);
+      const fp = FIRM_PALETTES[fid];
+      const meta = CEO_ROLE_BADGES[fid];
+      const padR = hqDef.isPrimary ? 19.5 : 16.5;
+      const badgeY = hqDef.y - padR - 14;
+
+      const label = trace.isCentralized
+        ? isBankrupt
+          ? `CENTRAL → ${meta.code} · BK`
+          : `CENTRAL → ${meta.code} · ${meta.role}`
+        : isBankrupt
+          ? `${meta.code} CEO · Bankrupt`
+          : `${meta.code} CEO · ${meta.role}`;
+
+      const accentColor = isBankrupt
+        ? BASIN_PALETTE.bankruptFill
+        : trace.isCentralized
+          ? CENTRAL_COLOR
+          : fp.primary;
+      const dotColor = isBankrupt ? BASIN_PALETTE.bankruptFill : fp.primary;
+      const inkColor = isBankrupt ? '#5A6066' : trace.isCentralized ? '#372B66' : fp.ink;
+      this.drawCeoBadgePill(ctx, hqDef.x, badgeY, label, dotColor, accentColor, inkColor, isBankrupt);
+    }
+
+    // In CENTRAL solo mode, also render a clean basin-wide crest above the northern ridge
+    if (trace.isCentralized) {
+      const modelTag = trace.agentModel ? ` · ${trace.agentModel}` : '';
+      this.drawCeoBadgePill(
+        ctx,
+        trace.header.topology.width * 0.5,
+        24,
+        `CENTRAL AI · 4-Firm Planner${modelTag}`,
+        CENTRAL_COLOR,
+        CENTRAL_COLOR,
+        '#322563',
+        false,
+      );
+    }
+  }
+
+  private drawCeoBadgePill(
+    ctx: CanvasRenderingContext2D,
+    x: number,
+    y: number,
+    text: string,
+    dotColor: string,
+    borderColor: string,
+    inkColor: string,
+    isBankrupt: boolean,
+  ): void {
+    ctx.save();
+    ctx.font = '800 8.8px "Plus Jakarta Sans", -apple-system, sans-serif';
+    const textW = ctx.measureText(text).width;
+    const w = textW + 20;
+    const h = 16;
+    const left = x - w * 0.5;
+    const top = y - h * 0.5;
+
+    // Subtle lift shadow
+    ctx.fillStyle = 'rgba(40, 36, 28, 0.14)';
+    roundRectPath(ctx, left, top + 1.5, w, h, 8);
+    ctx.fill();
+
+    // Warm sunlit parchment pill with firm/AI color rim
+    roundRectPath(ctx, left, top, w, h, 8);
+    ctx.fillStyle = isBankrupt ? 'rgba(232, 235, 238, 0.94)' : 'rgba(255, 252, 244, 0.96)';
+    ctx.fill();
+    ctx.strokeStyle = borderColor;
+    ctx.lineWidth = 1.25;
+    ctx.stroke();
+
+    // Firm/AI status dot
+    ctx.beginPath();
+    ctx.arc(left + 7.5, y, 2.8, 0, Math.PI * 2);
+    ctx.fillStyle = dotColor;
+    ctx.fill();
+
+    // Label text
+    ctx.fillStyle = inkColor;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, left + 13.5, y + 0.4);
+    ctx.restore();
+  }
+
+  private resolveFirmHqDef(
+    trace: LoadedTrace,
+    hubSnapById: Map<string, DailyHubSnapshot>,
+    firmId: FirmId,
+  ): InitialHubDef | null {
+    const preferredId = trace.firmHqHubId[firmId];
+    if (preferredId) {
+      const def = trace.hubDefById.get(preferredId);
+      const snap = hubSnapById.get(preferredId);
+      if (def && snap?.owner === firmId) return def;
+    }
+    for (const def of trace.header.initialHubs) {
+      const snap = hubSnapById.get(def.id);
+      if (def.isPrimary && snap?.owner === firmId) return def;
+    }
+    for (const def of trace.header.initialHubs) {
+      const snap = hubSnapById.get(def.id);
+      if (snap?.owner === firmId) return def;
+    }
+    return preferredId ? (trace.hubDefById.get(preferredId) ?? null) : null;
+  }
+
+  private selectActiveCallouts(trace: LoadedTrace, day: DayRecord): MapCalloutItem[] {
+    const act = trace.activityByEpoch.get(day.epoch);
+    if (!act || act.callouts.length === 0) return [];
+    const dayOffset = Math.max(0, day.day - act.startDay);
+
+    const eligible = act.callouts
+      .filter((c) => dayOffset >= c.startOffset && dayOffset <= c.endOffset)
+      .sort((a, b) => b.priority - a.priority);
+
+    const chosen: MapCalloutItem[] = [];
+    const usedFirms = new Set<FirmId>();
+    // Cap at 2-3 bubbles max (at most 1 per firm HQ) so the map NEVER becomes cluttered!
+    const maxBubbles = eligible.some((c) => c.kind === 'deploy') ? 3 : 2;
+
+    for (const item of eligible) {
+      if (usedFirms.has(item.anchorFirm)) continue;
+      usedFirms.add(item.anchorFirm);
+      chosen.push(item);
+      if (chosen.length >= maxBubbles) break;
+    }
+
+    // Fallback: if no window matched (e.g., short tail epoch), show top 1 item cleanly
+    if (chosen.length === 0 && act.callouts.length > 0) {
+      chosen.push(act.callouts[0]);
+    }
+    return chosen;
+  }
+
+  private drawMessageSignalArcs(
+    ctx: CanvasRenderingContext2D,
+    trace: LoadedTrace,
+    _day: DayRecord,
+    hubSnapById: Map<string, DailyHubSnapshot>,
+    activeCallouts: MapCalloutItem[],
+    timeSec: number,
+  ): void {
+    for (const c of activeCallouts) {
+      if (c.kind !== 'message') continue;
+      const fromHq = this.resolveFirmHqDef(trace, hubSnapById, c.anchorFirm);
+      if (!fromHq) continue;
+
+      const targets: FirmId[] = c.toFirm
+        ? [c.toFirm]
+        : FIRM_IDS.filter((f) => f !== c.anchorFirm);
+
+      const strokeColor = c.agentKey === 'CENTRAL' ? CENTRAL_COLOR : FIRM_PALETTES[c.anchorFirm].primary;
+
+      for (let ti = 0; ti < targets.length; ti++) {
+        const toHq = this.resolveFirmHqDef(trace, hubSnapById, targets[ti]);
+        if (!toHq || toHq.id === fromHq.id) continue;
+
+        const mx = (fromHq.x + toHq.x) * 0.5;
+        const my = (fromHq.y + toHq.y) * 0.5;
+        const dx = toHq.x - fromHq.x;
+        const dy = toHq.y - fromHq.y;
+        const dist = Math.max(1, Math.hypot(dx, dy));
+        const lift = Math.min(82, 34 + dist * 0.16);
+        const cx = mx + (-dy / dist) * 18;
+        const cy = my - lift;
+
+        ctx.save();
+        ctx.lineCap = 'round';
+        // Subtle sunlit backing for legibility over corridors
+        ctx.strokeStyle = 'rgba(255, 252, 244, 0.72)';
+        ctx.lineWidth = 3.8;
+        ctx.setLineDash([4, 6]);
+        ctx.lineDashOffset = -timeSec * 24;
+        drawQuad(ctx, fromHq.x, fromHq.y - 10, cx, cy, toHq.x, toHq.y - 10);
+
+        // Crisp colored dotted signal arc
+        ctx.strokeStyle = strokeColor;
+        ctx.globalAlpha = 0.85;
+        ctx.lineWidth = 1.9;
+        drawQuad(ctx, fromHq.x, fromHq.y - 10, cx, cy, toHq.x, toHq.y - 10);
+        ctx.setLineDash([]);
+
+        // Animated gliding signal packet traveling sender -> receiver
+        const t = ((timeSec * 0.42 + ti * 0.25) % 1 + 1) % 1;
+        const pt = evalQuadBezier(fromHq.x, fromHq.y - 10, cx, cy, toHq.x, toHq.y - 10, t);
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 4.2, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFFDF6';
+        ctx.globalAlpha = 1;
+        ctx.fill();
+        ctx.strokeStyle = strokeColor;
+        ctx.lineWidth = 1.7;
+        ctx.stroke();
+
+        // Small inner dot
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = strokeColor;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+  }
+
+  private drawScreenCalloutBubbles(
+    ctx: CanvasRenderingContext2D,
+    camera: Camera,
+    viewW: number,
+    viewH: number,
+    trace: LoadedTrace,
+    day: DayRecord,
+    hubSnapById: Map<string, DailyHubSnapshot>,
+    activeCallouts: MapCalloutItem[],
+    opts: RenderOptions,
+  ): void {
+    const act = trace.activityByEpoch.get(day.epoch);
+    const dayOffset = act ? Math.max(0, day.day - act.startDay) : 0;
+
+    // Safe viewport margins keeping clear of top HUD pill, bottom dock, and open side drawer
+    const safeLeft = 16;
+    const safeTop = 62;
+    const safeRight = opts.drawerOpen ? Math.max(300, viewW - 404) : viewW - 16;
+    const safeBottom = viewH - 104;
+
+    // Screen-space rectangles of all hubs + their CEO badges & bottom name pills to strictly avoid overlapping
+    const hubAvoidRects: Array<{ x: number; y: number; w: number; h: number }> = [];
+    const scale = Math.max(0.85, Math.min(1.3, camera.zoom));
+    for (const def of trace.header.initialHubs) {
+      const sc = camera.worldToScreen(def.x, def.y, viewW, viewH);
+      const halfW = 58 * scale;
+      const topPad = (def.isPrimary ? 56 : 38) * scale;
+      const botPad = 52 * scale;
+      hubAvoidRects.push({
+        x: sc.x - halfW,
+        y: sc.y - topPad,
+        w: halfW * 2,
+        h: topPad + botPad,
+      });
+    }
+    for (const s of trace.header.topology.spotTerminals) {
+      const sc = camera.worldToScreen(s.x, s.y, viewW, viewH);
+      hubAvoidRects.push({
+        x: sc.x - 38 * scale,
+        y: sc.y - 26 * scale,
+        w: 76 * scale,
+        h: 66 * scale,
+      });
+    }
+    if (trace.isCentralized) {
+      const crest = camera.worldToScreen(trace.header.topology.width * 0.5, 24, viewW, viewH);
+      hubAvoidRects.push({ x: crest.x - 130, y: crest.y - 18, w: 260, h: 36 });
+    }
+
+    const placed: RenderedCalloutRect[] = [];
+
+    for (const item of activeCallouts) {
+      const hqDef = this.resolveFirmHqDef(trace, hubSnapById, item.anchorFirm);
+      if (!hqDef) continue;
+      const anchor = camera.worldToScreen(hqDef.x, hqDef.y, viewW, viewH);
+
+      // Compute smooth fade envelope during live playback (always 1.0 when paused for crisp screenshots!)
+      let alpha = 1;
+      if (opts.subDayAlpha > 0) {
+        const span = Math.max(1, item.endOffset - item.startOffset + 1);
+        const pos = dayOffset - item.startOffset + opts.subDayAlpha;
+        const fadeIn = clamp(pos / 0.28, 0, 1);
+        const fadeOut = clamp((span - pos) / 0.28, 0, 1);
+        alpha = Math.min(fadeIn, fadeOut);
+        if (alpha < 0.04) continue;
+      }
+
+      // Measure compact 2-line bubble dimensions
+      ctx.save();
+      ctx.font = '800 10.5px "Plus Jakarta Sans", -apple-system, sans-serif';
+      const titleW = ctx.measureText(item.title).width;
+      ctx.font = '600 10.5px "Plus Jakarta Sans", -apple-system, sans-serif';
+      const bodyW = ctx.measureText(item.body).width;
+      ctx.restore();
+
+      const maxBubbleW = Math.min(268, Math.max(188, safeRight - safeLeft - 24));
+      const w = Math.min(maxBubbleW, Math.max(176, Math.max(titleW, bodyW) + 26));
+      const h = 44;
+
+      // Evaluate 8 clean candidate placements around the anchor HQ, well clear of CEO pill & hub name pill
+      const padH = 56 * scale;
+      const candidates = [
+        { x: anchor.x + padH, y: anchor.y - h - 14 }, // upper-right
+        { x: anchor.x - w - padH, y: anchor.y - h - 14 }, // upper-left
+        { x: anchor.x + padH, y: anchor.y + 12 }, // lower-right
+        { x: anchor.x - w - padH, y: anchor.y + 12 }, // lower-left
+        { x: anchor.x + padH * 0.65, y: anchor.y + 56 * scale }, // below-right (clear of hub label!)
+        { x: anchor.x - w - padH * 0.65, y: anchor.y + 56 * scale }, // below-left (clear of hub label!)
+        { x: anchor.x - w * 0.5, y: anchor.y - h - 60 * scale }, // directly above (clear of CEO badge!)
+        { x: anchor.x - w * 0.5, y: anchor.y + 58 * scale }, // directly below (clear of hub label!)
+      ];
+
+      let bestRect = { x: safeLeft, y: safeTop, w, h };
+      let bestScore = Infinity;
+
+      for (const cand of candidates) {
+        const cx = clamp(cand.x, safeLeft, Math.max(safeLeft, safeRight - w));
+        const cy = clamp(cand.y, safeTop, Math.max(safeTop, safeBottom - h));
+        let score = 0;
+
+        // Strong anti-overlap penalty against previously placed bubbles
+        for (const p of placed) {
+          const ov = rectOverlapArea(cx - 10, cy - 10, w + 20, h + 20, p.x, p.y, p.w, p.h);
+          if (ov > 0) score += 25000 + ov * 8;
+        }
+        // Heavy anti-overlap penalty against hubs, CEO badges & bottom name labels
+        for (const hr of hubAvoidRects) {
+          const ov = rectOverlapArea(cx - 4, cy - 4, w + 8, h + 8, hr.x, hr.y, hr.w, hr.h);
+          if (ov > 0) score += 1200 + ov * 5.0;
+        }
+        // Gentle preference to stay near the speaking HQ
+        const dist = Math.hypot(cx + w * 0.5 - anchor.x, cy + h * 0.5 - anchor.y);
+        score += dist * 0.45;
+
+        if (score < bestScore) {
+          bestScore = score;
+          bestRect = { x: cx, y: cy, w, h };
+        }
+      }
+
+      const accentColor =
+        item.kind === 'deploy'
+          ? '#16875F'
+          : item.agentKey === 'CENTRAL'
+            ? CENTRAL_COLOR
+            : FIRM_PALETTES[item.anchorFirm].primary;
+
+      this.paintCalloutBubble(ctx, bestRect.x, bestRect.y, bestRect.w, bestRect.h, anchor, item, accentColor, alpha);
+      placed.push({ callout: item, ...bestRect });
+    }
+
+    this.lastCalloutRects = placed;
+  }
+
+  private paintCalloutBubble(
+    ctx: CanvasRenderingContext2D,
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+    anchor: { x: number; y: number },
+    item: MapCalloutItem,
+    accentColor: string,
+    alpha: number,
+  ): void {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    // Leader line from closest edge of bubble toward HQ perimeter
+    const attachX = clamp(anchor.x, x + 12, x + w - 12);
+    const attachY = clamp(anchor.y, y + 10, y + h - 10);
+    const dx = anchor.x - attachX;
+    const dy = anchor.y - attachY;
+    const dist = Math.hypot(dx, dy);
+    if (dist > 26 && dist < 240) {
+      const stopT = Math.max(0, (dist - 22) / dist);
+      const tx = attachX + dx * stopT;
+      const ty = attachY + dy * stopT;
+      ctx.beginPath();
+      ctx.moveTo(attachX, attachY);
+      ctx.lineTo(tx, ty);
+      ctx.strokeStyle = 'rgba(255, 252, 244, 0.85)';
+      ctx.lineWidth = 3.2;
+      ctx.stroke();
+      ctx.strokeStyle = accentColor;
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(tx, ty, 2.8, 0, Math.PI * 2);
+      ctx.fillStyle = accentColor;
+      ctx.fill();
+    }
+
+    // Soft warm drop shadow
+    ctx.fillStyle = 'rgba(40, 35, 26, 0.16)';
+    roundRectPath(ctx, x, y + 3, w, h, 10);
+    ctx.fill();
+
+    // Warm parchment card
+    roundRectPath(ctx, x, y, w, h, 10);
+    ctx.fillStyle = item.kind === 'deploy' ? 'rgba(244, 252, 247, 0.96)' : 'rgba(253, 249, 240, 0.96)';
+    ctx.fill();
+    ctx.strokeStyle = item.kind === 'deploy' ? 'rgba(22, 135, 95, 0.42)' : 'rgba(74, 68, 56, 0.20)';
+    ctx.lineWidth = 1.1;
+    ctx.stroke();
+
+    // Crisp left accent stripe clipped inside card
+    ctx.save();
+    roundRectPath(ctx, x, y, w, h, 10);
+    ctx.clip();
+    ctx.fillStyle = accentColor;
+    ctx.fillRect(x, y, 4, h);
+    ctx.restore();
+
+    const textLeft = x + 12;
+    const maxTextW = w - 20;
+
+    // Line 1: Bold actor / action header
+    ctx.font = '800 10.5px "Plus Jakarta Sans", -apple-system, sans-serif';
+    ctx.fillStyle = accentColor;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.fillText(fitCanvasText(ctx, item.title, maxTextW), textLeft, y + 7);
+
+    // Line 2: Crisp quote or thought summary
+    ctx.font = '600 10.5px "Plus Jakarta Sans", -apple-system, sans-serif';
+    ctx.fillStyle = '#2C2A25';
+    ctx.fillText(fitCanvasText(ctx, item.body, maxTextW), textLeft, y + 23);
+
+    ctx.restore();
   }
 
   private drawHubSilhouette(
@@ -1851,4 +2346,34 @@ function roundRectPath(
 
 function clamp(v: number, lo: number, hi: number): number {
   return Math.max(lo, Math.min(hi, v));
+}
+
+function rectOverlapArea(
+  ax: number,
+  ay: number,
+  aw: number,
+  ah: number,
+  bx: number,
+  by: number,
+  bw: number,
+  bh: number,
+): number {
+  const ox = Math.max(0, Math.min(ax + aw, bx + bw) - Math.max(ax, bx));
+  const oy = Math.max(0, Math.min(ay + ah, by + bh) - Math.max(ay, by));
+  return ox * oy;
+}
+
+function fitCanvasText(ctx: CanvasRenderingContext2D, text: string, maxW: number): string {
+  if (ctx.measureText(text).width <= maxW) return text;
+  let lo = 0;
+  let hi = text.length;
+  while (lo < hi) {
+    const mid = Math.ceil((lo + hi) / 2);
+    if (ctx.measureText(text.slice(0, mid) + '…').width <= maxW) {
+      lo = mid;
+    } else {
+      hi = mid - 1;
+    }
+  }
+  return text.slice(0, Math.max(1, lo)).trimEnd() + '…';
 }
