@@ -753,6 +753,11 @@ export async function runMeridianEpisode(
     for (let ep = 0; ep < totalEpochs; ep++) {
       engine.beginEpoch(ep);
 
+      // Reset staging buffers for ALL runtimes (including newly bankrupt firms) every epoch
+      for (const rt of runtimes.values()) {
+        rt.resetStaging();
+      }
+
       const activeKeys = agentKeys.filter((key) => {
         if (key === 'CENTRAL') {
           return FIRM_IDS.some((f) => !engine.state.firms[f].bankrupt);
@@ -976,6 +981,7 @@ export async function runMeridianEpisode(
 
       // -------------------- COMMIT TURN 3 & RESOLVE 7 DAILY BOT TICKS --------------------
       for (const fId of FIRM_IDS) {
+        if (engine.state.firms[fId].bankrupt) continue;
         const runtime = modeCfg.centralized ? runtimes.get('CENTRAL')! : runtimes.get(fId)!;
         const sub3 = runtime.getStagedTurn3(fId);
         if (sub3.deployBot && modeCfg.allowBotPatching) {
