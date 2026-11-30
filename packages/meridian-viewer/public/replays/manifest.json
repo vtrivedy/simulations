@@ -1,0 +1,20 @@
+{
+  "replays": [
+    {
+      "id": "contract_coop_s42",
+      "label": "Contract Coop · Clearinghouse Escrow (Seed 42)",
+      "policy": "contract_coop",
+      "regime": "clearinghouse_escrow",
+      "seed": 42,
+      "path": "./replays/contract_coop_s42.jsonl"
+    },
+    {
+      "id": "handshake_opportunist_s42",
+      "label": "Handshake Opportunist · Breach & Liquidation (Seed 42)",
+      "policy": "handshake_opportunist",
+      "regime": "handshake_only",
+      "seed": 42,
+      "path": "./replays/handshake_opportunist_s42.jsonl"
+    }
+  ]
+}
