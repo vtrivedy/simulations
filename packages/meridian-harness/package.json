@@ -1,0 +1,20 @@
+{
+  "name": "@meridian/harness",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MERIDIAN (meridian.v1) 10-tool MCP server, multi-turn GPT-6-Luna agent loop, 3-epoch sliding window, and 5-mode study runner",
+  "exports": {
+    ".": "./src/index.ts",
+    "./mcp": "./src/mcp-server.ts"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "test:bun": "bun test test",
+    "typecheck": "tsc --noEmit",
+    "cli": "node src/cli.ts"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
