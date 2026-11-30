@@ -1,8 +1,32 @@
 {
   "replays": [
     {
+      "id": "luna_market_contracts_s07",
+      "label": "GPT-6-Luna · Market Contracts · Clearinghouse Escrow (Seed 7 · 19.0% Ref)",
+      "policy": "luna",
+      "regime": "clearinghouse_escrow",
+      "seed": 7,
+      "path": "./replays/luna_market_contracts_s07.jsonl"
+    },
+    {
+      "id": "luna_market_handshake_s06",
+      "label": "GPT-6-Luna · Market Handshake · Breach Cascade (Seed 6 · 59 Breaches)",
+      "policy": "luna",
+      "regime": "handshake_only",
+      "seed": 6,
+      "path": "./replays/luna_market_handshake_s06.jsonl"
+    },
+    {
+      "id": "luna_coop_solo_centralized_s06",
+      "label": "GPT-6-Luna · Coop Solo Centralized · 4/4 Survival Peak (Seed 6 · 27.7% Ref)",
+      "policy": "luna",
+      "regime": "clearinghouse_escrow",
+      "seed": 6,
+      "path": "./replays/luna_coop_solo_centralized_s06.jsonl"
+    },
+    {
       "id": "contract_coop_s42",
-      "label": "Contract Coop · Clearinghouse Escrow (Seed 42)",
+      "label": "Baseline: Contract Coop · Clearinghouse Escrow (Seed 42)",
       "policy": "contract_coop",
       "regime": "clearinghouse_escrow",
       "seed": 42,
@@ -10,7 +34,7 @@
     },
     {
       "id": "handshake_opportunist_s42",
-      "label": "Handshake Opportunist · Breach & Liquidation (Seed 42)",
+      "label": "Baseline: Handshake Opportunist · Breach & Liquidation (Seed 42)",
       "policy": "handshake_opportunist",
       "regime": "handshake_only",
       "seed": 42,
