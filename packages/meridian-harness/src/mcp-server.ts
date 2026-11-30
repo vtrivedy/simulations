@@ -127,13 +127,13 @@ export const MERIDIAN_MCP_TOOLS: readonly McpToolDefinition[] = [
   {
     name: 'inspect_state',
     description:
-      'Inspect zero-leak firm state by scope: summary, hubs, corridors, contracts, finances, bot, or all. Enforces zero-leak auditing on every call.',
+      'Inspect zero-leak firm state by scope: summary, hubs, corridors, contracts, finances (or books), bot, or all. Enforces zero-leak auditing on every call.',
     inputSchema: {
       type: 'object',
       properties: {
         scope: {
           type: 'string',
-          enum: ['summary', 'hubs', 'corridors', 'contracts', 'finances', 'bot', 'all'],
+          enum: ['summary', 'hubs', 'corridors', 'contracts', 'finances', 'books', 'bot', 'all'],
         },
         firmId: { type: 'string', enum: [...FIRM_IDS] },
       },
@@ -502,9 +502,11 @@ export class MeridianToolRuntime {
         },
       };
     }
-    if (scope === 'finances') {
+    if (scope === 'finances' || scope === 'books') {
       const bookEquityCents = computeFirmBookEquityCents(this.engine.state, firmId);
       const maxAllowableDebtCents = computeMaxAllowableDebtCents(this.engine.state, firmId);
+      const weeklyFixedOverheadCents =
+        obs.self.dailyFixedOverheadCents * this.engine.state.config.daysPerEpoch;
       return {
         ok: true,
         tool: 'inspect_state',
@@ -521,6 +523,7 @@ export class MeridianToolRuntime {
           bookEquityCents,
           creditRating: obs.self.creditRating,
           dailyFixedOverheadCents: obs.self.dailyFixedOverheadCents,
+          weeklyFixedOverheadCents,
           runwayDays: obs.self.runwayDays,
           receivables: obs.self.receivables,
           payables: obs.self.payables,
@@ -559,6 +562,8 @@ export class MeridianToolRuntime {
         creditRating: obs.self.creditRating,
         runwayDays: obs.self.runwayDays,
         dailyFixedOverheadCents: obs.self.dailyFixedOverheadCents,
+        weeklyFixedOverheadCents:
+          obs.self.dailyFixedOverheadCents * this.engine.state.config.daysPerEpoch,
         fleet: {
           size: obs.self.fleetSize,
           dailyCap: obs.self.fleetDailyCapacity,

@@ -113,7 +113,7 @@ export const MERIDIAN_TURN_JSON_SCHEMA: Record<string, unknown> = {
               tool: { type: 'string', const: 'inspect_state' },
               scope: {
                 type: 'string',
-                enum: ['summary', 'hubs', 'corridors', 'contracts', 'finances', 'bot', 'all'],
+                enum: ['summary', 'hubs', 'corridors', 'contracts', 'finances', 'books', 'bot', 'all'],
               },
               firmId: nullableFirmId,
             },
@@ -278,7 +278,7 @@ export function validateMeridianTurnPayload(raw: unknown): JsonValidationResult<
   }
 
   const toolCalls: ToolCallSpec[] = [];
-  const limit = Math.min(raw.toolCalls.length, 24);
+  const limit = Math.min(raw.toolCalls.length, 32);
   for (let i = 0; i < limit; i++) {
     const item = raw.toolCalls[i];
     if (!isRec(item) || typeof item.tool !== 'string') {

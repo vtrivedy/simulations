@@ -478,8 +478,9 @@ function formatSingleFirmBrief(obs: FirmObservation, engine: MeridianEngine): st
       ? `\nLIQUIDATION AUCTIONS: ${obs.liquidationAuctions.map((a) => `${a.hubId}(${a.tier} Lv${a.level} res=${formatDollars(a.reserveCents)})`).join(', ')}`
       : '';
 
+  const weeklyOverhead = s.dailyFixedOverheadCents * engine.state.config.daysPerEpoch;
   return [
-    `[${obs.firmId}] Cash=${formatDollars(s.cashCents)} Debt=${formatDollars(s.debtCents)} AvailCred=${formatDollars(s.availableCreditCents)} Equity=${formatDollars(equity)} Rating=${s.creditRating} Overhead=${formatDollars(s.dailyFixedOverheadCents)}/d Runway=${s.runwayDays}d`,
+    `[${obs.firmId}] Cash=${formatDollars(s.cashCents)} Debt=${formatDollars(s.debtCents)} AvailCred=${formatDollars(s.availableCreditCents)} Equity=${formatDollars(equity)} Rating=${s.creditRating} Overhead=${formatDollars(s.dailyFixedOverheadCents)}/d (${formatDollars(weeklyOverhead)}/wk) Runway=${s.runwayDays}d`,
     `Fleet: ${s.fleetSize}u (${s.fleetDailyCapacity}u/d) wear=${s.fleetWear}%${s.fleetMaintenanceDaysLeft > 0 ? ` MAINT=${s.fleetMaintenanceDaysLeft}d` : ''}${s.fleetBreakdownDaysLeft > 0 ? ` BROKEN=${s.fleetBreakdownDaysLeft}d` : ''} | Bot v${s.botVersion} (crashes=${s.botCrashDays}d) | Rec=${formatDollars(recSum)} Pay=${formatDollars(paySum)} Cards=${formatDollars(cardSum)}`,
     `${spotLine} | Peers: ${peerLine}${botAlert}${auctionLine}`,
     `Own Hubs:\n${hubsStr}`,
@@ -698,12 +699,11 @@ export async function runMeridianEpisode(
         if (
           runtime.allowMultiFirmControl &&
           call.tool === 'update_memory' &&
-          res.ok &&
           call.args.firmId === undefined &&
           typeof call.args.markdown === 'string'
         ) {
           for (const fId of FIRM_IDS) {
-            if (fId !== 'NORTHWIND' && !engine.state.firms[fId].bankrupt) {
+            if (fId !== runtime.lockedFirmId && !engine.state.firms[fId].bankrupt) {
               runtime.executeTool('update_memory', { markdown: call.args.markdown, firmId: fId });
               // Don't double-count mirrored calls in toolUsageCounts
               runtime.toolUsageCounts.update_memory -= 1;
@@ -796,7 +796,8 @@ export async function runMeridianEpisode(
 
         if (key === 'CENTRAL') {
           const allObs = FIRM_IDS.map((f) => runtime.getAuditedObservation(f));
-          memorySection = engine.state.firms.NORTHWIND.memoryMd.slice(0, HORIZON.maxMemoryChars);
+          const memCarrier = FIRM_IDS.find((f) => !engine.state.firms[f].bankrupt) ?? 'NORTHWIND';
+          memorySection = engine.state.firms[memCarrier].memoryMd.slice(0, HORIZON.maxMemoryChars);
           openingBrief = allObs.map((o) => formatSingleFirmBrief(o, engine)).join('\n\n');
         } else {
           const obs = runtime.getAuditedObservation(key);

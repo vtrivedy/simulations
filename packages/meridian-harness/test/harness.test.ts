@@ -190,10 +190,14 @@ describe('MERIDIAN Harness Integration Suite', () => {
         assert.ok(data.markdown.length > 200);
       }
 
-      // 2. inspect_state
+      // 2. inspect_state (summary + books scope with weeklyFixedOverheadCents)
       const stateRes = await callTool('inspect_state', { scope: 'summary' });
       assert.equal(stateRes.ok, true);
       assert.equal((stateRes.data as Record<string, unknown>).firmId, 'NORTHWIND');
+      const booksRes = await callTool('inspect_state', { scope: 'books' });
+      assert.equal(booksRes.ok, true);
+      const booksData = booksRes.data as { dailyFixedOverheadCents: number; weeklyFixedOverheadCents: number };
+      assert.equal(booksData.weeklyFixedOverheadCents, booksData.dailyFixedOverheadCents * 7);
 
       // Zero-leak access denial on rival firmId
       const denied = await callTool('inspect_state', { scope: 'summary', firmId: 'IRONWORKS' });
