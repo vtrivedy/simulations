@@ -1,0 +1,52 @@
+[
+  {
+    "arm": "upper",
+    "url": "http://127.0.0.1:4191/banner-run/league/?replay=evidence/rematch/ladder-probe-upper-draw1.json.gz&journal=evidence/rematch/ladder-probe-upper-draw1-decisions.jsonl.gz#seat=5&tick=800",
+    "seats": [
+      {
+        "seat": 5,
+        "tick": 800,
+        "originalAttachment": [
+          320,
+          200
+        ],
+        "recordedReplyShown": true
+      },
+      {
+        "seat": 2,
+        "tick": 840,
+        "originalAttachment": [
+          320,
+          200
+        ],
+        "recordedReplyShown": true
+      }
+    ],
+    "errors": []
+  },
+  {
+    "arm": "gap",
+    "url": "http://127.0.0.1:4191/banner-run/league/?replay=evidence/rematch/ladder-probe-gap-draw1.json.gz&journal=evidence/rematch/ladder-probe-gap-draw1-decisions.jsonl.gz#seat=5&tick=800",
+    "seats": [
+      {
+        "seat": 5,
+        "tick": 800,
+        "originalAttachment": [
+          320,
+          200
+        ],
+        "recordedReplyShown": true
+      },
+      {
+        "seat": 2,
+        "tick": 840,
+        "originalAttachment": [
+          320,
+          200
+        ],
+        "recordedReplyShown": true
+      }
+    ],
+    "errors": []
+  }
+]

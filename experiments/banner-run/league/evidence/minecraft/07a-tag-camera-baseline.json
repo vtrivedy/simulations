@@ -1,0 +1,16 @@
+{
+  "seed": 651,
+  "profile": "Ember4",
+  "reportedPosition": [
+    18.5,
+    63,
+    5.5
+  ],
+  "expectedPosition": [
+    19.5,
+    63,
+    5.5
+  ],
+  "cause": "Runner moved and was tagged between rendered frames. Third-person body correctly disappeared while the logged-in seat camera remained on its previous cell.",
+  "verifiedAfter": "07-live-clients.json"
+}

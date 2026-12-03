@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Capture the banner · Return run</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f6f3e9;
+        color: #173d36;
+        font:
+          16px/1.45 Inter,
+          Arial,
+          sans-serif;
+      }
+      main {
+        max-width: 1250px;
+        margin: auto;
+        padding: 20px clamp(14px, 4vw, 52px) 35px;
+      }
+      header,
+      .bar,
+      .controls,
+      .title,
+      .head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      header {
+        border-bottom: 1px solid #afbeb0;
+        font-weight: 850;
+        padding-bottom: 10px;
+        letter-spacing: -0.03em;
+      }
+      header a { color: inherit; }
+      .sub,
+      .status,
+      dt {
+        font:
+          650 12px/1.5 ui-monospace,
+          monospace;
+        color: #466157;
+      }
+      .title {
+        margin: 18px 0 14px;
+      }
+      h1 {
+        margin: 0;
+        line-height: 1.04;
+        font-size: clamp(30px, 4.8vw, 58px);
+        letter-spacing: -0.065em;
+      }
+      p {
+        margin: 6px 0 14px;
+      }
+      h2 {
+        font-size: 21px;
+        line-height: 1.2;
+        margin: 0 0 8px;
+        letter-spacing: -0.035em;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 2.15fr) minmax(255px, 1fr);
+        gap: 20px;
+      }
+      .layout > * {
+        min-width: 0;
+      }
+      .board {
+        border: 1px solid #6f8b7e;
+        border-radius: 8px;
+        overflow: hidden;
+        background: #fbfaf4;
+      }
+      .head {
+        background: #25483e;
+        color: white;
+        padding: 8px 12px;
+        font-size: 14px;
+      }
+      .head .status {
+        color: white;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: clamp(230px, 29vw, 400px);
+      }
+      .caption {
+        padding: 12px 15px;
+        min-height: 63px;
+        font-weight: 650;
+        font-size: 17px;
+      }
+      .controls,
+      .bar {
+        justify-content: flex-start;
+        margin: 10px 0;
+      }
+      button,
+      select {
+        font: inherit;
+        font-size: 14px;
+        background: #fcfbf3;
+        color: inherit;
+        border: 1px solid #9eb2a4;
+        border-radius: 5px;
+        padding: 6px 9px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #e2ebde;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #198a77;
+        outline-offset: 2px;
+      }
+      #play {
+        background: #21463d;
+        color: white;
+        min-width: 80px;
+      }
+      .controls input {
+        min-width: 75px;
+        flex: 1;
+        accent-color: #316e5d;
+      }
+      .side {
+        border-top: 3px solid #a15535;
+        padding-top: 9px;
+      }
+      dl {
+        margin: 8px 0 10px;
+      }
+      dd {
+        margin: 1px 0 8px;
+      }
+      #events {
+        padding-left: 0;
+        list-style: none;
+        margin: 0;
+        max-height: 210px;
+        overflow: auto;
+      }
+      li {
+        font-size: 14px;
+        border-top: 1px solid #c2cfc1;
+        padding: 4px 0;
+      }
+      li b {
+        display: block;
+        font-size: 12px;
+      }
+      .help {
+        font-size: 14px;
+        color: #506258;
+      }
+      .round {
+        font-weight: 650;
+      }
+      #fork {
+        border-top: 1px solid #acbcad;
+        padding-top: 10px;
+      }
+      #last {
+        font-weight: 650;
+      }
+      .group {
+        display: flex;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
+      .score {
+        margin-top: 12px;
+      }
+      a {
+        color: #226656;
+      }
+      @media (max-width: 800px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        canvas {
+          height: clamp(195px, 48vw, 325px);
+        }
+        .title {
+          margin: 12px 0;
+        }
+        .controls {
+          gap: 5px;
+        }
+        .side {
+          min-width: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <span>CAPTURE THE BANNER</span
+        ><span class="sub">Design playtest · Four scripted players</span>
+        <a href="./league/?replay=evidence/matches/rematch-base.json.gz#seat=7&amp;tick=400">Watch the 12-player Luna match</a>
+      </header>
+      <div class="title">
+        <h1>Bring the banner home.</h1>
+        <span class="round" id="possession"></span>
+      </div>
+      <p>
+        Ember has stolen the banner. Carry it from the right bank to the checkerboard on the left.
+        Tide can stop the return with a tag.
+      </p>
+      <div class="layout">
+        <section>
+          <div class="board">
+            <div class="head"><b id="stage"></b><span class="status" id="clock"></span></div>
+            <canvas id="arena" aria-label="Angled view of the two crossings"></canvas>
+            <div class="caption" id="caption"></div>
+          </div>
+          <div class="controls">
+            <button id="play">Play</button><button id="step">Next decision</button
+            ><input id="time" type="range" min="0" step="1" aria-label="Game ticks" /><button
+              id="next"
+            >
+              Next possession
+            </button>
+          </div>
+          <div class="bar">
+            <label
+              >View
+              <select id="view">
+                <option value="world">Spectator</option>
+                <option value="carrier">Carrier’s last observation</option>
+              </select></label
+            >
+            <label
+              >Carrier policy
+              <select id="mode">
+                <option value="radio">Use sight and scout radio</option>
+                <option value="muted">Use sight, mute scout</option>
+                <option value="repeat">Repeat the previous route</option>
+              </select></label
+            >
+          </div>
+          <p id="last" class="score"></p>
+          <div id="fork">
+            <span class="sub">Change the carrier’s route</span>
+            <div class="group">
+              <button id="north">Call north</button><button id="south">Call south</button>
+            </div>
+            <p class="help" id="order"></p>
+          </div>
+        </section>
+        <aside class="side">
+          <h2>What the carrier knows</h2>
+          <div class="sub" id="beat"></div>
+          <dl>
+            <dt>Opponent in sight</dt>
+            <dd id="guard"></dd>
+            <dt>South crossing</dt>
+            <dd id="gap"></dd>
+            <dt>Radio received this turn</dt>
+            <dd id="inbox"></dd>
+            <dt>Movement order</dt>
+            <dd id="action"></dd>
+          </dl>
+          <h2 id="logTitle">Possession log</h2>
+          <ul id="events"></ul>
+        </aside>
+      </div>
+    </main>
+    <script type="module">
+      import { createWorldView } from '../block-party/web/world.js'
+      import { opening, playPossession, makeTiles, BEAT } from './drill.js'
+      const $ = (id) => document.getElementById(id),
+        world = createWorldView($('arena'))
+      let start = opening(),
+        run,
+        orders = {},
+        tick = 0,
+        playing = false,
+        last = 0,
+        clock = 0
+      const history = [],
+        seconds = (t) => (t / 20).toFixed(2) + ' s',
+        names = ['Carrier ⚑', 'Scout', 'Builder', 'Defender']
+      function rebuild(at = 0) {
+        run = playPossession(start, $('mode').value, orders)
+        tick = Math.min(at, run.tick)
+        clock = tick
+        playing = false
+        $('time').max = run.tick
+        draw()
+      }
+      function draw() {
+        const f = run.frames[tick],
+          view = f.turn.view,
+          sensor = $('view').value === 'carrier'
+        const obs = run.frames[f.turn.tick]
+        const tiles = sensor ? view.tiles : makeTiles(f.patched),
+          positions = sensor ? view.positions : f.positions
+        world.render({ tiles, positions, labels: names, showFlags: !sensor })
+        $('clock').textContent = seconds(tick)
+        $('time').value = tick
+        $('possession').textContent = 'Possession ' + (history.length + 1)
+        $('stage').textContent = sensor
+          ? 'Carrier observation · ' + seconds(obs.tick)
+          : 'River crossing · spectator'
+        $('beat').textContent =
+          'Decision ' + (1 + f.turn.tick / BEAT) + ' · ' + seconds(f.turn.tick)
+        $('guard').textContent = view.guard
+          ? view.guard.z < 5
+            ? 'North bridge'
+            : 'South bridge'
+          : 'Out of sight'
+        $('gap').textContent = {
+          open: 'Missing a plank',
+          bridged: 'Plank in place',
+          unseen: 'Out of sight',
+        }[view.southGap]
+        $('inbox').textContent = view.inbox.map((m) => m.text).join(' ') || 'No message'
+        $('action').textContent = f.turn.choice
+        $('caption').textContent =
+          tick === run.tick
+            ? run.events.at(-1).text
+            : tick === 0
+              ? history.length
+                ? 'The carrier starts with its last successful route.'
+                : 'The banner is already in Ember’s hands. The carrier starts north.'
+              : view.inbox.length
+                ? view.inbox[0].text + ' ' + f.turn.choice
+                : f.turn.choice
+        $('play').textContent = playing ? 'Pause' : tick === run.tick ? 'Replay' : 'Play'
+        $('step').disabled = tick === run.tick
+        $('next').disabled = tick !== run.tick
+        const nextTick = Math.ceil(tick / BEAT) * BEAT
+        for (const id of ['north', 'south'])
+          $(id).disabled = tick === run.tick || f.positions[0][0] < 11 || nextTick >= 360
+        $('order').textContent = Object.keys(orders).length
+          ? 'Your calls · ' +
+            Object.entries(orders)
+              .map(([t, r]) => seconds(+t) + ' ' + r)
+              .join(' / ')
+          : 'A call takes effect at the next decision. The world advances two game seconds between decisions.'
+        $('last').textContent = history.length
+          ? 'Previous possessions · ' +
+            history.map((a, i) => i + 1 + '. ' + a.route + ' ' + a.result).join('  /  ')
+          : 'First return · Ember has one spare plank.'
+        $('logTitle').textContent = sensor ? 'Carrier’s log' : 'Possession log'
+        const log = $('events')
+        log.replaceChildren()
+        for (const e of run.events
+          .filter(
+            (e) => e.tick <= tick && (!sensor || e.seat === 'Carrier' || e.seat === 'Referee'),
+          )
+          .slice(-6)
+          .reverse()) {
+          const li = document.createElement('li'),
+            b = document.createElement('b')
+          b.textContent = seconds(e.tick) + ' · ' + e.seat
+          li.append(b, document.createTextNode(e.text))
+          log.append(li)
+        }
+      }
+      function seek(t) {
+        playing = false
+        tick = t
+        clock = t
+        draw()
+      }
+      $('time').oninput = (e) => seek(+e.target.value)
+      $('step').onclick = () => seek(Math.min(run.tick, (Math.floor(tick / BEAT) + 1) * BEAT))
+      $('play').onclick = () => {
+        if (tick === run.tick) seek(0)
+        playing = !playing
+        last = performance.now()
+        draw()
+      }
+      $('next').onclick = () => {
+        history.push({ route: run.route, result: run.result })
+        start = run.next
+        orders = {}
+        rebuild()
+      }
+      $('mode').onchange = () => {
+        orders = {}
+        rebuild()
+      }
+      $('view').onchange = draw
+      for (const lane of ['north', 'south'])
+        $(lane).onclick = () => {
+          orders[Math.ceil(tick / BEAT) * BEAT] = lane
+          rebuild(tick)
+        }
+      function frame(now) {
+        if (playing && !document.hidden) {
+          clock += Math.min(150, now - last) / 50
+          const t = Math.min(run.tick, Math.floor(clock))
+          if (t !== tick) {
+            tick = t
+            if (tick === run.tick) playing = false
+            draw()
+          }
+        }
+        last = now
+        requestAnimationFrame(frame)
+      }
+      if (location.hash === '#rematch') {
+        const first = playPossession(start)
+        history.push({ route: first.route, result: first.result })
+        start = first.next
+      }
+      rebuild()
+      new ResizeObserver(draw).observe($('arena'))
+      requestAnimationFrame(frame)
+    </script>
+  </body>
+</html>

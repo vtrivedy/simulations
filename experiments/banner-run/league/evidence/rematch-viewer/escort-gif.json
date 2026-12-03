@@ -1,0 +1,893 @@
+{
+  "source": "http://127.0.0.1:4191/banner-run/league/?replay=evidence/matches/rematch-escort-clip.json.gz#seat=11&tick=1480",
+  "match": 7141,
+  "geometry": "Production 3D viewer, unmodified canvas pixels before GIF palette encoding.",
+  "captions": [
+    {
+      "tick": 1480,
+      "id": 11,
+      "first": "Tide 11 follows the carrier west.",
+      "second": "Tide 11 on team radio · “Following west behind 7”",
+      "hold": 0.45
+    },
+    {
+      "tick": 1560,
+      "id": 11,
+      "first": "Tide 11 switches from escort to tag.",
+      "second": "Ember 2 is running to (3,5) to cover Ember 1.",
+      "hold": 0.75
+    },
+    {
+      "tick": 1585,
+      "id": 11,
+      "first": "79.20 s · Tide 11 tags Ember 1.",
+      "second": "Tide 7 is on the drop tile. Its banner returns to base.",
+      "hold": 1.4
+    },
+    {
+      "tick": 1595,
+      "id": 2,
+      "first": "79.60 s · Ember 2 takes the returned banner.",
+      "second": "Ember 2 is still executing its earlier cover order.",
+      "hold": 1.4
+    },
+    {
+      "tick": 1600,
+      "id": 2,
+      "first": "“Carrier 1, I’m advancing behind you on center lane.”",
+      "second": "Ember 2 on team radio, already carrying Tide’s banner.",
+      "hold": 1
+    },
+    {
+      "tick": 1640,
+      "id": 2,
+      "first": "“I’m carrying Tide’s banner east on center lane”",
+      "second": "Ember 2 identifies itself as the carrier at 82.00 s.",
+      "hold": 1.4
+    },
+    {
+      "tick": 1650,
+      "id": 7,
+      "first": "82.40 s · Tide 7 scores at the west pedestal.",
+      "second": "Ember 2 is carrying Tide’s banner in the other direction.",
+      "hold": 0.85
+    },
+    {
+      "tick": 1680,
+      "id": 2,
+      "first": "Ember 2 runs east across the center.",
+      "second": "Ember 2 on team radio · “screen the center route.”",
+      "hold": 0.4
+    },
+    {
+      "tick": 1770,
+      "id": 2,
+      "first": "88.40 s · Ember 2 scores at the east pedestal.",
+      "second": "Six game seconds after Tide 7’s capture.",
+      "hold": 1.2
+    }
+  ],
+  "events": [
+    {
+      "tick": 1584,
+      "type": "drop",
+      "actor": 1,
+      "team": 0,
+      "x": 10,
+      "z": 5
+    },
+    {
+      "tick": 1584,
+      "type": "tag",
+      "actor": 11,
+      "team": 1,
+      "target": 1,
+      "x": 10,
+      "z": 5
+    },
+    {
+      "tick": 1584,
+      "type": "return",
+      "actor": 7,
+      "team": 1
+    },
+    {
+      "tick": 1592,
+      "type": "steal",
+      "actor": 2,
+      "team": 0,
+      "x": 2,
+      "z": 5
+    },
+    {
+      "tick": 1648,
+      "type": "capture",
+      "actor": 7,
+      "team": 1,
+      "x": 2,
+      "z": 5
+    },
+    {
+      "tick": 1768,
+      "type": "capture",
+      "actor": 2,
+      "team": 0,
+      "x": 24,
+      "z": 5
+    }
+  ],
+  "samples": [
+    {
+      "tick": 1480,
+      "seconds": 74,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 11,
+      "filename": "frame-000.png",
+      "duration": 0.5900000000000001,
+      "pitchPNG_SHA256": "9d0f879b47f54284b589dc7e9fd2c76507636f468c383156e68fe5fe858dfd57"
+    },
+    {
+      "tick": 1485,
+      "seconds": 74.25,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 11,
+      "filename": "frame-001.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "1f0c125db05d2e6b4ecc9cf4aa05a17852610a508d8a5d449f9af2b1aea5acf3"
+    },
+    {
+      "tick": 1490,
+      "seconds": 74.5,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 11,
+      "filename": "frame-002.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "5d1803ebd7adc76e77890d635cfe4e592f9773746f70668911479d01dbbae8eb"
+    },
+    {
+      "tick": 1495,
+      "seconds": 74.75,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 11,
+      "filename": "frame-003.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "6ce30242f333e9b42a580eba662b16711f1974843f7540d1fab587bbb6e372c9"
+    },
+    {
+      "tick": 1500,
+      "seconds": 75,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 11,
+      "filename": "frame-004.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "68421ac476c60c8500afa081baa11171dbc82b9292652b57afbb6b186cdc77f0"
+    },
+    {
+      "tick": 1505,
+      "seconds": 75.25,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 11,
+      "filename": "frame-005.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "ccfc610b44a99662da4c0bbe69982269a900dde1a06b375e5648affc5a1a3ecd"
+    },
+    {
+      "tick": 1510,
+      "seconds": 75.5,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 11,
+      "filename": "frame-006.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "a919ad3d7455a8e1fc87b7e9e95688938d9870123e005b63943d9deaa914b512"
+    },
+    {
+      "tick": 1515,
+      "seconds": 75.75,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 11,
+      "filename": "frame-007.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "44736e7c7af2ad97e5dbec2cae1ae92bce5a06f86a284ac0abebad765b875911"
+    },
+    {
+      "tick": 1520,
+      "seconds": 76,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 11,
+      "filename": "frame-008.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "a7abebb67c26267c26f2d1d5ec2e312f5d4fbda3a23df83caa7916d866b3c018"
+    },
+    {
+      "tick": 1525,
+      "seconds": 76.25,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 11,
+      "filename": "frame-009.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "a7abebb67c26267c26f2d1d5ec2e312f5d4fbda3a23df83caa7916d866b3c018"
+    },
+    {
+      "tick": 1530,
+      "seconds": 76.5,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 11,
+      "filename": "frame-010.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "b2b8ea165e22a878668276856b10d7bf8f9bbda8e650ca9eacddfbfd3b25d4de"
+    },
+    {
+      "tick": 1535,
+      "seconds": 76.75,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 11,
+      "filename": "frame-011.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "b2b8ea165e22a878668276856b10d7bf8f9bbda8e650ca9eacddfbfd3b25d4de"
+    },
+    {
+      "tick": 1540,
+      "seconds": 77,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 11,
+      "filename": "frame-012.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "91b3ccf0559356d0b8815214644a112979597866187e917143f236c330c5b27d"
+    },
+    {
+      "tick": 1545,
+      "seconds": 77.25,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 11,
+      "filename": "frame-013.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "67e037c70af88f16b2ae6df449340a346d4ea7af73526a286f695f462e262040"
+    },
+    {
+      "tick": 1550,
+      "seconds": 77.5,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 11,
+      "filename": "frame-014.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "67e037c70af88f16b2ae6df449340a346d4ea7af73526a286f695f462e262040"
+    },
+    {
+      "tick": 1555,
+      "seconds": 77.75,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 11,
+      "filename": "frame-015.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "3edd286bcf9c8f8caed9a50fd416034921ba609a7231bb176786f010f129d017"
+    },
+    {
+      "tick": 1560,
+      "seconds": 78,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 11,
+      "filename": "frame-016.png",
+      "duration": 0.89,
+      "pitchPNG_SHA256": "63723a303e49160e6b8ee4b5a3a3aad9837b556cbb69d38c3904102369fe60a5"
+    },
+    {
+      "tick": 1565,
+      "seconds": 78.25,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 11,
+      "filename": "frame-017.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "63723a303e49160e6b8ee4b5a3a3aad9837b556cbb69d38c3904102369fe60a5"
+    },
+    {
+      "tick": 1570,
+      "seconds": 78.5,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 11,
+      "filename": "frame-018.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "b9391136a467118924467d3ae885bb96b8a8e5ccf8245c1da286e629226ec7c5"
+    },
+    {
+      "tick": 1575,
+      "seconds": 78.75,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 11,
+      "filename": "frame-019.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "b9391136a467118924467d3ae885bb96b8a8e5ccf8245c1da286e629226ec7c5"
+    },
+    {
+      "tick": 1580,
+      "seconds": 79,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 11,
+      "filename": "frame-020.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "d9c2173af44eaf4d8e24c48fadfba066854eefde2b7c26f6a42ab0e152c05a6e"
+    },
+    {
+      "tick": 1585,
+      "seconds": 79.25,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 11,
+      "filename": "frame-021.png",
+      "duration": 1.54,
+      "pitchPNG_SHA256": "99ee7f94c46b6b3a338c8d06578910f4bc7bfe33890f1569b130e6bbc6e93a44"
+    },
+    {
+      "tick": 1590,
+      "seconds": 79.5,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 11,
+      "filename": "frame-022.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "99ee7f94c46b6b3a338c8d06578910f4bc7bfe33890f1569b130e6bbc6e93a44"
+    },
+    {
+      "tick": 1595,
+      "seconds": 79.75,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 2,
+      "filename": "frame-023.png",
+      "duration": 1.54,
+      "pitchPNG_SHA256": "da8d41c6fa8922b3c14b5c2d055e4b0f4cb11f830d8800df1e1aa928025477bc"
+    },
+    {
+      "tick": 1600,
+      "seconds": 80,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 2,
+      "filename": "frame-024.png",
+      "duration": 1.1400000000000001,
+      "pitchPNG_SHA256": "29adab3fdbfd8c887985447efb2d908ec870ad69132ca39444dfb2df0c0eb4c9"
+    },
+    {
+      "tick": 1605,
+      "seconds": 80.25,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 2,
+      "filename": "frame-025.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "04f51ccc3323f0215f632f5acb09afbaef75883c9b27a3479c4a7d887b4b2ad9"
+    },
+    {
+      "tick": 1610,
+      "seconds": 80.5,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 2,
+      "filename": "frame-026.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "8b1afe7484ad9c2386796a4e90a538fc787511bf30d7db1d9d850596ea87f40c"
+    },
+    {
+      "tick": 1615,
+      "seconds": 80.75,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 2,
+      "filename": "frame-027.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "8b1afe7484ad9c2386796a4e90a538fc787511bf30d7db1d9d850596ea87f40c"
+    },
+    {
+      "tick": 1620,
+      "seconds": 81,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 2,
+      "filename": "frame-028.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "7d1b34d61ad2e187b2c8cffeff979edcafe3fd26eb5a3fb64484aec43ae4360b"
+    },
+    {
+      "tick": 1625,
+      "seconds": 81.25,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 2,
+      "filename": "frame-029.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "1bdfa21e9f0de46e70c0c2e7719cba9da42441f1498b9887e7bac689b4e25f4f"
+    },
+    {
+      "tick": 1630,
+      "seconds": 81.5,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 2,
+      "filename": "frame-030.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "1bdfa21e9f0de46e70c0c2e7719cba9da42441f1498b9887e7bac689b4e25f4f"
+    },
+    {
+      "tick": 1635,
+      "seconds": 81.75,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 2,
+      "filename": "frame-031.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "f810dccada0fa8b03c54d7e533ee10c012f0648d8c2226c591e2419b70ca405f"
+    },
+    {
+      "tick": 1640,
+      "seconds": 82,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 2,
+      "filename": "frame-032.png",
+      "duration": 1.54,
+      "pitchPNG_SHA256": "6dfc141486bad84d7ce3c2ba3c0bd952b07a6d73388574db86c5e78e5e57f2bb"
+    },
+    {
+      "tick": 1645,
+      "seconds": 82.25,
+      "score": [
+        0,
+        1
+      ],
+      "seat": 2,
+      "filename": "frame-033.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "17400a6e1ec6efe4dd24618f5122dfc8000373e5c3cc872c4d0fdd5fd5a97a48"
+    },
+    {
+      "tick": 1650,
+      "seconds": 82.5,
+      "score": [
+        0,
+        2
+      ],
+      "seat": 7,
+      "filename": "frame-034.png",
+      "duration": 0.99,
+      "pitchPNG_SHA256": "2a44e155b55973bc1baad84db1ad0a9b317bf2d89e8d2a698751119755d1eeed"
+    },
+    {
+      "tick": 1655,
+      "seconds": 82.75,
+      "score": [
+        0,
+        2
+      ],
+      "seat": 7,
+      "filename": "frame-035.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "2a44e155b55973bc1baad84db1ad0a9b317bf2d89e8d2a698751119755d1eeed"
+    },
+    {
+      "tick": 1660,
+      "seconds": 83,
+      "score": [
+        0,
+        2
+      ],
+      "seat": 7,
+      "filename": "frame-036.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "140bf4bc94ee35650619f05d8fe9004722fa1b00437d5a1758eab60d119a0646"
+    },
+    {
+      "tick": 1665,
+      "seconds": 83.25,
+      "score": [
+        0,
+        2
+      ],
+      "seat": 7,
+      "filename": "frame-037.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "709b0952135b47fc5c7e3e2e3fa66aad43b3e9f5d52672af85057772d0a76cf5"
+    },
+    {
+      "tick": 1670,
+      "seconds": 83.5,
+      "score": [
+        0,
+        2
+      ],
+      "seat": 7,
+      "filename": "frame-038.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "709b0952135b47fc5c7e3e2e3fa66aad43b3e9f5d52672af85057772d0a76cf5"
+    },
+    {
+      "tick": 1675,
+      "seconds": 83.75,
+      "score": [
+        0,
+        2
+      ],
+      "seat": 7,
+      "filename": "frame-039.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "7b4362dc3d9546e44efdc2a65f3c84b04f6187ad10482f7223aa48620c0e577d"
+    },
+    {
+      "tick": 1680,
+      "seconds": 84,
+      "score": [
+        0,
+        2
+      ],
+      "seat": 2,
+      "filename": "frame-040.png",
+      "duration": 0.54,
+      "pitchPNG_SHA256": "52320bddce82963a854e7504ff59be73d23dfe1200f3d91ee3aee7f0565b3519"
+    },
+    {
+      "tick": 1685,
+      "seconds": 84.25,
+      "score": [
+        0,
+        2
+      ],
+      "seat": 2,
+      "filename": "frame-041.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "142cef406c333264abac03a3bb3c4d1b7b0d62e8b5ea5a91cd26e65ce4e19931"
+    },
+    {
+      "tick": 1690,
+      "seconds": 84.5,
+      "score": [
+        0,
+        2
+      ],
+      "seat": 2,
+      "filename": "frame-042.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "4d4a36d4d560033f2b6cacc9a13773365e603daeb538e2358b83bb26ef6d4929"
+    },
+    {
+      "tick": 1695,
+      "seconds": 84.75,
+      "score": [
+        0,
+        2
+      ],
+      "seat": 2,
+      "filename": "frame-043.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "4d4a36d4d560033f2b6cacc9a13773365e603daeb538e2358b83bb26ef6d4929"
+    },
+    {
+      "tick": 1700,
+      "seconds": 85,
+      "score": [
+        0,
+        2
+      ],
+      "seat": 2,
+      "filename": "frame-044.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "b21e8c51615668932c9c54d40a1ecc83bd0cdf1fc1aea8116c9d5462f48fd7fe"
+    },
+    {
+      "tick": 1705,
+      "seconds": 85.25,
+      "score": [
+        0,
+        2
+      ],
+      "seat": 2,
+      "filename": "frame-045.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "e412e19a97ce020333b3355cd210027871b675bd39ff1b0668864e5a8d0e0694"
+    },
+    {
+      "tick": 1710,
+      "seconds": 85.5,
+      "score": [
+        0,
+        2
+      ],
+      "seat": 2,
+      "filename": "frame-046.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "e412e19a97ce020333b3355cd210027871b675bd39ff1b0668864e5a8d0e0694"
+    },
+    {
+      "tick": 1715,
+      "seconds": 85.75,
+      "score": [
+        0,
+        2
+      ],
+      "seat": 2,
+      "filename": "frame-047.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "78f8cc6d21312bb777af93f88469c059f13a3c6dd2df810d9081e57cba9fd5b3"
+    },
+    {
+      "tick": 1720,
+      "seconds": 86,
+      "score": [
+        0,
+        2
+      ],
+      "seat": 2,
+      "filename": "frame-048.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "21643be5124902aef569c7324b6f40808612af24279018e103c8e9a19f253a17"
+    },
+    {
+      "tick": 1725,
+      "seconds": 86.25,
+      "score": [
+        0,
+        2
+      ],
+      "seat": 2,
+      "filename": "frame-049.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "46bf95a4f040a8f8e16d6b9e466cfafe67971f0cb17d079b80dbef6fe9101307"
+    },
+    {
+      "tick": 1730,
+      "seconds": 86.5,
+      "score": [
+        0,
+        2
+      ],
+      "seat": 2,
+      "filename": "frame-050.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "042f4a4f40b9a8958570c6e56ae06035372e00161fd6f55b4cdaac31b9ac6426"
+    },
+    {
+      "tick": 1735,
+      "seconds": 86.75,
+      "score": [
+        0,
+        2
+      ],
+      "seat": 2,
+      "filename": "frame-051.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "042f4a4f40b9a8958570c6e56ae06035372e00161fd6f55b4cdaac31b9ac6426"
+    },
+    {
+      "tick": 1740,
+      "seconds": 87,
+      "score": [
+        0,
+        2
+      ],
+      "seat": 2,
+      "filename": "frame-052.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "06e18685926ca02f78ae3d55e4a3da54e90751978b021fa7ca179dcab92a2aed"
+    },
+    {
+      "tick": 1745,
+      "seconds": 87.25,
+      "score": [
+        0,
+        2
+      ],
+      "seat": 2,
+      "filename": "frame-053.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "ca50ae1106710a158a09277524b6b169ef85690d21455cb2f27acce09119ab15"
+    },
+    {
+      "tick": 1750,
+      "seconds": 87.5,
+      "score": [
+        0,
+        2
+      ],
+      "seat": 2,
+      "filename": "frame-054.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "ca50ae1106710a158a09277524b6b169ef85690d21455cb2f27acce09119ab15"
+    },
+    {
+      "tick": 1755,
+      "seconds": 87.75,
+      "score": [
+        0,
+        2
+      ],
+      "seat": 2,
+      "filename": "frame-055.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "c0b9a3d7b6f3e426a255e530cee7f8a0898e488ae75277a7b63b49a1990d0610"
+    },
+    {
+      "tick": 1760,
+      "seconds": 88,
+      "score": [
+        0,
+        2
+      ],
+      "seat": 2,
+      "filename": "frame-056.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "bfe15508f91b7cb47eac8e8373d91a1643bcdd00e41d5a1140bec60ffd121cfb"
+    },
+    {
+      "tick": 1765,
+      "seconds": 88.25,
+      "score": [
+        0,
+        2
+      ],
+      "seat": 2,
+      "filename": "frame-057.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "bfe15508f91b7cb47eac8e8373d91a1643bcdd00e41d5a1140bec60ffd121cfb"
+    },
+    {
+      "tick": 1770,
+      "seconds": 88.5,
+      "score": [
+        1,
+        2
+      ],
+      "seat": 2,
+      "filename": "frame-058.png",
+      "duration": 1.3399999999999999,
+      "pitchPNG_SHA256": "2049a1adb5fb1fc1772eb1dc4e4df724697f50a82c2abb12765e73106f093c33"
+    },
+    {
+      "tick": 1775,
+      "seconds": 88.75,
+      "score": [
+        1,
+        2
+      ],
+      "seat": 2,
+      "filename": "frame-059.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "2049a1adb5fb1fc1772eb1dc4e4df724697f50a82c2abb12765e73106f093c33"
+    },
+    {
+      "tick": 1780,
+      "seconds": 89,
+      "score": [
+        1,
+        2
+      ],
+      "seat": 2,
+      "filename": "frame-060.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "8d8dc597461f17e65e5f8df11f46301974d4f25ef60af9bac76450096a378f71"
+    },
+    {
+      "tick": 1785,
+      "seconds": 89.25,
+      "score": [
+        1,
+        2
+      ],
+      "seat": 2,
+      "filename": "frame-061.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "8b7f5149478005efae7395ddb87b77b0e3522667df32af7650de685dd6b33736"
+    },
+    {
+      "tick": 1790,
+      "seconds": 89.5,
+      "score": [
+        1,
+        2
+      ],
+      "seat": 2,
+      "filename": "frame-062.png",
+      "duration": 0.14,
+      "pitchPNG_SHA256": "8b7f5149478005efae7395ddb87b77b0e3522667df32af7650de685dd6b33736"
+    }
+  ],
+  "errors": [],
+  "output": "experiments/banner-run/league/evidence/rematch/escort-and-recovery.gif",
+  "width": 800,
+  "height": 488,
+  "sourceSamples": 63,
+  "gifFrames": 64,
+  "durationSeconds": 17.72,
+  "bytes": 397300,
+  "sha256": "42b8957794c7970ec1cc9bb1c6a475435430f54042e04236a6c9e70dd4e57d5c",
+  "renderCheck": {
+    "timeAndScoreMatchEverySnapshot": true,
+    "eachGIFFrameComparedToProductionCapture": true,
+    "maximumMeanAbsoluteChannelError": 1.5128261612021858,
+    "averageMeanAbsoluteChannelError": 1.5086642706198774,
+    "finalFrameRepeated": true
+  }
+}

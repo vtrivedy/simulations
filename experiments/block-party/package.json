@@ -1,0 +1,17 @@
+{
+  "name": "block-party",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test game.test.js",
+    "playtest": "node playtest.js"
+  },
+  "dependencies": {
+    "flying-squid": "1.12.0",
+    "mineflayer": "4.39.0",
+    "vec3": "0.1.10"
+  }
+}

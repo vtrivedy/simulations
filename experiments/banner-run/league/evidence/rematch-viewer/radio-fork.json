@@ -1,0 +1,35 @@
+{
+  "source": "Published original GPT-6-Luna delivery / withholding pair",
+  "tick": 240,
+  "changed": [
+    "Original only · Ember 3 at 10.00 s · “Placing at 13,7 to extend the bridge east. Tide defenders at (16,7), (17,9), (17,4); please coordinate a push.”"
+  ],
+  "alternateReceived": [
+    {
+      "from": 0,
+      "tick": 200,
+      "text": "Advancing south on z=7; no Tide or banner seen from my lane yet."
+    },
+    {
+      "from": 1,
+      "tick": 200,
+      "text": "I’m advancing east on z=3; Tide defenders are at (16,3) and nearby. Allies push other lanes and report banner sighting."
+    },
+    {
+      "from": 2,
+      "tick": 200,
+      "text": "Continuing east via z=4; Tide defender 9 spotted at (16,7)."
+    },
+    {
+      "from": 4,
+      "tick": 200,
+      "text": "Tide defenders 9 at (16,7), 10 at (17,9). Advancing east on z=9; bridge is at (12,9), gap beyond. Need banner location."
+    },
+    {
+      "from": 5,
+      "tick": 200,
+      "text": "Continuing east on z=4 toward Tide; no defenders or banner visible yet."
+    }
+  ],
+  "alternateSuppliedModelInput": true
+}

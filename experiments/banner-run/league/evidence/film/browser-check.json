@@ -1,0 +1,145 @@
+{
+  "url": "http://127.0.0.1:4191/banner-run/league/?replay=evidence/film/radio-on.json.gz",
+  "errors": [],
+  "recording": {
+    "source": "scripted",
+    "decisions": 51,
+    "score": [
+      3,
+      2
+    ],
+    "first": 0,
+    "last": 2008,
+    "middle": 1000,
+    "file": "evidence/film/radio-on.json.gz"
+  },
+  "checked": [
+    {
+      "id": 0,
+      "jerseyMatches": true,
+      "exactObservation": true,
+      "correctPixels": true,
+      "frameWidth": 320,
+      "frameHeight": 200,
+      "publicMapHidden": true,
+      "publicNavigationHidden": true
+    },
+    {
+      "id": 1,
+      "jerseyMatches": true,
+      "exactObservation": true,
+      "correctPixels": true,
+      "frameWidth": 320,
+      "frameHeight": 200,
+      "publicMapHidden": true,
+      "publicNavigationHidden": true
+    },
+    {
+      "id": 2,
+      "jerseyMatches": true,
+      "exactObservation": true,
+      "correctPixels": true,
+      "frameWidth": 320,
+      "frameHeight": 200,
+      "publicMapHidden": true,
+      "publicNavigationHidden": true
+    },
+    {
+      "id": 3,
+      "jerseyMatches": true,
+      "exactObservation": true,
+      "correctPixels": true,
+      "frameWidth": 320,
+      "frameHeight": 200,
+      "publicMapHidden": true,
+      "publicNavigationHidden": true
+    },
+    {
+      "id": 4,
+      "jerseyMatches": true,
+      "exactObservation": true,
+      "correctPixels": true,
+      "frameWidth": 320,
+      "frameHeight": 200,
+      "publicMapHidden": true,
+      "publicNavigationHidden": true
+    },
+    {
+      "id": 5,
+      "jerseyMatches": true,
+      "exactObservation": true,
+      "correctPixels": true,
+      "frameWidth": 320,
+      "frameHeight": 200,
+      "publicMapHidden": true,
+      "publicNavigationHidden": true
+    },
+    {
+      "id": 6,
+      "jerseyMatches": true,
+      "exactObservation": true,
+      "correctPixels": true,
+      "frameWidth": 320,
+      "frameHeight": 200,
+      "publicMapHidden": true,
+      "publicNavigationHidden": true
+    },
+    {
+      "id": 7,
+      "jerseyMatches": true,
+      "exactObservation": true,
+      "correctPixels": true,
+      "frameWidth": 320,
+      "frameHeight": 200,
+      "publicMapHidden": true,
+      "publicNavigationHidden": true
+    },
+    {
+      "id": 8,
+      "jerseyMatches": true,
+      "exactObservation": true,
+      "correctPixels": true,
+      "frameWidth": 320,
+      "frameHeight": 200,
+      "publicMapHidden": true,
+      "publicNavigationHidden": true
+    },
+    {
+      "id": 9,
+      "jerseyMatches": true,
+      "exactObservation": true,
+      "correctPixels": true,
+      "frameWidth": 320,
+      "frameHeight": 200,
+      "publicMapHidden": true,
+      "publicNavigationHidden": true
+    },
+    {
+      "id": 10,
+      "jerseyMatches": true,
+      "exactObservation": true,
+      "correctPixels": true,
+      "frameWidth": 320,
+      "frameHeight": 200,
+      "publicMapHidden": true,
+      "publicNavigationHidden": true
+    },
+    {
+      "id": 11,
+      "jerseyMatches": true,
+      "exactObservation": true,
+      "correctPixels": true,
+      "frameWidth": 320,
+      "frameHeight": 200,
+      "publicMapHidden": true,
+      "publicNavigationHidden": true
+    }
+  ],
+  "moment": "18.05 s · Ember 3 handed the banner to Ember 5 / 18.05 s · Tide 7 tagged Ember 3",
+  "fork": "Matched players, banners, score and all blocks at 18.00 s. Full pre-action checkpoint matched, including every seat’s memory.",
+  "mobile": {
+    "width": 390,
+    "scroll": 390,
+    "selection": "Tide 11"
+  }
+}

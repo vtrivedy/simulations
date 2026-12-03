@@ -1,0 +1,291 @@
+{
+  "url": "http://127.0.0.1:4191/banner-run/league/?replay=evidence/matches/rematch-ladder-carriers-clip.json.gz#seat=8&tick=1520",
+  "inputs": [
+    {
+      "id": 0,
+      "sha": "8ed1e7040b1b4e65cd254ab21848865c163566f8dd5d17a49ee19ee0654b27ba",
+      "primarySource": "original attachment and model exchange",
+      "alternateSource": "rendered from observation, no model exchange"
+    },
+    {
+      "id": 1,
+      "sha": "bf13467c6db6d45ac9d1b2df989b0284547f8f00124709a49e03df9fc3071eb4",
+      "primarySource": "original attachment and model exchange",
+      "alternateSource": "rendered from observation, no model exchange"
+    },
+    {
+      "id": 2,
+      "sha": "d9c9c067b446a843359a9ca870dcb252cc5428e8d9f2edc6e44b1d8ed1004b58",
+      "primarySource": "original attachment and model exchange",
+      "alternateSource": "rendered from observation, no model exchange"
+    },
+    {
+      "id": 3,
+      "sha": "f348fc106fd7b3ae8acba9e936d9b56c0ac875c9cbf1e382d0acca9df740160f",
+      "primarySource": "original attachment and model exchange",
+      "alternateSource": "rendered from observation, no model exchange"
+    },
+    {
+      "id": 4,
+      "sha": "b89a7c84dd5a12a6800eed75e288257c9303a0c91515da49b50ecdc0fe9f25e2",
+      "primarySource": "original attachment and model exchange",
+      "alternateSource": "rendered from observation, no model exchange"
+    },
+    {
+      "id": 5,
+      "sha": "bcb75439ada8c68c6d2b5918d615151fb3f3c7e2772956f3288c459c3c8aa0eb",
+      "primarySource": "original attachment and model exchange",
+      "alternateSource": "rendered from observation, no model exchange"
+    },
+    {
+      "id": 6,
+      "sha": "57d1ef013c663108d8eeb01ec41687864c791223c155875e668341d6cd2f763f",
+      "primarySource": "original attachment and model exchange",
+      "alternateSource": "rendered from observation, no model exchange"
+    },
+    {
+      "id": 7,
+      "sha": "27029de9355ebafe3adb4450c81be7e8b16a0598cfea4f0520ce0c9d2693fb76",
+      "primarySource": "original attachment and model exchange",
+      "alternateSource": "rendered from observation, no model exchange"
+    },
+    {
+      "id": 8,
+      "sha": "3149516fc31815cf9940133299e34b4a9a7790ecdb19889217d41f88c41faa79",
+      "primarySource": "original attachment and model exchange",
+      "alternateSource": "rendered from observation, no model exchange"
+    },
+    {
+      "id": 9,
+      "sha": "20eea3462f215d3861f32e84e4848df100534044e77e796132da54044e081a8a",
+      "primarySource": "original attachment and model exchange",
+      "alternateSource": "rendered from observation, no model exchange"
+    },
+    {
+      "id": 10,
+      "sha": "eb1207cb326d4030ca38824aa846134baade99f554e279870bdc7db1a3855842",
+      "primarySource": "original attachment and model exchange",
+      "alternateSource": "rendered from observation, no model exchange"
+    },
+    {
+      "id": 11,
+      "sha": "56cde9042ce2a9b1d1b3192ee88d66baed6d5b086df3fd045cdc25d0f80a99e4",
+      "primarySource": "original attachment and model exchange",
+      "alternateSource": "rendered from observation, no model exchange"
+    }
+  ],
+  "samples": [
+    {
+      "tick": 1520,
+      "clock": "76.00 s",
+      "branchClock": "76.00 s",
+      "comparison": "Tide 8 · Decision at 76.00 s · Original order: Run to (8, 5). Alternate order: Tag Ember 1.",
+      "score": [
+        0,
+        1
+      ],
+      "alternateScore": [
+        0,
+        1
+      ],
+      "positionsAndFlags": [
+        [
+          1,
+          7,
+          5,
+          1,
+          7,
+          5,
+          1
+        ],
+        [
+          8,
+          13,
+          5,
+          0,
+          13,
+          5,
+          0
+        ]
+      ],
+      "opposingPitchHash": "56f898da1f395b655a024a73f8c4439c27d30cd43fa7a9c20466672c1f1b0cb7"
+    },
+    {
+      "tick": 1545,
+      "clock": "77.25 s",
+      "branchClock": "77.25 s",
+      "comparison": "Tide 8 · Decision at 76.00 s · Original order: Run to (8, 5). Alternate order: Tag Ember 1.",
+      "score": [
+        0,
+        1
+      ],
+      "alternateScore": [
+        0,
+        1
+      ],
+      "positionsAndFlags": [
+        [
+          1,
+          10,
+          5,
+          1,
+          10,
+          5,
+          null
+        ],
+        [
+          8,
+          10,
+          5,
+          0,
+          10,
+          5,
+          0
+        ]
+      ],
+      "opposingPitchHash": "13e3f0236f866ad69d18b92c472dd058f8a7655a8d7c9feea2e3e4d7b1f59824"
+    },
+    {
+      "tick": 1560,
+      "clock": "78.00 s",
+      "branchClock": "78.00 s",
+      "comparison": "Tide 8 · Decision at 76.00 s · Original order: Run to (8, 5). Alternate order: Tag Ember 1.",
+      "score": [
+        0,
+        1
+      ],
+      "alternateScore": [
+        0,
+        1
+      ],
+      "positionsAndFlags": [
+        [
+          1,
+          12,
+          5,
+          1,
+          10,
+          5,
+          null
+        ],
+        [
+          8,
+          8,
+          5,
+          0,
+          8,
+          5,
+          0
+        ]
+      ],
+      "opposingPitchHash": "78fdc87223f28861202b904304484bbe684fb90af3547dea87a333f622c486ea"
+    },
+    {
+      "tick": 1610,
+      "clock": "80.50 s",
+      "branchClock": "78.00 s · finished",
+      "comparison": "Tide 8 · Decision at 76.00 s · Original order: Run to (8, 5). Alternate order: Tag Ember 1.",
+      "score": [
+        0,
+        2
+      ],
+      "alternateScore": [
+        0,
+        1
+      ],
+      "positionsAndFlags": [
+        [
+          1,
+          18,
+          5,
+          1,
+          10,
+          5,
+          null
+        ],
+        [
+          8,
+          2,
+          5,
+          null,
+          8,
+          5,
+          0
+        ]
+      ],
+      "opposingPitchHash": "78fdc87223f28861202b904304484bbe684fb90af3547dea87a333f622c486ea"
+    },
+    {
+      "tick": 1660,
+      "clock": "83.00 s",
+      "branchClock": "78.00 s · finished",
+      "comparison": "Tide 8 · Decision at 76.00 s · Original order: Run to (8, 5). Alternate order: Tag Ember 1.",
+      "score": [
+        1,
+        2
+      ],
+      "alternateScore": [
+        0,
+        1
+      ],
+      "positionsAndFlags": [
+        [
+          1,
+          24,
+          5,
+          null,
+          10,
+          5,
+          null
+        ],
+        [
+          8,
+          3,
+          5,
+          null,
+          8,
+          5,
+          0
+        ]
+      ],
+      "opposingPitchHash": "78fdc87223f28861202b904304484bbe684fb90af3547dea87a333f622c486ea"
+    },
+    {
+      "tick": 1680,
+      "clock": "84.00 s",
+      "branchClock": "78.00 s · finished",
+      "comparison": "Tide 8 · Decision at 76.00 s · Original order: Run to (8, 5). Alternate order: Tag Ember 1.",
+      "score": [
+        1,
+        2
+      ],
+      "alternateScore": [
+        0,
+        1
+      ],
+      "positionsAndFlags": [
+        [
+          1,
+          24,
+          5,
+          null,
+          10,
+          5,
+          null
+        ],
+        [
+          8,
+          3,
+          5,
+          null,
+          8,
+          5,
+          0
+        ]
+      ],
+      "opposingPitchHash": "78fdc87223f28861202b904304484bbe684fb90af3547dea87a333f622c486ea"
+    }
+  ],
+  "errors": [],
+  "forkLabel": "The referee replaces Tide 8’s run with its legal tag. The other eleven original orders stay fixed through 78 seconds."
+}

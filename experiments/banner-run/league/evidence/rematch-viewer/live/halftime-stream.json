@@ -1,0 +1,15 @@
+{
+  "url": "http://127.0.0.1:4191/banner-run/league/",
+  "running": "Live spectator · Ember restarts without first-half memories",
+  "red": {
+    "id": 3,
+    "status": "returning",
+    "inbox": 0
+  },
+  "blue": {
+    "id": 6,
+    "status": "returning",
+    "inbox": 12
+  },
+  "queued": "Halftime restart at 60.00 s · Queued for the model runner."
+}

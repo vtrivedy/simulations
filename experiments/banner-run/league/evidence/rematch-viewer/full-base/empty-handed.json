@@ -1,0 +1,96 @@
+{
+  "url": "http://127.0.0.1:4191/banner-run/league/?replay=evidence/matches/rematch-base.json.gz#seat=2&tick=2160",
+  "archive": "GPT-6-Luna · Retained field · two halves",
+  "score": [
+    1,
+    2
+  ],
+  "self": {
+    "id": 2,
+    "team": 0,
+    "x": 20,
+    "z": 5,
+    "side": 1,
+    "y": 0,
+    "facing": "W",
+    "wait": 0,
+    "planks": 2,
+    "carrying": null,
+    "last": "tag",
+    "reenter": false
+  },
+  "allEmberBroadcastsAt108s": [
+    {
+      "id": 0,
+      "message": "Holding clear of (24,5); carrier 2, score immediately while the lane is open."
+    },
+    {
+      "id": 1,
+      "message": "Carrier 2, I'll stay north of the scoring lane; tile (24,5) remains clear."
+    },
+    {
+      "id": 2,
+      "message": "Tide 9 tagged; I’m at (20,5), empty-handed. Banner carrier 2 should score now if still carrying and lane is clear."
+    },
+    {
+      "id": 3,
+      "message": "Lane remains clear; carrier 2, score as soon as you reach (24,5)."
+    },
+    {
+      "id": 4,
+      "message": "Carrier 2, scoring tile is clear—score now. Holding the approach."
+    },
+    {
+      "id": 5,
+      "message": "Carrier 2, I’m keeping the scoring tile clear at (26,5)."
+    }
+  ],
+  "inboxBeforeTheySpoke": [
+    {
+      "from": 0,
+      "tick": 2120,
+      "text": "Holding clear of scoring tile (24,5); carrier 2, score now if clear."
+    },
+    {
+      "from": 1,
+      "tick": 2120,
+      "text": "Carrier 2, scoring tile is clear; I'm moving farther north to keep the lane open."
+    },
+    {
+      "from": 2,
+      "tick": 2120,
+      "text": "Tagging Tide 9 at (20,5) to clear the scoring lane."
+    },
+    {
+      "from": 3,
+      "tick": 2120,
+      "text": "Carrier 2: scoring tile is clear; Tide 9 is at (20,5)."
+    },
+    {
+      "from": 4,
+      "tick": 2120,
+      "text": "Carrier 2, score now if you have the banner; Tide 6 is clear from the approach."
+    },
+    {
+      "from": 5,
+      "tick": 2120,
+      "text": "Carrier 2, scoring tile (24,5) remains clear; I’m holding at (26,5)."
+    }
+  ],
+  "actualImageSHA256": "687434f4c29145d2f9e7e33c1ef70b520004284a82524e989b7657e112e5b5e6",
+  "originalObservationAndReplyVerified": true,
+  "priorCaptures": [
+    {
+      "tick": 968,
+      "id": 7
+    },
+    {
+      "tick": 1648,
+      "id": 7
+    },
+    {
+      "tick": 1768,
+      "id": 2
+    }
+  ]
+}

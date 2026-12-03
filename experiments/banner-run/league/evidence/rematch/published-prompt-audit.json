@@ -1,0 +1,75 @@
+{
+  "scope": "Catalog recordings of independent Luna games and their published clips. Some clips include the same decisions as their parent games.",
+  "recordings": [
+    {
+      "name": "luna-south-clip.json.gz",
+      "decisions": 132,
+      "known": 132,
+      "retried": 0,
+      "restoredImages": 0
+    },
+    {
+      "name": "luna-fork-deliver.json.gz",
+      "decisions": 36,
+      "known": 36,
+      "retried": 0,
+      "restoredImages": 36
+    },
+    {
+      "name": "luna-fork-withhold.json.gz",
+      "decisions": 36,
+      "known": 36,
+      "retried": 0,
+      "restoredImages": 36
+    },
+    {
+      "name": "luna-league-113.json.gz",
+      "decisions": 720,
+      "known": 718,
+      "retried": 2,
+      "restoredImages": 0
+    },
+    {
+      "name": "luna-native-113.json.gz",
+      "decisions": 720,
+      "known": 720,
+      "retried": 0,
+      "restoredImages": 0
+    },
+    {
+      "name": "luna-bridge-alternate.json.gz",
+      "decisions": 108,
+      "known": 108,
+      "retried": 0,
+      "restoredImages": 0
+    },
+    {
+      "name": "luna-challenge-113.json.gz",
+      "decisions": 516,
+      "known": 516,
+      "retried": 0,
+      "restoredImages": 0
+    },
+    {
+      "name": "luna-field-113.json.gz",
+      "decisions": 720,
+      "known": 720,
+      "retried": 0,
+      "restoredImages": 0
+    },
+    {
+      "name": "rematch-center-clip.json.gz",
+      "decisions": 252,
+      "known": 247,
+      "retried": 5,
+      "restoredImages": 0
+    },
+    {
+      "name": "rematch-ends-clip.json.gz",
+      "decisions": 36,
+      "known": 36,
+      "retried": 0,
+      "restoredImages": 0
+    }
+  ]
+}

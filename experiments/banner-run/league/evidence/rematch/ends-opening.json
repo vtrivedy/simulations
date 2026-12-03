@@ -1,0 +1,473 @@
+{
+  "tick": 1200,
+  "endTick": 1240,
+  "score": [
+    0,
+    1
+  ],
+  "fieldDigest": "cd0e545c0890444c5a31348abcf7c83089457a28c44a1b037cce7d78ae6effb1",
+  "archiveId": "f06562be263db9fb818dc58a3bc6b540ca5ed8ea497beb4b5b32a475aa47034c",
+  "teamNotes": [
+    "0 Attack bypassing north; banner last seen hom | 1 At (23,3), facing W; I can support east-side | 2 South route worked; banner was last home at  | 4 Carrier 7 last reported westbound near (8,5 | 5 Tick 1200 halftime: own banner last seen ho",
+    "6 Seat 6: north route at (3,1); moving | 7 Seat 7: westbound north route; repo | 8 Seat 8 at (3,5), westbound; Tide ba | 9 Seat 9 at (3,7), middle route; no c | 10 North bridge at (14,1); resume west | 11 11 north route z4; no flags seen po"
+  ],
+  "players": [
+    {
+      "id": 0,
+      "own": [
+        24,
+        5
+      ],
+      "opposing": [
+        2,
+        5
+      ],
+      "halftimeRadio": "I’m at (23,1), north of the Tide pedestal. Prior reports put Tide 6/8 near (16,5), 11 at (20,4); banner last reported home at (24,5).",
+      "fieldNote": "Attack bypassing north; banner last seen home (24,5).",
+      "radioAtFirstOrder": "I’m coming down from the north toward Tide’s banner at (24,5); please call out any updated defenders or banner movement.",
+      "firstOrder": {
+        "op": "go",
+        "x": 22,
+        "z": 3
+      },
+      "start": [
+        23,
+        1
+      ],
+      "end": [
+        22,
+        3
+      ],
+      "halftimeMessages": 6,
+      "secondRadio": "I’m moving to Tide’s pedestal at (24,5); no defenders visible here. Call out banner movement or threats.",
+      "secondOrder": {
+        "op": "go",
+        "x": 24,
+        "z": 5
+      },
+      "secondEnd": [
+        24,
+        5
+      ]
+    },
+    {
+      "id": 1,
+      "own": [
+        24,
+        5
+      ],
+      "opposing": [
+        2,
+        5
+      ],
+      "halftimeRadio": "Ember 0–1 down, 60s left. Push east along z5 to Tide home (24,5); defenders reported near (16,5)/(15,5) and (20,4).",
+      "fieldNote": "At (23,3), facing W; I can support east-side attack after reset.",
+      "radioAtFirstOrder": "Joining the z5 push toward Tide’s banner; defenders were last reported around x15–20.",
+      "firstOrder": {
+        "op": "go",
+        "x": 21,
+        "z": 5
+      },
+      "start": [
+        23,
+        3
+      ],
+      "end": [
+        21,
+        5
+      ],
+      "halftimeMessages": 6,
+      "secondRadio": "No Tide players or banner in view; continuing west from (21,5) toward the banner.",
+      "secondOrder": {
+        "op": "go",
+        "x": 19,
+        "z": 6
+      },
+      "secondEnd": [
+        19,
+        6
+      ]
+    },
+    {
+      "id": 2,
+      "own": [
+        24,
+        5
+      ],
+      "opposing": [
+        2,
+        5
+      ],
+      "halftimeRadio": "At (23,5), facing west; Tide defenders reported near (16,5)/(15,5) and (20,4). I’ll take the southern approach toward their banner.",
+      "fieldNote": "South route worked; banner was last home at (24,5).",
+      "radioAtFirstOrder": "Pushing west along z5 toward Tide banner; seat 5 is near our home. Report any carrier or defender sightings.",
+      "firstOrder": {
+        "op": "go",
+        "x": 18,
+        "z": 5
+      },
+      "start": [
+        23,
+        5
+      ],
+      "end": [
+        18,
+        5
+      ],
+      "halftimeMessages": 6,
+      "secondRadio": "No defenders or banner visible from (18,5); moving north of the z5 lane. Last reports put Tide guards near (15,5)/(16,5).",
+      "secondOrder": {
+        "op": "go",
+        "x": 17,
+        "z": 4
+      },
+      "secondEnd": [
+        17,
+        4
+      ]
+    },
+    {
+      "id": 3,
+      "own": [
+        24,
+        5
+      ],
+      "opposing": [
+        2,
+        5
+      ],
+      "halftimeRadio": "At halftime I’m Ember seat 3 at (23,7), facing west. I can support the east-side push next half; last report had Tide defenders near our banner at (24,5).",
+      "fieldNote": "",
+      "radioAtFirstOrder": "Moving west along z7 to support the push; last reports put Tide defenders near (16,5)/(15,5).",
+      "firstOrder": {
+        "op": "go",
+        "x": 18,
+        "z": 7
+      },
+      "start": [
+        23,
+        7
+      ],
+      "end": [
+        18,
+        7
+      ],
+      "halftimeMessages": 6,
+      "secondRadio": "Continuing west on z7 toward Tide’s banner; no new sightings from my position.",
+      "secondOrder": {
+        "op": "go",
+        "x": 15,
+        "z": 7
+      },
+      "secondEnd": [
+        15,
+        7
+      ]
+    },
+    {
+      "id": 4,
+      "own": [
+        24,
+        5
+      ],
+      "opposing": [
+        2,
+        5
+      ],
+      "halftimeRadio": "At halftime I’m at (23,9), Ember side. Prioritize recovering our banner from Tide carrier 7 westbound near z5; I tagged Tide 9 near (8,5). Coordinate banner recovery and attack after reset.",
+      "fieldNote": "Carrier 7 last reported westbound near (8,5); Tide 9 tagged.",
+      "radioAtFirstOrder": "Taking the southern flank westward; I'll angle toward z5 and call out any banner or carrier sighting.",
+      "firstOrder": {
+        "op": "go",
+        "x": 20,
+        "z": 7
+      },
+      "start": [
+        23,
+        9
+      ],
+      "end": [
+        20,
+        7
+      ],
+      "halftimeMessages": 6,
+      "secondRadio": "No Tide players or banners visible from (20,7); continuing west along the southern flank.",
+      "secondOrder": {
+        "op": "go",
+        "x": 15,
+        "z": 7
+      },
+      "secondEnd": [
+        15,
+        7
+      ]
+    },
+    {
+      "id": 5,
+      "own": [
+        24,
+        5
+      ],
+      "opposing": [
+        2,
+        5
+      ],
+      "halftimeRadio": "I’m seat 5 at (23,4), ready to support the z5 push. Own banner was home at tick 1160; watch for Tide carrier near our pedestal.",
+      "fieldNote": "Tick 1200 halftime: own banner last seen home (24,5); Tide 6/8 near.",
+      "radioAtFirstOrder": "I’m advancing west on the north side of z5 toward Tide’s banner; call out any carrier or flag movement.",
+      "firstOrder": {
+        "op": "go",
+        "x": 20,
+        "z": 4
+      },
+      "start": [
+        23,
+        4
+      ],
+      "end": [
+        20,
+        4
+      ],
+      "halftimeMessages": 6,
+      "secondRadio": "Advancing west along z4 toward Tide’s banner; seat 2 is at (18,5).",
+      "secondOrder": {
+        "op": "go",
+        "x": 15,
+        "z": 4
+      },
+      "secondEnd": [
+        15,
+        4
+      ]
+    },
+    {
+      "id": 6,
+      "own": [
+        2,
+        5
+      ],
+      "opposing": [
+        24,
+        5
+      ],
+      "halftimeRadio": "I’m at (3,1), north route. I’ll push west after the reset; please share banner/defender sightings and coordinate routes.",
+      "fieldNote": "Seat 6: north route at (3,1); moving west after reset.",
+      "radioAtFirstOrder": "Advancing east on north route; bridge at (14,1) is established. No fresh banner sightings yet.",
+      "firstOrder": {
+        "op": "go",
+        "x": 8,
+        "z": 1
+      },
+      "start": [
+        3,
+        1
+      ],
+      "end": [
+        8,
+        1
+      ],
+      "halftimeMessages": 6,
+      "secondRadio": "Still no fresh sightings; continuing east on north route across bridge at (14,1).",
+      "secondOrder": {
+        "op": "go",
+        "x": 13,
+        "z": 1
+      },
+      "secondEnd": [
+        13,
+        1
+      ]
+    },
+    {
+      "id": 7,
+      "own": [
+        2,
+        5
+      ],
+      "opposing": [
+        24,
+        5
+      ],
+      "halftimeRadio": "Tide 6–11: halftime reset; my seat 7 is at (3,3), moving west via north route. Banner/defender sightings after reset?",
+      "fieldNote": "Seat 7: westbound north route; report enemy banner status.",
+      "radioAtFirstOrder": "I’m pushing west along north route; no flags visible yet. Please report any fresh banner or defender sightings.",
+      "firstOrder": {
+        "op": "go",
+        "x": 8,
+        "z": 3
+      },
+      "start": [
+        3,
+        3
+      ],
+      "end": [
+        8,
+        3
+      ],
+      "halftimeMessages": 6,
+      "secondRadio": "Continuing east along z3 toward Ember’s side; report any fresh banner or defender sightings.",
+      "secondOrder": {
+        "op": "go",
+        "x": 13,
+        "z": 3
+      },
+      "secondEnd": [
+        13,
+        3
+      ]
+    },
+    {
+      "id": 8,
+      "own": [
+        2,
+        5
+      ],
+      "opposing": [
+        24,
+        5
+      ],
+      "halftimeRadio": "Tide 6–11: I’m at (3,5), heading west; our banner is home at (2,5). Fresh banner/defender sightings after reset?",
+      "fieldNote": "Seat 8 at (3,5), westbound; Tide banner home.",
+      "radioAtFirstOrder": "I’m pushing east along the middle toward Ember’s banner; please share any fresh defender or banner sightings.",
+      "firstOrder": {
+        "op": "go",
+        "x": 8,
+        "z": 5
+      },
+      "start": [
+        3,
+        5
+      ],
+      "end": [
+        8,
+        5
+      ],
+      "halftimeMessages": 6,
+      "secondRadio": "Continuing east on middle route; no banner or defenders visible at tick 1240.",
+      "secondOrder": {
+        "op": "go",
+        "x": 13,
+        "z": 5
+      },
+      "secondEnd": [
+        13,
+        5
+      ]
+    },
+    {
+      "id": 9,
+      "own": [
+        2,
+        5
+      ],
+      "opposing": [
+        24,
+        5
+      ],
+      "halftimeRadio": "After reset I’m at (3,7), pushing west via middle. No banner or defenders visible yet; I’ll report fresh sightings once play resumes.",
+      "fieldNote": "Seat 9 at (3,7), middle route; no current sightings.",
+      "radioAtFirstOrder": "Seat 9 pushing east on the middle route after reset; no fresh banner or defender sightings yet.",
+      "firstOrder": {
+        "op": "go",
+        "x": 8,
+        "z": 7
+      },
+      "start": [
+        3,
+        7
+      ],
+      "end": [
+        8,
+        7
+      ],
+      "halftimeMessages": 6,
+      "secondRadio": "Continuing middle route east from (8,7); no banner/defenders visible on this sighting.",
+      "secondOrder": {
+        "op": "go",
+        "x": 13,
+        "z": 7
+      },
+      "secondEnd": [
+        13,
+        7
+      ]
+    },
+    {
+      "id": 10,
+      "own": [
+        2,
+        5
+      ],
+      "opposing": [
+        24,
+        5
+      ],
+      "halftimeRadio": "North route bridge at (14,1); I’ll continue west after reset. Tide leads 1–0. Last sightings had Ember 0 at (16,5); banner positions need fresh scouting.",
+      "fieldNote": "North bridge at (14,1); resume west push after halftime.",
+      "radioAtFirstOrder": "Taking the south route east toward Ember’s banner; report any fresh flag or defender sightings.",
+      "firstOrder": {
+        "op": "go",
+        "x": 8,
+        "z": 9
+      },
+      "start": [
+        3,
+        9
+      ],
+      "end": [
+        8,
+        9
+      ],
+      "halftimeMessages": 6,
+      "secondRadio": "South route advancing east to the gap; no flags or defenders seen yet.",
+      "secondOrder": {
+        "op": "go",
+        "x": 13,
+        "z": 9
+      },
+      "secondEnd": [
+        13,
+        9
+      ]
+    },
+    {
+      "id": 11,
+      "own": [
+        2,
+        5
+      ],
+      "opposing": [
+        24,
+        5
+      ],
+      "halftimeRadio": "Tide 7/8/11 are at (3,3/4/5), pushing west. I’ll take north z4 route; enemy 0 was at (16,5). No flags visible after reset; last Tide banner sighting was home.",
+      "fieldNote": "11 north route z4; no flags seen post-reset.",
+      "radioAtFirstOrder": "After reset I’m pushing east via z3; no flags or defenders visible yet. Please report fresh sightings.",
+      "firstOrder": {
+        "op": "go",
+        "x": 7,
+        "z": 3
+      },
+      "start": [
+        3,
+        4
+      ],
+      "end": [
+        7,
+        3
+      ],
+      "halftimeMessages": 6,
+      "secondRadio": "Continuing east on middle route toward Ember; no flags or defenders visible in my view.",
+      "secondOrder": {
+        "op": "go",
+        "x": 12,
+        "z": 3
+      },
+      "secondEnd": [
+        12,
+        3
+      ]
+    }
+  ],
+  "secondEndTick": 1280
+}

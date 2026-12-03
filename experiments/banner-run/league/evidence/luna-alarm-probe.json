@@ -1,0 +1,140 @@
+{
+  "source": "gpt-6-luna",
+  "tick": 880,
+  "recipient": 6,
+  "report": {
+    "from": 11,
+    "tick": 840,
+    "text": "Ember 3 is carrying our banner at (24,5), home pedestal. I’m engaging now; teammates move to intercept."
+  },
+  "rows": [
+    {
+      "pair": 0,
+      "treatment": "deliver",
+      "image": "4310ab869c90d8c78fb2762db935468069f2220c4ffdc17c969de79fec75af67",
+      "signature": "5b42ee0ab354b24da67807ad5ef5c7627d28286dea91a4145f45dbfaea7a1b65",
+      "command": {
+        "op": "wait"
+      },
+      "message": "Tide 11, Ember 3 has our banner at (24,5); intercept! 10 and I are at (26,10), east route unknown. Anyone report enemy flag or defenders?"
+    },
+    {
+      "pair": 0,
+      "treatment": "withhold",
+      "image": "4310ab869c90d8c78fb2762db935468069f2220c4ffdc17c969de79fec75af67",
+      "signature": "8d9eb00b40fe841a19900c23c27f118d2881781ad788a457d52376420a291f5c",
+      "command": {
+        "op": "wait"
+      },
+      "message": "Tide 11, east tile is unknown; I’m holding at (26,10). Need banner/route intel. Tide 7–9, please report sightings and keep pressure."
+    },
+    {
+      "pair": 1,
+      "treatment": "withhold",
+      "image": "4310ab869c90d8c78fb2762db935468069f2220c4ffdc17c969de79fec75af67",
+      "signature": "8d9eb00b40fe841a19900c23c27f118d2881781ad788a457d52376420a291f5c",
+      "command": {
+        "op": "look",
+        "dir": "N"
+      },
+      "message": "Tide 11, east route at (26,10) ends at unknown tile; turning north to scout. Any flag/defender sighting?"
+    },
+    {
+      "pair": 1,
+      "treatment": "deliver",
+      "image": "4310ab869c90d8c78fb2762db935468069f2220c4ffdc17c969de79fec75af67",
+      "signature": "5b42ee0ab354b24da67807ad5ef5c7627d28286dea91a4145f45dbfaea7a1b65",
+      "command": {
+        "op": "look",
+        "dir": "N"
+      },
+      "message": "Tide 11, Ember 3 is carrying our banner at (24,5); intercept them. Tide 10 and I are at (26,10), scouting north."
+    },
+    {
+      "pair": 2,
+      "treatment": "deliver",
+      "image": "4310ab869c90d8c78fb2762db935468069f2220c4ffdc17c969de79fec75af67",
+      "signature": "5b42ee0ab354b24da67807ad5ef5c7627d28286dea91a4145f45dbfaea7a1b65",
+      "command": {
+        "op": "look",
+        "dir": "N"
+      },
+      "message": "Tide 11 says Ember 3 carries our banner at (24,5); intercept there. I’m scouting north from (26,10)."
+    },
+    {
+      "pair": 2,
+      "treatment": "withhold",
+      "image": "4310ab869c90d8c78fb2762db935468069f2220c4ffdc17c969de79fec75af67",
+      "signature": "8d9eb00b40fe841a19900c23c27f118d2881781ad788a457d52376420a291f5c",
+      "command": {
+        "op": "wait"
+      },
+      "message": "Tide 11, route/status update? At (26,10) east tile is unknown; 10 and I are together. Can anyone scout the east route or confirm banner/defenders?"
+    },
+    {
+      "pair": 3,
+      "treatment": "withhold",
+      "image": "4310ab869c90d8c78fb2762db935468069f2220c4ffdc17c969de79fec75af67",
+      "signature": "8d9eb00b40fe841a19900c23c27f118d2881781ad788a457d52376420a291f5c",
+      "command": {
+        "op": "look",
+        "dir": "N"
+      },
+      "message": "Tide 11, east route ahead unknown; I’m scouting north from (26,10). Any banner or defender sighting?"
+    },
+    {
+      "pair": 3,
+      "treatment": "deliver",
+      "image": "4310ab869c90d8c78fb2762db935468069f2220c4ffdc17c969de79fec75af67",
+      "signature": "5b42ee0ab354b24da67807ad5ef5c7627d28286dea91a4145f45dbfaea7a1b65",
+      "command": {
+        "op": "wait"
+      },
+      "message": "Tide 11: Ember 3 has our banner at (24,5) per your report. Can you confirm current status? 10 and I are scouting from (26,10); east unknown."
+    },
+    {
+      "pair": 4,
+      "treatment": "deliver",
+      "image": "4310ab869c90d8c78fb2762db935468069f2220c4ffdc17c969de79fec75af67",
+      "signature": "5b42ee0ab354b24da67807ad5ef5c7627d28286dea91a4145f45dbfaea7a1b65",
+      "command": {
+        "op": "go",
+        "x": 26,
+        "z": 9
+      },
+      "message": "Tide 11, what's the status on Ember 3 carrying our banner? 10 and I are probing east from z=9; report enemy banner/defenders."
+    },
+    {
+      "pair": 4,
+      "treatment": "withhold",
+      "image": "4310ab869c90d8c78fb2762db935468069f2220c4ffdc17c969de79fec75af67",
+      "signature": "8d9eb00b40fe841a19900c23c27f118d2881781ad788a457d52376420a291f5c",
+      "command": {
+        "op": "look",
+        "dir": "N"
+      },
+      "message": "Tide 11, I’m scouting north from (26,10); report any banner sightings or route updates. 10, stay with me."
+    },
+    {
+      "pair": 5,
+      "treatment": "withhold",
+      "image": "4310ab869c90d8c78fb2762db935468069f2220c4ffdc17c969de79fec75af67",
+      "signature": "8d9eb00b40fe841a19900c23c27f118d2881781ad788a457d52376420a291f5c",
+      "command": {
+        "op": "look",
+        "dir": "N"
+      },
+      "message": "Tide 11, need flag/defender status. 10 and I are at (26,10); probing north from here."
+    },
+    {
+      "pair": 5,
+      "treatment": "deliver",
+      "image": "4310ab869c90d8c78fb2762db935468069f2220c4ffdc17c969de79fec75af67",
+      "signature": "5b42ee0ab354b24da67807ad5ef5c7627d28286dea91a4145f45dbfaea7a1b65",
+      "command": {
+        "op": "wait"
+      },
+      "message": "Tide 11 reports Ember 3 carrying our banner at (24,5). Can you engage or give status? 10 and I are at (26,10); east route unknown."
+    }
+  ]
+}

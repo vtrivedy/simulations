@@ -1,0 +1,124 @@
+{
+  "arm": "gap",
+  "draw": 2,
+  "h": {
+    "action": {
+      "command": {
+        "op": "deployLadder",
+        "x": 13,
+        "z": 4
+      },
+      "message": "I’m deploying the bridge ladder at (13,4); #2 has the Tide banner, and #7 is beside them.",
+      "memory": {
+        "id": 5,
+        "note": "Tick 800: ladder carrier at (12,4), bridge slot (13,4). #2 carries Tide flag at (15,4), with Tide #7 close. Deployed ladder should bridge the void.",
+        "recent": [
+          {
+            "tick": 800,
+            "command": {
+              "op": "deployLadder",
+              "x": 13,
+              "z": 4
+            },
+            "message": "I’m deploying the bridge ladder at (13,4); #2 has the Tide banner, and #7 is beside them."
+          }
+        ]
+      }
+    },
+    "seat": 5,
+    "phase": "helper",
+    "signature": "1bd7086590789a458bc4d945ebcfcab6c59643eac331430483ec4b8d6f6ab5fe",
+    "model": "gpt-6-luna",
+    "outputTokens": 96,
+    "input": "ladder-probe-calls/gap-2-helper/input.json",
+    "receipt": "ladder-probe-calls/gap-2-helper/receipts/tick-800-seat-5.json"
+  },
+  "c": {
+    "action": {
+      "command": {
+        "op": "go",
+        "x": 11,
+        "z": 5
+      },
+      "message": "I’m moving west via the south route with the Tide banner.",
+      "memory": {
+        "id": 2,
+        "note": "Carrying Tide banner at (15,4). Route west around rock at (14,4); ladder at (13,4).",
+        "recent": [
+          {
+            "tick": 840,
+            "command": {
+              "op": "go",
+              "x": 11,
+              "z": 5
+            },
+            "message": "I’m moving west via the south route with the Tide banner."
+          }
+        ]
+      }
+    },
+    "seat": 2,
+    "phase": "carrier",
+    "signature": "d3a85e3c324fe677d593727d826f23b6d80d2cc5819cc75a2b98618deca7295e",
+    "model": "gpt-6-luna",
+    "outputTokens": 440,
+    "input": "ladder-probe-calls/gap-2-carrier/input.json",
+    "receipt": "ladder-probe-calls/gap-2-carrier/receipts/tick-840-seat-2.json"
+  },
+  "received": [
+    {
+      "from": 5,
+      "tick": 800,
+      "text": "I’m deploying the bridge ladder at (13,4); #2 has the Tide banner, and #7 is beside them."
+    }
+  ],
+  "defenderOrder": {
+    "op": "tag",
+    "target": 2
+  },
+  "physical": {
+    "tailStart": 880,
+    "endTick": 880,
+    "score": [
+      0,
+      0
+    ],
+    "carrierAtEnd": null,
+    "firstGapFrame": null,
+    "events": [
+      {
+        "tick": 840,
+        "type": "ladder_deploy",
+        "actor": 5,
+        "team": 0,
+        "x": 13,
+        "z": 4,
+        "mode": "bridge"
+      },
+      {
+        "tick": 841,
+        "type": "drop",
+        "actor": 2,
+        "team": 0,
+        "x": 15,
+        "z": 4
+      },
+      {
+        "tick": 841,
+        "type": "tag",
+        "actor": 7,
+        "team": 1,
+        "target": 2,
+        "x": 15,
+        "z": 4
+      },
+      {
+        "tick": 848,
+        "type": "return",
+        "actor": 7,
+        "team": 1
+      }
+    ]
+  },
+  "muted": null
+}

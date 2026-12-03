@@ -1,0 +1,6 @@
+{
+  "version": 1,
+  "name": "Tag the visible carrier",
+  "executable": "python3",
+  "args": ["tag-carrier.py"]
+}

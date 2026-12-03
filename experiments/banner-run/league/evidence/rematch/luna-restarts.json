@@ -1,0 +1,1154 @@
+{
+  "source": "luna",
+  "origin": "5fe7929a919f3b2d468fc8e93e510dc4bf17037823073f844ed74e9ae40141c7",
+  "field": "cd0e545c0890444c5a31348abcf7c83089457a28c44a1b037cce7d78ae6effb1",
+  "scope": "One physical restart per fixture. The first two orders include each jersey’s net movement along the attack axis and tags. A defender may intentionally stay home. Differences between orders also include sampling variation. Credited events cover flag interactions and tags.",
+  "rows": [
+    {
+      "arm": "base",
+      "jersey": 3,
+      "jerseyStatus": {
+        "status": "returning"
+      },
+      "firstOrder": {
+        "op": "go",
+        "x": 18,
+        "z": 7
+      },
+      "opening": [
+        {
+          "tick": 1200,
+          "players": [
+            {
+              "seat": 0,
+              "from": [
+                23,
+                1
+              ],
+              "to": [
+                22,
+                3
+              ],
+              "opposingPedestal": [
+                2,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 22,
+                "z": 3
+              },
+              "netBlocksTowardOpposingEnd": 1,
+              "tagged": false
+            },
+            {
+              "seat": 1,
+              "from": [
+                23,
+                3
+              ],
+              "to": [
+                21,
+                5
+              ],
+              "opposingPedestal": [
+                2,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 21,
+                "z": 5
+              },
+              "netBlocksTowardOpposingEnd": 2,
+              "tagged": false
+            },
+            {
+              "seat": 2,
+              "from": [
+                23,
+                5
+              ],
+              "to": [
+                18,
+                5
+              ],
+              "opposingPedestal": [
+                2,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 18,
+                "z": 5
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 3,
+              "from": [
+                23,
+                7
+              ],
+              "to": [
+                18,
+                7
+              ],
+              "opposingPedestal": [
+                2,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 18,
+                "z": 7
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 4,
+              "from": [
+                23,
+                9
+              ],
+              "to": [
+                20,
+                7
+              ],
+              "opposingPedestal": [
+                2,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 20,
+                "z": 7
+              },
+              "netBlocksTowardOpposingEnd": 3,
+              "tagged": false
+            },
+            {
+              "seat": 5,
+              "from": [
+                23,
+                4
+              ],
+              "to": [
+                20,
+                4
+              ],
+              "opposingPedestal": [
+                2,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 20,
+                "z": 4
+              },
+              "netBlocksTowardOpposingEnd": 3,
+              "tagged": false
+            },
+            {
+              "seat": 6,
+              "from": [
+                3,
+                1
+              ],
+              "to": [
+                8,
+                1
+              ],
+              "opposingPedestal": [
+                24,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 8,
+                "z": 1
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 7,
+              "from": [
+                3,
+                3
+              ],
+              "to": [
+                8,
+                3
+              ],
+              "opposingPedestal": [
+                24,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 8,
+                "z": 3
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 8,
+              "from": [
+                3,
+                5
+              ],
+              "to": [
+                8,
+                5
+              ],
+              "opposingPedestal": [
+                24,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 8,
+                "z": 5
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 9,
+              "from": [
+                3,
+                7
+              ],
+              "to": [
+                8,
+                7
+              ],
+              "opposingPedestal": [
+                24,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 8,
+                "z": 7
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 10,
+              "from": [
+                3,
+                9
+              ],
+              "to": [
+                8,
+                9
+              ],
+              "opposingPedestal": [
+                24,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 8,
+                "z": 9
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 11,
+              "from": [
+                3,
+                4
+              ],
+              "to": [
+                7,
+                3
+              ],
+              "opposingPedestal": [
+                24,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 7,
+                "z": 3
+              },
+              "netBlocksTowardOpposingEnd": 4,
+              "tagged": false
+            }
+          ]
+        },
+        {
+          "tick": 1240,
+          "players": [
+            {
+              "seat": 0,
+              "from": [
+                22,
+                3
+              ],
+              "to": [
+                24,
+                5
+              ],
+              "opposingPedestal": [
+                2,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 24,
+                "z": 5
+              },
+              "netBlocksTowardOpposingEnd": -2,
+              "tagged": false
+            },
+            {
+              "seat": 1,
+              "from": [
+                21,
+                5
+              ],
+              "to": [
+                19,
+                6
+              ],
+              "opposingPedestal": [
+                2,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 19,
+                "z": 6
+              },
+              "netBlocksTowardOpposingEnd": 2,
+              "tagged": false
+            },
+            {
+              "seat": 2,
+              "from": [
+                18,
+                5
+              ],
+              "to": [
+                17,
+                4
+              ],
+              "opposingPedestal": [
+                2,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 17,
+                "z": 4
+              },
+              "netBlocksTowardOpposingEnd": 1,
+              "tagged": false
+            },
+            {
+              "seat": 3,
+              "from": [
+                18,
+                7
+              ],
+              "to": [
+                15,
+                7
+              ],
+              "opposingPedestal": [
+                2,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 15,
+                "z": 7
+              },
+              "netBlocksTowardOpposingEnd": 3,
+              "tagged": false
+            },
+            {
+              "seat": 4,
+              "from": [
+                20,
+                7
+              ],
+              "to": [
+                15,
+                7
+              ],
+              "opposingPedestal": [
+                2,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 15,
+                "z": 7
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 5,
+              "from": [
+                20,
+                4
+              ],
+              "to": [
+                15,
+                4
+              ],
+              "opposingPedestal": [
+                2,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 15,
+                "z": 4
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 6,
+              "from": [
+                8,
+                1
+              ],
+              "to": [
+                13,
+                1
+              ],
+              "opposingPedestal": [
+                24,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 13,
+                "z": 1
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 7,
+              "from": [
+                8,
+                3
+              ],
+              "to": [
+                13,
+                3
+              ],
+              "opposingPedestal": [
+                24,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 13,
+                "z": 3
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 8,
+              "from": [
+                8,
+                5
+              ],
+              "to": [
+                13,
+                5
+              ],
+              "opposingPedestal": [
+                24,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 13,
+                "z": 5
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 9,
+              "from": [
+                8,
+                7
+              ],
+              "to": [
+                13,
+                7
+              ],
+              "opposingPedestal": [
+                24,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 13,
+                "z": 7
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 10,
+              "from": [
+                8,
+                9
+              ],
+              "to": [
+                13,
+                9
+              ],
+              "opposingPedestal": [
+                24,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 13,
+                "z": 9
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 11,
+              "from": [
+                7,
+                3
+              ],
+              "to": [
+                12,
+                3
+              ],
+              "opposingPedestal": [
+                24,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 12,
+                "z": 3
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            }
+          ]
+        }
+      ],
+      "firstTeamOrdersDifferent": 0,
+      "firstOpponentOrdersDifferent": 0,
+      "firstCreditedEvent": {
+        "type": "tag",
+        "secondsAfterRestart": 6.05
+      },
+      "recordedFlagOrTagEvents": 4,
+      "teammateBroadcasts": 150,
+      "teammateRadioCharacters": 12359,
+      "restartScore": [
+        0,
+        1
+      ],
+      "score": [
+        1,
+        2
+      ],
+      "secondHalfPoints": [
+        1,
+        1
+      ]
+    },
+    {
+      "arm": "forget",
+      "jersey": 3,
+      "jerseyStatus": {
+        "status": "returning"
+      },
+      "firstOrder": {
+        "op": "go",
+        "x": 18,
+        "z": 7
+      },
+      "opening": [
+        {
+          "tick": 1200,
+          "players": [
+            {
+              "seat": 0,
+              "from": [
+                23,
+                1
+              ],
+              "to": [
+                21,
+                3
+              ],
+              "opposingPedestal": [
+                2,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 21,
+                "z": 3
+              },
+              "netBlocksTowardOpposingEnd": 2,
+              "tagged": false
+            },
+            {
+              "seat": 1,
+              "from": [
+                23,
+                3
+              ],
+              "to": [
+                18,
+                3
+              ],
+              "opposingPedestal": [
+                2,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 18,
+                "z": 3
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 2,
+              "from": [
+                23,
+                5
+              ],
+              "to": [
+                18,
+                5
+              ],
+              "opposingPedestal": [
+                2,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 18,
+                "z": 5
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 3,
+              "from": [
+                23,
+                7
+              ],
+              "to": [
+                18,
+                7
+              ],
+              "opposingPedestal": [
+                2,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 18,
+                "z": 7
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 4,
+              "from": [
+                23,
+                9
+              ],
+              "to": [
+                18,
+                9
+              ],
+              "opposingPedestal": [
+                2,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 18,
+                "z": 9
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 5,
+              "from": [
+                23,
+                4
+              ],
+              "to": [
+                19,
+                3
+              ],
+              "opposingPedestal": [
+                2,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 19,
+                "z": 3
+              },
+              "netBlocksTowardOpposingEnd": 4,
+              "tagged": false
+            },
+            {
+              "seat": 6,
+              "from": [
+                3,
+                1
+              ],
+              "to": [
+                8,
+                1
+              ],
+              "opposingPedestal": [
+                24,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 8,
+                "z": 1
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 7,
+              "from": [
+                3,
+                3
+              ],
+              "to": [
+                8,
+                3
+              ],
+              "opposingPedestal": [
+                24,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 8,
+                "z": 3
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 8,
+              "from": [
+                3,
+                5
+              ],
+              "to": [
+                8,
+                5
+              ],
+              "opposingPedestal": [
+                24,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 8,
+                "z": 5
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 9,
+              "from": [
+                3,
+                7
+              ],
+              "to": [
+                8,
+                7
+              ],
+              "opposingPedestal": [
+                24,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 8,
+                "z": 7
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 10,
+              "from": [
+                3,
+                9
+              ],
+              "to": [
+                8,
+                9
+              ],
+              "opposingPedestal": [
+                24,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 8,
+                "z": 9
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 11,
+              "from": [
+                3,
+                4
+              ],
+              "to": [
+                7,
+                3
+              ],
+              "opposingPedestal": [
+                24,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 7,
+                "z": 3
+              },
+              "netBlocksTowardOpposingEnd": 4,
+              "tagged": false
+            }
+          ]
+        },
+        {
+          "tick": 1240,
+          "players": [
+            {
+              "seat": 0,
+              "from": [
+                21,
+                3
+              ],
+              "to": [
+                19,
+                6
+              ],
+              "opposingPedestal": [
+                2,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 19,
+                "z": 6
+              },
+              "netBlocksTowardOpposingEnd": 2,
+              "tagged": false
+            },
+            {
+              "seat": 1,
+              "from": [
+                18,
+                3
+              ],
+              "to": [
+                13,
+                3
+              ],
+              "opposingPedestal": [
+                2,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 13,
+                "z": 3
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 2,
+              "from": [
+                18,
+                5
+              ],
+              "to": [
+                13,
+                5
+              ],
+              "opposingPedestal": [
+                2,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 13,
+                "z": 5
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 3,
+              "from": [
+                18,
+                7
+              ],
+              "to": [
+                13,
+                7
+              ],
+              "opposingPedestal": [
+                2,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 13,
+                "z": 7
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 4,
+              "from": [
+                18,
+                9
+              ],
+              "to": [
+                13,
+                9
+              ],
+              "opposingPedestal": [
+                2,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 13,
+                "z": 9
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 5,
+              "from": [
+                19,
+                3
+              ],
+              "to": [
+                14,
+                3
+              ],
+              "opposingPedestal": [
+                2,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 14,
+                "z": 3
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 6,
+              "from": [
+                8,
+                1
+              ],
+              "to": [
+                13,
+                1
+              ],
+              "opposingPedestal": [
+                24,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 13,
+                "z": 1
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 7,
+              "from": [
+                8,
+                3
+              ],
+              "to": [
+                13,
+                3
+              ],
+              "opposingPedestal": [
+                24,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 13,
+                "z": 3
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 8,
+              "from": [
+                8,
+                5
+              ],
+              "to": [
+                13,
+                5
+              ],
+              "opposingPedestal": [
+                24,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 13,
+                "z": 5
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 9,
+              "from": [
+                8,
+                7
+              ],
+              "to": [
+                13,
+                7
+              ],
+              "opposingPedestal": [
+                24,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 13,
+                "z": 7
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 10,
+              "from": [
+                8,
+                9
+              ],
+              "to": [
+                13,
+                9
+              ],
+              "opposingPedestal": [
+                24,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 13,
+                "z": 9
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            },
+            {
+              "seat": 11,
+              "from": [
+                7,
+                3
+              ],
+              "to": [
+                12,
+                3
+              ],
+              "opposingPedestal": [
+                24,
+                5
+              ],
+              "command": {
+                "op": "go",
+                "x": 12,
+                "z": 3
+              },
+              "netBlocksTowardOpposingEnd": 5,
+              "tagged": false
+            }
+          ]
+        }
+      ],
+      "firstTeamOrdersDifferent": 4,
+      "firstOpponentOrdersDifferent": 0,
+      "firstCreditedEvent": {
+        "type": "steal",
+        "secondsAfterRestart": 9.2
+      },
+      "recordedFlagOrTagEvents": 5,
+      "teammateBroadcasts": 149,
+      "teammateRadioCharacters": 12684,
+      "restartScore": [
+        0,
+        1
+      ],
+      "score": [
+        2,
+        2
+      ],
+      "secondHalfPoints": [
+        2,
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "tapeDigest": "6cfa69a5c4356853f97b3446d82274c88f19402b903f8599acceab23358401e6",
+  "physical": {
+    "source": "luna",
+    "runtime": "f9cddb2fe6e0a4fa07e556572c1e472c9d5f5ccf0dfc2b2015f561fea511fef3",
+    "complete": true,
+    "start": 0,
+    "tick": 2400,
+    "seriesScore": [
+      1,
+      2
+    ],
+    "turns": 60,
+    "checkedViews": 720,
+    "frames": 480,
+    "halftimeChanges": 1,
+    "nativeSessions": [
+      {
+        "from": 0,
+        "through": 2400,
+        "seats": 12
+      }
+    ],
+    "finalDigest": "311dbcf6e3352093d3ca03771588dfefff8a6a692271352cdb74d1ae8e14ecd1"
+  },
+  "inference": {
+    "source": "luna",
+    "startTick": 0,
+    "endTick": 2400,
+    "score": [
+      1,
+      2
+    ],
+    "turns": 60,
+    "seats": 12,
+    "decisions": 720,
+    "verifiedImages": 720,
+    "receiptsVerified": 732,
+    "gamePromptsReconstructed": 732,
+    "acceptedPromptsKnown": 728,
+    "retriesWithRecordedPrompt": 2,
+    "retriesWithMissingPrompt": 4,
+    "checkpointsVerified": 60,
+    "runtimeFilesVerified": 13,
+    "halftimeWriters": 12,
+    "verifiedHalftimeImages": 12,
+    "halftimeOutputTokens": 1019,
+    "halftimeDeliveries": 72,
+    "declaredMemoryResets": 0,
+    "privateNoteLinks": 708,
+    "radioDeliveries": 4254,
+    "outputTokens": 147386,
+    "medianCallMs": 6770,
+    "retried": 4
+  }
+}

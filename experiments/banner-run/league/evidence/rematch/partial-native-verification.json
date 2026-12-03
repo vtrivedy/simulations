@@ -1,0 +1,54 @@
+{
+  "source": "scripted native integration controls",
+  "prefixBeforeHalf": {
+    "source": "scripted",
+    "runtime": "9dbf3644471c85ed6f8802c7ba973873afbcffe3cfe0ce1a324339cc24065398",
+    "complete": false,
+    "start": 0,
+    "tick": 40,
+    "seriesScore": [
+      0,
+      0
+    ],
+    "turns": 1,
+    "checkedViews": 12,
+    "frames": 8,
+    "halftimeChanges": 0,
+    "nativeSessions": [
+      {
+        "from": 0,
+        "through": 40,
+        "seats": 12
+      }
+    ],
+    "finalDigest": "56138c6652e59a3d537806a6a8852b07b40dee53d32b98d4b2bd2de540988dbe"
+  },
+  "prefixAtHalf": {
+    "source": "scripted",
+    "runtime": "9dbf3644471c85ed6f8802c7ba973873afbcffe3cfe0ce1a324339cc24065398",
+    "complete": false,
+    "start": 0,
+    "tick": 80,
+    "seriesScore": [
+      0,
+      0
+    ],
+    "turns": 2,
+    "checkedViews": 24,
+    "frames": 16,
+    "halftimeChanges": 1,
+    "nativeSessions": [
+      {
+        "from": 0,
+        "through": 80,
+        "seats": 12
+      }
+    ],
+    "finalDigest": "e16a88db90310540c5b4bb7b055459f7152a4c951c1435c0eb412cbf7c9e3fbc"
+  },
+  "rejected": [
+    "missing reply in one native seat",
+    "extra archived turn",
+    "missing huddle at halftime"
+  ]
+}

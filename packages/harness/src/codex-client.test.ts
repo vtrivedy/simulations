@@ -45,10 +45,12 @@ describe("codex-client", () => {
 
   test("CodexJsonClient retries on malformed output and accumulates usage", async () => {
     let calls = 0;
+    const sent: string[] = [];
     const client = new CodexJsonClient({
       model: DEFAULT_LUNA_MODEL,
       maxRetries: 2,
-      customRunner: async () => {
+      customRunner: async (request) => {
+        sent.push(request.stdinText);
         calls++;
         if (calls === 1) {
           return {
@@ -93,6 +95,9 @@ describe("codex-client", () => {
 
     expect(res.ok).toBe(true);
     expect(res.attempts).toBe(2);
+    expect(sent[0]).toBe("test prompt");
+    expect(sent[1]).toContain("[RETRY 2/3]");
+    expect(res.acceptedPrompt).toBe(sent[1]);
     expect(res.value).toEqual({ decision: "bid", mw: 25 });
     expect(res.usage.inputTokens).toBe(220);
     expect(res.usage.cachedInputTokens).toBe(80);

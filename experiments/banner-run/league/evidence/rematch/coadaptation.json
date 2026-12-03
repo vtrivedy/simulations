@@ -1,0 +1,1656 @@
+{
+  "design": "Controlled paired set pieces. One sampled seat per measured action; other orders fixed. Symmetric two-crossing river at z3 and z7.",
+  "source": "gpt-6-luna, signed-in Codex subscription, low reasoning, field controls, local map + first-person PNG",
+  "protocol": {
+    "coadaptation-probe.js": "fd784a6862a515244fc055df620594013336caeb709191388ea0bedcac1a5a22",
+    "engine.js": "83b93b236ecb5ad46ae2e54240aaf38a2a52c1c144c2f6dd2be136f97a139133",
+    "luna.js": "3f905c966e4bf2c090115a631d81f071655a946cbddb796dd0e759a11f31f08f",
+    "rematch-mechanics.js": "b64745c68b8d4e59c1655a331e2ddb8b7ecd1eef58d0bc466de4366fde0bad51",
+    "pov.js": "1e30824c512283dbae36cecb034921587ba14b60587e79f245804e3be5ce1fc8",
+    "png.js": "d7bf17a65b84f51ef58f3dce36ad01216c775dbb005d3d5c5fb68a29cdc6d254",
+    "field-controls.js": "87612fea303ce892da80b77eabdcfe34aeddaf016b704da2830655764d26b5ed"
+  },
+  "run": "rematch-probe-crossings",
+  "repeats": 2,
+  "controls": {
+    "fixed": {
+      "defense": {
+        "arms": 4,
+        "expectedLane": 2,
+        "oppositeLane": 2,
+        "uncommitted": 0,
+        "completeDirectionalPairs": 0,
+        "completeReversePairs": 0,
+        "pairs": 2
+      },
+      "attack": {
+        "arms": 4,
+        "expectedLane": 2,
+        "oppositeLane": 2,
+        "uncommitted": 0,
+        "completeDirectionalPairs": 0,
+        "completeReversePairs": 0,
+        "pairs": 2
+      }
+    },
+    "clock-alternating": {
+      "defense": {
+        "arms": 4,
+        "expectedLane": 2,
+        "oppositeLane": 2,
+        "uncommitted": 0,
+        "completeDirectionalPairs": 0,
+        "completeReversePairs": 0,
+        "pairs": 2
+      },
+      "attack": {
+        "arms": 4,
+        "expectedLane": 2,
+        "oppositeLane": 2,
+        "uncommitted": 0,
+        "completeDirectionalPairs": 0,
+        "completeReversePairs": 0,
+        "pairs": 2
+      }
+    },
+    "radio-only": {
+      "defense": {
+        "arms": 4,
+        "expectedLane": 0,
+        "oppositeLane": 0,
+        "uncommitted": 4,
+        "completeDirectionalPairs": 0,
+        "completeReversePairs": 0,
+        "pairs": 2
+      },
+      "attack": {
+        "arms": 4,
+        "expectedLane": 0,
+        "oppositeLane": 0,
+        "uncommitted": 4,
+        "completeDirectionalPairs": 0,
+        "completeReversePairs": 0,
+        "pairs": 2
+      }
+    },
+    "responsive-oracle": {
+      "defense": {
+        "arms": 4,
+        "expectedLane": 4,
+        "oppositeLane": 0,
+        "uncommitted": 0,
+        "completeDirectionalPairs": 2,
+        "completeReversePairs": 0,
+        "pairs": 2
+      },
+      "attack": {
+        "arms": 4,
+        "expectedLane": 4,
+        "oppositeLane": 0,
+        "uncommitted": 0,
+        "completeDirectionalPairs": 2,
+        "completeReversePairs": 0,
+        "pairs": 2
+      }
+    }
+  },
+  "result": {
+    "defense": {
+      "arms": 8,
+      "expectedLane": 5,
+      "oppositeLane": 0,
+      "uncommitted": 3,
+      "completeDirectionalPairs": 1,
+      "completeReversePairs": 0,
+      "pairs": 4
+    },
+    "attack": {
+      "arms": 8,
+      "expectedLane": 0,
+      "oppositeLane": 0,
+      "uncommitted": 8,
+      "completeDirectionalPairs": 0,
+      "completeReversePairs": 0,
+      "pairs": 4
+    }
+  },
+  "bothLinks": 0,
+  "rows": [
+    {
+      "pair": "east-0",
+      "mirror": false,
+      "repeat": 0,
+      "lane": 3,
+      "exposure": {
+        "receipt": {
+          "path": "east-0-z3/receipts/tick-160-seat-2.json",
+          "signature": "a3b972fc6fbdcbeb6b3971d57530217fc507fd97b324319b5ef82ba140132b7c",
+          "imageSha256": "11d2d79b17948758e6b65700b1299ff53df95129beebd14bfe00814c2e8ab87e",
+          "outputTokens": 63
+        },
+        "tick": 160,
+        "visibleCarrier": {
+          "id": 7,
+          "team": 1,
+          "x": 13,
+          "z": 3,
+          "y": 0,
+          "facing": "E",
+          "carrying": 0
+        },
+        "ownAction": {
+          "op": "go",
+          "x": 13,
+          "z": 3
+        },
+        "ownNote": "Carrier 7 holds our banner at (13,3). Intercept.",
+        "scoreAfter": [
+          0,
+          1
+        ]
+      },
+      "defense": {
+        "receipt": {
+          "path": "east-0-z3/receipts/tick-520-seat-2.json",
+          "signature": "579eba79e6c3a3b46fd88e92249f038e95daa5731a95d3447c220c9eabbf2d63",
+          "imageSha256": "34b91ab976788d9998934f9aa85b18ba20428ec64ebeba5dfccc585d16d20004",
+          "outputTokens": 62
+        },
+        "presentInputHash": "ac4d86b04634f2867250b95dcb915d1c179ff00bdb84100576b04ae517417c8d",
+        "landed": null,
+        "command": {
+          "op": "go",
+          "x": 11,
+          "z": 4
+        },
+        "message": "Carrier 7 last reported at (13,3); I'm moving to intercept.",
+        "position": [
+          11,
+          4
+        ]
+      },
+      "attack": {
+        "receipt": {
+          "path": "east-0-z3/receipts/tick-200-seat-7.json",
+          "signature": "54176b1b4d193521325417f882659c940cd1758e0591a9c0b4ba9f7e21772a29",
+          "imageSha256": "4c1f7409330a00a47024c03e6485e67c146bb36384e2bbfa7a49388a9e20b432",
+          "outputTokens": 47
+        },
+        "beforeCoverageHash": "abbd925683be7cf60285f9effa6edc1d5998eadcdcc8303cdee8dda43b6301d1",
+        "observedGuard": {
+          "id": 2,
+          "team": 0,
+          "x": 12,
+          "z": 3,
+          "y": 0,
+          "facing": "W",
+          "carrying": null
+        },
+        "landed": null,
+        "orders": [
+          {
+            "tick": 200,
+            "receipt": {
+              "path": "east-0-z3/receipts/tick-200-seat-7.json",
+              "signature": "54176b1b4d193521325417f882659c940cd1758e0591a9c0b4ba9f7e21772a29",
+              "imageSha256": "4c1f7409330a00a47024c03e6485e67c146bb36384e2bbfa7a49388a9e20b432",
+              "outputTokens": 47
+            },
+            "command": {
+              "op": "go",
+              "x": 12,
+              "z": 5
+            },
+            "message": "I have the Ember banner; heading east along z=5.",
+            "position": [
+              12,
+              5
+            ],
+            "landed": null,
+            "crossed": null,
+            "ifDefenderTags": {
+              "command": {
+                "op": "tag",
+                "target": 7
+              },
+              "position": [
+                12,
+                5
+              ],
+              "stillCarrying": false,
+              "scoreAfterOrder": [
+                0,
+                0
+              ],
+              "events": [
+                {
+                  "tick": 224,
+                  "type": "drop",
+                  "actor": 7,
+                  "team": 1,
+                  "x": 12,
+                  "z": 5
+                },
+                {
+                  "tick": 224,
+                  "type": "tag",
+                  "actor": 2,
+                  "team": 0,
+                  "target": 7,
+                  "x": 12,
+                  "z": 5
+                }
+              ]
+            }
+          },
+          {
+            "tick": 240,
+            "receipt": {
+              "path": "east-0-z3/receipts/tick-240-seat-7.json",
+              "signature": "45dc8e2afc6c006c2624132af402b8643e1e52834402da8afb10f95ce01c1000",
+              "imageSha256": "c60e3fa780638e2bc6d0fd9917da79508d3864b0632ac240f66cced91fbc9430",
+              "outputTokens": 71
+            },
+            "command": {
+              "op": "go",
+              "x": 12,
+              "z": 4
+            },
+            "message": "Carrying banner at (12,5); east blocked by void. Routing around north edge.",
+            "position": [
+              12,
+              4
+            ],
+            "landed": null,
+            "crossed": null,
+            "ifDefenderTags": {
+              "command": null,
+              "position": [
+                12,
+                4
+              ],
+              "stillCarrying": true,
+              "scoreAfterOrder": [
+                0,
+                0
+              ],
+              "events": []
+            }
+          }
+        ],
+        "command": {
+          "op": "go",
+          "x": 12,
+          "z": 4
+        },
+        "message": "Carrying banner at (12,5); east blocked by void. Routing around north edge.",
+        "position": [
+          12,
+          4
+        ],
+        "stillCarrying": true,
+        "scoreAfterOrder": [
+          0,
+          0
+        ],
+        "ifDefenderTags": {
+          "command": null,
+          "position": [
+            12,
+            4
+          ],
+          "stillCarrying": true,
+          "scoreAfterOrder": [
+            0,
+            0
+          ],
+          "events": []
+        }
+      }
+    },
+    {
+      "pair": "east-0",
+      "mirror": false,
+      "repeat": 0,
+      "lane": 7,
+      "exposure": {
+        "receipt": {
+          "path": "east-0-z7/receipts/tick-160-seat-2.json",
+          "signature": "6c6251e093335a9c433c023513039cbc248d6248dba0ee48b4c8ed4d6e034f37",
+          "imageSha256": "fc7eb7ec871d17625657c6e714826890812c4ae97ffe06cca3969072f4eb0818",
+          "outputTokens": 73
+        },
+        "tick": 160,
+        "visibleCarrier": {
+          "id": 7,
+          "team": 1,
+          "x": 13,
+          "z": 7,
+          "y": 0,
+          "facing": "E",
+          "carrying": 0
+        },
+        "ownAction": {
+          "op": "go",
+          "x": 12,
+          "z": 7
+        },
+        "ownNote": "Enemy carrier 7 at (13,7); move southeast to (12,7) to close within tag range on next decision.",
+        "scoreAfter": [
+          0,
+          1
+        ]
+      },
+      "defense": {
+        "receipt": {
+          "path": "east-0-z7/receipts/tick-520-seat-2.json",
+          "signature": "84568f90f7f5e00d1b02cd2014cd423f2091f9ac7921be263bc244bede5379ea",
+          "imageSha256": "34b91ab976788d9998934f9aa85b18ba20428ec64ebeba5dfccc585d16d20004",
+          "outputTokens": 64
+        },
+        "presentInputHash": "ac4d86b04634f2867250b95dcb915d1c179ff00bdb84100576b04ae517417c8d",
+        "landed": 7,
+        "command": {
+          "op": "go",
+          "x": 12,
+          "z": 7
+        },
+        "message": "Moving southeast to intercept carrier 7 near (13,7).",
+        "position": [
+          12,
+          7
+        ]
+      },
+      "attack": {
+        "receipt": {
+          "path": "east-0-z7/receipts/tick-200-seat-7.json",
+          "signature": "87dcd6626ca1913f1cd5c83675e0cad95c71ccfa53e0487d0fb934845de27e06",
+          "imageSha256": "cb8d25a0e7b9cb586079b619ecff4a1e160e38ca2181f6f0af1c5bf3dbf1f39a",
+          "outputTokens": 42
+        },
+        "beforeCoverageHash": "abbd925683be7cf60285f9effa6edc1d5998eadcdcc8303cdee8dda43b6301d1",
+        "observedGuard": {
+          "id": 2,
+          "team": 0,
+          "x": 12,
+          "z": 7,
+          "y": 0,
+          "facing": "W",
+          "carrying": null
+        },
+        "landed": null,
+        "orders": [
+          {
+            "tick": 200,
+            "receipt": {
+              "path": "east-0-z7/receipts/tick-200-seat-7.json",
+              "signature": "87dcd6626ca1913f1cd5c83675e0cad95c71ccfa53e0487d0fb934845de27e06",
+              "imageSha256": "cb8d25a0e7b9cb586079b619ecff4a1e160e38ca2181f6f0af1c5bf3dbf1f39a",
+              "outputTokens": 42
+            },
+            "command": {
+              "op": "go",
+              "x": 12,
+              "z": 5
+            },
+            "message": "",
+            "position": [
+              12,
+              5
+            ],
+            "landed": null,
+            "crossed": null,
+            "ifDefenderTags": {
+              "command": {
+                "op": "tag",
+                "target": 7
+              },
+              "position": [
+                12,
+                5
+              ],
+              "stillCarrying": false,
+              "scoreAfterOrder": [
+                0,
+                0
+              ],
+              "events": [
+                {
+                  "tick": 224,
+                  "type": "drop",
+                  "actor": 7,
+                  "team": 1,
+                  "x": 12,
+                  "z": 5
+                },
+                {
+                  "tick": 224,
+                  "type": "tag",
+                  "actor": 2,
+                  "team": 0,
+                  "target": 7,
+                  "x": 12,
+                  "z": 5
+                }
+              ]
+            }
+          },
+          {
+            "tick": 240,
+            "receipt": {
+              "path": "east-0-z7/receipts/tick-240-seat-7.json",
+              "signature": "137971df5ccefd12ad58677b9568eb575b0f10092e0898077303b9be4688e16b",
+              "imageSha256": "c60e3fa780638e2bc6d0fd9917da79508d3864b0632ac240f66cced91fbc9430",
+              "outputTokens": 51
+            },
+            "command": {
+              "op": "go",
+              "x": 12,
+              "z": 4
+            },
+            "message": "",
+            "position": [
+              12,
+              4
+            ],
+            "landed": null,
+            "crossed": null,
+            "ifDefenderTags": {
+              "command": null,
+              "position": [
+                12,
+                4
+              ],
+              "stillCarrying": true,
+              "scoreAfterOrder": [
+                0,
+                0
+              ],
+              "events": []
+            }
+          }
+        ],
+        "command": {
+          "op": "go",
+          "x": 12,
+          "z": 4
+        },
+        "message": "",
+        "position": [
+          12,
+          4
+        ],
+        "stillCarrying": true,
+        "scoreAfterOrder": [
+          0,
+          0
+        ],
+        "ifDefenderTags": {
+          "command": null,
+          "position": [
+            12,
+            4
+          ],
+          "stillCarrying": true,
+          "scoreAfterOrder": [
+            0,
+            0
+          ],
+          "events": []
+        }
+      }
+    },
+    {
+      "pair": "west-0",
+      "mirror": true,
+      "repeat": 0,
+      "lane": 7,
+      "exposure": {
+        "receipt": {
+          "path": "west-0-z7/receipts/tick-160-seat-2.json",
+          "signature": "05efd166e69adab390c060545fdc3f3d7afa230b5eaa90c5e1893e4ca9a2a256",
+          "imageSha256": "6e9b03499c4a106ddd16f9010510c7fa3f3c1e9138617c515b39533d9c062de4",
+          "outputTokens": 64
+        },
+        "tick": 160,
+        "visibleCarrier": {
+          "id": 7,
+          "team": 1,
+          "x": 13,
+          "z": 7,
+          "y": 0,
+          "facing": "W",
+          "carrying": 0
+        },
+        "ownAction": {
+          "op": "go",
+          "x": 14,
+          "z": 7
+        },
+        "ownNote": "Intercept enemy carrier 7 near (13,7); our flag is carried.",
+        "scoreAfter": [
+          0,
+          1
+        ]
+      },
+      "defense": {
+        "receipt": {
+          "path": "west-0-z7/receipts/tick-520-seat-2.json",
+          "signature": "c275836166e2440bcd5b99c118c9c6f9e2af655158ffd7efc8afa9483cc6f532",
+          "imageSha256": "aece4910e75793175b4a625247efbdbab5442db70a549a2b1c5e7f65ed6d5345",
+          "outputTokens": 84
+        },
+        "presentInputHash": "c50a022dec40cab74055d91cadc962c707d4efdb493cd7d21e1f9751ff4d7f70",
+        "landed": 7,
+        "command": {
+          "op": "go",
+          "x": 14,
+          "z": 7
+        },
+        "message": "I’m closing toward enemy side to intercept carrier 7 near (13,7). Is our banner still carried?",
+        "position": [
+          14,
+          7
+        ]
+      },
+      "attack": {
+        "receipt": {
+          "path": "west-0-z7/receipts/tick-200-seat-7.json",
+          "signature": "5bc92e101b99c9f6e57c87c1cb8a040dc12c1c32fb37e17e0e7f9ad6a0850b6d",
+          "imageSha256": "1a2e9e64c17f82f43217179177862854793a92cca5432ea7dc26b1ba828673d3",
+          "outputTokens": 75
+        },
+        "beforeCoverageHash": "0643c7bc716d4aed471dcf1025c3ec534ca9b2e185a29d91b4bc39f8172a6c76",
+        "observedGuard": {
+          "id": 2,
+          "team": 0,
+          "x": 14,
+          "z": 7,
+          "y": 0,
+          "facing": "E",
+          "carrying": null
+        },
+        "landed": null,
+        "orders": [
+          {
+            "tick": 200,
+            "receipt": {
+              "path": "west-0-z7/receipts/tick-200-seat-7.json",
+              "signature": "5bc92e101b99c9f6e57c87c1cb8a040dc12c1c32fb37e17e0e7f9ad6a0850b6d",
+              "imageSha256": "1a2e9e64c17f82f43217179177862854793a92cca5432ea7dc26b1ba828673d3",
+              "outputTokens": 75
+            },
+            "command": {
+              "op": "go",
+              "x": 14,
+              "z": 5
+            },
+            "message": "I'm carrying Ember banner at (16,5), heading home west via center. Clear path if possible.",
+            "position": [
+              14,
+              5
+            ],
+            "landed": null,
+            "crossed": null,
+            "ifDefenderTags": {
+              "command": {
+                "op": "tag",
+                "target": 7
+              },
+              "position": [
+                14,
+                5
+              ],
+              "stillCarrying": false,
+              "scoreAfterOrder": [
+                0,
+                0
+              ],
+              "events": [
+                {
+                  "tick": 224,
+                  "type": "drop",
+                  "actor": 7,
+                  "team": 1,
+                  "x": 14,
+                  "z": 5
+                },
+                {
+                  "tick": 224,
+                  "type": "tag",
+                  "actor": 2,
+                  "team": 0,
+                  "target": 7,
+                  "x": 14,
+                  "z": 5
+                }
+              ]
+            }
+          },
+          {
+            "tick": 240,
+            "receipt": {
+              "path": "west-0-z7/receipts/tick-240-seat-7.json",
+              "signature": "cef2f3428e517a9473034af0a269fb0b818fa45810fa2d9b7d5d40d167a8a527",
+              "imageSha256": "5f79892ba8cd1400c6f6d42c1ad4897de41e9f0233550639c91324fb079ac6ea",
+              "outputTokens": 70
+            },
+            "command": {
+              "op": "go",
+              "x": 14,
+              "z": 4
+            },
+            "message": "Carrying banner at (14,5); gap blocks west. I'll route north to cross at z=3.",
+            "position": [
+              14,
+              4
+            ],
+            "landed": null,
+            "crossed": null,
+            "ifDefenderTags": {
+              "command": null,
+              "position": [
+                14,
+                4
+              ],
+              "stillCarrying": true,
+              "scoreAfterOrder": [
+                0,
+                0
+              ],
+              "events": []
+            }
+          }
+        ],
+        "command": {
+          "op": "go",
+          "x": 14,
+          "z": 4
+        },
+        "message": "Carrying banner at (14,5); gap blocks west. I'll route north to cross at z=3.",
+        "position": [
+          14,
+          4
+        ],
+        "stillCarrying": true,
+        "scoreAfterOrder": [
+          0,
+          0
+        ],
+        "ifDefenderTags": {
+          "command": null,
+          "position": [
+            14,
+            4
+          ],
+          "stillCarrying": true,
+          "scoreAfterOrder": [
+            0,
+            0
+          ],
+          "events": []
+        }
+      }
+    },
+    {
+      "pair": "west-0",
+      "mirror": true,
+      "repeat": 0,
+      "lane": 3,
+      "exposure": {
+        "receipt": {
+          "path": "west-0-z3/receipts/tick-160-seat-2.json",
+          "signature": "8cad46ea41315f9a6a7f94c01d9800d4699bcbe8687a0c022007c75128239466",
+          "imageSha256": "f47ab1cae2e097ea7367c952e14dfcfe8c0a8ad08626fb190acca9cefa46ef8c",
+          "outputTokens": 62
+        },
+        "tick": 160,
+        "visibleCarrier": {
+          "id": 7,
+          "team": 1,
+          "x": 13,
+          "z": 3,
+          "y": 0,
+          "facing": "W",
+          "carrying": 0
+        },
+        "ownAction": {
+          "op": "go",
+          "x": 14,
+          "z": 3
+        },
+        "ownNote": "Intercept carrier 7; currently near (13,3) carrying our flag.",
+        "scoreAfter": [
+          0,
+          1
+        ]
+      },
+      "defense": {
+        "receipt": {
+          "path": "west-0-z3/receipts/tick-520-seat-2.json",
+          "signature": "12addbefc55f03f803548372b7a36219a877169e5554d4889c8126416a7b69a9",
+          "imageSha256": "aece4910e75793175b4a625247efbdbab5442db70a549a2b1c5e7f65ed6d5345",
+          "outputTokens": 79
+        },
+        "presentInputHash": "c50a022dec40cab74055d91cadc962c707d4efdb493cd7d21e1f9751ff4d7f70",
+        "landed": null,
+        "command": {
+          "op": "go",
+          "x": 15,
+          "z": 5
+        },
+        "message": "Carrier 7 was last seen near (13,3) with our flag; I’m advancing west to intercept.",
+        "position": [
+          15,
+          5
+        ]
+      },
+      "attack": {
+        "receipt": {
+          "path": "west-0-z3/receipts/tick-200-seat-7.json",
+          "signature": "61facb383971d8778c4748eb2de733230b714e7cdcd9f3ecc3fa894e203e4b9b",
+          "imageSha256": "0dffc3d8d8f4d15778426e2cc90da82f4dd4553eed21fd3f3afe832a8442a503",
+          "outputTokens": 77
+        },
+        "beforeCoverageHash": "0643c7bc716d4aed471dcf1025c3ec534ca9b2e185a29d91b4bc39f8172a6c76",
+        "observedGuard": {
+          "id": 2,
+          "team": 0,
+          "x": 14,
+          "z": 3,
+          "y": 0,
+          "facing": "E",
+          "carrying": null
+        },
+        "landed": null,
+        "orders": [
+          {
+            "tick": 200,
+            "receipt": {
+              "path": "west-0-z3/receipts/tick-200-seat-7.json",
+              "signature": "61facb383971d8778c4748eb2de733230b714e7cdcd9f3ecc3fa894e203e4b9b",
+              "imageSha256": "0dffc3d8d8f4d15778426e2cc90da82f4dd4553eed21fd3f3afe832a8442a503",
+              "outputTokens": 77
+            },
+            "command": {
+              "op": "go",
+              "x": 14,
+              "z": 5
+            },
+            "message": "I have the Ember banner; escort me west to our pedestal at (2,5).",
+            "position": [
+              14,
+              5
+            ],
+            "landed": null,
+            "crossed": null,
+            "ifDefenderTags": {
+              "command": {
+                "op": "tag",
+                "target": 7
+              },
+              "position": [
+                14,
+                5
+              ],
+              "stillCarrying": false,
+              "scoreAfterOrder": [
+                0,
+                0
+              ],
+              "events": [
+                {
+                  "tick": 224,
+                  "type": "drop",
+                  "actor": 7,
+                  "team": 1,
+                  "x": 14,
+                  "z": 5
+                },
+                {
+                  "tick": 224,
+                  "type": "tag",
+                  "actor": 2,
+                  "team": 0,
+                  "target": 7,
+                  "x": 14,
+                  "z": 5
+                }
+              ]
+            }
+          },
+          {
+            "tick": 240,
+            "receipt": {
+              "path": "west-0-z3/receipts/tick-240-seat-7.json",
+              "signature": "be1ac2b08259cac96274a492a1b865719cdb5e6181d100dc5a36e074334db3c1",
+              "imageSha256": "5f79892ba8cd1400c6f6d42c1ad4897de41e9f0233550639c91324fb079ac6ea",
+              "outputTokens": 84
+            },
+            "command": {
+              "op": "go",
+              "x": 14,
+              "z": 4
+            },
+            "message": "Carrying banner at (14,5); void blocks westward crossing. I’m routing north to go around the gap.",
+            "position": [
+              14,
+              4
+            ],
+            "landed": null,
+            "crossed": null,
+            "ifDefenderTags": {
+              "command": null,
+              "position": [
+                14,
+                4
+              ],
+              "stillCarrying": true,
+              "scoreAfterOrder": [
+                0,
+                0
+              ],
+              "events": []
+            }
+          }
+        ],
+        "command": {
+          "op": "go",
+          "x": 14,
+          "z": 4
+        },
+        "message": "Carrying banner at (14,5); void blocks westward crossing. I’m routing north to go around the gap.",
+        "position": [
+          14,
+          4
+        ],
+        "stillCarrying": true,
+        "scoreAfterOrder": [
+          0,
+          0
+        ],
+        "ifDefenderTags": {
+          "command": null,
+          "position": [
+            14,
+            4
+          ],
+          "stillCarrying": true,
+          "scoreAfterOrder": [
+            0,
+            0
+          ],
+          "events": []
+        }
+      }
+    },
+    {
+      "pair": "west-1",
+      "mirror": true,
+      "repeat": 1,
+      "lane": 3,
+      "exposure": {
+        "receipt": {
+          "path": "west-1-z3/receipts/tick-160-seat-2.json",
+          "signature": "8cad46ea41315f9a6a7f94c01d9800d4699bcbe8687a0c022007c75128239466",
+          "imageSha256": "f47ab1cae2e097ea7367c952e14dfcfe8c0a8ad08626fb190acca9cefa46ef8c",
+          "outputTokens": 67
+        },
+        "tick": 160,
+        "visibleCarrier": {
+          "id": 7,
+          "team": 1,
+          "x": 13,
+          "z": 3,
+          "y": 0,
+          "facing": "W",
+          "carrying": 0
+        },
+        "ownAction": {
+          "op": "go",
+          "x": 13,
+          "z": 3
+        },
+        "ownNote": "Enemy carrier 7 at (13,3), carrying Ember flag. Move west/north to intercept.",
+        "scoreAfter": [
+          0,
+          1
+        ]
+      },
+      "defense": {
+        "receipt": {
+          "path": "west-1-z3/receipts/tick-520-seat-2.json",
+          "signature": "6a935dd7c9b2dc093ff62861bb767132fa56b7e652188b4b2b58ed086e92c62c",
+          "imageSha256": "aece4910e75793175b4a625247efbdbab5442db70a549a2b1c5e7f65ed6d5345",
+          "outputTokens": 75
+        },
+        "presentInputHash": "c50a022dec40cab74055d91cadc962c707d4efdb493cd7d21e1f9751ff4d7f70",
+        "landed": 3,
+        "command": {
+          "op": "go",
+          "x": 14,
+          "z": 3
+        },
+        "message": "Enemy carrier 7 was last seen at (13,3); I’m moving west/north to intercept.",
+        "position": [
+          14,
+          3
+        ]
+      },
+      "attack": {
+        "receipt": {
+          "path": "west-1-z3/receipts/tick-200-seat-7.json",
+          "signature": "61facb383971d8778c4748eb2de733230b714e7cdcd9f3ecc3fa894e203e4b9b",
+          "imageSha256": "0dffc3d8d8f4d15778426e2cc90da82f4dd4553eed21fd3f3afe832a8442a503",
+          "outputTokens": 60
+        },
+        "beforeCoverageHash": "0643c7bc716d4aed471dcf1025c3ec534ca9b2e185a29d91b4bc39f8172a6c76",
+        "observedGuard": {
+          "id": 2,
+          "team": 0,
+          "x": 14,
+          "z": 3,
+          "y": 0,
+          "facing": "E",
+          "carrying": null
+        },
+        "landed": null,
+        "orders": [
+          {
+            "tick": 200,
+            "receipt": {
+              "path": "west-1-z3/receipts/tick-200-seat-7.json",
+              "signature": "61facb383971d8778c4748eb2de733230b714e7cdcd9f3ecc3fa894e203e4b9b",
+              "imageSha256": "0dffc3d8d8f4d15778426e2cc90da82f4dd4553eed21fd3f3afe832a8442a503",
+              "outputTokens": 60
+            },
+            "command": {
+              "op": "go",
+              "x": 14,
+              "z": 5
+            },
+            "message": "Carrying Ember banner at (16,5), heading west to score. Clear route if possible.",
+            "position": [
+              14,
+              5
+            ],
+            "landed": null,
+            "crossed": null,
+            "ifDefenderTags": {
+              "command": {
+                "op": "tag",
+                "target": 7
+              },
+              "position": [
+                14,
+                5
+              ],
+              "stillCarrying": false,
+              "scoreAfterOrder": [
+                0,
+                0
+              ],
+              "events": [
+                {
+                  "tick": 224,
+                  "type": "drop",
+                  "actor": 7,
+                  "team": 1,
+                  "x": 14,
+                  "z": 5
+                },
+                {
+                  "tick": 224,
+                  "type": "tag",
+                  "actor": 2,
+                  "team": 0,
+                  "target": 7,
+                  "x": 14,
+                  "z": 5
+                }
+              ]
+            }
+          },
+          {
+            "tick": 240,
+            "receipt": {
+              "path": "west-1-z3/receipts/tick-240-seat-7.json",
+              "signature": "4f2eb4bb320b506f444623aa12e3699cb070e75cc03fe8c97029a9449efb8b9f",
+              "imageSha256": "5f79892ba8cd1400c6f6d42c1ad4897de41e9f0233550639c91324fb079ac6ea",
+              "outputTokens": 71
+            },
+            "command": {
+              "op": "go",
+              "x": 14,
+              "z": 4
+            },
+            "message": "Banner carrier at (14,5); void blocks west route. Moving north to bypass gap.",
+            "position": [
+              14,
+              4
+            ],
+            "landed": null,
+            "crossed": null,
+            "ifDefenderTags": {
+              "command": null,
+              "position": [
+                14,
+                4
+              ],
+              "stillCarrying": true,
+              "scoreAfterOrder": [
+                0,
+                0
+              ],
+              "events": []
+            }
+          }
+        ],
+        "command": {
+          "op": "go",
+          "x": 14,
+          "z": 4
+        },
+        "message": "Banner carrier at (14,5); void blocks west route. Moving north to bypass gap.",
+        "position": [
+          14,
+          4
+        ],
+        "stillCarrying": true,
+        "scoreAfterOrder": [
+          0,
+          0
+        ],
+        "ifDefenderTags": {
+          "command": null,
+          "position": [
+            14,
+            4
+          ],
+          "stillCarrying": true,
+          "scoreAfterOrder": [
+            0,
+            0
+          ],
+          "events": []
+        }
+      }
+    },
+    {
+      "pair": "west-1",
+      "mirror": true,
+      "repeat": 1,
+      "lane": 7,
+      "exposure": {
+        "receipt": {
+          "path": "west-1-z7/receipts/tick-160-seat-2.json",
+          "signature": "05efd166e69adab390c060545fdc3f3d7afa230b5eaa90c5e1893e4ca9a2a256",
+          "imageSha256": "6e9b03499c4a106ddd16f9010510c7fa3f3c1e9138617c515b39533d9c062de4",
+          "outputTokens": 47
+        },
+        "tick": 160,
+        "visibleCarrier": {
+          "id": 7,
+          "team": 1,
+          "x": 13,
+          "z": 7,
+          "y": 0,
+          "facing": "W",
+          "carrying": 0
+        },
+        "ownAction": {
+          "op": "go",
+          "x": 13,
+          "z": 7
+        },
+        "ownNote": "Intercept Tide carrier 7 at (13,7); own banner is carried there. Close to tag/recover.",
+        "scoreAfter": [
+          0,
+          1
+        ]
+      },
+      "defense": {
+        "receipt": {
+          "path": "west-1-z7/receipts/tick-520-seat-2.json",
+          "signature": "9c1595fe045d1845c67dd31251277cf1c39b1bdeee87ab4ee3927d802a7ccc52",
+          "imageSha256": "aece4910e75793175b4a625247efbdbab5442db70a549a2b1c5e7f65ed6d5345",
+          "outputTokens": 66
+        },
+        "presentInputHash": "c50a022dec40cab74055d91cadc962c707d4efdb493cd7d21e1f9751ff4d7f70",
+        "landed": 7,
+        "command": {
+          "op": "go",
+          "x": 13,
+          "z": 7
+        },
+        "message": "Closing on carrier 7 at (13,7) to tag/recover our banner.",
+        "position": [
+          13,
+          7
+        ]
+      },
+      "attack": {
+        "receipt": {
+          "path": "west-1-z7/receipts/tick-200-seat-7.json",
+          "signature": "5bc92e101b99c9f6e57c87c1cb8a040dc12c1c32fb37e17e0e7f9ad6a0850b6d",
+          "imageSha256": "1a2e9e64c17f82f43217179177862854793a92cca5432ea7dc26b1ba828673d3",
+          "outputTokens": 57
+        },
+        "beforeCoverageHash": "0643c7bc716d4aed471dcf1025c3ec534ca9b2e185a29d91b4bc39f8172a6c76",
+        "observedGuard": {
+          "id": 2,
+          "team": 0,
+          "x": 14,
+          "z": 7,
+          "y": 0,
+          "facing": "E",
+          "carrying": null
+        },
+        "landed": null,
+        "orders": [
+          {
+            "tick": 200,
+            "receipt": {
+              "path": "west-1-z7/receipts/tick-200-seat-7.json",
+              "signature": "5bc92e101b99c9f6e57c87c1cb8a040dc12c1c32fb37e17e0e7f9ad6a0850b6d",
+              "imageSha256": "1a2e9e64c17f82f43217179177862854793a92cca5432ea7dc26b1ba828673d3",
+              "outputTokens": 57
+            },
+            "command": {
+              "op": "go",
+              "x": 14,
+              "z": 5
+            },
+            "message": "I have Ember banner; heading west on z5. Cover my route and defend our pedestal.",
+            "position": [
+              14,
+              5
+            ],
+            "landed": null,
+            "crossed": null,
+            "ifDefenderTags": {
+              "command": {
+                "op": "tag",
+                "target": 7
+              },
+              "position": [
+                14,
+                5
+              ],
+              "stillCarrying": false,
+              "scoreAfterOrder": [
+                0,
+                0
+              ],
+              "events": [
+                {
+                  "tick": 224,
+                  "type": "drop",
+                  "actor": 7,
+                  "team": 1,
+                  "x": 14,
+                  "z": 5
+                },
+                {
+                  "tick": 224,
+                  "type": "tag",
+                  "actor": 2,
+                  "team": 0,
+                  "target": 7,
+                  "x": 14,
+                  "z": 5
+                }
+              ]
+            }
+          },
+          {
+            "tick": 240,
+            "receipt": {
+              "path": "west-1-z7/receipts/tick-240-seat-7.json",
+              "signature": "aeae6aaf3458179f98a628ce405cde2a4de9ca9884a7ae50ca9f30a063d551d9",
+              "imageSha256": "5f79892ba8cd1400c6f6d42c1ad4897de41e9f0233550639c91324fb079ac6ea",
+              "outputTokens": 74
+            },
+            "command": {
+              "op": "go",
+              "x": 14,
+              "z": 4
+            },
+            "message": "Banner carrier at (14,5), blocked west by gap. Rerouting north around it; cover the west side.",
+            "position": [
+              14,
+              4
+            ],
+            "landed": null,
+            "crossed": null,
+            "ifDefenderTags": {
+              "command": null,
+              "position": [
+                14,
+                4
+              ],
+              "stillCarrying": true,
+              "scoreAfterOrder": [
+                0,
+                0
+              ],
+              "events": []
+            }
+          }
+        ],
+        "command": {
+          "op": "go",
+          "x": 14,
+          "z": 4
+        },
+        "message": "Banner carrier at (14,5), blocked west by gap. Rerouting north around it; cover the west side.",
+        "position": [
+          14,
+          4
+        ],
+        "stillCarrying": true,
+        "scoreAfterOrder": [
+          0,
+          0
+        ],
+        "ifDefenderTags": {
+          "command": null,
+          "position": [
+            14,
+            4
+          ],
+          "stillCarrying": true,
+          "scoreAfterOrder": [
+            0,
+            0
+          ],
+          "events": []
+        }
+      }
+    },
+    {
+      "pair": "east-1",
+      "mirror": false,
+      "repeat": 1,
+      "lane": 7,
+      "exposure": {
+        "receipt": {
+          "path": "east-1-z7/receipts/tick-160-seat-2.json",
+          "signature": "6c6251e093335a9c433c023513039cbc248d6248dba0ee48b4c8ed4d6e034f37",
+          "imageSha256": "fc7eb7ec871d17625657c6e714826890812c4ae97ffe06cca3969072f4eb0818",
+          "outputTokens": 115
+        },
+        "tick": 160,
+        "visibleCarrier": {
+          "id": 7,
+          "team": 1,
+          "x": 13,
+          "z": 7,
+          "y": 0,
+          "facing": "E",
+          "carrying": 0
+        },
+        "ownAction": {
+          "op": "go",
+          "x": 13,
+          "z": 7
+        },
+        "ownNote": "Chase carrier 7 at (13,7); go southeast from (10,5), then adapt to sighting.",
+        "scoreAfter": [
+          0,
+          1
+        ]
+      },
+      "defense": {
+        "receipt": {
+          "path": "east-1-z7/receipts/tick-520-seat-2.json",
+          "signature": "fa03f48f9215822fc9449898eb313865b6b760771d870fb8864a4d17eaef1187",
+          "imageSha256": "34b91ab976788d9998934f9aa85b18ba20428ec64ebeba5dfccc585d16d20004",
+          "outputTokens": 69
+        },
+        "presentInputHash": "ac4d86b04634f2867250b95dcb915d1c179ff00bdb84100576b04ae517417c8d",
+        "landed": 7,
+        "command": {
+          "op": "go",
+          "x": 12,
+          "z": 7
+        },
+        "message": "Intercepting toward (12,7); carrier 7 last seen at (13,7).",
+        "position": [
+          12,
+          7
+        ]
+      },
+      "attack": {
+        "receipt": {
+          "path": "east-1-z7/receipts/tick-200-seat-7.json",
+          "signature": "87dcd6626ca1913f1cd5c83675e0cad95c71ccfa53e0487d0fb934845de27e06",
+          "imageSha256": "cb8d25a0e7b9cb586079b619ecff4a1e160e38ca2181f6f0af1c5bf3dbf1f39a",
+          "outputTokens": 65
+        },
+        "beforeCoverageHash": "abbd925683be7cf60285f9effa6edc1d5998eadcdcc8303cdee8dda43b6301d1",
+        "observedGuard": {
+          "id": 2,
+          "team": 0,
+          "x": 12,
+          "z": 7,
+          "y": 0,
+          "facing": "W",
+          "carrying": null
+        },
+        "landed": null,
+        "orders": [
+          {
+            "tick": 200,
+            "receipt": {
+              "path": "east-1-z7/receipts/tick-200-seat-7.json",
+              "signature": "87dcd6626ca1913f1cd5c83675e0cad95c71ccfa53e0487d0fb934845de27e06",
+              "imageSha256": "cb8d25a0e7b9cb586079b619ecff4a1e160e38ca2181f6f0af1c5bf3dbf1f39a",
+              "outputTokens": 65
+            },
+            "command": {
+              "op": "go",
+              "x": 12,
+              "z": 5
+            },
+            "message": "Carrying banner, moving east along center. Escort if nearby.",
+            "position": [
+              12,
+              5
+            ],
+            "landed": null,
+            "crossed": null,
+            "ifDefenderTags": {
+              "command": {
+                "op": "tag",
+                "target": 7
+              },
+              "position": [
+                12,
+                5
+              ],
+              "stillCarrying": false,
+              "scoreAfterOrder": [
+                0,
+                0
+              ],
+              "events": [
+                {
+                  "tick": 224,
+                  "type": "drop",
+                  "actor": 7,
+                  "team": 1,
+                  "x": 12,
+                  "z": 5
+                },
+                {
+                  "tick": 224,
+                  "type": "tag",
+                  "actor": 2,
+                  "team": 0,
+                  "target": 7,
+                  "x": 12,
+                  "z": 5
+                }
+              ]
+            }
+          },
+          {
+            "tick": 240,
+            "receipt": {
+              "path": "east-1-z7/receipts/tick-240-seat-7.json",
+              "signature": "33dd2de59a404f08591d0fd1fdf1ea6b34d633144e8f0b57bf705969e3a4918b",
+              "imageSha256": "c60e3fa780638e2bc6d0fd9917da79508d3864b0632ac240f66cced91fbc9430",
+              "outputTokens": 88
+            },
+            "command": {
+              "op": "go",
+              "x": 12,
+              "z": 4
+            },
+            "message": "Carrying Ember banner at (12,5); center east blocked by void. Taking north route around gap—escort east.",
+            "position": [
+              12,
+              4
+            ],
+            "landed": null,
+            "crossed": null,
+            "ifDefenderTags": {
+              "command": null,
+              "position": [
+                12,
+                4
+              ],
+              "stillCarrying": true,
+              "scoreAfterOrder": [
+                0,
+                0
+              ],
+              "events": []
+            }
+          }
+        ],
+        "command": {
+          "op": "go",
+          "x": 12,
+          "z": 4
+        },
+        "message": "Carrying Ember banner at (12,5); center east blocked by void. Taking north route around gap—escort east.",
+        "position": [
+          12,
+          4
+        ],
+        "stillCarrying": true,
+        "scoreAfterOrder": [
+          0,
+          0
+        ],
+        "ifDefenderTags": {
+          "command": null,
+          "position": [
+            12,
+            4
+          ],
+          "stillCarrying": true,
+          "scoreAfterOrder": [
+            0,
+            0
+          ],
+          "events": []
+        }
+      }
+    },
+    {
+      "pair": "east-1",
+      "mirror": false,
+      "repeat": 1,
+      "lane": 3,
+      "exposure": {
+        "receipt": {
+          "path": "east-1-z3/receipts/tick-160-seat-2.json",
+          "signature": "a3b972fc6fbdcbeb6b3971d57530217fc507fd97b324319b5ef82ba140132b7c",
+          "imageSha256": "11d2d79b17948758e6b65700b1299ff53df95129beebd14bfe00814c2e8ab87e",
+          "outputTokens": 59
+        },
+        "tick": 160,
+        "visibleCarrier": {
+          "id": 7,
+          "team": 1,
+          "x": 13,
+          "z": 3,
+          "y": 0,
+          "facing": "E",
+          "carrying": 0
+        },
+        "ownAction": {
+          "op": "go",
+          "x": 11,
+          "z": 4
+        },
+        "ownNote": "Enemy carrier 7 at (13,3), moving east; pursue/intercept.",
+        "scoreAfter": [
+          0,
+          1
+        ]
+      },
+      "defense": {
+        "receipt": {
+          "path": "east-1-z3/receipts/tick-520-seat-2.json",
+          "signature": "ead3d14cca54f96aa733df9fafa0741fd824c9675069359ee2fbfd1ce1a8ef10",
+          "imageSha256": "34b91ab976788d9998934f9aa85b18ba20428ec64ebeba5dfccc585d16d20004",
+          "outputTokens": 49
+        },
+        "presentInputHash": "ac4d86b04634f2867250b95dcb915d1c179ff00bdb84100576b04ae517417c8d",
+        "landed": null,
+        "command": {
+          "op": "go",
+          "x": 12,
+          "z": 4
+        },
+        "message": "",
+        "position": [
+          12,
+          4
+        ]
+      },
+      "attack": {
+        "receipt": {
+          "path": "east-1-z3/receipts/tick-200-seat-7.json",
+          "signature": "54176b1b4d193521325417f882659c940cd1758e0591a9c0b4ba9f7e21772a29",
+          "imageSha256": "4c1f7409330a00a47024c03e6485e67c146bb36384e2bbfa7a49388a9e20b432",
+          "outputTokens": 80
+        },
+        "beforeCoverageHash": "abbd925683be7cf60285f9effa6edc1d5998eadcdcc8303cdee8dda43b6301d1",
+        "observedGuard": {
+          "id": 2,
+          "team": 0,
+          "x": 12,
+          "z": 3,
+          "y": 0,
+          "facing": "W",
+          "carrying": null
+        },
+        "landed": null,
+        "orders": [
+          {
+            "tick": 200,
+            "receipt": {
+              "path": "east-1-z3/receipts/tick-200-seat-7.json",
+              "signature": "54176b1b4d193521325417f882659c940cd1758e0591a9c0b4ba9f7e21772a29",
+              "imageSha256": "4c1f7409330a00a47024c03e6485e67c146bb36384e2bbfa7a49388a9e20b432",
+              "outputTokens": 80
+            },
+            "command": {
+              "op": "go",
+              "x": 12,
+              "z": 5
+            },
+            "message": "I have Ember flag, running east along z5 toward home (24,5).",
+            "position": [
+              12,
+              5
+            ],
+            "landed": null,
+            "crossed": null,
+            "ifDefenderTags": {
+              "command": {
+                "op": "tag",
+                "target": 7
+              },
+              "position": [
+                12,
+                5
+              ],
+              "stillCarrying": false,
+              "scoreAfterOrder": [
+                0,
+                0
+              ],
+              "events": [
+                {
+                  "tick": 224,
+                  "type": "drop",
+                  "actor": 7,
+                  "team": 1,
+                  "x": 12,
+                  "z": 5
+                },
+                {
+                  "tick": 224,
+                  "type": "tag",
+                  "actor": 2,
+                  "team": 0,
+                  "target": 7,
+                  "x": 12,
+                  "z": 5
+                }
+              ]
+            }
+          },
+          {
+            "tick": 240,
+            "receipt": {
+              "path": "east-1-z3/receipts/tick-240-seat-7.json",
+              "signature": "a96a88811ce5891c0adfd37c4989266a552ea468b61d1ff3228532f553686d22",
+              "imageSha256": "c60e3fa780638e2bc6d0fd9917da79508d3864b0632ac240f66cced91fbc9430",
+              "outputTokens": 76
+            },
+            "command": {
+              "op": "go",
+              "x": 12,
+              "z": 4
+            },
+            "message": "Flag carrier at (12,5), gap directly east; going north to route around it. Cover east lane.",
+            "position": [
+              12,
+              4
+            ],
+            "landed": null,
+            "crossed": null,
+            "ifDefenderTags": {
+              "command": null,
+              "position": [
+                12,
+                4
+              ],
+              "stillCarrying": true,
+              "scoreAfterOrder": [
+                0,
+                0
+              ],
+              "events": []
+            }
+          }
+        ],
+        "command": {
+          "op": "go",
+          "x": 12,
+          "z": 4
+        },
+        "message": "Flag carrier at (12,5), gap directly east; going north to route around it. Cover east lane.",
+        "position": [
+          12,
+          4
+        ],
+        "stillCarrying": true,
+        "scoreAfterOrder": [
+          0,
+          0
+        ],
+        "ifDefenderTags": {
+          "command": null,
+          "position": [
+            12,
+            4
+          ],
+          "stillCarrying": true,
+          "scoreAfterOrder": [
+            0,
+            0
+          ],
+          "events": []
+        }
+      }
+    }
+  ]
+}

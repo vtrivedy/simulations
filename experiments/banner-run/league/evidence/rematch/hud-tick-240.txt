@@ -1,0 +1,15 @@
+Field chart: north is up. Column numbers are x, row numbers are z.
+. grass, = plank, ~ gap, d dirt, # rock, H pedestal; ^n height; ? unseen. + marks every legal go destination.
+@ you; E or T and a number: jersey; E* or T*: flag. Items separated by / occupy one cell.
+z/x | 11       12 13 14 15 16 17 18 19 20
+  0 |  ?        ?  ?  .  .  .  .  .  ?  ?
+  1 |  ?        ?  ?  .  .  .  .  .  .  ?
+  2 |  ?        ?  ?  .  .  .  .  .  .  ?
+  3 |  ?        ?  =  .  .  .  .  .  .  .
+  4 |  ?       .+  ~  .  .  .  .  .  .  .
+  5 | .+ ./@T7/E*  ~  .  .  .  .  .  .  .
+  6 |  ?       .+  ~  .  .  .  .  .  .  .
+  7 |  ?        ?  =  .  .  .  .  .  .  .
+  8 |  ?        ?  ?  .  .  .  .  .  .  ?
+  9 |  ?        ?  ?  .  .  .  .  .  .  ?
+ 10 |  ?        ?  ?  .  .  .  .  .  ?  ?

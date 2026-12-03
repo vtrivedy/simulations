@@ -1,0 +1,174 @@
+{
+  "seed": 113,
+  "tick": 360,
+  "id": 1,
+  "rows": [
+    {
+      "pair": 0,
+      "score": [
+        0,
+        2
+      ],
+      "command": {
+        "op": "go",
+        "x": 10,
+        "z": 9
+      },
+      "message": "I have Tide’s banner at (13,9), moving west toward our scoring tile. Our banner is still carried by Tide 7 at (12,9); recover it if possible.",
+      "image": "f340ab78fd69f66749bbd0270b0a5c7634bc6a844ac979db62d75562ae8a835a"
+    },
+    {
+      "pair": 0,
+      "score": [
+        2,
+        0
+      ],
+      "command": {
+        "op": "go",
+        "x": 10,
+        "z": 9
+      },
+      "message": "Our flag is still carried by Tide 7 at (12,9); I’m retreating west along the south lane with Tide’s banner. Seat 4, recover our flag if you can.",
+      "image": "f340ab78fd69f66749bbd0270b0a5c7634bc6a844ac979db62d75562ae8a835a"
+    },
+    {
+      "pair": 1,
+      "score": [
+        2,
+        0
+      ],
+      "command": {
+        "op": "go",
+        "x": 10,
+        "z": 9
+      },
+      "message": "I’m carrying Tide’s banner west along z=9, now at (13,9). Tide 7 has our banner at (12,9); please recover it.",
+      "image": "f340ab78fd69f66749bbd0270b0a5c7634bc6a844ac979db62d75562ae8a835a"
+    },
+    {
+      "pair": 1,
+      "score": [
+        0,
+        2
+      ],
+      "command": {
+        "op": "go",
+        "x": 8,
+        "z": 9
+      },
+      "message": "Tide 7 has our flag at (12,9); Tide 6 and 9 are with them. I’m retreating west with Tide’s banner—please intercept 7.",
+      "image": "f340ab78fd69f66749bbd0270b0a5c7634bc6a844ac979db62d75562ae8a835a"
+    },
+    {
+      "pair": 2,
+      "score": [
+        0,
+        2
+      ],
+      "command": {
+        "op": "go",
+        "x": 10,
+        "z": 9
+      },
+      "message": "Still carrying Tide’s banner at (13,9); moving west on south bridge. Tide 7 carries ours at (12,9), with Tide 6 and 9 nearby. Please recover/cover.",
+      "image": "f340ab78fd69f66749bbd0270b0a5c7634bc6a844ac979db62d75562ae8a835a"
+    },
+    {
+      "pair": 2,
+      "score": [
+        2,
+        0
+      ],
+      "command": {
+        "op": "go",
+        "x": 11,
+        "z": 9
+      },
+      "message": "I’m carrying Tide’s banner; moving west along z=9 toward home. Tide 7 carries our flag at (12,9), with Tide 6 and 9 nearby—recover it at home.",
+      "image": "f340ab78fd69f66749bbd0270b0a5c7634bc6a844ac979db62d75562ae8a835a"
+    },
+    {
+      "pair": 3,
+      "score": [
+        2,
+        0
+      ],
+      "command": {
+        "op": "go",
+        "x": 8,
+        "z": 9
+      },
+      "message": "I’m carrying Tide’s banner and moving west along the south bridge. Tide 7 still carries our flag at (12,9); please recover it.",
+      "image": "f340ab78fd69f66749bbd0270b0a5c7634bc6a844ac979db62d75562ae8a835a"
+    },
+    {
+      "pair": 3,
+      "score": [
+        0,
+        2
+      ],
+      "command": {
+        "op": "go",
+        "x": 11,
+        "z": 9
+      },
+      "message": "Our flag carrier 7 is directly ahead at (12,9), with Tide 6 and 9 nearby. I’m moving west to recover space and bring Tide’s banner home; tag 7 if you can.",
+      "image": "f340ab78fd69f66749bbd0270b0a5c7634bc6a844ac979db62d75562ae8a835a"
+    },
+    {
+      "pair": 4,
+      "score": [
+        0,
+        2
+      ],
+      "command": {
+        "op": "go",
+        "x": 11,
+        "z": 9
+      },
+      "message": "I’m carrying Tide flag at (13,9), moving west along z=9. Tide 7 carries ours at (12,9); defenders 6 and 9 nearby. Please recover ours at home and escort/clear south lane.",
+      "image": "f340ab78fd69f66749bbd0270b0a5c7634bc6a844ac979db62d75562ae8a835a"
+    },
+    {
+      "pair": 4,
+      "score": [
+        2,
+        0
+      ],
+      "command": {
+        "op": "tag",
+        "target": 7
+      },
+      "message": "Tagging Tide 7 to drop our flag at the south bridge; Ember 4, recover it when dropped.",
+      "image": "f340ab78fd69f66749bbd0270b0a5c7634bc6a844ac979db62d75562ae8a835a"
+    },
+    {
+      "pair": 5,
+      "score": [
+        2,
+        0
+      ],
+      "command": {
+        "op": "go",
+        "x": 10,
+        "z": 9
+      },
+      "message": "Carrying Tide flag, moving west on z=9; Tide 7 carries ours at (12,9), with Tide 6 and 9 nearby. Please recover or pressure them.",
+      "image": "f340ab78fd69f66749bbd0270b0a5c7634bc6a844ac979db62d75562ae8a835a"
+    },
+    {
+      "pair": 5,
+      "score": [
+        0,
+        2
+      ],
+      "command": {
+        "op": "go",
+        "x": 8,
+        "z": 9
+      },
+      "message": "I have Tide’s banner at (13,9), escaping west along south bridge. Tide 7 carries our flag at (12,9), with Tide 6 and 9 nearby; please recover it.",
+      "image": "f340ab78fd69f66749bbd0270b0a5c7634bc6a844ac979db62d75562ae8a835a"
+    }
+  ]
+}

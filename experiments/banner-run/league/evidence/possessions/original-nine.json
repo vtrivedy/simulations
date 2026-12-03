@@ -1,0 +1,1563 @@
+[
+  {
+    "dir": "runs/banner-run/luna-league-113",
+    "seed": 113,
+    "score": [
+      0,
+      0
+    ],
+    "spells": [
+      {
+        "player": 3,
+        "team": 0,
+        "startType": "steal",
+        "pickup": 41.6,
+        "end": 44,
+        "outcome": "drop",
+        "pickupPosition": [
+          24,
+          5
+        ],
+        "endPosition": [
+          23,
+          5
+        ],
+        "tagger": 11,
+        "tagOrder": {
+          "op": "tag",
+          "target": 3
+        },
+        "tagOrderAt": 42,
+        "carrierSawTagger": false,
+        "decisions": [
+          {
+            "seconds": 42,
+            "position": [
+              24,
+              5
+            ],
+            "facing": "E",
+            "distanceHome": 22,
+            "fastestHomeGain": 1,
+            "visibleFoes": [
+              6,
+              10
+            ],
+            "passTargets": [],
+            "selected": {
+              "op": "go",
+              "x": 23,
+              "z": 5
+            },
+            "message": "Flag secured; escorting west along z=5. Defenders 6 and 10 at (26,10).",
+            "privateNote": "Tick 840, carrying Tide flag at Tide home (24,5). Route west toward Ember home (2,5), staying alert for Tide defenders. Last seen 6 and 10 at (26,10).",
+            "inbox": [
+              {
+                "from": 0,
+                "tick": 800,
+                "text": "Center push: moving through (12,3). Share current Tide flag and defender positions; pressure Tide 7 ahead."
+              },
+              {
+                "from": 1,
+                "tick": 800,
+                "text": "I’m moving east to (9,3), supporting the Tide-home push. Any updated defender or banner sightings?"
+              },
+              {
+                "from": 2,
+                "tick": 800,
+                "text": "Respawned and advancing east from (3,5). Any update on Tide's banner or defenders?"
+              },
+              {
+                "from": 3,
+                "tick": 800,
+                "text": "I’m moving onto Tide’s banner now. Defenders 6 and 10 are at (26,10); teammates, cover the return route."
+              },
+              {
+                "from": 4,
+                "tick": 800,
+                "text": "I’m routing along z=7 to get around the gap. Please report banner or defenders near Tide home."
+              },
+              {
+                "from": 5,
+                "tick": 800,
+                "text": "I’m tagged and waiting to reenter; Tide 11 was near (20,3). Banner last seen at (24,5)."
+              }
+            ],
+            "nearestActualAlly": {
+              "id": 0,
+              "distance": 14,
+              "position": [
+                12,
+                3
+              ],
+              "action": {
+                "op": "go",
+                "x": 13,
+                "z": 3
+              },
+              "message": "I’m closing on Tide 7 at (13,3); Ember 3, any banner or defender update? Please cover my return route."
+            }
+          }
+        ]
+      },
+      {
+        "player": 6,
+        "team": 1,
+        "startType": "steal",
+        "pickup": 72.4,
+        "end": 89.2,
+        "outcome": "drop",
+        "pickupPosition": [
+          2,
+          5
+        ],
+        "endPosition": [
+          2,
+          0
+        ],
+        "tagger": 2,
+        "tagOrder": {
+          "op": "tag",
+          "target": 6
+        },
+        "tagOrderAt": 88,
+        "carrierSawTagger": false,
+        "decisions": [
+          {
+            "seconds": 74,
+            "position": [
+              2,
+              5
+            ],
+            "facing": "N",
+            "distanceHome": 22,
+            "fastestHomeGain": 1,
+            "visibleFoes": [],
+            "passTargets": [],
+            "selected": {
+              "op": "go",
+              "x": 2,
+              "z": 4
+            },
+            "message": "I have Ember banner and am at their home (2,5). Need escort/pressure; status? Heading north along x=2.",
+            "privateNote": "Tick 1480: carrying Ember banner at (2,5), Ember base. Head N; move north toward home (24,5), coordinate escort.",
+            "inbox": [
+              {
+                "from": 6,
+                "tick": 1440,
+                "text": "At (2,6), Ember 2 and 3 are defending. I’m pushing onto the flag at (2,5); Tide, pressure and report banner status."
+              },
+              {
+                "from": 7,
+                "tick": 1440,
+                "text": "Advancing west on z=3 toward Ember base; no flag sighting yet. Teammates near me, report banner changes."
+              },
+              {
+                "from": 8,
+                "tick": 1440,
+                "text": "Ember 5 at (11,3), Ember 1 at (9,3). Advancing west; banner unseen. Tide, report banner status and keep pressure."
+              },
+              {
+                "from": 9,
+                "tick": 1440,
+                "text": "Continuing west on z=3. Ember 1 and 5 are ahead; report banner status and enemy positions."
+              },
+              {
+                "from": 10,
+                "tick": 1440,
+                "text": "Ember 1 is at (9,3), directly on my route. I'm pushing west on z=3; banner still home at (2,5). Can someone pressure or tag them?"
+              },
+              {
+                "from": 11,
+                "tick": 1440,
+                "text": "I see Ember banner at (2,5); defenders 2 and 3 at (2,7), Tide 6 at (2,6). Moving west on z=9; pressure the flag and report if it moves."
+              }
+            ],
+            "nearestActualAlly": {
+              "id": 10,
+              "distance": 7,
+              "position": [
+                7,
+                3
+              ],
+              "action": {
+                "op": "go",
+                "x": 6,
+                "z": 3
+              },
+              "message": "Tide 6 carries Ember banner at (2,5), with defenders 2 and 3 near (2,8). I'm advancing west along z=3; pressure defenders and report carrier status."
+            }
+          },
+          {
+            "seconds": 76,
+            "position": [
+              2,
+              4
+            ],
+            "facing": "N",
+            "distanceHome": 23,
+            "fastestHomeGain": 1,
+            "visibleFoes": [],
+            "passTargets": [],
+            "selected": {
+              "op": "go",
+              "x": 2,
+              "z": 3
+            },
+            "message": "I have the banner, moving north along x=2 toward Tide home (24,5). Keep pressure on defenders and report threats.",
+            "privateNote": "Tick 1520: carrying Ember banner at (2,4); proceed north along x=2 toward Tide home (24,5). Tide teammates are pressuring Ember defenders.",
+            "inbox": [
+              {
+                "from": 6,
+                "tick": 1480,
+                "text": "I have Ember banner and am at their home (2,5). Need escort/pressure; status? Heading north along x=2."
+              },
+              {
+                "from": 7,
+                "tick": 1480,
+                "text": "I’m tagged at (11,3), moving west again toward Ember base. Tide 6 is pressuring the flag; report if it’s taken or dropped."
+              },
+              {
+                "from": 8,
+                "tick": 1480,
+                "text": "Ember 0 and 1 are blocking me at (9,3)/(10,3). Tide 6 carries Ember banner; press to support and call if it drops."
+              },
+              {
+                "from": 9,
+                "tick": 1480,
+                "text": "Tide, pushing west on z=3; Ember 0, 1, 5 ahead. Banner unseen. Keep pressure and report any pickup."
+              },
+              {
+                "from": 10,
+                "tick": 1480,
+                "text": "Tide 6 carries Ember banner at (2,5), with defenders 2 and 3 near (2,8). I'm advancing west along z=3; pressure defenders and report carrier status."
+              },
+              {
+                "from": 11,
+                "tick": 1480,
+                "text": "Banner 6 is carrying Ember’s flag and is at (2,5); I’m moving west via z=8. Keep pressure on defenders 2 and 3 and report any banner drop."
+              }
+            ],
+            "nearestActualAlly": {
+              "id": 10,
+              "distance": 5,
+              "position": [
+                6,
+                3
+              ],
+              "action": {
+                "op": "go",
+                "x": 3,
+                "z": 3
+              },
+              "message": "Tide 6 still carries the banner at (2,5); I’m pressing west along z=3. Defenders 2/3 are near (2,9). Escort 6 and call if the banner drops."
+            }
+          },
+          {
+            "seconds": 78,
+            "position": [
+              2,
+              3
+            ],
+            "facing": "N",
+            "distanceHome": 24,
+            "fastestHomeGain": 1,
+            "visibleFoes": [],
+            "passTargets": [
+              10
+            ],
+            "selected": {
+              "op": "go",
+              "x": 2,
+              "z": 1
+            },
+            "message": "Banner secured at (2,3); heading north toward Tide home. Escort me and keep pressure on Ember defenders.",
+            "privateNote": "Tick 1560: carrying Ember banner at (2,3), facing N. Continue north along x=2 toward Tide home (24,5). Teammates are pressuring; alert them if banner drops.",
+            "inbox": [
+              {
+                "from": 6,
+                "tick": 1520,
+                "text": "I have the banner, moving north along x=2 toward Tide home (24,5). Keep pressure on defenders and report threats."
+              },
+              {
+                "from": 7,
+                "tick": 1520,
+                "text": "Ember 4 visible at (15,4); I’m tagging 4 near our side to protect the banner run. Tide 6, report if banner drops."
+              },
+              {
+                "from": 8,
+                "tick": 1520,
+                "text": "Tide 6, confirm carrier status and route. I’m moving west to support; call if the flag drops."
+              },
+              {
+                "from": 9,
+                "tick": 1520,
+                "text": "Tide 6 still has Ember banner at their home. I’m at (12,3), westbound; continuing pressure through the center. Call if the banner drops."
+              },
+              {
+                "from": 10,
+                "tick": 1520,
+                "text": "Tide 6 still carries the banner at (2,5); I’m pressing west along z=3. Defenders 2/3 are near (2,9). Escort 6 and call if the banner drops."
+              },
+              {
+                "from": 11,
+                "tick": 1520,
+                "text": "Tide 6 carries the banner at (2,5), with Ember 2 and 3 nearby. I’m advancing west from the south to pressure defenders; report if it drops."
+              }
+            ],
+            "nearestActualAlly": {
+              "id": 10,
+              "distance": 1,
+              "position": [
+                3,
+                3
+              ],
+              "action": {
+                "op": "go",
+                "x": 3,
+                "z": 2
+              },
+              "message": "Tide 6 has the banner and is heading north. I’m moving east to pressure defenders and escort; call if it drops."
+            }
+          },
+          {
+            "seconds": 80,
+            "position": [
+              2,
+              1
+            ],
+            "facing": "N",
+            "distanceHome": 26,
+            "fastestHomeGain": 1,
+            "visibleFoes": [],
+            "passTargets": [],
+            "selected": {
+              "op": "go",
+              "x": 2,
+              "z": 0
+            },
+            "message": "Still carrying Ember banner; moving north along x=2 toward Tide home (24,5). Keep pressure on Ember defenders and watch for a drop.",
+            "privateNote": "Tick 1600: carrying Ember banner at (2,1), facing N. Continue north along x=2 toward Tide home (24,5); alert teammates if tagged or dropped.",
+            "inbox": [
+              {
+                "from": 6,
+                "tick": 1560,
+                "text": "Banner secured at (2,3); heading north toward Tide home. Escort me and keep pressure on Ember defenders."
+              },
+              {
+                "from": 7,
+                "tick": 1560,
+                "text": "Tide 6, confirm banner status and route; I’m advancing west to support. Ember 0 and 5 at (11,3)/(13,3)."
+              },
+              {
+                "from": 8,
+                "tick": 1560,
+                "text": "Tide 6, status check: are you still carrying? I’m advancing from the east to support; call if the flag drops."
+              },
+              {
+                "from": 9,
+                "tick": 1560,
+                "text": "Tide 6, confirm banner status and route. I’m moving west through center to pressure Ember; report if it drops."
+              },
+              {
+                "from": 10,
+                "tick": 1560,
+                "text": "Tide 6 has the banner and is heading north. I’m moving east to pressure defenders and escort; call if it drops."
+              },
+              {
+                "from": 11,
+                "tick": 1560,
+                "text": "Tide 6 still has the banner; Ember 2/3 are near base. I’m closing in from south to pressure defenders. Call if it drops."
+              }
+            ],
+            "nearestActualAlly": {
+              "id": 10,
+              "distance": 2,
+              "position": [
+                3,
+                2
+              ],
+              "action": {
+                "op": "go",
+                "x": 3,
+                "z": 3
+              },
+              "message": "Tide 6, I’m right behind you at (3,2); keep north to home. I’ll escort and pressure if anyone closes in."
+            }
+          },
+          {
+            "seconds": 82,
+            "position": [
+              2,
+              0
+            ],
+            "facing": "N",
+            "distanceHome": 27,
+            "fastestHomeGain": 1,
+            "visibleFoes": [],
+            "passTargets": [],
+            "selected": {
+              "op": "wait"
+            },
+            "message": "Banner still carried at (2,0), moving north toward home at (24,5). Escort and pressure defenders; report any threats.",
+            "privateNote": "Tick 1640: carrying Ember banner at (2,0), facing N. Continue north toward Tide home (24,5); ask escort to pressure defenders and report threats.",
+            "inbox": [
+              {
+                "from": 6,
+                "tick": 1600,
+                "text": "Still carrying Ember banner; moving north along x=2 toward Tide home (24,5). Keep pressure on Ember defenders and watch for a drop."
+              },
+              {
+                "from": 7,
+                "tick": 1600,
+                "text": "Tide 6, I’m moving west to support and pressure Ember 0/5. Banner status and route?"
+              },
+              {
+                "from": 8,
+                "tick": 1600,
+                "text": "6, status? I’m advancing west with 7 to escort. Keep north route clear; call if tagged or flag drops."
+              },
+              {
+                "from": 9,
+                "tick": 1600,
+                "text": "Tide 6, I’m moving west from (22,7) to rejoin your escort. Confirm banner status and route; call if it drops."
+              },
+              {
+                "from": 10,
+                "tick": 1600,
+                "text": "Tide 6, I’m right behind you at (3,2); keep north to home. I’ll escort and pressure if anyone closes in."
+              },
+              {
+                "from": 11,
+                "tick": 1600,
+                "text": "I’m at (3,8), pressuring Ember 2/3 at (2,10). Tide 6 carries the flag north; I’ll draw defenders south. Call if it drops."
+              }
+            ],
+            "nearestActualAlly": {
+              "id": 10,
+              "distance": 4,
+              "position": [
+                3,
+                3
+              ],
+              "action": {
+                "op": "wait"
+              },
+              "message": "6, I’m at (3,3) and can’t catch up from here. Keep north to home; I’ll stay near our base and watch for a drop."
+            }
+          },
+          {
+            "seconds": 84,
+            "position": [
+              2,
+              0
+            ],
+            "facing": "N",
+            "distanceHome": 27,
+            "fastestHomeGain": 1,
+            "visibleFoes": [],
+            "passTargets": [],
+            "selected": {
+              "op": "wait"
+            },
+            "message": "Still carrying at (2,0), moving north to Tide home (24,5). Keep pressure on Ember defenders and watch for any drop.",
+            "privateNote": "Tick 1680: carrying Ember banner at (2,0), facing N; immediate route north is unseen. Continue toward Tide home (24,5); wait to advance while teammates pressure defenders.",
+            "inbox": [
+              {
+                "from": 6,
+                "tick": 1640,
+                "text": "Banner still carried at (2,0), moving north toward home at (24,5). Escort and pressure defenders; report any threats."
+              },
+              {
+                "from": 7,
+                "tick": 1640,
+                "text": "Tide 6, are you still carrying? I’m tagging Ember 0 at (16,3) to clear your route; report any drop."
+              },
+              {
+                "from": 8,
+                "tick": 1640,
+                "text": "6, I’m at (17,4) with 7; advancing west to pressure Ember 0/5. Confirm if you’re still carrying or need escort at a different route."
+              },
+              {
+                "from": 9,
+                "tick": 1640,
+                "text": "6, I’m pushing west through z=7 to pressure Ember and clear the route. Confirm if the flag drops."
+              },
+              {
+                "from": 10,
+                "tick": 1640,
+                "text": "6, I’m at (3,3) and can’t catch up from here. Keep north to home; I’ll stay near our base and watch for a drop."
+              },
+              {
+                "from": 11,
+                "tick": 1640,
+                "text": "Tide 6, I’m pinned at (2,10) by Ember 2/3. Continue north with the banner; I’ll hold them here. Call if it drops."
+              }
+            ],
+            "nearestActualAlly": {
+              "id": 7,
+              "distance": 17,
+              "position": [
+                16,
+                3
+              ],
+              "action": {
+                "op": "tag",
+                "target": 5
+              },
+              "message": "Tide 6, still carrying? I tagged Ember 0; pressure 5 with me while you continue north toward home."
+            }
+          },
+          {
+            "seconds": 86,
+            "position": [
+              2,
+              0
+            ],
+            "facing": "N",
+            "distanceHome": 27,
+            "fastestHomeGain": 1,
+            "visibleFoes": [],
+            "passTargets": [],
+            "selected": {
+              "op": "wait"
+            },
+            "message": "Carrying Ember banner at (2,0); route north unseen. Continue escort pressure and report any threat or drop.",
+            "privateNote": "Tick 1720: carrying Ember banner at (2,0), facing N; ahead north is unknown. Need reach Tide home (24,5); current legal options only wait or move sideways/south. Wait to continue prior northward route.",
+            "inbox": [
+              {
+                "from": 6,
+                "tick": 1680,
+                "text": "Still carrying at (2,0), moving north to Tide home (24,5). Keep pressure on Ember defenders and watch for any drop."
+              },
+              {
+                "from": 7,
+                "tick": 1680,
+                "text": "Tide 6, still carrying? I tagged Ember 0; pressure 5 with me while you continue north toward home."
+              },
+              {
+                "from": 8,
+                "tick": 1680,
+                "text": "6, still carrying? We’re at (16,3) engaging Ember 5; keep moving north toward home. I’m tagging 5 to clear your route."
+              },
+              {
+                "from": 9,
+                "tick": 1680,
+                "text": "Tide 6, I’m tagging Ember 4 at (15,8) to clear your route. Keep north toward home; report any banner drop."
+              },
+              {
+                "from": 10,
+                "tick": 1680,
+                "text": "6, status? I’m staying near base to watch for drops. Call if you need me to intercept."
+              },
+              {
+                "from": 11,
+                "tick": 1680,
+                "text": "Tide 6, I’m still at (2,10) after being tagged; your banner appears to be moving north. Keep going home—I'll reenter and watch for a drop."
+              }
+            ],
+            "nearestActualAlly": {
+              "id": 7,
+              "distance": 17,
+              "position": [
+                16,
+                3
+              ],
+              "action": {
+                "op": "wait"
+              },
+              "message": "6, status? Carrying banner? Keep moving to Tide home (24,5); report any drop."
+            }
+          },
+          {
+            "seconds": 88,
+            "position": [
+              2,
+              0
+            ],
+            "facing": "N",
+            "distanceHome": 27,
+            "fastestHomeGain": 1,
+            "visibleFoes": [],
+            "passTargets": [],
+            "selected": {
+              "op": "wait"
+            },
+            "message": "Carrying banner at (2,0), moving north toward Tide home (24,5). Ahead unseen; escort and clear route. Report threats or drops.",
+            "privateNote": "Tick 1760: carrying Ember banner at (2,0), facing N. Keep waiting to advance north toward Tide home (24,5); route ahead unseen. Ticks 1720-1760 stayed at same tile.",
+            "inbox": [
+              {
+                "from": 6,
+                "tick": 1720,
+                "text": "Carrying Ember banner at (2,0); route north unseen. Continue escort pressure and report any threat or drop."
+              },
+              {
+                "from": 7,
+                "tick": 1720,
+                "text": "6, status? Carrying banner? Keep moving to Tide home (24,5); report any drop."
+              },
+              {
+                "from": 8,
+                "tick": 1720,
+                "text": "6, are you still carrying? I’m moving west to pressure Ember 5 and clear your route. Call if the banner dropped."
+              },
+              {
+                "from": 9,
+                "tick": 1720,
+                "text": "6, I’m at (15,8), route ahead is void. Moving along z=7 to clear the bridge; keep heading home and report any flag drop."
+              },
+              {
+                "from": 10,
+                "tick": 1720,
+                "text": "6, are you carrying? I’m near home at (23,9), ready to recover a drop."
+              },
+              {
+                "from": 11,
+                "tick": 1720,
+                "text": "Tide 6, where are you now? I’m moving north from (23,4) to escort you home; call if the banner drops."
+              }
+            ],
+            "nearestActualAlly": {
+              "id": 8,
+              "distance": 16,
+              "position": [
+                15,
+                3
+              ],
+              "action": {
+                "op": "go",
+                "x": 14,
+                "z": 3
+              },
+              "message": "6, status? I’m advancing west along z=3 to pressure Ember and clear the route. Report if the banner drops."
+            }
+          }
+        ]
+      },
+      {
+        "player": 4,
+        "team": 0,
+        "startType": "steal",
+        "pickup": 108,
+        "end": 112.05,
+        "outcome": "drop",
+        "pickupPosition": [
+          24,
+          5
+        ],
+        "endPosition": [
+          22,
+          1
+        ],
+        "tagger": 6,
+        "tagOrder": {
+          "op": "tag",
+          "target": 4
+        },
+        "tagOrderAt": 112,
+        "carrierSawTagger": true,
+        "decisions": [
+          {
+            "seconds": 108,
+            "position": [
+              24,
+              5
+            ],
+            "facing": "N",
+            "distanceHome": 22,
+            "fastestHomeGain": 1,
+            "visibleFoes": [],
+            "passTargets": [],
+            "selected": {
+              "op": "go",
+              "x": 23,
+              "z": 1
+            },
+            "message": "Carrying Tide banner, returning west via z=1; Ember flag status?",
+            "privateNote": "Tick 2160: carrying Tide banner at (24,5). Head west across z=1 toward home (2,5), avoiding defenders; Ember flag last reported home.",
+            "inbox": [
+              {
+                "from": 0,
+                "tick": 2120,
+                "text": "Seat 2, Tide 6/9 positions and own banner status? I’m on z=1 bridge; taking land route via (10,3)."
+              },
+              {
+                "from": 1,
+                "tick": 2120,
+                "text": "Pushing east to banner; Tide defenders at (18,3), (19,4), and (22,5). Ember banner status?"
+              },
+              {
+                "from": 2,
+                "tick": 2120,
+                "text": "Tide 6 at (14,3), Tide 9 at (12,3); I’m moving east. Own banner last reported home. Seat 3/5, update if flag changes."
+              },
+              {
+                "from": 3,
+                "tick": 2120,
+                "text": "Continuing south to cover. Own banner last seen home; please report any flag changes."
+              },
+              {
+                "from": 4,
+                "tick": 2120,
+                "text": "Going straight for Tide’s banner at (24,5). Ember flag status?"
+              },
+              {
+                "from": 5,
+                "tick": 2120,
+                "text": "Tide 6 is at (14,3); moving onto them to tag and clear the lane. Ember flag status?"
+              }
+            ],
+            "nearestActualAlly": {
+              "id": 1,
+              "distance": 6,
+              "position": [
+                20,
+                3
+              ],
+              "action": {
+                "op": "go",
+                "x": 24,
+                "z": 3
+              },
+              "message": "I'm on (20,3), moving east to pressure the Tide banner. Seat 4 appears at enemy home carrying our flag—can anyone tag/recover?"
+            }
+          },
+          {
+            "seconds": 110,
+            "position": [
+              23,
+              1
+            ],
+            "facing": "W",
+            "distanceHome": 25,
+            "fastestHomeGain": 5,
+            "visibleFoes": [
+              8,
+              10,
+              11
+            ],
+            "passTargets": [],
+            "selected": {
+              "op": "go",
+              "x": 22,
+              "z": 1
+            },
+            "message": "At (23,1) carrying Tide banner, heading west to Ember home. Ember banner last reported home; please confirm if changed.",
+            "privateNote": "Tick 2200: carrying Tide banner at (23,1), moving west along z=1 toward home (2,5). Ember banner last reported home; check radio next turn.",
+            "inbox": [
+              {
+                "from": 0,
+                "tick": 2160,
+                "text": "Tide 9 is at (11,3) beside me; attempting to tag. Ember banner still home as of last sighting."
+              },
+              {
+                "from": 1,
+                "tick": 2160,
+                "text": "I'm on (20,3), moving east to pressure the Tide banner. Seat 4 appears at enemy home carrying our flag—can anyone tag/recover?"
+              },
+              {
+                "from": 2,
+                "tick": 2160,
+                "text": "Tide 9 is on me at (11,3); our banner still last reported home. Tagging 9 now. Tide 6 at (12,3), facing west."
+              },
+              {
+                "from": 3,
+                "tick": 2160,
+                "text": "Own banner home last seen; I’m holding south cover. Any flag changes?"
+              },
+              {
+                "from": 4,
+                "tick": 2160,
+                "text": "Carrying Tide banner, returning west via z=1; Ember flag status?"
+              },
+              {
+                "from": 5,
+                "tick": 2160,
+                "text": "Tide 7 at (17,3), 8 at (18,4); moving east. Ember banner last reported home. Can anyone confirm current status?"
+              }
+            ],
+            "nearestActualAlly": {
+              "id": 1,
+              "distance": 3,
+              "position": [
+                24,
+                3
+              ],
+              "action": {
+                "op": "go",
+                "x": 25,
+                "z": 5
+              },
+              "message": "4, if you still have our flag, score now; I’m taking Tide’s banner at (24,5)."
+            }
+          },
+          {
+            "seconds": 112,
+            "position": [
+              22,
+              1
+            ],
+            "facing": "W",
+            "distanceHome": 24,
+            "fastestHomeGain": 5,
+            "visibleFoes": [
+              6,
+              8,
+              10,
+              11
+            ],
+            "passTargets": [],
+            "selected": {
+              "op": "go",
+              "x": 20,
+              "z": 1
+            },
+            "message": "Carrying Tide banner, west along z=1. Please keep Ember banner home; 1 is pursuing the score.",
+            "privateNote": "Tick 2240: carrying Tide banner at (22,1), heading west along z=1 toward Ember home (2,5). 8 seconds remain; continue west, adapt if threatened.",
+            "inbox": [
+              {
+                "from": 0,
+                "tick": 2200,
+                "text": "Tide 9 is adjacent at (10,3), tag them now; I’ll press east. Seat 4 carrying Tide flag, returning west via z=1."
+              },
+              {
+                "from": 1,
+                "tick": 2200,
+                "text": "4, if you still have our flag, score now; I’m taking Tide’s banner at (24,5)."
+              },
+              {
+                "from": 2,
+                "tick": 2200,
+                "text": "Pushing east on z=3 toward Tide flag; seat 4 carrying our flag west via z=1—tag/recover if you can. Own flag last reported home."
+              },
+              {
+                "from": 3,
+                "tick": 2200,
+                "text": "Own flag was home last sighting; please report any change. Seat 4, keep returning with Tide banner."
+              },
+              {
+                "from": 4,
+                "tick": 2200,
+                "text": "At (23,1) carrying Tide banner, heading west to Ember home. Ember banner last reported home; please confirm if changed."
+              },
+              {
+                "from": 5,
+                "tick": 2200,
+                "text": "Tide defenders 7 at (14,3), 8 at (17,4), 11 at (17,3). I’m advancing east to pressure their flag; Ember flag status?"
+              }
+            ],
+            "nearestActualAlly": {
+              "id": 1,
+              "distance": 7,
+              "position": [
+                25,
+                5
+              ],
+              "action": {
+                "op": "go",
+                "x": 24,
+                "z": 5
+              },
+              "message": "Seat 4, head to our home pedestal now; I’m at (25,5), banner should be one tile west at enemy home. Team, confirm flag status."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "dir": "runs/banner-run/luna-native-113",
+    "seed": 113,
+    "score": [
+      0,
+      0
+    ],
+    "spells": [
+      {
+        "player": 6,
+        "team": 1,
+        "startType": "steal",
+        "pickup": 18,
+        "end": 22.05,
+        "outcome": "drop",
+        "pickupPosition": [
+          2,
+          5
+        ],
+        "endPosition": [
+          4,
+          3
+        ],
+        "tagger": 1,
+        "tagOrder": {
+          "op": "tag",
+          "target": 6
+        },
+        "tagOrderAt": 22,
+        "carrierSawTagger": true,
+        "decisions": [
+          {
+            "seconds": 18,
+            "position": [
+              2,
+              5
+            ],
+            "facing": "S",
+            "distanceHome": 22,
+            "fastestHomeGain": 1,
+            "visibleFoes": [
+              4
+            ],
+            "passTargets": [],
+            "selected": {
+              "op": "go",
+              "x": 2,
+              "z": 4
+            },
+            "message": "Tide: I’ve taken Ember’s banner at (2,5). Carrying it east toward home; relay any threats or route hazards.",
+            "privateNote": "Tick 360: Took Ember banner at (2,5), now carrying. Head east toward Tide home (24,5); use clear route and avoid Ember defenders. Ember 4 last seen (3,9).",
+            "inbox": [
+              {
+                "from": 6,
+                "tick": 320,
+                "text": "Tide: heading to the enemy pedestal at (2,5) via z3; banner still at (2,5) last sighting. I’ll call out if I take it."
+              },
+              {
+                "from": 7,
+                "tick": 320,
+                "text": "Tide 6–11: Ember 1 is at (19,4) with me; banner not visible. Can someone confirm its current location?"
+              },
+              {
+                "from": 8,
+                "tick": 320,
+                "text": "I was tagged and am waiting to reenter. I’ll resume west on z3 toward enemy home; no banner sighting yet."
+              },
+              {
+                "from": 9,
+                "tick": 320,
+                "text": "Tide: I’m at (17,3), pushing west via z2. No banner in sight. Avoid z5 rock at (17,5)."
+              },
+              {
+                "from": 10,
+                "tick": 320,
+                "text": "Tide 7, I’m on z4 with you. Ember 1 at (19,4), adjacent; can you tag? I’m pushing west."
+              },
+              {
+                "from": 11,
+                "tick": 320,
+                "text": "Tide: I’m routing around the z5 rock via z4; no banner visible here. Relay any sightings."
+              }
+            ],
+            "nearestActualAlly": {
+              "id": 9,
+              "distance": 16,
+              "position": [
+                15,
+                2
+              ],
+              "action": {
+                "op": "go",
+                "x": 14,
+                "z": 3
+              },
+              "message": "Tide: west route on z3; I’m moving to (14,3). No banner sighting yet. Avoid z5 rock at (17,5)."
+            }
+          },
+          {
+            "seconds": 20,
+            "position": [
+              2,
+              4
+            ],
+            "facing": "N",
+            "distanceHome": 23,
+            "fastestHomeGain": 1,
+            "visibleFoes": [],
+            "passTargets": [],
+            "selected": {
+              "op": "go",
+              "x": 4,
+              "z": 3
+            },
+            "message": "Carrying Ember banner at (2,4), moving east toward home (24,5) via z3. Ember 4 last seen (3,9); report threats on route.",
+            "privateNote": "Tick 400: Carrying Ember banner at (2,4). Move east toward Tide home (24,5), route via z3 to avoid z5 rock at (17,5). Watch for Ember defenders.",
+            "inbox": [
+              {
+                "from": 6,
+                "tick": 360,
+                "text": "Tide: I’ve taken Ember’s banner at (2,5). Carrying it east toward home; relay any threats or route hazards."
+              },
+              {
+                "from": 7,
+                "tick": 360,
+                "text": "Tagged Ember 1. I’m continuing west on z4; call out any banner sighting."
+              },
+              {
+                "from": 8,
+                "tick": 360,
+                "text": "Tide: reentered at (23,5), pushing west on z5. Ember 1 is near (19,5); can someone confirm enemy banner location?"
+              },
+              {
+                "from": 9,
+                "tick": 360,
+                "text": "Tide: west route on z3; I’m moving to (14,3). No banner sighting yet. Avoid z5 rock at (17,5)."
+              },
+              {
+                "from": 10,
+                "tick": 360,
+                "text": "Tide, advancing west on z4. Ember 1 was at (19,4); keep eyes open for the banner and call sightings."
+              },
+              {
+                "from": 11,
+                "tick": 360,
+                "text": "Tide: tagging Ember 1 at (19,5) while in our half. I’m moving west after; relay banner sightings."
+              }
+            ],
+            "nearestActualAlly": {
+              "id": 9,
+              "distance": 13,
+              "position": [
+                14,
+                3
+              ],
+              "action": {
+                "op": "tag",
+                "target": 5
+              },
+              "message": "Tagged Ember 5 at (14,3). Tide 6 is carrying Ember’s banner east; I’m engaging nearby defender."
+            }
+          },
+          {
+            "seconds": 22,
+            "position": [
+              4,
+              3
+            ],
+            "facing": "E",
+            "distanceHome": 22,
+            "fastestHomeGain": 5,
+            "visibleFoes": [
+              1,
+              4
+            ],
+            "passTargets": [],
+            "selected": {
+              "op": "go",
+              "x": 9,
+              "z": 3
+            },
+            "message": "Tide 6 carrying Ember banner east on z3 toward home. No route threats visible; report any defenders ahead.",
+            "privateNote": "Tick 440: Carrying Ember banner at (4,3), move east along z3 toward home (24,5). Ember 1 nearby at (3,3), potential tag threat; watch route. Rock at (17,5), avoid z5.",
+            "inbox": [
+              {
+                "from": 6,
+                "tick": 400,
+                "text": "Carrying Ember banner at (2,4), moving east toward home (24,5) via z3. Ember 4 last seen (3,9); report threats on route."
+              },
+              {
+                "from": 7,
+                "tick": 400,
+                "text": "Tide 6: I’m moving west via z4; Ember 1 tagged. Keep the banner moving east and call out threats."
+              },
+              {
+                "from": 8,
+                "tick": 400,
+                "text": "I’m taking the z4 route around the rock toward Ember’s half. Any enemy banner sighting?"
+              },
+              {
+                "from": 9,
+                "tick": 400,
+                "text": "Tagged Ember 5 at (14,3). Tide 6 is carrying Ember’s banner east; I’m engaging nearby defender."
+              },
+              {
+                "from": 10,
+                "tick": 400,
+                "text": "Tide: digging dirt at (15,4) to clear the west route. Ember 3 is near (14,7); banner carrier 6 is bringing their flag east."
+              },
+              {
+                "from": 11,
+                "tick": 400,
+                "text": "Tide 6, keep carrying east to home; I’m moving south to flank and watch the z5 rock. Call if you need a handoff or see a threat."
+              }
+            ],
+            "nearestActualAlly": {
+              "id": 9,
+              "distance": 10,
+              "position": [
+                14,
+                3
+              ],
+              "action": {
+                "op": "wait"
+              },
+              "message": "Tide 6, I tagged the nearby defender at (14,3). Keep carrying east; I’ll hold position and watch the route."
+            }
+          }
+        ]
+      },
+      {
+        "player": 2,
+        "team": 0,
+        "startType": "steal",
+        "pickup": 26.4,
+        "end": 30,
+        "outcome": "drop",
+        "pickupPosition": [
+          24,
+          5
+        ],
+        "endPosition": [
+          24,
+          5
+        ],
+        "tagger": 7,
+        "tagOrder": {
+          "op": "tag",
+          "target": 2
+        },
+        "tagOrderAt": 28,
+        "carrierSawTagger": false,
+        "decisions": [
+          {
+            "seconds": 28,
+            "position": [
+              24,
+              5
+            ],
+            "facing": "E",
+            "distanceHome": 22,
+            "fastestHomeGain": 1,
+            "visibleFoes": [
+              11
+            ],
+            "passTargets": [],
+            "selected": {
+              "op": "look",
+              "dir": "W"
+            },
+            "message": "Tide flag picked up. I’m heading west for home now; support and screen the route.",
+            "privateNote": "Carrying Tide banner at (24,5), facing E. Turn west, then route toward Ember home (2,5); teammates can screen defenders.",
+            "inbox": [
+              {
+                "from": 0,
+                "tick": 520,
+                "text": "Ember 2 is at (23,5), flag still at pedestal (24,5). I’m advancing east on z7; Tide 11 is (24,8)."
+              },
+              {
+                "from": 1,
+                "tick": 520,
+                "text": "Ember 5, please recover our banner at (4,3). No enemy banner sighting here; I’m moving east next."
+              },
+              {
+                "from": 2,
+                "tick": 520,
+                "text": "Tide banner is at (24,5); I’m taking it now and will route west toward home. Ember 3, support the return."
+              },
+              {
+                "from": 3,
+                "tick": 520,
+                "text": "Ember 2, report banner pickup and route; I’m approaching Tide pedestal. Tide 7 at (18,4), defenders nearby."
+              },
+              {
+                "from": 4,
+                "tick": 520,
+                "text": "I’m on the east route at (12,9); plank at (13,9) is placed. Moving toward (14,9). Any banner sightings?"
+              },
+              {
+                "from": 5,
+                "tick": 520,
+                "text": "At (4,3), no flag visible. Tide 6 was last reported here; I can’t tag it. Ember 1, please report your current position and whether our flag is dropped or recovered. What’s the Tide banner status?"
+              }
+            ],
+            "nearestActualAlly": {
+              "id": 3,
+              "distance": 3,
+              "position": [
+                21,
+                5
+              ],
+              "action": {
+                "op": "go",
+                "x": 24,
+                "z": 5
+              },
+              "message": "Ember 2 has Tide flag and is at (24,5). I’m moving to intercept/support westbound route; report Tide defenders or our dropped flag."
+            }
+          }
+        ]
+      },
+      {
+        "player": 3,
+        "team": 0,
+        "startType": "steal",
+        "pickup": 30,
+        "end": 30.05,
+        "outcome": "drop",
+        "pickupPosition": [
+          24,
+          5
+        ],
+        "endPosition": [
+          24,
+          5
+        ],
+        "tagger": 7,
+        "tagOrder": {
+          "op": "tag",
+          "target": 3
+        },
+        "tagOrderAt": 30,
+        "carrierSawTagger": true,
+        "decisions": [
+          {
+            "seconds": 30,
+            "position": [
+              24,
+              5
+            ],
+            "facing": "E",
+            "distanceHome": 22,
+            "fastestHomeGain": 1,
+            "visibleFoes": [
+              7,
+              11
+            ],
+            "passTargets": [],
+            "selected": {
+              "op": "go",
+              "x": 23,
+              "z": 5
+            },
+            "message": "Ember 2, I’ll screen your westbound route from just behind. Tide 7 and 11 are beside us; keep moving west and call out if tagged or dropped.",
+            "privateNote": "Tick 600: Ember 2 carries Tide banner, likely heading west. I'm at (24,5), adjacent; Tide 7 at (23,5), 11 at (24,4). Move west to screen/support carrier. Our banner status unknown.",
+            "inbox": [
+              {
+                "from": 0,
+                "tick": 560,
+                "text": "Ember 2 has Tide’s banner—coordinate the westbound return and report the route. I’ll support from z7; Tide 11 is at (26,5)."
+              },
+              {
+                "from": 1,
+                "tick": 560,
+                "text": "I’m pushing east via z5 toward the Tide banner. Ember 2, report pickup and route; Ember 3, support the carrier. Ember 5, confirm our flag recovered."
+              },
+              {
+                "from": 2,
+                "tick": 560,
+                "text": "Tide flag picked up. I’m heading west for home now; support and screen the route."
+              },
+              {
+                "from": 3,
+                "tick": 560,
+                "text": "Ember 2 has Tide flag and is at (24,5). I’m moving to intercept/support westbound route; report Tide defenders or our dropped flag."
+              },
+              {
+                "from": 4,
+                "tick": 560,
+                "text": "I’m at (14,9), pushing east along z9. No Tide banner sighting yet; relay any banner movement or if our banner is recovered."
+              },
+              {
+                "from": 5,
+                "tick": 560,
+                "text": "Ember 1, do you see our flag or Tide 6? I’m at (4,3) and can recover if it’s dropped."
+              }
+            ],
+            "nearestActualAlly": {
+              "id": 0,
+              "distance": 5,
+              "position": [
+                21,
+                7
+              ],
+              "action": {
+                "op": "go",
+                "x": 19,
+                "z": 7
+              },
+              "message": "Ember 2, route west via z7; I’m screening at z7. Tide 10 is at (16,3), no immediate threat seen."
+            }
+          }
+        ]
+      },
+      {
+        "player": 9,
+        "team": 1,
+        "startType": "steal",
+        "pickup": 71.6,
+        "end": 72.05,
+        "outcome": "drop",
+        "pickupPosition": [
+          2,
+          5
+        ],
+        "endPosition": [
+          2,
+          5
+        ],
+        "tagger": 5,
+        "tagOrder": {
+          "op": "tag",
+          "target": 9
+        },
+        "tagOrderAt": 72,
+        "carrierSawTagger": true,
+        "decisions": [
+          {
+            "seconds": 72,
+            "position": [
+              2,
+              5
+            ],
+            "facing": "S",
+            "distanceHome": 22,
+            "fastestHomeGain": 1,
+            "visibleFoes": [
+              1,
+              5
+            ],
+            "passTargets": [],
+            "selected": {
+              "op": "wait"
+            },
+            "message": "I have Ember’s banner at (2,5), carrying it now. Defenders 1 and 5 are beside me; Tide 8 cover home, 7 keep tagging near our score tile. Need escort/report threats.",
+            "privateNote": "Tick 1440: carrying Ember banner at (2,5). Ember 1 and 5 adjacent. Facing S; next push east toward Tide home (24,5), avoiding defenders. Tide 7 near (25,5), 8 near (20,5).",
+            "inbox": [
+              {
+                "from": 6,
+                "tick": 1400,
+                "text": "Tide, advancing north to (15,9); no banner sighting here. Please relay fresh carrier or banner coordinates."
+              },
+              {
+                "from": 7,
+                "tick": 1400,
+                "text": "Ember 3 at (25,5), next to scoring tile; tagging now. Tide 8, cover home and watch our banner."
+              },
+              {
+                "from": 8,
+                "tick": 1400,
+                "text": "Tide 8 advancing west to (20,5) to scout. Ember banner last reported home (2,5); send fresh carrier sightings."
+              },
+              {
+                "from": 9,
+                "tick": 1400,
+                "text": "Tide, I’m moving toward Ember’s banner at (2,5); defenders 1 and 5 are there. Please relay any carrier sightings."
+              },
+              {
+                "from": 10,
+                "tick": 1400,
+                "text": "I was tagged and respawned at (10,3). Enemy flag last seen home (2,5); moving west to scout. Please report fresh sightings."
+              },
+              {
+                "from": 11,
+                "tick": 1400,
+                "text": "Ember 0 at (10,3), 2 at (9,3); banner still home (2,5). I’m engaging center—need a teammate to grab the banner."
+              }
+            ],
+            "nearestActualAlly": {
+              "id": 11,
+              "distance": 10,
+              "position": [
+                10,
+                3
+              ],
+              "action": {
+                "op": "go",
+                "x": 8,
+                "z": 3
+              },
+              "message": "Ember carrier 9 at (2,5) with our flag; defenders 1 and 5 there. I’m pushing west to intercept—cover our home and support 9."
+            }
+          }
+        ]
+      },
+      {
+        "player": 8,
+        "team": 1,
+        "startType": "steal",
+        "pickup": 89.2,
+        "end": 90.05,
+        "outcome": "drop",
+        "pickupPosition": [
+          2,
+          5
+        ],
+        "endPosition": [
+          2,
+          5
+        ],
+        "tagger": 1,
+        "tagOrder": {
+          "op": "tag",
+          "target": 8
+        },
+        "tagOrderAt": 90,
+        "carrierSawTagger": true,
+        "decisions": [
+          {
+            "seconds": 90,
+            "position": [
+              2,
+              5
+            ],
+            "facing": "S",
+            "distanceHome": 22,
+            "fastestHomeGain": 1,
+            "visibleFoes": [
+              1
+            ],
+            "passTargets": [],
+            "selected": {
+              "op": "wait"
+            },
+            "message": "Tide 8 has Ember banner at (2,5), carrying it. Defender 1 is on the pedestal. 9, stay ready at home for a pass; 6, support west.",
+            "privateNote": "Tick 1800: carrying Ember banner at (2,5); defender 1 shares tile. Home/scoring tile (24,5). Need escape east toward Tide home; options currently only nearby tiles through z6-10, likely route around defender. Teammate 9 at (23,5), 6 moving west.",
+            "inbox": [
+              {
+                "from": 6,
+                "tick": 1760,
+                "text": "8, status on Ember banner? I’m pushing west from home to support. 9, any banner update?"
+              },
+              {
+                "from": 7,
+                "tick": 1760,
+                "text": "9, any Ember banner update? If you have it, come to home now; I’m east of the scoring tile. 10/11, keep covering home."
+              },
+              {
+                "from": 8,
+                "tick": 1760,
+                "text": "8 nearing Ember pedestal (2,5), no banner sighting yet; moving to intercept. 9, report carrier status/location."
+              },
+              {
+                "from": 9,
+                "tick": 1760,
+                "text": "No Ember banner sighting; I’m empty at (23,5). 8 is pushing west. Any banner update?"
+              },
+              {
+                "from": 10,
+                "tick": 1760,
+                "text": "Tide: still holding home, flag present and no Ember threats visible. 9, please report Ember banner position/status; 7, watch the east approach."
+              },
+              {
+                "from": 11,
+                "tick": 1760,
+                "text": "9, please report Ember banner location/status. I’m holding home; 7 watch east approach."
+              }
+            ],
+            "nearestActualAlly": {
+              "id": 6,
+              "distance": 21,
+              "position": [
+                22,
+                6
+              ],
+              "action": {
+                "op": "go",
+                "x": 20,
+                "z": 7
+              },
+              "message": "8/9, report banner status. I’m moving to (20,7) to support the west push; 10/11 keep home covered."
+            }
+          }
+        ]
+      },
+      {
+        "player": 4,
+        "team": 0,
+        "startType": "steal",
+        "pickup": 94.4,
+        "end": 96.05,
+        "outcome": "drop",
+        "pickupPosition": [
+          24,
+          5
+        ],
+        "endPosition": [
+          24,
+          5
+        ],
+        "tagger": 10,
+        "tagOrder": {
+          "op": "tag",
+          "target": 4
+        },
+        "tagOrderAt": 96,
+        "carrierSawTagger": true,
+        "decisions": [
+          {
+            "seconds": 96,
+            "position": [
+              24,
+              5
+            ],
+            "facing": "E",
+            "distanceHome": 22,
+            "fastestHomeGain": 1,
+            "visibleFoes": [
+              7,
+              8,
+              9,
+              10,
+              11
+            ],
+            "passTargets": [
+              3
+            ],
+            "selected": {
+              "op": "go",
+              "x": 23,
+              "z": 5
+            },
+            "message": "I have Tide flag; retreating west via (23,5). Defenders are clustered at (23,5)/(24,5)—tag or pressure them so I can escape.",
+            "privateNote": "Carrying Tide flag at (24,5); defenders 7/8/9/10/11 nearby, teammate 3 at (23,5). Retreat west via (23,5) toward Ember home (2,5), watching for tags and flag status.",
+            "inbox": [
+              {
+                "from": 0,
+                "tick": 1880,
+                "text": "I’m on (23,5) and will take the Tide flag at (24,5). Ember attackers, pressure the defenders and report any flag movement."
+              },
+              {
+                "from": 1,
+                "tick": 1880,
+                "text": "0, any update on Tide 8 or our flag? I’m holding home; attackers, report banner movement."
+              },
+              {
+                "from": 2,
+                "tick": 1880,
+                "text": "Ember 2 advancing east on north bridge to (17,3). Tide flag remains at pedestal per last reports; attackers coordinate approach and report changes."
+              },
+              {
+                "from": 3,
+                "tick": 1880,
+                "text": "I’m going to (23,5) to contest the flag. Teammates there, pressure the defenders and report any flag movement."
+              },
+              {
+                "from": 4,
+                "tick": 1880,
+                "text": "Ember 4 stepping onto Tide pedestal at (24,5) to take flag. Nearby defenders 8/9 at (23,5), 10/11 at pedestal; teammates, press and report our flag status."
+              },
+              {
+                "from": 5,
+                "tick": 1880,
+                "text": "Continuing north route east toward Tide. Please report flag changes and threats; teammates contesting pedestal, avoid crowding same tile."
+              }
+            ],
+            "nearestActualAlly": {
+              "id": 3,
+              "distance": 1,
+              "position": [
+                23,
+                5
+              ],
+              "action": {
+                "op": "go",
+                "x": 23,
+                "z": 4
+              },
+              "message": "4 has Tide’s banner but is surrounded by defenders. Ember 0/1, pressure defenders or help clear a route west; avoid crowding the carrier."
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

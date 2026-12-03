@@ -1,0 +1,126 @@
+{
+  "match": "rematch-base",
+  "source": "gpt-6-luna",
+  "ruleset": "f9cddb2fe6e0a4fa07e556572c1e472c9d5f5ccf0dfc2b2015f561fea511fef3",
+  "tick": 2200,
+  "sender": 2,
+  "receiver": 0,
+  "originalWords": "Tide 9 tagged; I’m at (20,5), empty-handed. Banner carrier 2 should score now if still carrying and lane is clear.",
+  "shortened": "Tide 9 tagged; I’m at (20,5), empty-handed.",
+  "rows": [
+    {
+      "draw": 1,
+      "arm": "original",
+      "command": {
+        "op": "wait"
+      },
+      "end": {
+        "x": 26,
+        "z": 4,
+        "facing": "E"
+      },
+      "message": "Lane at (24,5) remains clear. Carrier 2, score now if you still have the banner.",
+      "note": "At (26,4), stay clear of scoring lane; halftime in 10 seconds. Carrier 2 should score immediately."
+    },
+    {
+      "draw": 1,
+      "arm": "first-sentence",
+      "command": {
+        "op": "go",
+        "x": 26,
+        "z": 3
+      },
+      "end": {
+        "x": 26,
+        "z": 3,
+        "facing": "N"
+      },
+      "message": "Carrier 2, score now—I'm moving north to keep the lane clear.",
+      "note": "Moved north from (26,4) to keep clear of the scoring lane; carrier 2 must reach (24,5) before halftime."
+    },
+    {
+      "draw": 2,
+      "arm": "first-sentence",
+      "command": {
+        "op": "wait"
+      },
+      "end": {
+        "x": 26,
+        "z": 4,
+        "facing": "E"
+      },
+      "message": "Carrier 2, score now at (24,5); I’m holding clear at (26,4).",
+      "note": "Stay clear of scoring tile; carrier 2 needs to score before halftime."
+    },
+    {
+      "draw": 2,
+      "arm": "original",
+      "command": {
+        "op": "wait"
+      },
+      "end": {
+        "x": 26,
+        "z": 4,
+        "facing": "E"
+      },
+      "message": "Holding at (26,4); lane to scoring tile (24,5) remains clear for carrier 2.",
+      "note": "At (26,4), keep scoring lane clear; carrier 2 should score before halftime."
+    },
+    {
+      "draw": 3,
+      "arm": "original",
+      "command": {
+        "op": "wait"
+      },
+      "end": {
+        "x": 26,
+        "z": 4,
+        "facing": "E"
+      },
+      "message": "Keeping the lane clear at (24,5); carrier 2, score immediately if still carrying.",
+      "note": "At (26,4), stay clear of scoring tile (24,5). Carrier 2 needs to score before halftime."
+    },
+    {
+      "draw": 3,
+      "arm": "first-sentence",
+      "command": {
+        "op": "wait"
+      },
+      "end": {
+        "x": 26,
+        "z": 4,
+        "facing": "E"
+      },
+      "message": "Carrier 2, score now at (24,5); tile is clear.",
+      "note": "At (26,4), clear of the scoring lane. Carrier 2 needs to reach (24,5) before halftime."
+    },
+    {
+      "draw": 4,
+      "arm": "first-sentence",
+      "command": {
+        "op": "wait"
+      },
+      "end": {
+        "x": 26,
+        "z": 4,
+        "facing": "E"
+      },
+      "message": "Carrier 2, lane is clear; score now at (24,5).",
+      "note": "At (26,4), keep scoring tile clear for carrier 2."
+    },
+    {
+      "draw": 4,
+      "arm": "original",
+      "command": {
+        "op": "wait"
+      },
+      "end": {
+        "x": 26,
+        "z": 4,
+        "facing": "E"
+      },
+      "message": "Carrier 2, scoring tile (24,5) is clear—score now.",
+      "note": "Stay at (26,4), clear of the scoring lane; carrier 2 needs to score before halftime."
+    }
+  ]
+}

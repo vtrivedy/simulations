@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Block Party · Team radio</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f7f4eb;
+        color: #183934;
+        font:
+          16px/1.45 Inter,
+          'Helvetica Neue',
+          Arial,
+          sans-serif;
+      }
+      main {
+        width: min(1500px, 100%);
+        margin: auto;
+        padding: 0 clamp(16px, 4vw, 62px) 36px;
+      }
+      header,
+      .titlebar,
+      .teams,
+      nav,
+      .controls,
+      .race-time,
+      .scorebar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      header {
+        padding: 18px 0 13px;
+        justify-content: space-between;
+        border-bottom: 1px solid #b8c5b7;
+      }
+      .logo {
+        font-size: 18px;
+        font-weight: 950;
+        letter-spacing: -0.8px;
+      }
+      .meta,
+      .sub,
+      .speaker,
+      .sender,
+      .kind,
+      .stage-count {
+        font:
+          700 11px/1.4 ui-monospace,
+          SFMono-Regular,
+          monospace;
+        letter-spacing: 0.04em;
+      }
+      .meta,
+      .sub,
+      .stage-count {
+        color: #4b655b;
+      }
+      .titlebar {
+        justify-content: space-between;
+        margin: 19px 0 15px;
+      }
+      .titlebar h1 {
+        font-size: clamp(32px, 4.2vw, 58px);
+        line-height: 1;
+        letter-spacing: -0.065em;
+        margin: 0;
+      }
+      .teams {
+        gap: 4px;
+      }
+      .round {
+        font-weight: 650;
+        margin-right: 7px;
+        font-size: 14px;
+      }
+      select,
+      button,
+      summary {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      select,
+      button {
+        border: 1px solid #a7b6a8;
+        border-radius: 5px;
+        background: #fcfaf3;
+        padding: 6px 10px;
+        font-size: 14px;
+      }
+      button:hover,
+      select:hover {
+        background: #e5ece1;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      summary:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #287e74;
+        outline-offset: 2px;
+      }
+      .teams button {
+        border-bottom: 3px solid var(--swatch);
+      }
+      .teams .active,
+      #toggle {
+        background: #21443d;
+        color: white;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(0, 2.35fr) minmax(275px, 1fr);
+        gap: clamp(14px, 2vw, 28px);
+        align-items: start;
+      }
+      .layout > * {
+        min-width: 0;
+      }
+      .board {
+        overflow: hidden;
+        border: 1px solid #58766c;
+        border-radius: 9px;
+        background: #f1f5e9;
+      }
+      .world-head {
+        background: #21443d;
+        color: #fff;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 13px;
+        font-size: 14px;
+      }
+      .world-head span {
+        font:
+          600 12px ui-monospace,
+          monospace;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: clamp(245px, 28vw, 445px);
+        background: #a5cfd4;
+      }
+      .caption {
+        border-top: 1px solid #abbbac;
+        padding: 13px 16px 16px;
+        min-height: 105px;
+        background: #fcfaf1;
+      }
+      .speaker {
+        color: #496359;
+        margin: 0 0 5px;
+        display: block;
+      }
+      .words {
+        font-size: clamp(17px, 1.5vw, 22px);
+        line-height: 1.35;
+        font-weight: 550;
+        letter-spacing: -0.018em;
+        margin: 0;
+      }
+      .controls {
+        margin-top: 11px;
+      }
+      .controls #toggle {
+        font-weight: 650;
+        min-width: 76px;
+      }
+      .race-time {
+        margin: 8px 0 1px;
+        font-size: 12px;
+        color: #415c51;
+      }
+      .race-time input {
+        flex: 1;
+        min-width: 70px;
+        accent-color: #376d58;
+      }
+      .race-time output {
+        font:
+          12px ui-monospace,
+          monospace;
+        min-width: 42px;
+      }
+      .chapters {
+        margin-top: 11px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3px;
+      }
+      .chapters button {
+        font-size: 12px;
+        background: transparent;
+        border: 0;
+        border-bottom: 2px solid #c5d0c2;
+        border-radius: 0;
+        padding: 5px 7px;
+      }
+      .chapters button.active {
+        border-color: var(--team);
+        color: #142f29;
+        font-weight: 750;
+      }
+      .panel {
+        border-top: 3px solid var(--team);
+        padding-top: 11px;
+      }
+      .panel h2 {
+        font-size: 23px;
+        letter-spacing: -0.045em;
+        margin: 0;
+      }
+      .panel .sub {
+        margin: 4px 0 10px;
+      }
+      .feed {
+        max-height: 455px;
+        overflow: auto;
+        scrollbar-width: thin;
+        overscroll-behavior: contain;
+      }
+      .feed .line {
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        border: 0;
+        border-bottom: 1px solid #c7cfc2;
+        border-radius: 0;
+        padding: 9px 7px;
+        font-size: 14px;
+        line-height: 1.35;
+      }
+      .feed .line.current {
+        background: #e4ebdf;
+        border-left: 3px solid var(--team);
+        padding-left: 8px;
+      }
+      .sender {
+        display: block;
+        color: #416152;
+        margin-bottom: 3px;
+      }
+      .archive,
+      .report {
+        border-top: 1px solid #b8c5b7;
+        margin-top: 14px;
+        padding: 8px 0;
+      }
+      .archive summary,
+      .report summary {
+        font-weight: 650;
+      }
+      .archive .feed {
+        max-height: 330px;
+      }
+      .help {
+        font-size: 13px;
+        color: #53695f;
+        margin: 5px 0 9px;
+      }
+      .report p {
+        max-width: 80ch;
+      }
+      .report table {
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+      .report th,
+      .report td {
+        text-align: left;
+        padding: 4px 12px 4px 0;
+        font-variant-numeric: tabular-nums;
+      }
+      .scorebar {
+        font-size: 14px;
+        font-weight: 650;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 850px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .titlebar {
+          gap: 10px;
+        }
+        .titlebar h1 {
+          font-size: 34px;
+        }
+        .panel .feed {
+          max-height: 260px;
+        }
+        .panel {
+          margin-top: 0;
+        }
+        canvas {
+          height: clamp(200px, 43vw, 320px);
+        }
+        .caption {
+          min-height: 90px;
+        }
+      }
+      @media (max-width: 480px) {
+        main {
+          padding: 0 12px 25px;
+        }
+        .titlebar {
+          margin: 12px 0;
+        }
+        .titlebar h1 {
+          font-size: 31px;
+        }
+        .teams button,
+        .round select {
+          padding: 5px 7px;
+        }
+        .controls {
+          gap: 4px;
+        }
+        .controls button {
+          font-size: 13px;
+          padding: 6px 8px;
+        }
+        .chapters button {
+          padding: 4px;
+        }
+        .caption {
+          padding: 10px 12px;
+        }
+        .words {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <b class="logo">BLOCK PARTY</b><span class="meta">12 GPT-6-LUNA AGENTS · MINECRAFT</span>
+      </header>
+      <div class="titlebar">
+        <h1>Inside the huddle.</h1>
+        <div class="teams" id="teams" aria-label="Team channel">
+          <label class="round"
+            >Round
+            <select id="round" aria-label="Round"></select
+          ></label>
+        </div>
+      </div>
+      <div class="layout">
+        <section>
+          <div class="board">
+            <div class="world-head"><strong id="boardTitle"></strong><span id="stage"></span></div>
+            <canvas
+              id="course"
+              aria-label="Angled Minecraft course with recorded blocks and racers"
+            ></canvas>
+            <div class="caption">
+              <strong class="speaker" id="speaker"></strong>
+              <p class="words" id="words"></p>
+            </div>
+          </div>
+          <div class="controls">
+            <button id="toggle">Play</button><button id="prev">Previous</button
+            ><button id="next">Next</button><span id="count" class="stage-count"></span>
+          </div>
+          <nav class="chapters" id="chapters" aria-label="Replay chapters"></nav>
+          <label class="race-time"
+            >Race time
+            <input
+              id="scrub"
+              type="range"
+              min="0"
+              step="1"
+              value="0"
+              aria-label="Race time"
+            /><output id="time">0.0 s</output></label
+          >
+          <details class="report" id="report">
+            <summary>Round results and routes</summary>
+            <p id="finding"></p>
+            <table>
+              <thead>
+                <tr>
+                  <th>Racer</th>
+                  <th>Called lanes</th>
+                  <th>Crossed</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody id="routes"></tbody>
+            </table>
+            <p id="score" class="scorebar"></p>
+          </details>
+        </section>
+        <aside class="panel">
+          <h2 id="channel"></h2>
+          <p class="sub" id="members"></p>
+          <div id="feed" class="feed" aria-label="Events so far, newest first"></div>
+          <details class="archive" id="archive">
+            <summary>Full round transcript</summary>
+            <p class="help">
+              Openings were sent together. Teammates read them before replying. Chat was private and
+              builds were public. During planning, avatars are shown on the starting grid.
+            </p>
+            <div id="log" class="feed"></div>
+          </details>
+        </aside>
+      </div>
+    </main>
+    <!--MATCH-->
+    <script>
+      /* WORLD VIEW */
+      const $ = (id) => document.getElementById(id)
+      const { match, seats, pieces, initial, notes } = JSON.parse($('match-data').textContent)
+      const world = createWorldView($('course'))
+      const colors = ['#c4513d', '#2a80a7', '#648438', '#875a9f']
+      const titles = {
+        huddle: 'Opening call',
+        reply: 'Teammate replies',
+        build: 'Public builds',
+        routing: 'Route choices',
+        race: 'Race',
+      }
+      const chapters = Object.keys(titles)
+      const chaptersShort = ['Huddle', 'Replies', 'Build', 'Route', 'Race']
+      const bySeq = new Map(match.timeline.map((e) => [e.seq, e]))
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+      let team,
+        round,
+        h,
+        events,
+        sequence,
+        current = null,
+        roundNote,
+        tiles,
+        positions,
+        teamSeats,
+        time = 0,
+        elapsed = 0,
+        playing = false,
+        last = 0
+      function el(tag, text, cls) {
+        const e = document.createElement(tag)
+        e.textContent = text
+        if (cls) e.className = cls
+        return e
+      }
+      function action(e) {
+        if (e.type === 'chat') return e.text
+        if (e.type === 'placement')
+          return (
+            'Placed a ' + pieces[e.piece].label.toLowerCase() + ' at (' + e.x + ', ' + e.z + ').'
+          )
+        if (e.type === 'pass') return 'Passed on building this round.'
+        return 'Chose lanes ' + e.lanes.join(' → ') + '.'
+      }
+      function source(e) {
+        if (e.type === 'chat') return e.phase === 'reply' ? 'private reply' : 'private opening'
+        if (e.type === 'route') return 'route locked'
+        return 'public build'
+      }
+      function line(e) {
+        const b = el('button', '', 'line')
+        b.dataset.seq = e.seq
+        b.append(
+          el('span', seats[e.id].name + ' · ' + source(e) + ' · #' + e.seq, 'sender'),
+          document.createTextNode(action(e)),
+        )
+        b.onclick = () => {
+          playing = false
+          selectEvent(e)
+        }
+        return b
+      }
+      function rebuildFeed() {
+        const shown = current ? events.filter((e) => e.seq <= current.seq) : events
+        $('feed').replaceChildren(...shown.slice().reverse().map(line))
+        $('feed').scrollTop = 0
+        for (const b of document.querySelectorAll('.line'))
+          b.classList.toggle('current', Number(b.dataset.seq) === current?.seq)
+      }
+      function stageCourse() {
+        const board = new Map(initial.map((t) => [t.x + ',' + t.z, t]))
+        for (const e of match.timeline) {
+          if (e.seq > current.seq) break
+          if (e.type !== 'placement') continue
+          for (const [dx, dz] of pieces[e.piece].offsets) {
+            const x = e.x + dx,
+              z = e.z + dz
+            board.set(x + ',' + z, { x, z, kind: e.piece, height: e.piece === 'hurdle' ? 1 : 0 })
+          }
+        }
+        return [...board.values()]
+      }
+      function mapMarker() {
+        if (current?.type === 'chat') {
+          const mention = /\bx\s*=\s*(\d+)\s*[, ]+\s*z\s*=\s*(\d+)/i.exec(current.text)
+          if (mention && Number(mention[1]) <= 26 && Number(mention[2]) <= 10)
+            return {
+              x: +mention[1],
+              z: +mention[2],
+              label: 'Discussed · ' + mention[1] + ', ' + mention[2],
+              dashed: true,
+            }
+        }
+        const build =
+          current?.type === 'placement'
+            ? current
+            : !current && roundNote?.bridge
+              ? bySeq.get(roundNote.bridge)
+              : null
+        if (build)
+          return {
+            x: build.x,
+            z: build.z,
+            label: seats[build.id].name + ' built here',
+            cells: pieces[build.piece].offsets,
+          }
+        return null
+      }
+      function routePath(e) {
+        // A lane choice specifies a crossing in each gap, not the motor controller's exact path.
+        return [
+          [4, 7],
+          [11, 15],
+          [19, 22],
+        ].map(([lo, hi], i) => ({
+          points: [
+            [lo, 51.18, e.lanes[i] + 0.5],
+            [hi + 1, 51.18, e.lanes[i] + 0.5],
+          ],
+          color: colors[team],
+          dashed: true,
+        }))
+      }
+      function draw() {
+        let paths = [],
+          broken = [],
+          labels = []
+        let marker = mapMarker()
+        if (current) {
+          labels[current.id] = seats[current.id].name
+          if (current.type === 'route') paths = routePath(current)
+        } else {
+          const i = Math.max(
+              0,
+              h.frames.findLastIndex((f) => f.ms <= time),
+            ),
+            frame = h.frames[i]
+          broken = frame.broken
+          positions = frame.positions
+          paths = teamSeats.map((s) => ({
+            color: colors[team],
+            points: h.frames
+              .slice(0, i + 1)
+              .map((f) => f.positions[s.id])
+              .filter(Boolean),
+          }))
+          const results = h.results.filter((r) => seats[r.id].team === team && r.ms <= time)
+          $('words').textContent = results.length
+            ? results
+                .map(
+                  (r) =>
+                    seats[r.id].name + ' · ' + r.outcome + ' ' + (r.ms / 1000).toFixed(2) + ' s',
+                )
+                .join('   /   ')
+            : 'Follow ' +
+              match.teams[team] +
+              ' across the three gaps. The solid trails show where the racers went.'
+        }
+        world.render({ tiles, positions, labels, broken, paths, marker })
+        $('scrub').value = time
+        $('time').textContent = (time / 1000).toFixed(1) + ' s'
+      }
+      function controls() {
+        const stage = current?.phase || 'race'
+        $('stage').textContent = titles[stage]
+        $('count').textContent = current
+          ? 'Event #' + current.seq
+          : 'Race · ' + (h.frames.at(-1).ms / 1000).toFixed(1) + ' s'
+        $('toggle').textContent = playing
+          ? 'Pause'
+          : !current && time >= h.frames.at(-1).ms
+            ? 'Replay'
+            : 'Play'
+        $('prev').disabled = !!current && !sequence.some((e) => e.seq < current.seq)
+        $('next').disabled = !current
+        for (const b of $('chapters').children)
+          b.classList.toggle('active', b.dataset.stage === stage)
+      }
+      function selectEvent(e) {
+        current = e
+        time = 0
+        elapsed = 0
+        tiles = stageCourse()
+        positions = h.frames[0].positions
+        $('speaker').textContent = seats[e.id].name + ' · ' + source(e)
+        $('words').textContent = action(e)
+        rebuildFeed()
+        controls()
+        draw()
+      }
+      function startRace() {
+        current = null
+        elapsed = 0
+        time = 0
+        tiles = h.tiles
+        $('speaker').textContent = match.teams[team] + ' · Race recording'
+        rebuildFeed()
+        controls()
+        draw()
+      }
+      function advance() {
+        const next = sequence.find((e) => current && e.seq > current.seq)
+        if (next) selectEvent(next)
+        else startRace()
+      }
+      function play() {
+        if (!current && time >= h.frames.at(-1).ms) selectEvent(sequence[0])
+        playing = true
+        last = performance.now()
+        controls()
+      }
+      function change(r, t, autoplay = false) {
+        round = r
+        team = t
+        h = match.heats[r - 1]
+        teamSeats = seats.filter((s) => s.team === t)
+        events = match.timeline.filter(
+          (e) =>
+            e.round === r &&
+            (e.type === 'placement' || e.type === 'pass' || seats[e.id].team === t),
+        )
+        roundNote = notes.find((n) => n.round === r && n.team === t)
+        sequence = roundNote ? roundNote.sequence.map((seq) => bySeq.get(seq)) : events
+        $('report').open = false
+        $('archive').open = false
+        $('boardTitle').textContent = 'Round ' + r + ' · ' + match.teams[t]
+        $('channel').textContent = match.teams[t] + ' team radio'
+        $('members').textContent = teamSeats.map((s) => s.name).join('  /  ')
+        document.documentElement.style.setProperty('--team', colors[t])
+        $('round').value = r
+        $('scrub').max = h.frames.at(-1).ms
+        for (const b of document.querySelectorAll('#teams button')) {
+          b.classList.toggle('active', +b.dataset.team === t)
+          b.setAttribute('aria-pressed', String(+b.dataset.team === t))
+        }
+        $('log').replaceChildren(...events.map(line))
+        $('finding').textContent = roundNote?.text || ''
+        $('routes').replaceChildren()
+        for (const s of teamSeats) {
+          const tr = document.createElement('tr'),
+            route = events.find((e) => e.type === 'route' && e.id === s.id),
+            out = h.results.find((v) => v.id === s.id)
+          for (const val of [
+            s.name,
+            route.lanes.join('·'),
+            h.routes[s.id].map((v) => v ?? '–').join('·'),
+            out.outcome + ' · ' + (out.ms / 1000).toFixed(2) + ' s',
+          ])
+            tr.append(el('td', val))
+          $('routes').append(tr)
+        }
+        $('score').textContent =
+          'Points this round · ' + match.teams.map((n, i) => n + ' ' + h.awards[i]).join(' / ')
+        history.replaceState(null, '', '#round=' + r + '&team=' + t)
+        playing = false
+        selectEvent(sequence[0])
+        if (autoplay && !reducedMotion) play()
+      }
+      $('toggle').onclick = () => {
+        if (playing) {
+          playing = false
+          controls()
+        } else play()
+      }
+      $('prev').onclick = () => {
+        playing = false
+        selectEvent(sequence.filter((e) => !current || e.seq < current.seq).at(-1) || sequence[0])
+      }
+      $('next').onclick = () => {
+        playing = false
+        advance()
+      }
+      $('scrub').oninput = (e) => {
+        const value = Number(e.target.value)
+        playing = false
+        if (current) startRace()
+        time = value
+        controls()
+        draw()
+      }
+      for (const h of match.heats) $('round').add(new Option(h.round, h.round))
+      $('round').onchange = () => change(+$('round').value, team, true)
+      match.teams.forEach((name, i) => {
+        const b = el('button', name)
+        b.dataset.team = i
+        b.style.setProperty('--swatch', colors[i])
+        b.onclick = () => change(round, i, true)
+        $('teams').append(b)
+      })
+      chapters.forEach((stage, i) => {
+        const b = el('button', chaptersShort[i])
+        b.dataset.stage = stage
+        b.onclick = () => {
+          playing = false
+          if (stage === 'race') {
+            startRace()
+            play()
+            return
+          }
+          const event =
+            sequence.find((e) => e.phase === stage) || events.find((e) => e.phase === stage)
+          if (event) selectEvent(event)
+          else controls()
+        }
+        $('chapters').append(b)
+      })
+      function loop(now) {
+        const delta = Math.min(250, now - last)
+        last = now
+        if (playing && !document.hidden) {
+          if (current) {
+            elapsed += delta
+            const delay = current.type === 'chat' ? Math.max(2800, current.text.length * 42) : 1500
+            if (elapsed >= delay) advance()
+          } else {
+            time = Math.min(h.frames.at(-1).ms, time + delta)
+            if (time >= h.frames.at(-1).ms) {
+              playing = false
+              controls()
+              $('report').open = true
+            }
+            draw()
+          }
+        }
+        requestAnimationFrame(loop)
+      }
+      function openPerspective() {
+        const params = new URLSearchParams(location.hash.slice(1))
+        const r = Number(params.get('round') || notes[0]?.round || 1)
+        const t = Number(params.get('team') ?? notes[0]?.team ?? 0)
+        change(match.heats[r - 1] ? r : 1, match.teams[t] ? t : 0, true)
+      }
+      window.addEventListener('hashchange', openPerspective)
+      openPerspective()
+      new ResizeObserver(draw).observe($('course'))
+      requestAnimationFrame(loop)
+    </script>
+  </body>
+</html>

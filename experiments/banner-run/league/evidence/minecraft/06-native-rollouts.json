@@ -1,0 +1,268 @@
+{
+  "protocol": "1.16.5",
+  "engineHash": "c5d4515deff625731863e8a21ad026f297c9826fd95a4efe489e36dfde5a910c",
+  "policyHash": "0ba84bee8554d06feac558d1ee53e0a91c55db0c05ec33424b3c76a05cee0078",
+  "matches": [
+    {
+      "seed": 641,
+      "styles": [
+        "balanced",
+        "rush"
+      ],
+      "decisions": 720,
+      "finalTick": 2400,
+      "score": [
+        2,
+        1
+      ],
+      "events": {
+        "place": 1,
+        "steal": 8,
+        "tag": 11,
+        "respawn": 11,
+        "capture": 3,
+        "dig": 1,
+        "drop": 3,
+        "handoff": 1,
+        "return": 2
+      },
+      "checks": {
+        "frames": 481,
+        "clocks": 481,
+        "scoreboards": 481,
+        "players": 5772,
+        "carriers": 568,
+        "hidden": 88,
+        "blocks": 571428,
+        "banners": 394
+      }
+    },
+    {
+      "seed": 642,
+      "styles": [
+        "guard",
+        "balanced"
+      ],
+      "decisions": 708,
+      "finalTick": 2336,
+      "score": [
+        2,
+        3
+      ],
+      "events": {
+        "place": 1,
+        "steal": 12,
+        "tag": 37,
+        "respawn": 37,
+        "capture": 5,
+        "drop": 6,
+        "return": 5,
+        "dig": 2
+      },
+      "checks": {
+        "frames": 469,
+        "clocks": 469,
+        "scoreboards": 469,
+        "players": 5628,
+        "carriers": 374,
+        "hidden": 296,
+        "blocks": 557172,
+        "banners": 564
+      }
+    },
+    {
+      "seed": 643,
+      "styles": [
+        "rush",
+        "rush"
+      ],
+      "decisions": 408,
+      "finalTick": 1328,
+      "score": [
+        2,
+        3
+      ],
+      "events": {
+        "place": 1,
+        "steal": 6,
+        "dig": 1,
+        "capture": 5,
+        "handoff": 1
+      },
+      "checks": {
+        "frames": 267,
+        "clocks": 267,
+        "scoreboards": 267,
+        "players": 3204,
+        "carriers": 385,
+        "hidden": 0,
+        "blocks": 317196,
+        "banners": 149
+      }
+    },
+    {
+      "seed": 644,
+      "styles": [
+        "balanced",
+        "balanced"
+      ],
+      "decisions": 552,
+      "finalTick": 1824,
+      "score": [
+        0,
+        3
+      ],
+      "events": {
+        "place": 1,
+        "dig": 4,
+        "steal": 15,
+        "drop": 12,
+        "tag": 33,
+        "respawn": 31,
+        "return": 4,
+        "capture": 3
+      },
+      "checks": {
+        "frames": 366,
+        "clocks": 366,
+        "scoreboards": 366,
+        "players": 4392,
+        "carriers": 284,
+        "hidden": 258,
+        "blocks": 434808,
+        "banners": 448
+      }
+    },
+    {
+      "seed": 645,
+      "styles": [
+        "rush",
+        "balanced"
+      ],
+      "decisions": 408,
+      "finalTick": 1336,
+      "score": [
+        1,
+        3
+      ],
+      "events": {
+        "steal": 7,
+        "dig": 1,
+        "drop": 3,
+        "tag": 19,
+        "return": 3,
+        "respawn": 19,
+        "capture": 4
+      },
+      "checks": {
+        "frames": 269,
+        "clocks": 269,
+        "scoreboards": 269,
+        "players": 3228,
+        "carriers": 290,
+        "hidden": 152,
+        "blocks": 319572,
+        "banners": 248
+      }
+    },
+    {
+      "seed": 646,
+      "styles": [
+        "balanced",
+        "guard"
+      ],
+      "decisions": 720,
+      "finalTick": 2400,
+      "score": [
+        1,
+        1
+      ],
+      "events": {
+        "place": 1,
+        "steal": 20,
+        "drop": 18,
+        "tag": 40,
+        "dig": 3,
+        "respawn": 39,
+        "return": 8,
+        "capture": 2
+      },
+      "checks": {
+        "frames": 481,
+        "clocks": 481,
+        "scoreboards": 481,
+        "players": 5772,
+        "carriers": 395,
+        "hidden": 320,
+        "blocks": 571428,
+        "banners": 567
+      }
+    },
+    {
+      "seed": 647,
+      "styles": [
+        "guard",
+        "rush"
+      ],
+      "decisions": 468,
+      "finalTick": 1528,
+      "score": [
+        3,
+        2
+      ],
+      "events": {
+        "place": 1,
+        "dig": 2,
+        "steal": 7,
+        "tag": 13,
+        "respawn": 13,
+        "capture": 5,
+        "drop": 1,
+        "return": 1
+      },
+      "checks": {
+        "frames": 307,
+        "clocks": 307,
+        "scoreboards": 307,
+        "players": 3684,
+        "carriers": 391,
+        "hidden": 104,
+        "blocks": 364716,
+        "banners": 223
+      }
+    },
+    {
+      "seed": 648,
+      "styles": [
+        "rush",
+        "guard"
+      ],
+      "decisions": 720,
+      "finalTick": 2400,
+      "score": [
+        2,
+        0
+      ],
+      "events": {
+        "place": 1,
+        "steal": 11,
+        "drop": 8,
+        "tag": 35,
+        "respawn": 34,
+        "return": 3,
+        "dig": 1,
+        "capture": 2
+      },
+      "checks": {
+        "frames": 481,
+        "clocks": 481,
+        "scoreboards": 481,
+        "players": 5772,
+        "carriers": 625,
+        "hidden": 280,
+        "blocks": 571428,
+        "banners": 337
+      }
+    }
+  ]
+}

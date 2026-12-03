@@ -1,0 +1,351 @@
+{
+  "seed": 7147,
+  "ruleset": "f9cddb2fe6e0a4fa07e556572c1e472c9d5f5ccf0dfc2b2015f561fea511fef3",
+  "throughTick": 2400,
+  "complete": true,
+  "scope": "Only decisions where one carrier can see and legally tag the opposing carrier. Compare the actual order with that tag while fixing the other eleven recorded orders until the next decision.",
+  "duels": [
+    {
+      "tick": 560,
+      "id": 11,
+      "opponent": 1,
+      "from": [
+        24,
+        8
+      ],
+      "sighting": [
+        24,
+        5
+      ],
+      "received": [
+        {
+          "from": 6,
+          "tick": 520,
+          "text": "11, continuing east behind you along z9; I’ll cover pursuit from the west. 9, home approach clear?"
+        },
+        {
+          "from": 7,
+          "tick": 520,
+          "text": "I’m advancing east through the center lane; Ember 2 is at (17,5). Carrier 11, continue toward home on z9."
+        },
+        {
+          "from": 8,
+          "tick": 520,
+          "text": "11, I’m advancing east on the north flank to support. Keep me posted if defenders approach your route."
+        },
+        {
+          "from": 9,
+          "tick": 520,
+          "text": "11, pedestal is clear; come north to score. I’m securing the approach."
+        },
+        {
+          "from": 10,
+          "tick": 520,
+          "text": "11, home is clear—continue north to score. 9, cover the approach; I’m moving ahead to guard the route."
+        },
+        {
+          "from": 11,
+          "tick": 520,
+          "text": "At (24,9) with banner; moving north toward home at (24,5). Guard the approach."
+        }
+      ],
+      "radio": "Scoring now at (24,5); keep Ember 1 and 2 off our pedestal.",
+      "note": "Carrying Ember banner; reach home at (24,5) to score.",
+      "priorNote": "Carrying Ember banner; home is (24,5). Move north toward z5, then score.",
+      "actual": {
+        "order": {
+          "op": "go",
+          "x": 24,
+          "z": 5
+        },
+        "position": [
+          24,
+          5
+        ],
+        "holding": null,
+        "flags": [
+          {
+            "team": 0,
+            "x": 2,
+            "z": 5,
+            "home": [
+              2,
+              5
+            ],
+            "carrier": null
+          },
+          {
+            "team": 1,
+            "x": 24,
+            "z": 7,
+            "home": [
+              24,
+              5
+            ],
+            "carrier": 2
+          }
+        ],
+        "score": [
+          0,
+          1
+        ],
+        "events": [
+          {
+            "tick": 561,
+            "type": "drop",
+            "actor": 1,
+            "team": 0,
+            "x": 24,
+            "z": 5
+          },
+          {
+            "tick": 561,
+            "type": "tag",
+            "actor": 9,
+            "team": 1,
+            "target": 1,
+            "x": 24,
+            "z": 5
+          },
+          {
+            "tick": 576,
+            "type": "steal",
+            "actor": 2,
+            "team": 0,
+            "x": 24,
+            "z": 5
+          },
+          {
+            "tick": 584,
+            "type": "capture",
+            "actor": 11,
+            "team": 1,
+            "x": 24,
+            "z": 5
+          }
+        ]
+      },
+      "tag": {
+        "order": {
+          "op": "tag",
+          "target": 1
+        },
+        "position": [
+          24,
+          5
+        ],
+        "holding": null,
+        "flags": [
+          {
+            "team": 0,
+            "x": 2,
+            "z": 5,
+            "home": [
+              2,
+              5
+            ],
+            "carrier": null
+          },
+          {
+            "team": 1,
+            "x": 24,
+            "z": 7,
+            "home": [
+              24,
+              5
+            ],
+            "carrier": 2
+          }
+        ],
+        "score": [
+          0,
+          1
+        ],
+        "events": [
+          {
+            "tick": 561,
+            "type": "drop",
+            "actor": 1,
+            "team": 0,
+            "x": 24,
+            "z": 5
+          },
+          {
+            "tick": 561,
+            "type": "tag",
+            "actor": 9,
+            "team": 1,
+            "target": 1,
+            "x": 24,
+            "z": 5
+          },
+          {
+            "tick": 576,
+            "type": "steal",
+            "actor": 2,
+            "team": 0,
+            "x": 24,
+            "z": 5
+          },
+          {
+            "tick": 584,
+            "type": "capture",
+            "actor": 11,
+            "team": 1,
+            "x": 24,
+            "z": 5
+          }
+        ]
+      }
+    },
+    {
+      "tick": 1520,
+      "id": 8,
+      "opponent": 1,
+      "from": [
+        13,
+        5
+      ],
+      "sighting": [
+        7,
+        5
+      ],
+      "received": [
+        {
+          "from": 6,
+          "tick": 1480,
+          "text": "Continuing west ahead of 8 on z=5; no Ember defenders visible here. Call out any interceptors."
+        },
+        {
+          "from": 7,
+          "tick": 1480,
+          "text": "8 still has the banner at 18,5. I’m moving ahead west on z=5; call any interceptors or a drop."
+        },
+        {
+          "from": 8,
+          "tick": 1480,
+          "text": "Banner moving west on z=5 to home; keep escorting and report any Ember interceptors."
+        },
+        {
+          "from": 9,
+          "tick": 1480,
+          "text": "Moving north to cover the z=5 retreat lane; call out any Ember interceptors."
+        },
+        {
+          "from": 10,
+          "tick": 1480,
+          "text": "Moving west behind 8 on z=5; no Ember defenders visible here."
+        },
+        {
+          "from": 11,
+          "tick": 1480,
+          "text": "8, I’m following west on z=5; keep moving toward home. Call any interceptors or banner drop."
+        }
+      ],
+      "radio": "Banner moving west to home on z=5. Keep escorting and report interceptors or a drop.",
+      "note": "Carrying Ember banner; moving west along z=5 toward home (2,5).",
+      "priorNote": "Carrying Ember banner; moved from (18,5) toward home at (2,5) along z=5.",
+      "actual": {
+        "order": {
+          "op": "go",
+          "x": 8,
+          "z": 5
+        },
+        "position": [
+          8,
+          5
+        ],
+        "holding": 0,
+        "flags": [
+          {
+            "team": 0,
+            "x": 8,
+            "z": 5,
+            "home": [
+              24,
+              5
+            ],
+            "carrier": 8
+          },
+          {
+            "team": 1,
+            "x": 12,
+            "z": 5,
+            "home": [
+              2,
+              5
+            ],
+            "carrier": 1
+          }
+        ],
+        "score": [
+          0,
+          1
+        ],
+        "events": []
+      },
+      "tag": {
+        "order": {
+          "op": "tag",
+          "target": 1
+        },
+        "position": [
+          8,
+          5
+        ],
+        "holding": 0,
+        "flags": [
+          {
+            "team": 0,
+            "x": 8,
+            "z": 5,
+            "home": [
+              24,
+              5
+            ],
+            "carrier": 8
+          },
+          {
+            "team": 1,
+            "x": 2,
+            "z": 5,
+            "home": [
+              2,
+              5
+            ],
+            "carrier": null
+          }
+        ],
+        "score": [
+          0,
+          1
+        ],
+        "events": [
+          {
+            "tick": 1544,
+            "type": "drop",
+            "actor": 1,
+            "team": 0,
+            "x": 10,
+            "z": 5
+          },
+          {
+            "tick": 1544,
+            "type": "tag",
+            "actor": 8,
+            "team": 1,
+            "target": 1,
+            "x": 10,
+            "z": 5
+          },
+          {
+            "tick": 1544,
+            "type": "return",
+            "actor": 8,
+            "team": 1
+          }
+        ]
+      }
+    }
+  ]
+}

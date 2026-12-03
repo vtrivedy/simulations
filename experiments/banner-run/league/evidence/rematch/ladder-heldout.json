@@ -1,0 +1,691 @@
+{
+  "method": "Referee shortest traversable paths with cardinal unit costs, solid footing and max one height of ascent. Each socket was deployed through legal commands in a staged possession. Separate same-seed paired camping intervention uses twelve scripted players. One designated camper learns the loose tool location from admitted vision, remembers seen terrain, walks there, and waits. Other eleven use the unmodified balanced policy; neither policy deploys the ladder.",
+  "geometry": {
+    "firstSeed": 31000,
+    "lastSeed": 32023,
+    "maps": 1024,
+    "disconnectedSeeds": [],
+    "seed7147": {
+      "seed": 7147,
+      "tilesHash": "b67853386951ceda3159fe1863c25eb25aa0a241f07196d2a0d139074a9abf47",
+      "loose": {
+        "pedestalToPedestal": [
+          26,
+          26
+        ],
+        "spawnToLadder": [
+          12,
+          12
+        ],
+        "spawnToNearBank": [
+          12,
+          12
+        ],
+        "upper": [
+          8,
+          8
+        ],
+        "gap": [
+          10,
+          10
+        ]
+      },
+      "westClimb": {
+        "pedestalToPedestal": [
+          26,
+          26
+        ],
+        "spawnToLadder": [
+          12,
+          12
+        ],
+        "spawnToNearBank": [
+          12,
+          12
+        ],
+        "upper": [
+          2,
+          8
+        ],
+        "gap": [
+          10,
+          10
+        ]
+      },
+      "eastClimb": {
+        "pedestalToPedestal": [
+          26,
+          26
+        ],
+        "spawnToLadder": [
+          12,
+          12
+        ],
+        "spawnToNearBank": [
+          12,
+          12
+        ],
+        "upper": [
+          8,
+          2
+        ],
+        "gap": [
+          10,
+          10
+        ]
+      },
+      "bridge": {
+        "pedestalToPedestal": [
+          26,
+          26
+        ],
+        "spawnToLadder": [
+          12,
+          12
+        ],
+        "spawnToNearBank": [
+          12,
+          12
+        ],
+        "upper": [
+          8,
+          8
+        ],
+        "gap": [
+          2,
+          2
+        ]
+      }
+    },
+    "permanentBaseToBase": {
+      "26": 2048
+    },
+    "spawnToTool": {
+      "12": 2048
+    },
+    "originalUpperSteps": {
+      "8": 2048
+    },
+    "installedUpperSteps": {
+      "2": 2048
+    },
+    "upperStepsSaved": {
+      "6": 2048
+    },
+    "originalGapSteps": {
+      "4": 352,
+      "10": 328,
+      "12": 1182,
+      "14": 30,
+      "16": 156
+    },
+    "installedGapSteps": {
+      "2": 2048
+    },
+    "gapStepsSaved": {
+      "2": 352,
+      "8": 328,
+      "10": 1182,
+      "12": 30,
+      "14": 156
+    }
+  },
+  "pinnedGeometry": {
+    "firstSeed": 31000,
+    "lastSeed": 32023,
+    "maps": 1024,
+    "disconnectedSeeds": [
+      31019,
+      31068,
+      31145,
+      31157,
+      31187,
+      31235,
+      31357,
+      31402,
+      31409,
+      31557,
+      31576,
+      31588,
+      31605,
+      31615,
+      31646,
+      31710,
+      31724,
+      31726,
+      31765,
+      31769,
+      31781,
+      31791,
+      31795,
+      31827,
+      31849,
+      31855,
+      31910,
+      31919,
+      31952,
+      31959
+    ],
+    "seed7147": {
+      "seed": 7147,
+      "tilesHash": "b67853386951ceda3159fe1863c25eb25aa0a241f07196d2a0d139074a9abf47",
+      "loose": {
+        "pedestalToPedestal": [
+          26,
+          26
+        ],
+        "spawnToLadder": [
+          12,
+          12
+        ],
+        "spawnToNearBank": [
+          12,
+          12
+        ],
+        "upper": [
+          8,
+          8
+        ],
+        "gap": [
+          10,
+          10
+        ]
+      },
+      "westClimb": {
+        "pedestalToPedestal": [
+          26,
+          26
+        ],
+        "spawnToLadder": [
+          12,
+          12
+        ],
+        "spawnToNearBank": [
+          12,
+          12
+        ],
+        "upper": [
+          2,
+          8
+        ],
+        "gap": [
+          10,
+          10
+        ]
+      },
+      "eastClimb": {
+        "pedestalToPedestal": [
+          26,
+          26
+        ],
+        "spawnToLadder": [
+          12,
+          12
+        ],
+        "spawnToNearBank": [
+          12,
+          12
+        ],
+        "upper": [
+          8,
+          2
+        ],
+        "gap": [
+          10,
+          10
+        ]
+      },
+      "bridge": {
+        "pedestalToPedestal": [
+          26,
+          26
+        ],
+        "spawnToLadder": [
+          12,
+          12
+        ],
+        "spawnToNearBank": [
+          12,
+          12
+        ],
+        "upper": [
+          8,
+          8
+        ],
+        "gap": [
+          2,
+          2
+        ]
+      }
+    },
+    "permanentBaseToBase": {
+      "26": 2048
+    },
+    "spawnToTool": {
+      "12": 2048
+    },
+    "originalUpperSteps": {
+      "8": 2048
+    },
+    "installedUpperSteps": {
+      "2": 2048
+    },
+    "upperStepsSaved": {
+      "6": 2048
+    },
+    "originalGapSteps": {
+      "4": 352,
+      "10": 306,
+      "12": 1144,
+      "14": 30,
+      "16": 156,
+      "null": 60
+    },
+    "installedGapSteps": {
+      "2": 2048
+    },
+    "gapStepsSaved": {
+      "2": 352,
+      "8": 306,
+      "10": 1144,
+      "12": 30,
+      "14": 156,
+      "null": 60
+    }
+  },
+  "camping": {
+    "pairs": 24,
+    "sawTool": 22,
+    "occupiedSpawn": 22,
+    "better": 2,
+    "equal": 16,
+    "worse": 6,
+    "meanMarginDelta": -0.25
+  },
+  "games": [
+    {
+      "seed": 7401,
+      "team": 0,
+      "swap": false,
+      "baseline": [
+        0,
+        0
+      ],
+      "camping": [
+        0,
+        0
+      ],
+      "changedMargin": 0,
+      "waitsOnSpawn": 53,
+      "found": true
+    },
+    {
+      "seed": 7401,
+      "team": 1,
+      "swap": false,
+      "baseline": [
+        0,
+        0
+      ],
+      "camping": [
+        0,
+        0
+      ],
+      "changedMargin": 0,
+      "waitsOnSpawn": 54,
+      "found": true
+    },
+    {
+      "seed": 7402,
+      "team": 0,
+      "swap": true,
+      "baseline": [
+        3,
+        3
+      ],
+      "camping": [
+        2,
+        2
+      ],
+      "changedMargin": 0,
+      "waitsOnSpawn": 52,
+      "found": true
+    },
+    {
+      "seed": 7402,
+      "team": 1,
+      "swap": true,
+      "baseline": [
+        3,
+        3
+      ],
+      "camping": [
+        2,
+        2
+      ],
+      "changedMargin": 0,
+      "waitsOnSpawn": 52,
+      "found": true
+    },
+    {
+      "seed": 7403,
+      "team": 0,
+      "swap": false,
+      "baseline": [
+        0,
+        0
+      ],
+      "camping": [
+        0,
+        0
+      ],
+      "changedMargin": 0,
+      "waitsOnSpawn": 53,
+      "found": true
+    },
+    {
+      "seed": 7403,
+      "team": 1,
+      "swap": false,
+      "baseline": [
+        0,
+        0
+      ],
+      "camping": [
+        0,
+        0
+      ],
+      "changedMargin": 0,
+      "waitsOnSpawn": 54,
+      "found": true
+    },
+    {
+      "seed": 7404,
+      "team": 0,
+      "swap": true,
+      "baseline": [
+        0,
+        0
+      ],
+      "camping": [
+        0,
+        0
+      ],
+      "changedMargin": 0,
+      "waitsOnSpawn": 51,
+      "found": true
+    },
+    {
+      "seed": 7404,
+      "team": 1,
+      "swap": true,
+      "baseline": [
+        0,
+        0
+      ],
+      "camping": [
+        0,
+        0
+      ],
+      "changedMargin": 0,
+      "waitsOnSpawn": 51,
+      "found": true
+    },
+    {
+      "seed": 7405,
+      "team": 0,
+      "swap": false,
+      "baseline": [
+        1,
+        1
+      ],
+      "camping": [
+        0,
+        2
+      ],
+      "changedMargin": -2,
+      "waitsOnSpawn": 53,
+      "found": true
+    },
+    {
+      "seed": 7405,
+      "team": 1,
+      "swap": false,
+      "baseline": [
+        1,
+        1
+      ],
+      "camping": [
+        2,
+        0
+      ],
+      "changedMargin": -2,
+      "waitsOnSpawn": 54,
+      "found": true
+    },
+    {
+      "seed": 7406,
+      "team": 0,
+      "swap": true,
+      "baseline": [
+        0,
+        0
+      ],
+      "camping": [
+        0,
+        0
+      ],
+      "changedMargin": 0,
+      "waitsOnSpawn": 50,
+      "found": true
+    },
+    {
+      "seed": 7406,
+      "team": 1,
+      "swap": true,
+      "baseline": [
+        0,
+        0
+      ],
+      "camping": [
+        0,
+        0
+      ],
+      "changedMargin": 0,
+      "waitsOnSpawn": 50,
+      "found": true
+    },
+    {
+      "seed": 7407,
+      "team": 0,
+      "swap": false,
+      "baseline": [
+        1,
+        1
+      ],
+      "camping": [
+        0,
+        1
+      ],
+      "changedMargin": -1,
+      "waitsOnSpawn": 53,
+      "found": true
+    },
+    {
+      "seed": 7407,
+      "team": 1,
+      "swap": false,
+      "baseline": [
+        1,
+        1
+      ],
+      "camping": [
+        1,
+        0
+      ],
+      "changedMargin": -1,
+      "waitsOnSpawn": 54,
+      "found": true
+    },
+    {
+      "seed": 7408,
+      "team": 0,
+      "swap": true,
+      "baseline": [
+        2,
+        2
+      ],
+      "camping": [
+        2,
+        2
+      ],
+      "changedMargin": 0,
+      "waitsOnSpawn": 52,
+      "found": true
+    },
+    {
+      "seed": 7408,
+      "team": 1,
+      "swap": true,
+      "baseline": [
+        2,
+        2
+      ],
+      "camping": [
+        2,
+        2
+      ],
+      "changedMargin": 0,
+      "waitsOnSpawn": 52,
+      "found": true
+    },
+    {
+      "seed": 7409,
+      "team": 0,
+      "swap": false,
+      "baseline": [
+        3,
+        3
+      ],
+      "camping": [
+        0,
+        2
+      ],
+      "changedMargin": -2,
+      "waitsOnSpawn": 53,
+      "found": true
+    },
+    {
+      "seed": 7409,
+      "team": 1,
+      "swap": false,
+      "baseline": [
+        3,
+        3
+      ],
+      "camping": [
+        2,
+        0
+      ],
+      "changedMargin": -2,
+      "waitsOnSpawn": 54,
+      "found": true
+    },
+    {
+      "seed": 7410,
+      "team": 0,
+      "swap": true,
+      "baseline": [
+        1,
+        1
+      ],
+      "camping": [
+        1,
+        1
+      ],
+      "changedMargin": 0,
+      "waitsOnSpawn": 0,
+      "found": false
+    },
+    {
+      "seed": 7410,
+      "team": 1,
+      "swap": true,
+      "baseline": [
+        1,
+        1
+      ],
+      "camping": [
+        1,
+        1
+      ],
+      "changedMargin": 0,
+      "waitsOnSpawn": 0,
+      "found": false
+    },
+    {
+      "seed": 7411,
+      "team": 0,
+      "swap": false,
+      "baseline": [
+        0,
+        0
+      ],
+      "camping": [
+        0,
+        0
+      ],
+      "changedMargin": 0,
+      "waitsOnSpawn": 53,
+      "found": true
+    },
+    {
+      "seed": 7411,
+      "team": 1,
+      "swap": false,
+      "baseline": [
+        0,
+        0
+      ],
+      "camping": [
+        0,
+        0
+      ],
+      "changedMargin": 0,
+      "waitsOnSpawn": 54,
+      "found": true
+    },
+    {
+      "seed": 7412,
+      "team": 0,
+      "swap": true,
+      "baseline": [
+        0,
+        0
+      ],
+      "camping": [
+        2,
+        0
+      ],
+      "changedMargin": 2,
+      "waitsOnSpawn": 52,
+      "found": true
+    },
+    {
+      "seed": 7412,
+      "team": 1,
+      "swap": true,
+      "baseline": [
+        0,
+        0
+      ],
+      "camping": [
+        0,
+        2
+      ],
+      "changedMargin": 2,
+      "waitsOnSpawn": 52,
+      "found": true
+    }
+  ]
+}

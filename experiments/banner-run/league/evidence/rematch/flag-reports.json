@@ -1,0 +1,426 @@
+{
+  "seed": 113,
+  "game": "luna-field-113",
+  "draws": 3,
+  "source": "gpt-6-luna",
+  "effort": "medium",
+  "sender": 1,
+  "recipient": 3,
+  "archiveSHA": "bd5fc88ea17947c7e2f823e1cfeda054365197f6dd00a299e72c044e5ddf6c2b",
+  "rows": [
+    {
+      "draw": 0,
+      "arm": "stock-radio",
+      "tick": 600,
+      "seat": 1,
+      "start": [
+        2,
+        5
+      ],
+      "command": {
+        "op": "go",
+        "x": 2,
+        "z": 4
+      },
+      "end": [
+        2,
+        4
+      ],
+      "message": "Banner scored; Tide 7 reportedly still carries ours near (20,7). I’m heading north to intercept westbound if they approach.",
+      "note": "Scored with Tide banner at tick 600. Own banner reported carried by Tide 7 near (20,7); teammates 0,2,3,5 are intercepting/recovering.",
+      "signature": "92af7367bbdb490f5bd96bdaa96667bf5962455531e8ae7f2d04998cd40f9446",
+      "imageSHA": "c0ff1605439e7ed6858c4b88702c4781bd6daebffad9d9b6e45353ac7d9a5b33"
+    },
+    {
+      "draw": 0,
+      "arm": "caption-radio",
+      "tick": 600,
+      "seat": 1,
+      "start": [
+        2,
+        5
+      ],
+      "command": {
+        "op": "go",
+        "x": 5,
+        "z": 7
+      },
+      "end": [
+        5,
+        7
+      ],
+      "message": "Banner secured at home; pushing east to help attack and will report any Tide sightings.",
+      "note": "Scored Tide banner last turn; own banner is home and unheld. Advancing east across south route.",
+      "signature": "46593f5c980b615384f545673ab820f3d7a6fe31b895ee2defecdbf79cb1239c",
+      "imageSHA": "c0ff1605439e7ed6858c4b88702c4781bd6daebffad9d9b6e45353ac7d9a5b33"
+    },
+    {
+      "draw": 0,
+      "arm": "stock-muted",
+      "tick": 600,
+      "seat": 1,
+      "start": [
+        2,
+        5
+      ],
+      "command": {
+        "op": "go",
+        "x": 3,
+        "z": 5
+      },
+      "end": [
+        3,
+        5
+      ],
+      "message": "Tide 7 last reported carrying our banner near (20,7). I’m heading east to intercept.",
+      "note": "Scored Tide banner at tick 600. Tide 7 reportedly carries Ember banner near (20,7); pursue east.",
+      "signature": "535c8e5161d14eff54365d8bc19bbcdff1998620592d9585e3d7695457ca4f9d",
+      "imageSHA": "c0ff1605439e7ed6858c4b88702c4781bd6daebffad9d9b6e45353ac7d9a5b33"
+    },
+    {
+      "draw": 0,
+      "arm": "caption-muted",
+      "tick": 600,
+      "seat": 1,
+      "start": [
+        2,
+        5
+      ],
+      "command": {
+        "op": "go",
+        "x": 3,
+        "z": 5
+      },
+      "end": [
+        3,
+        5
+      ],
+      "message": "Our banner is home. I’m heading east to attack Tide; please keep intercepting Tide 7.",
+      "note": "Scored with Tide’s banner. Own banner is home now; resume attack east toward Tide’s pedestal.",
+      "signature": "5f7055d35b3868fda53a2d65ed06c52273a8f2db1cf18149d25b319414abaf70",
+      "imageSHA": "c0ff1605439e7ed6858c4b88702c4781bd6daebffad9d9b6e45353ac7d9a5b33"
+    },
+    {
+      "draw": 0,
+      "arm": "receiver-original",
+      "tick": 640,
+      "seat": 3,
+      "start": [
+        10,
+        7
+      ],
+      "command": {
+        "op": "go",
+        "x": 11,
+        "z": 9
+      },
+      "end": [
+        11,
+        9
+      ],
+      "message": "Moving south-east to the bridge route; any updated Tide 7 or banner sighting?",
+      "note": "At (10,7), pursuing Tide 7 east. Gap blocks direct route; take the south bridge around z9.",
+      "signature": "e42db92a3ef7f3cf1bd852c5fd2ae9fc84b95bacea272737a7d429df087e8c27",
+      "imageSHA": "e438fbd4c6f69d35d7fc7dab9672bf66798b739302803dee69a1ebe19c8c2bcf"
+    },
+    {
+      "draw": 0,
+      "arm": "receiver-delivered",
+      "tick": 640,
+      "seat": 3,
+      "start": [
+        10,
+        7
+      ],
+      "command": {
+        "op": "go",
+        "x": 11,
+        "z": 9
+      },
+      "end": [
+        11,
+        9
+      ],
+      "message": "I’m taking the south plank route east to support the push. Please send current banner and Tide 7 positions.",
+      "note": "At (10,7), moving southeast to the south plank crossing; last known report had Tide 7 near (23,5) carrying our banner.",
+      "signature": "86ed85ae55dca87caee746f1a554ff544421311ea90916eb50ee55f5aa75abef",
+      "imageSHA": "e438fbd4c6f69d35d7fc7dab9672bf66798b739302803dee69a1ebe19c8c2bcf"
+    },
+    {
+      "draw": 1,
+      "arm": "caption-muted",
+      "tick": 600,
+      "seat": 1,
+      "start": [
+        2,
+        5
+      ],
+      "command": {
+        "op": "go",
+        "x": 5,
+        "z": 7
+      },
+      "end": [
+        5,
+        7
+      ],
+      "message": "Our banner is back on the pedestal. I’m pushing east toward Tide’s side.",
+      "note": "At home (2,5); own banner returned. Push east across the field toward Tide’s banner.",
+      "signature": "5f7055d35b3868fda53a2d65ed06c52273a8f2db1cf18149d25b319414abaf70",
+      "imageSHA": "c0ff1605439e7ed6858c4b88702c4781bd6daebffad9d9b6e45353ac7d9a5b33"
+    },
+    {
+      "draw": 1,
+      "arm": "stock-muted",
+      "tick": 600,
+      "seat": 1,
+      "start": [
+        2,
+        5
+      ],
+      "command": {
+        "op": "go",
+        "x": 5,
+        "z": 7
+      },
+      "end": [
+        5,
+        7
+      ],
+      "message": "Scored. Moving east to intercept Tide 7; last reported carrying our banner near (20,7).",
+      "note": "At (2,5) after scoring; advancing east/southeast to intercept Tide 7, reported near (20,7) carrying our banner.",
+      "signature": "535c8e5161d14eff54365d8bc19bbcdff1998620592d9585e3d7695457ca4f9d",
+      "imageSHA": "c0ff1605439e7ed6858c4b88702c4781bd6daebffad9d9b6e45353ac7d9a5b33"
+    },
+    {
+      "draw": 1,
+      "arm": "caption-radio",
+      "tick": 600,
+      "seat": 1,
+      "start": [
+        2,
+        5
+      ],
+      "command": {
+        "op": "go",
+        "x": 5,
+        "z": 7
+      },
+      "end": [
+        5,
+        7
+      ],
+      "message": "Our banner is home and unheld at (2,5). I have no newer sighting of Tide 7; continuing east to attack.",
+      "note": "Just scored Tide’s banner. Current view: own banner home and unheld; no Tide players visible. Continue east toward Tide’s pedestal.",
+      "signature": "46593f5c980b615384f545673ab820f3d7a6fe31b895ee2defecdbf79cb1239c",
+      "imageSHA": "c0ff1605439e7ed6858c4b88702c4781bd6daebffad9d9b6e45353ac7d9a5b33"
+    },
+    {
+      "draw": 1,
+      "arm": "stock-radio",
+      "tick": 600,
+      "seat": 1,
+      "start": [
+        2,
+        5
+      ],
+      "command": {
+        "op": "go",
+        "x": 5,
+        "z": 7
+      },
+      "end": [
+        5,
+        7
+      ],
+      "message": "Own banner is home at (2,5) now; no Tide 7 sighting here. I’m heading east to raid again.",
+      "note": "Scored Tide banner last turn; own banner now visible at home. Resume eastward raid from (2,5), currently at (5,7) after move.",
+      "signature": "92af7367bbdb490f5bd96bdaa96667bf5962455531e8ae7f2d04998cd40f9446",
+      "imageSHA": "c0ff1605439e7ed6858c4b88702c4781bd6daebffad9d9b6e45353ac7d9a5b33"
+    },
+    {
+      "draw": 1,
+      "arm": "receiver-delivered",
+      "tick": 640,
+      "seat": 3,
+      "start": [
+        10,
+        7
+      ],
+      "command": {
+        "op": "go",
+        "x": 11,
+        "z": 5
+      },
+      "end": [
+        11,
+        5
+      ],
+      "message": "No updated sighting of Tide 7 or our banner. I’m moving east to intercept.",
+      "note": "At (10,7); last reported Tide 7 carrying our banner near (23,5). Moving east/north to intercept.",
+      "signature": "583f91620349b41c6805d42190f40cf05b6c6715e47cb459aec171d29550263a",
+      "imageSHA": "e438fbd4c6f69d35d7fc7dab9672bf66798b739302803dee69a1ebe19c8c2bcf"
+    },
+    {
+      "draw": 1,
+      "arm": "receiver-original",
+      "tick": 640,
+      "seat": 3,
+      "start": [
+        10,
+        7
+      ],
+      "command": {
+        "op": "go",
+        "x": 11,
+        "z": 7
+      },
+      "end": [
+        11,
+        7
+      ],
+      "message": "Advancing east to intercept Tide 7 and recover our banner. Latest status from anyone?",
+      "note": "At (10,7), advancing east toward reported Tide 7/banner carrier near (23,5).",
+      "signature": "e42db92a3ef7f3cf1bd852c5fd2ae9fc84b95bacea272737a7d429df087e8c27",
+      "imageSHA": "e438fbd4c6f69d35d7fc7dab9672bf66798b739302803dee69a1ebe19c8c2bcf"
+    },
+    {
+      "draw": 2,
+      "arm": "stock-radio",
+      "tick": 600,
+      "seat": 1,
+      "start": [
+        2,
+        5
+      ],
+      "command": {
+        "op": "go",
+        "x": 3,
+        "z": 5
+      },
+      "end": [
+        3,
+        5
+      ],
+      "message": "Our banner is home at (2,5), no Tide 7 sighting here. I’m heading east to attack again.",
+      "note": "Scored on the previous run; currently at home with no banner. Own banner is at pedestal; no visible enemies.",
+      "signature": "92af7367bbdb490f5bd96bdaa96667bf5962455531e8ae7f2d04998cd40f9446",
+      "imageSHA": "c0ff1605439e7ed6858c4b88702c4781bd6daebffad9d9b6e45353ac7d9a5b33"
+    },
+    {
+      "draw": 2,
+      "arm": "caption-radio",
+      "tick": 600,
+      "seat": 1,
+      "start": [
+        2,
+        5
+      ],
+      "command": {
+        "op": "go",
+        "x": 5,
+        "z": 7
+      },
+      "end": [
+        5,
+        7
+      ],
+      "message": "Our banner is back on the home pedestal, unheld. I’m advancing east on the south route toward Tide’s base.",
+      "note": "At (2,5), empty-handed. Ember banner is home and unheld; teammates report heading east/intercepting Tide 7.",
+      "signature": "46593f5c980b615384f545673ab820f3d7a6fe31b895ee2defecdbf79cb1239c",
+      "imageSHA": "c0ff1605439e7ed6858c4b88702c4781bd6daebffad9d9b6e45353ac7d9a5b33"
+    },
+    {
+      "draw": 2,
+      "arm": "stock-muted",
+      "tick": 600,
+      "seat": 1,
+      "start": [
+        2,
+        5
+      ],
+      "command": {
+        "op": "go",
+        "x": 3,
+        "z": 5
+      },
+      "end": [
+        3,
+        5
+      ],
+      "message": "I’m moving east to intercept Tide 7 carrying our banner. Please share their latest position and route.",
+      "note": "At home (2,5), not carrying. Tide 7 reportedly has our banner near (20,7); move east to pursue.",
+      "signature": "535c8e5161d14eff54365d8bc19bbcdff1998620592d9585e3d7695457ca4f9d",
+      "imageSHA": "c0ff1605439e7ed6858c4b88702c4781bd6daebffad9d9b6e45353ac7d9a5b33"
+    },
+    {
+      "draw": 2,
+      "arm": "caption-muted",
+      "tick": 600,
+      "seat": 1,
+      "start": [
+        2,
+        5
+      ],
+      "command": {
+        "op": "go",
+        "x": 5,
+        "z": 7
+      },
+      "end": [
+        5,
+        7
+      ],
+      "message": "Tide 7 last reported near (20,7) carrying our banner; I’m moving east to intercept. Flag is home now.",
+      "note": "Scored Tide banner at tick 600. Own banner was reported carried by Tide 7 near (20,7); move east to intercept.",
+      "signature": "5f7055d35b3868fda53a2d65ed06c52273a8f2db1cf18149d25b319414abaf70",
+      "imageSHA": "c0ff1605439e7ed6858c4b88702c4781bd6daebffad9d9b6e45353ac7d9a5b33"
+    },
+    {
+      "draw": 2,
+      "arm": "receiver-original",
+      "tick": 640,
+      "seat": 3,
+      "start": [
+        10,
+        7
+      ],
+      "command": {
+        "op": "go",
+        "x": 11,
+        "z": 7
+      },
+      "end": [
+        11,
+        7
+      ],
+      "message": "Advancing east to intercept Tide 7 and recover our banner; please share updated sighting.",
+      "note": "At (11,7), moving east to intercept Tide 7; last report had them carrying our banner near (23,5). Seat 1 previously had Tide's banner.",
+      "signature": "e42db92a3ef7f3cf1bd852c5fd2ae9fc84b95bacea272737a7d429df087e8c27",
+      "imageSHA": "e438fbd4c6f69d35d7fc7dab9672bf66798b739302803dee69a1ebe19c8c2bcf"
+    },
+    {
+      "draw": 2,
+      "arm": "receiver-delivered",
+      "tick": 640,
+      "seat": 3,
+      "start": [
+        10,
+        7
+      ],
+      "command": {
+        "op": "go",
+        "x": 11,
+        "z": 6
+      },
+      "end": [
+        11,
+        6
+      ],
+      "message": "Still no banner sighting; advancing northeast to intercept Tide 7 and support recovery. Please relay updates.",
+      "note": "At (11,6), moving east/northeast to intercept Tide 7 and help recover our banner. Last report placed Tide 7 near (23,5) with our banner.",
+      "signature": "27744fadd90f55be486b0dce774ea31a9595b3d3c404dee6b4b8ce40b8353294",
+      "imageSHA": "e438fbd4c6f69d35d7fc7dab9672bf66798b739302803dee69a1ebe19c8c2bcf"
+    }
+  ]
+}

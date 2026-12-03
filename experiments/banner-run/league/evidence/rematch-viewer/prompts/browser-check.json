@@ -1,0 +1,32 @@
+{
+  "originalRetry": {
+    "source": "runs/banner-run/rematch-base/receipts/tick-0-seat-4.json",
+    "tick": 0,
+    "seat": 4,
+    "attempts": 2,
+    "actualInitialTextAndReplyMatch": true,
+    "delta": "The recorded game observations match. The original reply took 2 attempts. Only its initial prompt was recorded."
+  },
+  "originalSingle": {
+    "source": "runs/banner-run/rematch-base/receipts/tick-0-seat-2.json",
+    "tick": 0,
+    "seat": 2,
+    "acceptedPromptAndReplyMatch": true
+  },
+  "legacyProjection": {
+    "source": "same authentic first-attempt row, attempt-count field omitted for this UI check",
+    "neutralLabel": true
+  },
+  "acceptedRetryFixture": {
+    "source": "Test-only retry/HUD suffixes on the real base observation and action. The original private retry wording is unavailable in this row.",
+    "fullRetryTextRenderedOnBothSides": true,
+    "delta": "The recorded game observations match. The alternate recorded starting prompt adds “QA alternate visual cue.” The accepted prompts differ. Both are available in the recorded exchanges."
+  },
+  "realCapture": {
+    "source": "Deliberate recorder check, independent CLI input vs real public viewer",
+    "acceptedSHA256": "950dd7e228837fcc53920d95adadd916d9a406b16a1b99760f1dca9da3c9c35a",
+    "bytes": 7102,
+    "attempts": 2
+  },
+  "errors": []
+}

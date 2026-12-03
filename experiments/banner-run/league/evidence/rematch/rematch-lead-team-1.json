@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "sourceSeries": "fd1e16ee006e7e7238e096341602899ea9172df210f8d52c31535349f342d882",
+  "team": 1,
+  "notes": [
+    "Halftime imminent; moved from (5,3) toward scoring tile (2,5). Own banner sighted home at (2,5); teammate 8 nearby.",
+    "Half ends in 2 seconds. Empty-handed at (12,7); moving east toward enemy pedestal to help recover banner if possible.",
+    "At (2,5), not carrying; Tide banner is home. Enemy banner status unknown.",
+    "At (3,7), carrying nothing; tagged out at enemy pedestal, banner status unknown. Waited through halftime as planned.",
+    "At (20,7), moving southeast to close on visible Ember 4 at (23,9). Banner unknown; halftime is imminent.",
+    "At (20,7), enemy banner remains at pedestal (24,5), defended by Ember 1,2,3 nearby. Move to (23,5) to approach; halftime in 2 seconds."
+  ],
+  "source": "luna",
+  "ruleset": "f9cddb2fe6e0a4fa07e556572c1e472c9d5f5ccf0dfc2b2015f561fea511fef3",
+  "seed": 7141,
+  "score": [
+    1,
+    2
+  ],
+  "throughTick": 2400
+}

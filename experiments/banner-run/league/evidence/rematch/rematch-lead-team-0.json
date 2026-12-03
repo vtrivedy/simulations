@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "sourceSeries": "fd1e16ee006e7e7238e096341602899ea9172df210f8d52c31535349f342d882",
+  "team": 0,
+  "notes": [
+    "At (20,3), moving toward home at (24,5) to support Ember's banner return and defend.",
+    "At home, carrying nothing. Half ends in 2 seconds; prepare for side switch and reassess.",
+    "At home (24,5), own banner returned. Ember 1 was last reported at (24,6) carrying Tide’s banner, adjacent to the scoring tile. Hold position; urge immediate score.",
+    "At home (24,5), guarding the scoring tile. Ember 1 had Tide banner nearby; our banner returned. Half ends in 2 seconds.",
+    "At (23,9), no banner carried. Tide 10 and 11 both at (20,7); close west-north to pressure.",
+    "Half ends in 2 seconds. Ember 1 carries Tide’s banner at (24,6); step onto home (24,5) to score. Own banner is returned."
+  ],
+  "source": "luna",
+  "ruleset": "f9cddb2fe6e0a4fa07e556572c1e472c9d5f5ccf0dfc2b2015f561fea511fef3",
+  "seed": 7141,
+  "score": [
+    1,
+    2
+  ],
+  "throughTick": 2400
+}

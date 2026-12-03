@@ -1,0 +1,25 @@
+{
+  "parallelConnections": 16,
+  "requestsPerServer": 96,
+  "sameFiles": [
+    "index.html",
+    "../../block-party/web/world.js",
+    "replay-data.js",
+    "film.js",
+    "match-evidence.js",
+    "library.json",
+    "evidence/matches/rematch-ladder-carriers-clip.json.gz",
+    "evidence/matches/rematch-ladder-carriers-clip-journal.jsonl.gz"
+  ],
+  "verified": "SHA256 of full response equals recorded local file",
+  "original": {
+    "ok": 19,
+    "<urlopen error [Errno 54] Connection reset by peer>": 61,
+    "<urlopen error [Errno 22] Invalid argument>": 2,
+    "[Errno 54] Connection reset by peer": 13,
+    "<urlopen error [Errno 32] Broken pipe>": 1
+  },
+  "updated": {
+    "ok": 96
+  }
+}

@@ -1,0 +1,134 @@
+[
+  {
+    "tick": 120,
+    "id": 10,
+    "signature": "cf774f50312db20a7dcead690a2d74e37b88b1bf0d25c638dae58fdb3156a78d",
+    "imageSha256": "28394cb9a8d5e9926f4511685b2d601762f47b80ccb19c2f46a9492bded6f1c8",
+    "expected": {
+      "standingOn": "plank",
+      "ahead": "void"
+    },
+    "received": {
+      "standingOn": "grass",
+      "ahead": "plank"
+    },
+    "ok": true,
+    "attempts": 1,
+    "usage": {
+      "inputTokens": 14840,
+      "cachedInputTokens": 0,
+      "outputTokens": 21,
+      "reasoningOutputTokens": 0
+    }
+  },
+  {
+    "tick": 120,
+    "id": 2,
+    "signature": "7ab52e0f4766b683441d4f22fc55edcbd6259b41bcf5b25683d46abb90293aae",
+    "imageSha256": "c37ee72a64f5376270f7b829529e707aa46908d43f533f9ff9db125950caae60",
+    "expected": {
+      "standingOn": "grass",
+      "ahead": "dirt"
+    },
+    "received": {
+      "standingOn": "grass",
+      "ahead": "unknown"
+    },
+    "ok": true,
+    "attempts": 1,
+    "usage": {
+      "inputTokens": 14644,
+      "cachedInputTokens": 0,
+      "outputTokens": 20,
+      "reasoningOutputTokens": 0
+    }
+  },
+  {
+    "tick": 120,
+    "id": 3,
+    "signature": "7d707d103929687fea6ea65cb22a876526cb06d7c19448e02d78af208d871f46",
+    "imageSha256": "388d9e8c2d84b4911e99abed8702ad458a94a1e73614f5254b9fe6f48b63b3ab",
+    "expected": {
+      "standingOn": "grass",
+      "ahead": "grass"
+    },
+    "received": {
+      "standingOn": "grass",
+      "ahead": "grass"
+    },
+    "ok": true,
+    "attempts": 1,
+    "usage": {
+      "inputTokens": 14867,
+      "cachedInputTokens": 0,
+      "outputTokens": 20,
+      "reasoningOutputTokens": 0
+    }
+  },
+  {
+    "tick": 80,
+    "id": 0,
+    "signature": "1317046dbad6813dbb050936fab6ec9de4c4a8f2992f9475d3a07d9881323d75",
+    "imageSha256": "37ce8d444b60e91194264b7faca7deed6ff712a9c8b26a3c121d9d1f9634a949",
+    "expected": {
+      "standingOn": "grass",
+      "ahead": "grass"
+    },
+    "received": {
+      "standingOn": "grass",
+      "ahead": "grass"
+    },
+    "ok": true,
+    "attempts": 1,
+    "usage": {
+      "inputTokens": 14722,
+      "cachedInputTokens": 11008,
+      "outputTokens": 20,
+      "reasoningOutputTokens": 0
+    }
+  },
+  {
+    "tick": 80,
+    "id": 6,
+    "signature": "ff562bb202dd0ae9cb0615f53c6b0b1a3ad138eb65e49058b9db49875c41ad58",
+    "imageSha256": "d6e06c455736c0583c1e431d71a915c0bb2fb9dc52d7f11d77ddcf2e451839e5",
+    "expected": {
+      "standingOn": "grass",
+      "ahead": "grass"
+    },
+    "received": {
+      "standingOn": "grass",
+      "ahead": "grass"
+    },
+    "ok": true,
+    "attempts": 1,
+    "usage": {
+      "inputTokens": 14722,
+      "cachedInputTokens": 0,
+      "outputTokens": 20,
+      "reasoningOutputTokens": 0
+    }
+  },
+  {
+    "tick": 40,
+    "id": 8,
+    "signature": "4b313058914d0bbda1fbdd25c650069212444620d3c0c460a527d457dfdacc46",
+    "imageSha256": "839de51eb366e670f0ccc13cd24bea73a4a1d72f0fbbce51baf4daed74ae8480",
+    "expected": {
+      "standingOn": "grass",
+      "ahead": "grass"
+    },
+    "received": {
+      "standingOn": "grass",
+      "ahead": "grass"
+    },
+    "ok": true,
+    "attempts": 1,
+    "usage": {
+      "inputTokens": 14485,
+      "cachedInputTokens": 0,
+      "outputTokens": 20,
+      "reasoningOutputTokens": 0
+    }
+  }
+]

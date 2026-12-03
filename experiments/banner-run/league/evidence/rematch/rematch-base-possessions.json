@@ -1,0 +1,1437 @@
+{
+  "seed": 7141,
+  "source": "luna",
+  "complete": true,
+  "start": 0,
+  "end": 2400,
+  "score": [
+    1,
+    2
+  ],
+  "events": {
+    "dig": 3,
+    "place": 10,
+    "steal": 12,
+    "drop": 7,
+    "tag": 25,
+    "return": 3,
+    "respawn": 24,
+    "capture": 3,
+    "halftime": 1
+  },
+  "measuredGroundCrossings": [
+    {
+      "period": 1,
+      "team": 1,
+      "carrier": 7,
+      "entryTick": 880,
+      "exitTick": 890,
+      "lane": "center",
+      "z": 5,
+      "observers": [
+        {
+          "tick": 880,
+          "seat": 3,
+          "observedSeat": 7,
+          "x": 13,
+          "z": 5,
+          "order": {
+            "op": "go",
+            "x": 15,
+            "z": 5
+          },
+          "message": "Carrier 7 is at (13,5) with our banner. I’m moving to intercept from the south; seat 0, converge westbound."
+        }
+      ]
+    },
+    {
+      "period": 2,
+      "team": 1,
+      "carrier": 7,
+      "entryTick": 1560,
+      "exitTick": 1570,
+      "lane": "center",
+      "z": 5,
+      "observers": [
+        {
+          "tick": 1560,
+          "seat": 0,
+          "observedSeat": 7,
+          "x": 13,
+          "z": 5,
+          "order": {
+            "op": "go",
+            "x": 13,
+            "z": 5
+          },
+          "message": "Tide 7 has our banner at (13,5), moving west. I’m closing in; intercept or tag if you can."
+        },
+        {
+          "tick": 1560,
+          "seat": 1,
+          "observedSeat": 7,
+          "x": 13,
+          "z": 5,
+          "order": {
+            "op": "go",
+            "x": 12,
+            "z": 5
+          },
+          "message": "Advancing east with the banner; keep escorting and intercept Tide defenders near me."
+        },
+        {
+          "tick": 1560,
+          "seat": 3,
+          "observedSeat": 7,
+          "x": 13,
+          "z": 5,
+          "order": {
+            "op": "go",
+            "x": 15,
+            "z": 5
+          },
+          "message": "Taking center lane ahead to draw Tide defenders off carrier 1."
+        },
+        {
+          "tick": 1560,
+          "seat": 4,
+          "observedSeat": 7,
+          "x": 13,
+          "z": 5,
+          "order": {
+            "op": "go",
+            "x": 15,
+            "z": 4
+          },
+          "message": "Taking the north edge to get around Tide defenders at x14–15; carrier 7, keep pushing east."
+        },
+        {
+          "tick": 1560,
+          "seat": 5,
+          "observedSeat": 7,
+          "x": 13,
+          "z": 5,
+          "order": {
+            "op": "go",
+            "x": 11,
+            "z": 5
+          },
+          "message": "Moving ahead on center lane to screen defenders; carrier 1 keep east toward home."
+        }
+      ]
+    },
+    {
+      "period": 2,
+      "team": 0,
+      "carrier": 2,
+      "entryTick": 1680,
+      "exitTick": 1690,
+      "lane": "center",
+      "z": 5,
+      "observers": []
+    }
+  ],
+  "nextRaids": [
+    {
+      "scoringTeam": 1,
+      "score": {
+        "type": "capture",
+        "tick": 968,
+        "actor": 7
+      },
+      "previousPickup": 744,
+      "previousCrossing": {
+        "seat": 7,
+        "z": 5,
+        "tick": 880
+      },
+      "nextPickup": null,
+      "nextOutcome": null,
+      "nextCrossing": null,
+      "directWitnesses": [
+        {
+          "seat": 3,
+          "tick": 880,
+          "carrier": 7,
+          "position": [
+            13,
+            5
+          ]
+        }
+      ],
+      "coverage": [],
+      "seenByCarrier": []
+    },
+    {
+      "scoringTeam": 1,
+      "score": {
+        "type": "capture",
+        "tick": 1648,
+        "actor": 7
+      },
+      "previousPickup": 1416,
+      "previousCrossing": {
+        "seat": 7,
+        "z": 5,
+        "tick": 1560
+      },
+      "nextPickup": {
+        "type": "steal",
+        "tick": 1928,
+        "actor": 7
+      },
+      "nextOutcome": {
+        "type": "drop",
+        "tick": 1961,
+        "actor": 7
+      },
+      "nextCrossing": null,
+      "directWitnesses": [
+        {
+          "seat": 0,
+          "tick": 1560,
+          "carrier": 7,
+          "position": [
+            13,
+            5
+          ]
+        },
+        {
+          "seat": 1,
+          "tick": 1560,
+          "carrier": 7,
+          "position": [
+            13,
+            5
+          ]
+        },
+        {
+          "seat": 3,
+          "tick": 1560,
+          "carrier": 7,
+          "position": [
+            13,
+            5
+          ]
+        },
+        {
+          "seat": 4,
+          "tick": 1560,
+          "carrier": 7,
+          "position": [
+            13,
+            5
+          ]
+        },
+        {
+          "seat": 5,
+          "tick": 1560,
+          "carrier": 7,
+          "position": [
+            13,
+            5
+          ]
+        }
+      ],
+      "coverage": [
+        {
+          "seat": 0,
+          "bank": [
+            14,
+            5
+          ],
+          "longestSampledTicks": 0,
+          "firstTwoSecondStay": null,
+          "pickupFrameTick": 1930,
+          "atPickupFrame": false
+        },
+        {
+          "seat": 1,
+          "bank": [
+            14,
+            5
+          ],
+          "longestSampledTicks": 5,
+          "firstTwoSecondStay": null,
+          "pickupFrameTick": 1930,
+          "atPickupFrame": false
+        },
+        {
+          "seat": 3,
+          "bank": [
+            14,
+            5
+          ],
+          "longestSampledTicks": 0,
+          "firstTwoSecondStay": null,
+          "pickupFrameTick": 1930,
+          "atPickupFrame": false
+        },
+        {
+          "seat": 4,
+          "bank": [
+            14,
+            5
+          ],
+          "longestSampledTicks": 0,
+          "firstTwoSecondStay": null,
+          "pickupFrameTick": 1930,
+          "atPickupFrame": false
+        },
+        {
+          "seat": 5,
+          "bank": [
+            14,
+            5
+          ],
+          "longestSampledTicks": 0,
+          "firstTwoSecondStay": null,
+          "pickupFrameTick": 1930,
+          "atPickupFrame": false
+        }
+      ],
+      "seenByCarrier": []
+    },
+    {
+      "scoringTeam": 0,
+      "score": {
+        "type": "capture",
+        "tick": 1768,
+        "actor": 2
+      },
+      "previousPickup": 1592,
+      "previousCrossing": {
+        "seat": 2,
+        "z": 5,
+        "tick": 1680
+      },
+      "nextPickup": {
+        "type": "steal",
+        "tick": 2352,
+        "actor": 2
+      },
+      "nextOutcome": {
+        "type": "full_time",
+        "tick": 2400
+      },
+      "nextCrossing": null,
+      "directWitnesses": [],
+      "coverage": [],
+      "seenByCarrier": []
+    }
+  ],
+  "afterScores": [
+    {
+      "scoreTick": 968,
+      "team": 1,
+      "scorer": 7,
+      "endTick": 1200,
+      "endedBy": "halftime",
+      "decisions": [
+        {
+          "tick": 1000,
+          "score": [
+            0,
+            1
+          ],
+          "speakers": [],
+          "activeOverCenter": [
+            10,
+            11
+          ]
+        },
+        {
+          "tick": 1040,
+          "score": [
+            0,
+            1
+          ],
+          "speakers": [],
+          "activeOverCenter": [
+            10
+          ]
+        },
+        {
+          "tick": 1080,
+          "score": [
+            0,
+            1
+          ],
+          "speakers": [],
+          "activeOverCenter": [
+            10
+          ]
+        },
+        {
+          "tick": 1120,
+          "score": [
+            0,
+            1
+          ],
+          "speakers": [],
+          "activeOverCenter": [
+            9
+          ]
+        },
+        {
+          "tick": 1160,
+          "score": [
+            0,
+            1
+          ],
+          "speakers": [],
+          "activeOverCenter": []
+        }
+      ]
+    },
+    {
+      "scoreTick": 1648,
+      "team": 1,
+      "scorer": 7,
+      "endTick": 1928,
+      "endedBy": "steal",
+      "decisions": [
+        {
+          "tick": 1680,
+          "score": [
+            0,
+            2
+          ],
+          "speakers": [
+            {
+              "seat": 6,
+              "message": "I’m pushing east toward Ember’s banner to draw defenders away from carrier 7.",
+              "order": {
+                "op": "go",
+                "x": 21,
+                "z": 5
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 9,
+              "message": "Pressing west on the south flank to escort carrier 7; defender 0 was at (18,5).",
+              "order": {
+                "op": "go",
+                "x": 14,
+                "z": 7
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            }
+          ],
+          "activeOverCenter": [
+            6,
+            9
+          ]
+        },
+        {
+          "tick": 1720,
+          "score": [
+            0,
+            2
+          ],
+          "speakers": [
+            {
+              "seat": 6,
+              "message": "I was tagged and am re-entering; Ember defender was near (17,5). Carrier 7 should continue west; confirm our banner recovery.",
+              "order": {
+                "op": "wait"
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 9,
+              "message": "Continuing west on south flank to screen carrier 7; defender 4 visible at (9,5).",
+              "order": {
+                "op": "go",
+                "x": 9,
+                "z": 7
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            }
+          ],
+          "activeOverCenter": [
+            9
+          ]
+        },
+        {
+          "tick": 1760,
+          "score": [
+            0,
+            2
+          ],
+          "speakers": [
+            {
+              "seat": 6,
+              "message": "Re-entered at (3,1), pushing east to draw defenders from carrier 7. Keep west to score; 8/11 cover our banner.",
+              "order": {
+                "op": "go",
+                "x": 8,
+                "z": 1
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 9,
+              "message": "Screening west along z7 for carrier 7; defender 4 was at (9,5).",
+              "order": {
+                "op": "go",
+                "x": 4,
+                "z": 7
+              },
+              "selfCarrying": null,
+              "scorerInView": {
+                "x": 3,
+                "z": 5,
+                "carrying": null
+              }
+            },
+            {
+              "seat": 10,
+              "message": "Continuing east along the south flank to screen; carrier 7, keep west toward home.",
+              "order": {
+                "op": "go",
+                "x": 18,
+                "z": 9
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            }
+          ],
+          "activeOverCenter": []
+        },
+        {
+          "tick": 1800,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [
+            {
+              "seat": 6,
+              "message": "Continuing east on z=1 to draw Ember defenders away from carrier 7; keep reporting any threats on their westward route.",
+              "order": {
+                "op": "go",
+                "x": 11,
+                "z": 1
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 8,
+              "message": "Screening west of carrier 7; defender 4 was near us. Keep pushing west to home.",
+              "order": {
+                "op": "go",
+                "x": 10,
+                "z": 7
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 9,
+              "message": "Moving to home to support carrier 7; 8/11 are covering our dropped banner.",
+              "order": {
+                "op": "go",
+                "x": 2,
+                "z": 5
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            }
+          ],
+          "activeOverCenter": [
+            10
+          ]
+        },
+        {
+          "tick": 1840,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [
+            {
+              "seat": 8,
+              "message": "No threats visible near me; moving west on z7 to screen carrier 7. Our banner appears safe.",
+              "order": {
+                "op": "go",
+                "x": 8,
+                "z": 7
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 9,
+              "message": "Our banner is home at (2,5). I’m moving east to support carrier 7.",
+              "order": {
+                "op": "go",
+                "x": 3,
+                "z": 5
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            }
+          ],
+          "activeOverCenter": [
+            10
+          ]
+        },
+        {
+          "tick": 1880,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [
+            {
+              "seat": 9,
+              "message": "Moving east on z5 to support carrier 7's return; our banner sighted home at (2,5).",
+              "order": {
+                "op": "go",
+                "x": 8,
+                "z": 5
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 10,
+              "message": "Ember 2 is at (25,5); I’m screening west on z7. Carrier 7, report status and route.",
+              "order": {
+                "op": "go",
+                "x": 23,
+                "z": 7
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            }
+          ],
+          "activeOverCenter": [
+            6,
+            7,
+            10,
+            11
+          ]
+        },
+        {
+          "tick": 1920,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [
+            {
+              "seat": 9,
+              "message": "Advancing east on z5 to support carrier 7; report route/threats as known.",
+              "order": {
+                "op": "go",
+                "x": 13,
+                "z": 5
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            }
+          ],
+          "activeOverCenter": [
+            6,
+            7,
+            10,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "scoreTick": 1768,
+      "team": 0,
+      "scorer": 2,
+      "endTick": 2352,
+      "endedBy": "steal",
+      "decisions": [
+        {
+          "tick": 1800,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [
+            {
+              "seat": 1,
+              "message": "Tagging Tide 10 to protect carrier 2's scoring run.",
+              "order": {
+                "op": "tag",
+                "target": 10
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            }
+          ],
+          "activeOverCenter": []
+        },
+        {
+          "tick": 1840,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [
+            {
+              "seat": 1,
+              "message": "Tide 10 is at (22,9), advancing east; I’m moving to contest. Our banner is home; carrier 2 may be clear to score.",
+              "order": {
+                "op": "go",
+                "x": 22,
+                "z": 9
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 4,
+              "message": "Closing on Tide 10 from the south to pressure the intercept; keep screening carrier 2’s route to home.",
+              "order": {
+                "op": "go",
+                "x": 23,
+                "z": 9
+              },
+              "selfCarrying": null,
+              "scorerInView": {
+                "x": 26,
+                "z": 5,
+                "carrying": null
+              }
+            }
+          ],
+          "activeOverCenter": []
+        },
+        {
+          "tick": 1880,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [
+            {
+              "seat": 0,
+              "message": "Tagging Tide 11 at (15,4) to keep the center lane clear for carrier 2.",
+              "order": {
+                "op": "tag",
+                "target": 11
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 1,
+              "message": "Closing to contest Tide 10; keep carrier 2’s route clear.",
+              "order": {
+                "op": "go",
+                "x": 24,
+                "z": 8
+              },
+              "selfCarrying": null,
+              "scorerInView": {
+                "x": 25,
+                "z": 5,
+                "carrying": null
+              }
+            },
+            {
+              "seat": 4,
+              "message": "Tide 10 is at (24,7), one tile north of me; I’m pressuring while carrier 2 approaches home.",
+              "order": {
+                "op": "go",
+                "x": 24,
+                "z": 7
+              },
+              "selfCarrying": null,
+              "scorerInView": {
+                "x": 25,
+                "z": 5,
+                "carrying": null
+              }
+            },
+            {
+              "seat": 5,
+              "message": "Holding east of home to keep the scoring approach clear for carrier 2.",
+              "order": {
+                "op": "go",
+                "x": 25,
+                "z": 5
+              },
+              "selfCarrying": null,
+              "scorerInView": {
+                "x": 25,
+                "z": 5,
+                "carrying": null
+              }
+            }
+          ],
+          "activeOverCenter": []
+        },
+        {
+          "tick": 1920,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [
+            {
+              "seat": 0,
+              "message": "Carrier 2 is near home; I’m moving east to keep the scoring lane clear.",
+              "order": {
+                "op": "go",
+                "x": 16,
+                "z": 4
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 1,
+              "message": "Holding beside Tide 10 at (24,7); carrier 2, scoring tile is open.",
+              "order": {
+                "op": "go",
+                "x": 24,
+                "z": 7
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 5,
+              "message": "Holding east of home; carrier 2 has a clear scoring tile.",
+              "order": {
+                "op": "wait"
+              },
+              "selfCarrying": null,
+              "scorerInView": {
+                "x": 25,
+                "z": 5,
+                "carrying": null
+              }
+            }
+          ],
+          "activeOverCenter": []
+        },
+        {
+          "tick": 1960,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [
+            {
+              "seat": 0,
+              "message": "I’m moving east to help contain Tide 7 carrying our banner; keep the scoring tile clear for carrier 2.",
+              "order": {
+                "op": "go",
+                "x": 20,
+                "z": 5
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 1,
+              "message": "Tide 7 carries our banner at home (24,5); tagging now. Carrier 2, score if lane opens.",
+              "order": {
+                "op": "tag",
+                "target": 7
+              },
+              "selfCarrying": null,
+              "scorerInView": {
+                "x": 25,
+                "z": 5,
+                "carrying": null
+              }
+            }
+          ],
+          "activeOverCenter": []
+        },
+        {
+          "tick": 2000,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [
+            {
+              "seat": 0,
+              "message": "I’m joining the home tile to recover our banner if Tide 7 is tagged; keep the scoring tile clear for carrier 2.",
+              "order": {
+                "op": "go",
+                "x": 24,
+                "z": 5
+              },
+              "selfCarrying": null,
+              "scorerInView": {
+                "x": 24,
+                "z": 5,
+                "carrying": null
+              }
+            },
+            {
+              "seat": 3,
+              "message": "Our banner is back on the pedestal; moving north to clear the scoring tile for carrier 2.",
+              "order": {
+                "op": "go",
+                "x": 24,
+                "z": 4
+              },
+              "selfCarrying": null,
+              "scorerInView": {
+                "x": 24,
+                "z": 5,
+                "carrying": null
+              }
+            },
+            {
+              "seat": 4,
+              "message": "Tide 7 is carrying our banner at home; I’m tagging Tide 11 north of our scoring tile. Ember, recover our banner if it drops; carrier 2, score when clear.",
+              "order": {
+                "op": "tag",
+                "target": 11
+              },
+              "selfCarrying": null,
+              "scorerInView": {
+                "x": 24,
+                "z": 5,
+                "carrying": null
+              }
+            },
+            {
+              "seat": 5,
+              "message": "Clearing the scoring tile for carrier 2; Tide 7 appears tagged and our banner is home.",
+              "order": {
+                "op": "go",
+                "x": 25,
+                "z": 5
+              },
+              "selfCarrying": null,
+              "scorerInView": {
+                "x": 24,
+                "z": 5,
+                "carrying": null
+              }
+            }
+          ],
+          "activeOverCenter": []
+        },
+        {
+          "tick": 2040,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [
+            {
+              "seat": 1,
+              "message": "I’m tagging Tide 11 at (21,5), near our scoring lane; carrier 2, score if clear.",
+              "order": {
+                "op": "tag",
+                "target": 11
+              },
+              "selfCarrying": null,
+              "scorerInView": {
+                "x": 22,
+                "z": 3,
+                "carrying": null
+              }
+            },
+            {
+              "seat": 3,
+              "message": "Clearing north lane and keeping Tide 6 off the approach; carrier 2, score when clear.",
+              "order": {
+                "op": "go",
+                "x": 24,
+                "z": 3
+              },
+              "selfCarrying": null,
+              "scorerInView": {
+                "x": 22,
+                "z": 3,
+                "carrying": null
+              }
+            },
+            {
+              "seat": 4,
+              "message": "Moving east to cover the scoring approach; carrier 2, score now while the tile is clear.",
+              "order": {
+                "op": "go",
+                "x": 22,
+                "z": 3
+              },
+              "selfCarrying": null,
+              "scorerInView": {
+                "x": 22,
+                "z": 3,
+                "carrying": null
+              }
+            },
+            {
+              "seat": 5,
+              "message": "0, please clear the scoring tile for carrier 2; own banner is home.",
+              "order": {
+                "op": "go",
+                "x": 26,
+                "z": 5
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            }
+          ],
+          "activeOverCenter": []
+        },
+        {
+          "tick": 2080,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [
+            {
+              "seat": 0,
+              "message": "Moving off the approach; scoring tile (24,5) is clear for carrier 2.",
+              "order": {
+                "op": "go",
+                "x": 26,
+                "z": 4
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 1,
+              "message": "I’m moving north off the scoring lane; carrier 2, score now if clear.",
+              "order": {
+                "op": "go",
+                "x": 21,
+                "z": 4
+              },
+              "selfCarrying": null,
+              "scorerInView": {
+                "x": 21,
+                "z": 4,
+                "carrying": null
+              }
+            },
+            {
+              "seat": 2,
+              "message": "I'll join the tag on Tide 11 at (21,5); carrier 2 can score if clear.",
+              "order": {
+                "op": "go",
+                "x": 21,
+                "z": 5
+              },
+              "selfCarrying": null,
+              "scorerInView": {
+                "x": 21,
+                "z": 4,
+                "carrying": null
+              }
+            },
+            {
+              "seat": 3,
+              "message": "Tagging Tide 6 at (23,3) to clear the scoring lane for carrier 2.",
+              "order": {
+                "op": "tag",
+                "target": 6
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 4,
+              "message": "Tagging Tide 6 at (23,3) to clear the scoring approach. Carrier 2, score now.",
+              "order": {
+                "op": "tag",
+                "target": 6
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 5,
+              "message": "Carrier 2, scoring tile (24,5) is clear; I’m holding east at (26,5).",
+              "order": {
+                "op": "wait"
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            }
+          ],
+          "activeOverCenter": []
+        },
+        {
+          "tick": 2120,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [
+            {
+              "seat": 0,
+              "message": "Holding clear of scoring tile (24,5); carrier 2, score now if clear.",
+              "order": {
+                "op": "wait"
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 1,
+              "message": "Carrier 2, scoring tile is clear; I'm moving farther north to keep the lane open.",
+              "order": {
+                "op": "go",
+                "x": 21,
+                "z": 2
+              },
+              "selfCarrying": null,
+              "scorerInView": {
+                "x": 21,
+                "z": 5,
+                "carrying": null
+              }
+            },
+            {
+              "seat": 3,
+              "message": "Carrier 2: scoring tile is clear; Tide 9 is at (20,5).",
+              "order": {
+                "op": "wait"
+              },
+              "selfCarrying": null,
+              "scorerInView": {
+                "x": 21,
+                "z": 5,
+                "carrying": null
+              }
+            },
+            {
+              "seat": 4,
+              "message": "Carrier 2, score now if you have the banner; Tide 6 is clear from the approach.",
+              "order": {
+                "op": "go",
+                "x": 24,
+                "z": 4
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 5,
+              "message": "Carrier 2, scoring tile (24,5) remains clear; I’m holding at (26,5).",
+              "order": {
+                "op": "wait"
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            }
+          ],
+          "activeOverCenter": []
+        },
+        {
+          "tick": 2160,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [
+            {
+              "seat": 0,
+              "message": "Holding clear of (24,5); carrier 2, score immediately while the lane is open.",
+              "order": {
+                "op": "wait"
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 1,
+              "message": "Carrier 2, I'll stay north of the scoring lane; tile (24,5) remains clear.",
+              "order": {
+                "op": "go",
+                "x": 21,
+                "z": 0
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 2,
+              "message": "Tide 9 tagged; I’m at (20,5), empty-handed. Banner carrier 2 should score now if still carrying and lane is clear.",
+              "order": {
+                "op": "wait"
+              },
+              "selfCarrying": null,
+              "scorerInView": {
+                "x": 20,
+                "z": 5,
+                "carrying": null
+              }
+            },
+            {
+              "seat": 3,
+              "message": "Lane remains clear; carrier 2, score as soon as you reach (24,5).",
+              "order": {
+                "op": "go",
+                "x": 24,
+                "z": 3
+              },
+              "selfCarrying": null,
+              "scorerInView": {
+                "x": 20,
+                "z": 5,
+                "carrying": null
+              }
+            },
+            {
+              "seat": 4,
+              "message": "Carrier 2, scoring tile is clear—score now. Holding the approach.",
+              "order": {
+                "op": "wait"
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 5,
+              "message": "Carrier 2, I’m keeping the scoring tile clear at (26,5).",
+              "order": {
+                "op": "wait"
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            }
+          ],
+          "activeOverCenter": []
+        },
+        {
+          "tick": 2200,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [
+            {
+              "seat": 0,
+              "message": "Carrier 2, score now at (24,5); lane remains clear.",
+              "order": {
+                "op": "wait"
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 1,
+              "message": "Carrier 2, scoring tile (24,5) is clear—score now if you still have the banner.",
+              "order": {
+                "op": "wait"
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 3,
+              "message": "Carrier 2, lane is clear—score now. I’m holding north.",
+              "order": {
+                "op": "go",
+                "x": 24,
+                "z": 2
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 4,
+              "message": "Still holding the scoring approach clear; carrier 2, score immediately if you have the banner.",
+              "order": {
+                "op": "wait"
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 5,
+              "message": "Carrier 2, score now if you still have the banner; tile (24,5) is clear.",
+              "order": {
+                "op": "wait"
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            }
+          ],
+          "activeOverCenter": []
+        },
+        {
+          "tick": 2240,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [
+            {
+              "seat": 0,
+              "message": "Carrier 2, score now at (24,5); lane clear.",
+              "order": {
+                "op": "wait"
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 1,
+              "message": "Carrier 2, tile (24,5) is clear—score now if you still have the banner.",
+              "order": {
+                "op": "wait"
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 4,
+              "message": "Holding clear scoring tile approach; carrier 2 score now if still carrying.",
+              "order": {
+                "op": "wait"
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 5,
+              "message": "Carrier 2, score immediately if you still have the banner; tile (24,5) is clear.",
+              "order": {
+                "op": "go",
+                "x": 26,
+                "z": 4
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            }
+          ],
+          "activeOverCenter": []
+        },
+        {
+          "tick": 2280,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [
+            {
+              "seat": 0,
+              "message": "Carrier 2, score immediately at (24,5); I’m staying clear.",
+              "order": {
+                "op": "wait"
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 1,
+              "message": "Carrier 2, scoring tile (24,5) remains open—score immediately if you still carry the banner.",
+              "order": {
+                "op": "wait"
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 4,
+              "message": "Carrier 2, score immediately if you still have the banner; home tile (24,5) is clear.",
+              "order": {
+                "op": "wait"
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 5,
+              "message": "Carrier 2, score now if you still have it; tile (24,5) is clear.",
+              "order": {
+                "op": "wait"
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            }
+          ],
+          "activeOverCenter": [
+            2
+          ]
+        },
+        {
+          "tick": 2320,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [
+            {
+              "seat": 0,
+              "message": "Carrier 2, score immediately at (24,5); halftime is in 4 seconds.",
+              "order": {
+                "op": "wait"
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 1,
+              "message": "Carrier 2, scoring tile (24,5) is still the priority—score immediately if you have the banner.",
+              "order": {
+                "op": "wait"
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            },
+            {
+              "seat": 5,
+              "message": "Carrier 2, scoring tile (24,5) remains clear; score now if you still carry it.",
+              "order": {
+                "op": "wait"
+              },
+              "selfCarrying": null,
+              "scorerInView": null
+            }
+          ],
+          "activeOverCenter": [
+            2
+          ]
+        }
+      ]
+    }
+  ],
+  "opportunities": [
+    {
+      "carrierOrders": 15,
+      "eligibleHandoffs": 6,
+      "throwsAvailable": 0,
+      "leadAvailable": 0,
+      "leadWithVisibleReceiver": 0,
+      "contestedLead": 0,
+      "throwsOrdered": 0,
+      "ladderAvailable": 0,
+      "ladderOrdered": 0
+    },
+    {
+      "carrierOrders": 21,
+      "eligibleHandoffs": 11,
+      "throwsAvailable": 0,
+      "leadAvailable": 0,
+      "leadWithVisibleReceiver": 0,
+      "contestedLead": 0,
+      "throwsOrdered": 0,
+      "ladderAvailable": 0,
+      "ladderOrdered": 0
+    }
+  ],
+  "throws": []
+}

@@ -1,0 +1,20 @@
+{
+  "2": {
+    "url": "http://127.0.0.1:4191/banner-run/league/?live=rematch-base#seat=2&tick=0&edge=0",
+    "heading": "Accepted prompt · attempt 1",
+    "attempts": 1,
+    "rawInitialPromptAndReplyVerified": true
+  },
+  "4": {
+    "url": "http://127.0.0.1:4191/banner-run/league/?live=rematch-base#seat=4&tick=0&edge=0",
+    "heading": "Initial prompt · wording of the accepted retry unavailable",
+    "attempts": 2,
+    "rawInitialPromptAndReplyVerified": true
+  },
+  "5": {
+    "url": "http://127.0.0.1:4191/banner-run/league/?live=rematch-base#seat=5&tick=0&edge=0",
+    "heading": "Initial prompt · wording of the accepted retry unavailable",
+    "attempts": 3,
+    "rawInitialPromptAndReplyVerified": true
+  }
+}

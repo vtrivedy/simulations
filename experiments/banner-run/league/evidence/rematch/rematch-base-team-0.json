@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "sourceSeries": "35aebd1268fa3d3c19663cc4ca8aca5b6cbfc564291304771f6f51735a9c93a8",
+  "team": 0,
+  "notes": [
+    "At (25,4), empty-handed; Carrier 2 was last reported at home with the banner. Halftime in 2 seconds.",
+    "At (21,0), north of scoring tile (24,5). Carrier 2 may score before halftime; stay clear.",
+    "Tick 2360, carrying Tide banner at (2,5), facing west. Halftime in 2s; moving east to begin return toward (24,5).",
+    "Halftime in 2 seconds; flag currently at home and no Tide visible. Hold position to defend. Reassess after reset.",
+    "Tide 11 carries our banner at home; repeat tag to drop it. Teammate 3 may also tag. Stay on scoring tile to return our dropped flag.",
+    "Hold at (26,4) to keep the scoring approach clear through halftime."
+  ],
+  "source": "luna",
+  "ruleset": "f9cddb2fe6e0a4fa07e556572c1e472c9d5f5ccf0dfc2b2015f561fea511fef3",
+  "seed": 7141,
+  "score": [
+    1,
+    2
+  ],
+  "throughTick": 2400
+}
