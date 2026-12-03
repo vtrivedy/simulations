@@ -1,0 +1,57 @@
+{
+  "source": "actual first ten decision windows of Luna seed 113, copied from journal/turns 0–9",
+  "tested": 12,
+  "wrongJerseys": [
+    {
+      "id": 0,
+      "name": "Ember 1"
+    },
+    {
+      "id": 1,
+      "name": "Ember 2"
+    },
+    {
+      "id": 2,
+      "name": "Ember 3"
+    },
+    {
+      "id": 3,
+      "name": "Ember 4"
+    },
+    {
+      "id": 4,
+      "name": "Ember 5"
+    },
+    {
+      "id": 5,
+      "name": "Ember 6"
+    },
+    {
+      "id": 6,
+      "name": "Tide 1"
+    },
+    {
+      "id": 7,
+      "name": "Tide 2"
+    },
+    {
+      "id": 8,
+      "name": "Tide 3"
+    },
+    {
+      "id": 9,
+      "name": "Tide 4"
+    },
+    {
+      "id": 10,
+      "name": "Tide 5"
+    },
+    {
+      "id": 11,
+      "name": "Tide 6"
+    }
+  ],
+  "narrator": "Tide 4",
+  "sent": "Placing bridge plank at (14,7) to continue west. Ember 3 at (12,7); no flags visible. Tide, report banner status and coordinate approach.",
+  "receiptContainsSent": true
+}

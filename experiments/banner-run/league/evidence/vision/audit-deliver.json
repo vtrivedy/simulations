@@ -1,0 +1,18 @@
+{
+  "source": "luna",
+  "startTick": 240,
+  "endTick": 360,
+  "score": [
+    0,
+    0
+  ],
+  "turns": 3,
+  "seats": 12,
+  "decisions": 36,
+  "verifiedImages": 36,
+  "privateNoteLinks": 24,
+  "radioDeliveries": 216,
+  "outputTokens": 3365,
+  "medianCallMs": 8621,
+  "retried": 0
+}

@@ -1,0 +1,17 @@
+{
+  "source": "luna",
+  "runtime": "f9cddb2fe6e0a4fa07e556572c1e472c9d5f5ccf0dfc2b2015f561fea511fef3",
+  "complete": false,
+  "start": 1200,
+  "tick": 2160,
+  "seriesScore": [
+    1,
+    1
+  ],
+  "turns": 24,
+  "checkedViews": 288,
+  "frames": 192,
+  "halftimeChanges": 0,
+  "nativeSessions": [],
+  "finalDigest": "e0b2cf546e82a41d3a543b79ab00f2a7c869cd9f6c85404705997c37ddb35cb1"
+}

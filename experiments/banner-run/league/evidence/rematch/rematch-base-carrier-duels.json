@@ -1,0 +1,962 @@
+{
+  "seed": 7141,
+  "ruleset": "f9cddb2fe6e0a4fa07e556572c1e472c9d5f5ccf0dfc2b2015f561fea511fef3",
+  "throughTick": 2400,
+  "complete": true,
+  "scope": "Only decisions where one carrier can see and legally tag the opposing carrier. Compare the actual order with that tag while fixing the other eleven recorded orders until the next decision.",
+  "duels": [
+    {
+      "tick": 320,
+      "id": 1,
+      "opponent": 7,
+      "from": [
+        18,
+        5
+      ],
+      "sighting": [
+        11,
+        5
+      ],
+      "received": [
+        {
+          "from": 0,
+          "tick": 280,
+          "text": "North lane at (13,1) ends at void; need a plank bridge to continue east. I have no planks. Can a teammate build across here or route via south?"
+        },
+        {
+          "from": 1,
+          "tick": 280,
+          "text": "Carrier 1 moving west along z=5; keep lane clear and watch for Tide defenders."
+        },
+        {
+          "from": 2,
+          "tick": 280,
+          "text": "At (12,5), bridge plank is down; advancing east on z=5. Carrier 1 returning west—please keep central route clear."
+        },
+        {
+          "from": 3,
+          "tick": 280,
+          "text": "Can someone bridge east from (13,7), or point me to a connected route? I have no planks."
+        },
+        {
+          "from": 4,
+          "tick": 280,
+          "text": "I’m moving north to support carrier 1’s westbound route from the Tide pedestal. Teammate 5, coordinate the return lane."
+        },
+        {
+          "from": 5,
+          "tick": 280,
+          "text": "Escorting just south of you; continue west to home."
+        }
+      ],
+      "radio": "Continuing west on z=5 with the Tide banner; keep the return lane clear.",
+      "note": "Carrying Tide banner west along z=5. Teammate 2 reports a bridge plank at (12,5); route home via the central lane.",
+      "priorNote": "Carrying Tide banner, now at (23,5). Take the direct west route on z=5 toward home (2,5); teammates may help cover the lane.",
+      "actual": {
+        "order": {
+          "op": "go",
+          "x": 15,
+          "z": 5
+        },
+        "position": [
+          15,
+          5
+        ],
+        "holding": 1,
+        "flags": [
+          {
+            "team": 0,
+            "x": 12,
+            "z": 5,
+            "home": [
+              2,
+              5
+            ],
+            "carrier": 7
+          },
+          {
+            "team": 1,
+            "x": 15,
+            "z": 5,
+            "home": [
+              24,
+              5
+            ],
+            "carrier": 1
+          }
+        ],
+        "score": [
+          0,
+          0
+        ],
+        "events": []
+      },
+      "tag": {
+        "order": {
+          "op": "tag",
+          "target": 7
+        },
+        "position": [
+          15,
+          5
+        ],
+        "holding": 1,
+        "flags": [
+          {
+            "team": 0,
+            "x": 12,
+            "z": 5,
+            "home": [
+              2,
+              5
+            ],
+            "carrier": 7
+          },
+          {
+            "team": 1,
+            "x": 15,
+            "z": 5,
+            "home": [
+              24,
+              5
+            ],
+            "carrier": 1
+          }
+        ],
+        "score": [
+          0,
+          0
+        ],
+        "events": []
+      }
+    },
+    {
+      "tick": 360,
+      "id": 1,
+      "opponent": 7,
+      "from": [
+        15,
+        5
+      ],
+      "sighting": [
+        12,
+        5
+      ],
+      "received": [
+        {
+          "from": 0,
+          "tick": 320,
+          "text": "I’m taking the north route back toward our side; z=1 is blocked east by void. Carrier 1, keep returning along z=5 and avoid the Tide defenders."
+        },
+        {
+          "from": 1,
+          "tick": 320,
+          "text": "Continuing west on z=5 with the Tide banner; keep the return lane clear."
+        },
+        {
+          "from": 2,
+          "tick": 320,
+          "text": "Carrier 1 is returning west on z=5; keep the lane clear. The bridge ends at (13,5), with void immediately east at (14,5)."
+        },
+        {
+          "from": 3,
+          "tick": 320,
+          "text": "At (13,7), east/north/south are void and I have no planks. I’m rerouting west to connect to the central z=5 bridge; carrier 1, keep returning west there."
+        },
+        {
+          "from": 4,
+          "tick": 320,
+          "text": "Following the westbound return on z=5; keep the lane clear."
+        },
+        {
+          "from": 5,
+          "tick": 320,
+          "text": "Clearing westbound lane; carrier 1, continue toward home at (2,5)."
+        }
+      ],
+      "radio": "Void blocks west at (14,5). I’m detouring north to reconnect west; defenders at (12,5), stay alert.",
+      "note": "Carrying Tide banner at (15,5). West blocked by void; detour north via (15,4), then find westbound bridge toward home.",
+      "priorNote": "Carrying Tide banner west along z=5. Teammate 2 reports a bridge plank at (12,5); route home via the central lane.",
+      "actual": {
+        "order": {
+          "op": "go",
+          "x": 15,
+          "z": 4
+        },
+        "position": [
+          15,
+          4
+        ],
+        "holding": 1,
+        "flags": [
+          {
+            "team": 0,
+            "x": 13,
+            "z": 5,
+            "home": [
+              2,
+              5
+            ],
+            "carrier": 7
+          },
+          {
+            "team": 1,
+            "x": 15,
+            "z": 4,
+            "home": [
+              24,
+              5
+            ],
+            "carrier": 1
+          }
+        ],
+        "score": [
+          0,
+          0
+        ],
+        "events": []
+      },
+      "tag": {
+        "order": {
+          "op": "tag",
+          "target": 7
+        },
+        "position": [
+          15,
+          5
+        ],
+        "holding": 1,
+        "flags": [
+          {
+            "team": 0,
+            "x": 13,
+            "z": 5,
+            "home": [
+              2,
+              5
+            ],
+            "carrier": 7
+          },
+          {
+            "team": 1,
+            "x": 15,
+            "z": 5,
+            "home": [
+              24,
+              5
+            ],
+            "carrier": 1
+          }
+        ],
+        "score": [
+          0,
+          0
+        ],
+        "events": []
+      }
+    },
+    {
+      "tick": 360,
+      "id": 7,
+      "opponent": 1,
+      "from": [
+        12,
+        5
+      ],
+      "sighting": [
+        15,
+        5
+      ],
+      "received": [
+        {
+          "from": 6,
+          "tick": 320,
+          "text": "Enemy 1 has our banner at (18,5); I’m closing from z3. Intercept or tag if you’re closer."
+        },
+        {
+          "from": 7,
+          "tick": 320,
+          "text": "Banner carrier moving east along z5 from (11,5). Support and call out any Ember defenders ahead."
+        },
+        {
+          "from": 8,
+          "tick": 320,
+          "text": "7, I’m escorting east along z5; move for home at (24,5). Defender 3 is at (13,7)."
+        },
+        {
+          "from": 9,
+          "tick": 320,
+          "text": "7, I see you carrying the banner at (11,5); defenders at (13,1) and (13,5). I’m moving to (13,3) to support."
+        },
+        {
+          "from": 10,
+          "tick": 320,
+          "text": "I’m advancing east along z7 to support carrier 7. Send current banner and defender positions."
+        },
+        {
+          "from": 11,
+          "tick": 320,
+          "text": "Moving east along z3 to support the banner return; no defenders or banner visible from here."
+        }
+      ],
+      "radio": "I have the banner at (12,5), moving east. Enemy carrier 1 has our banner at (15,5); intercept/tag urgently.",
+      "note": "Tick 360: carrying Ember banner at (12,5), home is (24,5). Enemy 1 at (15,5) carries Tide banner; enemy 2 at (13,5). Continue east and watch interception.",
+      "priorNote": "Tick 320: carrying Ember banner at (11,5), heading east along z5 toward home (24,5). Teammate 8 shares tile; no enemy visible.",
+      "actual": {
+        "order": {
+          "op": "go",
+          "x": 13,
+          "z": 5
+        },
+        "position": [
+          13,
+          5
+        ],
+        "holding": 0,
+        "flags": [
+          {
+            "team": 0,
+            "x": 13,
+            "z": 5,
+            "home": [
+              2,
+              5
+            ],
+            "carrier": 7
+          },
+          {
+            "team": 1,
+            "x": 15,
+            "z": 4,
+            "home": [
+              24,
+              5
+            ],
+            "carrier": 1
+          }
+        ],
+        "score": [
+          0,
+          0
+        ],
+        "events": []
+      },
+      "tag": {
+        "order": {
+          "op": "tag",
+          "target": 1
+        },
+        "position": [
+          13,
+          5
+        ],
+        "holding": 0,
+        "flags": [
+          {
+            "team": 0,
+            "x": 13,
+            "z": 5,
+            "home": [
+              2,
+              5
+            ],
+            "carrier": 7
+          },
+          {
+            "team": 1,
+            "x": 15,
+            "z": 4,
+            "home": [
+              24,
+              5
+            ],
+            "carrier": 1
+          }
+        ],
+        "score": [
+          0,
+          0
+        ],
+        "events": []
+      }
+    },
+    {
+      "tick": 400,
+      "id": 7,
+      "opponent": 1,
+      "from": [
+        13,
+        5
+      ],
+      "sighting": [
+        15,
+        4
+      ],
+      "received": [
+        {
+          "from": 6,
+          "tick": 360,
+          "text": "I’m closing on Ember 5 at (19,5); enemy 1 had our banner near (18,5). Intercept if you have a clearer sighting."
+        },
+        {
+          "from": 7,
+          "tick": 360,
+          "text": "I have the banner at (12,5), moving east. Enemy carrier 1 has our banner at (15,5); intercept/tag urgently."
+        },
+        {
+          "from": 8,
+          "tick": 360,
+          "text": "Carrier 1 has our banner at (15,5); I’m tagging from behind. 7, keep moving east with Ember’s banner."
+        },
+        {
+          "from": 9,
+          "tick": 360,
+          "text": "Carrier 1 now at (15,5) with our banner, moving west. I’m closing to intercept; 6, you’re nearest—tag if you can."
+        },
+        {
+          "from": 10,
+          "tick": 360,
+          "text": "Enemy 1 carrying our banner at (15,5), moving east. I’m advancing along z7; I’ll intercept if they stay in our half."
+        },
+        {
+          "from": 11,
+          "tick": 360,
+          "text": "I’m closing east on z3 to support the banner run; enemy carrier 1 is at (15,5), with defenders 0 at (12,1) and 2 at (13,5)."
+        }
+      ],
+      "radio": "Void ahead at (14,5); taking the western plank route around it. Our banner carrier is at (15,4)—intercept urgently.",
+      "note": "Carrying Ember banner at (13,5). Tile east (14,5) is void; retreat west to (12,5) and find a route east. Tide banner carrier 1 sighted at (15,4).",
+      "priorNote": "Tick 360: carrying Ember banner at (12,5), home is (24,5). Enemy 1 at (15,5) carries Tide banner; enemy 2 at (13,5). Continue east and watch interception.",
+      "actual": {
+        "order": {
+          "op": "go",
+          "x": 12,
+          "z": 5
+        },
+        "position": [
+          12,
+          5
+        ],
+        "holding": 0,
+        "flags": [
+          {
+            "team": 0,
+            "x": 12,
+            "z": 5,
+            "home": [
+              2,
+              5
+            ],
+            "carrier": 7
+          },
+          {
+            "team": 1,
+            "x": 24,
+            "z": 5,
+            "home": [
+              24,
+              5
+            ],
+            "carrier": null
+          }
+        ],
+        "score": [
+          0,
+          0
+        ],
+        "events": [
+          {
+            "tick": 401,
+            "type": "drop",
+            "actor": 1,
+            "team": 0,
+            "x": 15,
+            "z": 4
+          },
+          {
+            "tick": 401,
+            "type": "tag",
+            "actor": 9,
+            "team": 1,
+            "target": 1,
+            "x": 15,
+            "z": 4
+          },
+          {
+            "tick": 401,
+            "type": "tag",
+            "actor": 6,
+            "team": 1,
+            "target": 4,
+            "x": 19,
+            "z": 5
+          },
+          {
+            "tick": 408,
+            "type": "return",
+            "actor": 9,
+            "team": 1
+          }
+        ]
+      },
+      "tag": {
+        "order": {
+          "op": "tag",
+          "target": 1
+        },
+        "position": [
+          13,
+          5
+        ],
+        "holding": 0,
+        "flags": [
+          {
+            "team": 0,
+            "x": 13,
+            "z": 5,
+            "home": [
+              2,
+              5
+            ],
+            "carrier": 7
+          },
+          {
+            "team": 1,
+            "x": 24,
+            "z": 5,
+            "home": [
+              24,
+              5
+            ],
+            "carrier": null
+          }
+        ],
+        "score": [
+          0,
+          0
+        ],
+        "events": [
+          {
+            "tick": 401,
+            "type": "drop",
+            "actor": 1,
+            "team": 0,
+            "x": 15,
+            "z": 4
+          },
+          {
+            "tick": 401,
+            "type": "tag",
+            "actor": 9,
+            "team": 1,
+            "target": 1,
+            "x": 15,
+            "z": 4
+          },
+          {
+            "tick": 401,
+            "type": "tag",
+            "actor": 6,
+            "team": 1,
+            "target": 4,
+            "x": 19,
+            "z": 5
+          },
+          {
+            "tick": 408,
+            "type": "return",
+            "actor": 9,
+            "team": 1
+          }
+        ]
+      }
+    },
+    {
+      "tick": 1560,
+      "id": 7,
+      "opponent": 1,
+      "from": [
+        13,
+        5
+      ],
+      "sighting": [
+        7,
+        5
+      ],
+      "received": [
+        {
+          "from": 6,
+          "tick": 1520,
+          "text": "7, keep west on z=5 toward home; I’m advancing ahead on the route. Call defenders immediately."
+        },
+        {
+          "from": 7,
+          "tick": 1520,
+          "text": "Banner carrier moving west on z=5; stay with me and call any defenders."
+        },
+        {
+          "from": 8,
+          "tick": 1520,
+          "text": "Continuing west on the north escort lane; call out any defenders near 7."
+        },
+        {
+          "from": 9,
+          "tick": 1520,
+          "text": "Continuing east along the south flank to scout for Ember defenders near the route."
+        },
+        {
+          "from": 10,
+          "tick": 1520,
+          "text": "Holding the south escort lane; no Ember defenders visible from my position."
+        },
+        {
+          "from": 11,
+          "tick": 1520,
+          "text": "7, keep carrying west on z=5; I’m closing behind you. Call any Ember defenders immediately."
+        }
+      ],
+      "radio": "Advancing west on z=5 with the banner; Ember defenders are at x=8–11 and carrier 1 is at x=7. Keep escorting and watch for tags.",
+      "note": "Carrying Ember banner west on z=5; Tide home at (2,5). Ember opponents visible nearby at x=8–11; carrier 1 at (7,5).",
+      "priorNote": "Carrying Ember banner west on z=5 toward home at (2,5).",
+      "actual": {
+        "order": {
+          "op": "go",
+          "x": 8,
+          "z": 5
+        },
+        "position": [
+          8,
+          5
+        ],
+        "holding": 0,
+        "flags": [
+          {
+            "team": 0,
+            "x": 8,
+            "z": 5,
+            "home": [
+              24,
+              5
+            ],
+            "carrier": 7
+          },
+          {
+            "team": 1,
+            "x": 3,
+            "z": 5,
+            "home": [
+              2,
+              5
+            ],
+            "carrier": 2
+          }
+        ],
+        "score": [
+          0,
+          1
+        ],
+        "events": [
+          {
+            "tick": 1584,
+            "type": "drop",
+            "actor": 1,
+            "team": 0,
+            "x": 10,
+            "z": 5
+          },
+          {
+            "tick": 1584,
+            "type": "tag",
+            "actor": 11,
+            "team": 1,
+            "target": 1,
+            "x": 10,
+            "z": 5
+          },
+          {
+            "tick": 1584,
+            "type": "return",
+            "actor": 7,
+            "team": 1
+          },
+          {
+            "tick": 1592,
+            "type": "steal",
+            "actor": 2,
+            "team": 0,
+            "x": 2,
+            "z": 5
+          }
+        ]
+      },
+      "tag": {
+        "order": {
+          "op": "tag",
+          "target": 1
+        },
+        "position": [
+          8,
+          5
+        ],
+        "holding": 0,
+        "flags": [
+          {
+            "team": 0,
+            "x": 8,
+            "z": 5,
+            "home": [
+              24,
+              5
+            ],
+            "carrier": 7
+          },
+          {
+            "team": 1,
+            "x": 3,
+            "z": 5,
+            "home": [
+              2,
+              5
+            ],
+            "carrier": 2
+          }
+        ],
+        "score": [
+          0,
+          1
+        ],
+        "events": [
+          {
+            "tick": 1584,
+            "type": "drop",
+            "actor": 1,
+            "team": 0,
+            "x": 10,
+            "z": 5
+          },
+          {
+            "tick": 1584,
+            "type": "tag",
+            "actor": 11,
+            "team": 1,
+            "target": 1,
+            "x": 10,
+            "z": 5
+          },
+          {
+            "tick": 1584,
+            "type": "return",
+            "actor": 7,
+            "team": 1
+          },
+          {
+            "tick": 1592,
+            "type": "steal",
+            "actor": 2,
+            "team": 0,
+            "x": 2,
+            "z": 5
+          }
+        ]
+      }
+    },
+    {
+      "tick": 1600,
+      "id": 7,
+      "opponent": 2,
+      "from": [
+        8,
+        5
+      ],
+      "sighting": [
+        3,
+        5
+      ],
+      "received": [
+        {
+          "from": 6,
+          "tick": 1560,
+          "text": "Ember defenders 0/1/3/4/5 are west around x7–11; 7 carrying at x13, keep escorting west."
+        },
+        {
+          "from": 7,
+          "tick": 1560,
+          "text": "Advancing west on z=5 with the banner; Ember defenders are at x=8–11 and carrier 1 is at x=7. Keep escorting and watch for tags."
+        },
+        {
+          "from": 8,
+          "tick": 1560,
+          "text": "Ember defenders 0, 3, 4, and 5 are at x8–11, z5 near carrier 1. I’m moving west on z3; watch for tags."
+        },
+        {
+          "from": 9,
+          "tick": 1560,
+          "text": "Scout east flank toward Ember territory; no defenders visible here. Carrier 7, keep west on z=5."
+        },
+        {
+          "from": 10,
+          "tick": 1560,
+          "text": "I’m moving west on the south escort lane; no Ember defenders visible. Call any sightings."
+        },
+        {
+          "from": 11,
+          "tick": 1560,
+          "text": "I’m tagging carrier 1 at (7,5); Tide carrier 7 keep west toward home."
+        }
+      ],
+      "radio": "Pushing west to score; Ember carrier 2 is at (3,5) with our banner—Tide, recover it.",
+      "note": "Carrying Ember banner west on z=5; next move can reach home at (2,5). Ember carrier 2 is at (3,5) with our banner.",
+      "priorNote": "Carrying Ember banner west on z=5; Tide home at (2,5). Ember opponents visible nearby at x=8–11; carrier 1 at (7,5).",
+      "actual": {
+        "order": {
+          "op": "go",
+          "x": 3,
+          "z": 5
+        },
+        "position": [
+          3,
+          5
+        ],
+        "holding": 0,
+        "flags": [
+          {
+            "team": 0,
+            "x": 3,
+            "z": 5,
+            "home": [
+              24,
+              5
+            ],
+            "carrier": 7
+          },
+          {
+            "team": 1,
+            "x": 8,
+            "z": 5,
+            "home": [
+              2,
+              5
+            ],
+            "carrier": 2
+          }
+        ],
+        "score": [
+          0,
+          1
+        ],
+        "events": [
+          {
+            "tick": 1601,
+            "type": "tag",
+            "actor": 6,
+            "team": 1,
+            "target": 5,
+            "x": 11,
+            "z": 5
+          },
+          {
+            "tick": 1616,
+            "type": "tag",
+            "actor": 0,
+            "team": 0,
+            "target": 10,
+            "x": 16,
+            "z": 5
+          },
+          {
+            "tick": 1624,
+            "type": "respawn",
+            "actor": 1,
+            "team": 0
+          }
+        ]
+      },
+      "tag": {
+        "order": {
+          "op": "tag",
+          "target": 2
+        },
+        "position": [
+          3,
+          5
+        ],
+        "holding": 0,
+        "flags": [
+          {
+            "team": 0,
+            "x": 3,
+            "z": 5,
+            "home": [
+              24,
+              5
+            ],
+            "carrier": 7
+          },
+          {
+            "team": 1,
+            "x": 2,
+            "z": 5,
+            "home": [
+              2,
+              5
+            ],
+            "carrier": null
+          }
+        ],
+        "score": [
+          0,
+          1
+        ],
+        "events": [
+          {
+            "tick": 1601,
+            "type": "tag",
+            "actor": 6,
+            "team": 1,
+            "target": 5,
+            "x": 11,
+            "z": 5
+          },
+          {
+            "tick": 1616,
+            "type": "tag",
+            "actor": 0,
+            "team": 0,
+            "target": 10,
+            "x": 16,
+            "z": 5
+          },
+          {
+            "tick": 1616,
+            "type": "drop",
+            "actor": 2,
+            "team": 0,
+            "x": 5,
+            "z": 5
+          },
+          {
+            "tick": 1616,
+            "type": "tag",
+            "actor": 7,
+            "team": 1,
+            "target": 2,
+            "x": 5,
+            "z": 5
+          },
+          {
+            "tick": 1624,
+            "type": "respawn",
+            "actor": 1,
+            "team": 0
+          },
+          {
+            "tick": 1624,
+            "type": "return",
+            "actor": 7,
+            "team": 1
+          }
+        ]
+      }
+    }
+  ]
+}

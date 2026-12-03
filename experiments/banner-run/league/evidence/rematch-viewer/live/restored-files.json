@@ -1,0 +1,37 @@
+[
+  {
+    "file": "runs/banner-run/rematch-base/turn-1.gz",
+    "sha256": "44e1b7664f42af98e34ed2a13fed9e0e0222cdd5006f53aa3919ab2bdaf3378c",
+    "method": "Published original turn, original compression and JSON."
+  },
+  {
+    "file": "runs/banner-run/rematch-base/images/tick-200-seat-4.png",
+    "sha256": "1877c1625dd64a6cc8efda6ee14d3b4ea546e1b5b4f6ee29e4c73f59d16764d7",
+    "method": "Originally delivered PNG; SHA-256 matches the receipt."
+  },
+  {
+    "file": "runs/banner-run/rematch-base/receipts/tick-120-seat-8.json",
+    "sha256": "9b4c70e5d8547983d9384d00ffe48c8c8440b2609cb795ce32cec9896b641bc5",
+    "method": "Original exact successful decision journal line."
+  },
+  {
+    "file": "runs/banner-run/rematch-base/receipts/tick-200-seat-10.json",
+    "sha256": "a1aa310666b209e5e82f15061a31628c2880f48b5663609045b3de29fed6feb5",
+    "method": "Original exact successful decision journal line."
+  },
+  {
+    "file": "runs/banner-run/rematch-base/receipts/tick-240-seat-6.json",
+    "sha256": "0c1954ef38eff42ad3427ec4bd1a948b0f590937cf8e00b2ab917d8866b7d841",
+    "method": "Original exact successful decision journal line."
+  },
+  {
+    "file": "runs/banner-run/rematch-base/receipts/tick-360-seat-5.json",
+    "sha256": "ce160a091c272cb218850db7500edbda79a201e4a3339d0a1a452c8b843d54f2",
+    "method": "Original exact successful decision journal line."
+  },
+  {
+    "file": "runs/banner-run/rematch-ladder/receipts/tick-0-seat-0.json",
+    "sha256": "6bc29f2bc9d1271878e1582e737d7b7fd4f5e80ccbf9fa47ccd2dd53e0a2c55a",
+    "method": "Original exact successful decision journal line."
+  }
+]

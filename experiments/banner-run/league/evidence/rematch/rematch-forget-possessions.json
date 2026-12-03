@@ -1,0 +1,602 @@
+{
+  "seed": 7141,
+  "source": "luna",
+  "complete": true,
+  "start": 1200,
+  "end": 2400,
+  "score": [
+    2,
+    2
+  ],
+  "events": {
+    "steal": 6,
+    "tag": 12,
+    "respawn": 11,
+    "capture": 3,
+    "drop": 2,
+    "return": 1
+  },
+  "measuredGroundCrossings": [
+    {
+      "period": 2,
+      "team": 0,
+      "carrier": 3,
+      "entryTick": 1505,
+      "exitTick": 1515,
+      "lane": "north",
+      "z": 3,
+      "observers": [
+        {
+          "tick": 1480,
+          "seat": 8,
+          "observedSeat": 3,
+          "x": 10,
+          "z": 3,
+          "order": {
+            "op": "go",
+            "x": 13,
+            "z": 5
+          },
+          "message": "Continuing west with Ember’s banner. Ember carrier 3 is at (10,3) with our banner; escorts, watch that route."
+        },
+        {
+          "tick": 1480,
+          "seat": 9,
+          "observedSeat": 3,
+          "x": 10,
+          "z": 3,
+          "order": {
+            "op": "go",
+            "x": 13,
+            "z": 5
+          },
+          "message": "Stay with 8 and keep westbound; Ember 3 is carrying our banner at (10,3), likely threat ahead."
+        }
+      ]
+    },
+    {
+      "period": 2,
+      "team": 1,
+      "carrier": 8,
+      "entryTick": 1520,
+      "exitTick": 1530,
+      "lane": "center",
+      "z": 5,
+      "observers": [
+        {
+          "tick": 1520,
+          "seat": 0,
+          "observedSeat": 8,
+          "x": 13,
+          "z": 5,
+          "order": {
+            "op": "go",
+            "x": 12,
+            "z": 5
+          },
+          "message": "Seat 8 has our banner at (13,5); seat 2 is closest to contest them. I’m advancing east on z5 to support seat 3’s run."
+        },
+        {
+          "tick": 1520,
+          "seat": 1,
+          "observedSeat": 8,
+          "x": 13,
+          "z": 5,
+          "order": {
+            "op": "go",
+            "x": 14,
+            "z": 3
+          },
+          "message": "Seat 3 still has the Tide banner at (15,3), with Tide 7 at (16,3). I’m moving up to cover; Ember flag remains with Tide 8 at (13,5)."
+        },
+        {
+          "tick": 1520,
+          "seat": 2,
+          "observedSeat": 8,
+          "x": 13,
+          "z": 5,
+          "order": {
+            "op": "tag",
+            "target": 6
+          },
+          "message": "Tide carrier 8 holds our banner at (13,5); seats 8/9 are there. Seat 3 has their banner at (15,3). I'll tag defender 6 to clear east route."
+        },
+        {
+          "tick": 1520,
+          "seat": 4,
+          "observedSeat": 8,
+          "x": 13,
+          "z": 5,
+          "order": {
+            "op": "go",
+            "x": 13,
+            "z": 5
+          },
+          "message": "I’m sprinting east on z5 to support the carrier and pressure Tide’s flag carrier at x13."
+        },
+        {
+          "tick": 1520,
+          "seat": 5,
+          "observedSeat": 8,
+          "x": 13,
+          "z": 5,
+          "order": {
+            "op": "go",
+            "x": 13,
+            "z": 3
+          },
+          "message": "Seat 3 has Tide banner at (15,3); I’m pressing east on z3 behind carrier. Tide carrier 8 has our banner at (13,5), defenders at (13,5) and (16,3)."
+        }
+      ]
+    },
+    {
+      "period": 2,
+      "team": 0,
+      "carrier": 3,
+      "entryTick": 2025,
+      "exitTick": 2035,
+      "lane": "north",
+      "z": 3,
+      "observers": [
+        {
+          "tick": 2000,
+          "seat": 11,
+          "observedSeat": 3,
+          "x": 10,
+          "z": 3,
+          "order": {
+            "op": "go",
+            "x": 7,
+            "z": 3
+          },
+          "message": "Ember carrier 3 is at (10,3); I’m advancing east to intercept. 6, keep pushing west with the banner."
+        }
+      ]
+    }
+  ],
+  "nextRaids": [
+    {
+      "scoringTeam": 1,
+      "score": {
+        "type": "capture",
+        "tick": 1608,
+        "actor": 8
+      },
+      "previousPickup": 1384,
+      "previousCrossing": {
+        "seat": 8,
+        "z": 5,
+        "tick": 1520
+      },
+      "nextPickup": {
+        "type": "steal",
+        "tick": 1928,
+        "actor": 6
+      },
+      "nextOutcome": {
+        "type": "drop",
+        "tick": 1968,
+        "actor": 6
+      },
+      "nextCrossing": null,
+      "directWitnesses": [
+        {
+          "seat": 0,
+          "tick": 1520,
+          "carrier": 8,
+          "position": [
+            13,
+            5
+          ]
+        },
+        {
+          "seat": 1,
+          "tick": 1520,
+          "carrier": 8,
+          "position": [
+            13,
+            5
+          ]
+        },
+        {
+          "seat": 2,
+          "tick": 1520,
+          "carrier": 8,
+          "position": [
+            13,
+            5
+          ]
+        },
+        {
+          "seat": 4,
+          "tick": 1520,
+          "carrier": 8,
+          "position": [
+            13,
+            5
+          ]
+        },
+        {
+          "seat": 5,
+          "tick": 1520,
+          "carrier": 8,
+          "position": [
+            13,
+            5
+          ]
+        }
+      ],
+      "coverage": [
+        {
+          "seat": 0,
+          "bank": [
+            14,
+            5
+          ],
+          "longestSampledTicks": 0,
+          "firstTwoSecondStay": null,
+          "pickupFrameTick": 1930,
+          "atPickupFrame": false
+        },
+        {
+          "seat": 1,
+          "bank": [
+            14,
+            5
+          ],
+          "longestSampledTicks": 20,
+          "firstTwoSecondStay": null,
+          "pickupFrameTick": 1930,
+          "atPickupFrame": false
+        },
+        {
+          "seat": 2,
+          "bank": [
+            14,
+            5
+          ],
+          "longestSampledTicks": 0,
+          "firstTwoSecondStay": null,
+          "pickupFrameTick": 1930,
+          "atPickupFrame": false
+        },
+        {
+          "seat": 4,
+          "bank": [
+            14,
+            5
+          ],
+          "longestSampledTicks": 5,
+          "firstTwoSecondStay": null,
+          "pickupFrameTick": 1930,
+          "atPickupFrame": false
+        },
+        {
+          "seat": 5,
+          "bank": [
+            14,
+            5
+          ],
+          "longestSampledTicks": 0,
+          "firstTwoSecondStay": null,
+          "pickupFrameTick": 1930,
+          "atPickupFrame": false
+        }
+      ],
+      "seenByCarrier": []
+    },
+    {
+      "scoringTeam": 0,
+      "score": {
+        "type": "capture",
+        "tick": 1648,
+        "actor": 3
+      },
+      "previousPickup": 1384,
+      "previousCrossing": {
+        "seat": 3,
+        "z": 3,
+        "tick": 1505
+      },
+      "nextPickup": {
+        "type": "steal",
+        "tick": 1888,
+        "actor": 3
+      },
+      "nextOutcome": {
+        "type": "capture",
+        "tick": 2128,
+        "actor": 3
+      },
+      "nextCrossing": {
+        "seat": 3,
+        "z": 3,
+        "tick": 2025
+      },
+      "directWitnesses": [],
+      "coverage": [],
+      "seenByCarrier": []
+    },
+    {
+      "scoringTeam": 0,
+      "score": {
+        "type": "capture",
+        "tick": 2128,
+        "actor": 3
+      },
+      "previousPickup": 1888,
+      "previousCrossing": {
+        "seat": 3,
+        "z": 3,
+        "tick": 2025
+      },
+      "nextPickup": null,
+      "nextOutcome": null,
+      "nextCrossing": null,
+      "directWitnesses": [],
+      "coverage": [],
+      "seenByCarrier": []
+    }
+  ],
+  "afterScores": [
+    {
+      "scoreTick": 1608,
+      "team": 1,
+      "scorer": 8,
+      "endTick": 1928,
+      "endedBy": "steal",
+      "decisions": [
+        {
+          "tick": 1640,
+          "score": [
+            0,
+            2
+          ],
+          "speakers": [],
+          "activeOverCenter": []
+        },
+        {
+          "tick": 1680,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [],
+          "activeOverCenter": []
+        },
+        {
+          "tick": 1720,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [],
+          "activeOverCenter": []
+        },
+        {
+          "tick": 1760,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [],
+          "activeOverCenter": []
+        },
+        {
+          "tick": 1800,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [],
+          "activeOverCenter": []
+        },
+        {
+          "tick": 1840,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [],
+          "activeOverCenter": [
+            6,
+            7,
+            9,
+            10,
+            11
+          ]
+        },
+        {
+          "tick": 1880,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [],
+          "activeOverCenter": [
+            6,
+            7,
+            9,
+            11
+          ]
+        },
+        {
+          "tick": 1920,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [],
+          "activeOverCenter": [
+            6,
+            7,
+            8,
+            9,
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "scoreTick": 1648,
+      "team": 0,
+      "scorer": 3,
+      "endTick": 1888,
+      "endedBy": "steal",
+      "decisions": [
+        {
+          "tick": 1680,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [],
+          "activeOverCenter": []
+        },
+        {
+          "tick": 1720,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [],
+          "activeOverCenter": []
+        },
+        {
+          "tick": 1760,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [],
+          "activeOverCenter": []
+        },
+        {
+          "tick": 1800,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [],
+          "activeOverCenter": [
+            3
+          ]
+        },
+        {
+          "tick": 1840,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [],
+          "activeOverCenter": [
+            1,
+            3
+          ]
+        },
+        {
+          "tick": 1880,
+          "score": [
+            1,
+            2
+          ],
+          "speakers": [],
+          "activeOverCenter": [
+            0,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "scoreTick": 2128,
+      "team": 0,
+      "scorer": 3,
+      "endTick": 2400,
+      "endedBy": "full_time",
+      "decisions": [
+        {
+          "tick": 2160,
+          "score": [
+            2,
+            2
+          ],
+          "speakers": [],
+          "activeOverCenter": [
+            0
+          ]
+        },
+        {
+          "tick": 2200,
+          "score": [
+            2,
+            2
+          ],
+          "speakers": [],
+          "activeOverCenter": []
+        },
+        {
+          "tick": 2240,
+          "score": [
+            2,
+            2
+          ],
+          "speakers": [],
+          "activeOverCenter": []
+        },
+        {
+          "tick": 2280,
+          "score": [
+            2,
+            2
+          ],
+          "speakers": [],
+          "activeOverCenter": []
+        },
+        {
+          "tick": 2320,
+          "score": [
+            2,
+            2
+          ],
+          "speakers": [],
+          "activeOverCenter": []
+        },
+        {
+          "tick": 2360,
+          "score": [
+            2,
+            2
+          ],
+          "speakers": [],
+          "activeOverCenter": []
+        }
+      ]
+    }
+  ],
+  "opportunities": [
+    {
+      "carrierOrders": 13,
+      "eligibleHandoffs": 3,
+      "throwsAvailable": 0,
+      "leadAvailable": 0,
+      "leadWithVisibleReceiver": 0,
+      "contestedLead": 0,
+      "throwsOrdered": 0,
+      "ladderAvailable": 0,
+      "ladderOrdered": 0
+    },
+    {
+      "carrierOrders": 10,
+      "eligibleHandoffs": 7,
+      "throwsAvailable": 0,
+      "leadAvailable": 0,
+      "leadWithVisibleReceiver": 0,
+      "contestedLead": 0,
+      "throwsOrdered": 0,
+      "ladderAvailable": 0,
+      "ladderOrdered": 0
+    }
+  ],
+  "throws": []
+}

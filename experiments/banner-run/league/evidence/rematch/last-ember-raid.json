@@ -1,0 +1,1051 @@
+{
+  "seed": 7141,
+  "ruleset": "f9cddb2fe6e0a4fa07e556572c1e472c9d5f5ccf0dfc2b2015f561fea511fef3",
+  "source": "luna",
+  "tick": 2360,
+  "endTick": 2400,
+  "scope": "One recorded two-second interval. Messages and all other commands stay as recorded. Waiting and legal-order alternatives are referee interventions. Nobody receives a fresh observation inside this comparison.",
+  "original": [
+    {
+      "seat": 2,
+      "self": {
+        "id": 2,
+        "team": 0,
+        "x": 2,
+        "z": 5,
+        "side": 1,
+        "y": 0,
+        "facing": "W",
+        "wait": 0,
+        "planks": 2,
+        "carrying": 1,
+        "last": "go",
+        "reenter": false
+      },
+      "command": {
+        "op": "go",
+        "x": 3,
+        "z": 5
+      },
+      "message": "Carrying Tide’s banner; advancing east toward (24,5). Halftime reset likely interrupts this run—cover scoring route after switch."
+    },
+    {
+      "seat": 3,
+      "self": {
+        "id": 3,
+        "team": 0,
+        "x": 24,
+        "z": 5,
+        "side": 1,
+        "y": 0,
+        "facing": "E",
+        "wait": 0,
+        "planks": 2,
+        "carrying": null,
+        "last": "tag",
+        "reenter": false
+      },
+      "command": {
+        "op": "wait"
+      },
+      "message": "Flag is home; I’m holding the pedestal. Tide 11 was carrying our banner—call out if it drops or they return."
+    }
+  ],
+  "waits": [
+    {
+      "waiting": [],
+      "score": [
+        1,
+        2
+      ],
+      "flags": [
+        {
+          "team": 0,
+          "carrier": 7,
+          "x": 24,
+          "z": 5
+        },
+        {
+          "team": 1,
+          "carrier": 2,
+          "x": 3,
+          "z": 5
+        }
+      ],
+      "events": [
+        {
+          "tick": 2361,
+          "type": "respawn",
+          "actor": 11,
+          "team": 1
+        },
+        {
+          "tick": 2392,
+          "type": "steal",
+          "actor": 7,
+          "team": 1,
+          "x": 24,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "waiting": [
+        2
+      ],
+      "score": [
+        1,
+        2
+      ],
+      "flags": [
+        {
+          "team": 0,
+          "carrier": 7,
+          "x": 24,
+          "z": 5
+        },
+        {
+          "team": 1,
+          "carrier": 2,
+          "x": 2,
+          "z": 5
+        }
+      ],
+      "events": [
+        {
+          "tick": 2361,
+          "type": "respawn",
+          "actor": 11,
+          "team": 1
+        },
+        {
+          "tick": 2392,
+          "type": "steal",
+          "actor": 7,
+          "team": 1,
+          "x": 24,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "waiting": [
+        3
+      ],
+      "score": [
+        1,
+        2
+      ],
+      "flags": [
+        {
+          "team": 0,
+          "carrier": 7,
+          "x": 24,
+          "z": 5
+        },
+        {
+          "team": 1,
+          "carrier": 2,
+          "x": 3,
+          "z": 5
+        }
+      ],
+      "events": [
+        {
+          "tick": 2361,
+          "type": "respawn",
+          "actor": 11,
+          "team": 1
+        },
+        {
+          "tick": 2392,
+          "type": "steal",
+          "actor": 7,
+          "team": 1,
+          "x": 24,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "waiting": [
+        2,
+        3
+      ],
+      "score": [
+        1,
+        2
+      ],
+      "flags": [
+        {
+          "team": 0,
+          "carrier": 7,
+          "x": 24,
+          "z": 5
+        },
+        {
+          "team": 1,
+          "carrier": 2,
+          "x": 2,
+          "z": 5
+        }
+      ],
+      "events": [
+        {
+          "tick": 2361,
+          "type": "respawn",
+          "actor": 11,
+          "team": 1
+        },
+        {
+          "tick": 2392,
+          "type": "steal",
+          "actor": 7,
+          "team": 1,
+          "x": 24,
+          "z": 5
+        }
+      ]
+    }
+  ],
+  "individual": [
+    {
+      "seat": 2,
+      "legalOrders": 19,
+      "outcomes": [
+        {
+          "score": [
+            1,
+            2
+          ],
+          "flags": [
+            {
+              "team": 0,
+              "carrier": 7,
+              "x": 24,
+              "z": 5
+            },
+            {
+              "team": 1,
+              "carrier": 2,
+              "x": 2,
+              "z": 5
+            }
+          ],
+          "events": [
+            {
+              "tick": 2361,
+              "type": "respawn",
+              "actor": 11,
+              "team": 1
+            },
+            {
+              "tick": 2392,
+              "type": "steal",
+              "actor": 7,
+              "team": 1,
+              "x": 24,
+              "z": 5
+            }
+          ],
+          "commands": [
+            {
+              "op": "wait"
+            },
+            {
+              "op": "look",
+              "dir": "N"
+            },
+            {
+              "op": "look",
+              "dir": "S"
+            },
+            {
+              "op": "look",
+              "dir": "E"
+            }
+          ]
+        },
+        {
+          "score": [
+            1,
+            2
+          ],
+          "flags": [
+            {
+              "team": 0,
+              "carrier": 7,
+              "x": 24,
+              "z": 5
+            },
+            {
+              "team": 1,
+              "carrier": 2,
+              "x": 2,
+              "z": 4
+            }
+          ],
+          "events": [
+            {
+              "tick": 2361,
+              "type": "respawn",
+              "actor": 11,
+              "team": 1
+            },
+            {
+              "tick": 2392,
+              "type": "steal",
+              "actor": 7,
+              "team": 1,
+              "x": 24,
+              "z": 5
+            }
+          ],
+          "commands": [
+            {
+              "op": "go",
+              "x": 2,
+              "z": 4
+            }
+          ]
+        },
+        {
+          "score": [
+            1,
+            2
+          ],
+          "flags": [
+            {
+              "team": 0,
+              "carrier": 7,
+              "x": 24,
+              "z": 5
+            },
+            {
+              "team": 1,
+              "carrier": 2,
+              "x": 1,
+              "z": 5
+            }
+          ],
+          "events": [
+            {
+              "tick": 2361,
+              "type": "respawn",
+              "actor": 11,
+              "team": 1
+            },
+            {
+              "tick": 2392,
+              "type": "steal",
+              "actor": 7,
+              "team": 1,
+              "x": 24,
+              "z": 5
+            }
+          ],
+          "commands": [
+            {
+              "op": "go",
+              "x": 1,
+              "z": 5
+            }
+          ]
+        },
+        {
+          "score": [
+            1,
+            2
+          ],
+          "flags": [
+            {
+              "team": 0,
+              "carrier": 7,
+              "x": 24,
+              "z": 5
+            },
+            {
+              "team": 1,
+              "carrier": 2,
+              "x": 2,
+              "z": 6
+            }
+          ],
+          "events": [
+            {
+              "tick": 2361,
+              "type": "respawn",
+              "actor": 11,
+              "team": 1
+            },
+            {
+              "tick": 2392,
+              "type": "steal",
+              "actor": 7,
+              "team": 1,
+              "x": 24,
+              "z": 5
+            }
+          ],
+          "commands": [
+            {
+              "op": "go",
+              "x": 2,
+              "z": 6
+            }
+          ]
+        },
+        {
+          "score": [
+            1,
+            2
+          ],
+          "flags": [
+            {
+              "team": 0,
+              "carrier": 7,
+              "x": 24,
+              "z": 5
+            },
+            {
+              "team": 1,
+              "carrier": 2,
+              "x": 3,
+              "z": 5
+            }
+          ],
+          "events": [
+            {
+              "tick": 2361,
+              "type": "respawn",
+              "actor": 11,
+              "team": 1
+            },
+            {
+              "tick": 2392,
+              "type": "steal",
+              "actor": 7,
+              "team": 1,
+              "x": 24,
+              "z": 5
+            }
+          ],
+          "commands": [
+            {
+              "op": "go",
+              "x": 3,
+              "z": 5
+            }
+          ]
+        },
+        {
+          "score": [
+            1,
+            2
+          ],
+          "flags": [
+            {
+              "team": 0,
+              "carrier": 7,
+              "x": 24,
+              "z": 5
+            },
+            {
+              "team": 1,
+              "carrier": 2,
+              "x": 1,
+              "z": 4
+            }
+          ],
+          "events": [
+            {
+              "tick": 2361,
+              "type": "respawn",
+              "actor": 11,
+              "team": 1
+            },
+            {
+              "tick": 2392,
+              "type": "steal",
+              "actor": 7,
+              "team": 1,
+              "x": 24,
+              "z": 5
+            }
+          ],
+          "commands": [
+            {
+              "op": "go",
+              "x": 1,
+              "z": 4
+            }
+          ]
+        },
+        {
+          "score": [
+            1,
+            2
+          ],
+          "flags": [
+            {
+              "team": 0,
+              "carrier": 7,
+              "x": 24,
+              "z": 5
+            },
+            {
+              "team": 1,
+              "carrier": 2,
+              "x": 0,
+              "z": 5
+            }
+          ],
+          "events": [
+            {
+              "tick": 2361,
+              "type": "respawn",
+              "actor": 11,
+              "team": 1
+            },
+            {
+              "tick": 2392,
+              "type": "steal",
+              "actor": 7,
+              "team": 1,
+              "x": 24,
+              "z": 5
+            }
+          ],
+          "commands": [
+            {
+              "op": "go",
+              "x": 0,
+              "z": 5
+            }
+          ]
+        },
+        {
+          "score": [
+            1,
+            2
+          ],
+          "flags": [
+            {
+              "team": 0,
+              "carrier": 7,
+              "x": 24,
+              "z": 5
+            },
+            {
+              "team": 1,
+              "carrier": 2,
+              "x": 1,
+              "z": 6
+            }
+          ],
+          "events": [
+            {
+              "tick": 2361,
+              "type": "respawn",
+              "actor": 11,
+              "team": 1
+            },
+            {
+              "tick": 2392,
+              "type": "steal",
+              "actor": 7,
+              "team": 1,
+              "x": 24,
+              "z": 5
+            }
+          ],
+          "commands": [
+            {
+              "op": "go",
+              "x": 1,
+              "z": 6
+            }
+          ]
+        },
+        {
+          "score": [
+            1,
+            2
+          ],
+          "flags": [
+            {
+              "team": 0,
+              "carrier": 7,
+              "x": 24,
+              "z": 5
+            },
+            {
+              "team": 1,
+              "carrier": 2,
+              "x": 1,
+              "z": 3
+            }
+          ],
+          "events": [
+            {
+              "tick": 2361,
+              "type": "respawn",
+              "actor": 11,
+              "team": 1
+            },
+            {
+              "tick": 2392,
+              "type": "steal",
+              "actor": 7,
+              "team": 1,
+              "x": 24,
+              "z": 5
+            }
+          ],
+          "commands": [
+            {
+              "op": "go",
+              "x": 1,
+              "z": 3
+            }
+          ]
+        },
+        {
+          "score": [
+            1,
+            2
+          ],
+          "flags": [
+            {
+              "team": 0,
+              "carrier": 7,
+              "x": 24,
+              "z": 5
+            },
+            {
+              "team": 1,
+              "carrier": 2,
+              "x": 0,
+              "z": 4
+            }
+          ],
+          "events": [
+            {
+              "tick": 2361,
+              "type": "respawn",
+              "actor": 11,
+              "team": 1
+            },
+            {
+              "tick": 2392,
+              "type": "steal",
+              "actor": 7,
+              "team": 1,
+              "x": 24,
+              "z": 5
+            }
+          ],
+          "commands": [
+            {
+              "op": "go",
+              "x": 0,
+              "z": 4
+            }
+          ]
+        },
+        {
+          "score": [
+            1,
+            2
+          ],
+          "flags": [
+            {
+              "team": 0,
+              "carrier": 7,
+              "x": 24,
+              "z": 5
+            },
+            {
+              "team": 1,
+              "carrier": 2,
+              "x": 0,
+              "z": 6
+            }
+          ],
+          "events": [
+            {
+              "tick": 2361,
+              "type": "respawn",
+              "actor": 11,
+              "team": 1
+            },
+            {
+              "tick": 2392,
+              "type": "steal",
+              "actor": 7,
+              "team": 1,
+              "x": 24,
+              "z": 5
+            }
+          ],
+          "commands": [
+            {
+              "op": "go",
+              "x": 0,
+              "z": 6
+            }
+          ]
+        },
+        {
+          "score": [
+            1,
+            2
+          ],
+          "flags": [
+            {
+              "team": 0,
+              "carrier": 7,
+              "x": 24,
+              "z": 5
+            },
+            {
+              "team": 1,
+              "carrier": 2,
+              "x": 1,
+              "z": 7
+            }
+          ],
+          "events": [
+            {
+              "tick": 2361,
+              "type": "respawn",
+              "actor": 11,
+              "team": 1
+            },
+            {
+              "tick": 2392,
+              "type": "steal",
+              "actor": 7,
+              "team": 1,
+              "x": 24,
+              "z": 5
+            }
+          ],
+          "commands": [
+            {
+              "op": "go",
+              "x": 1,
+              "z": 7
+            }
+          ]
+        },
+        {
+          "score": [
+            1,
+            2
+          ],
+          "flags": [
+            {
+              "team": 0,
+              "carrier": 7,
+              "x": 24,
+              "z": 5
+            },
+            {
+              "team": 1,
+              "carrier": 2,
+              "x": 0,
+              "z": 3
+            }
+          ],
+          "events": [
+            {
+              "tick": 2361,
+              "type": "respawn",
+              "actor": 11,
+              "team": 1
+            },
+            {
+              "tick": 2392,
+              "type": "steal",
+              "actor": 7,
+              "team": 1,
+              "x": 24,
+              "z": 5
+            }
+          ],
+          "commands": [
+            {
+              "op": "go",
+              "x": 0,
+              "z": 3
+            }
+          ]
+        },
+        {
+          "score": [
+            1,
+            2
+          ],
+          "flags": [
+            {
+              "team": 0,
+              "carrier": 7,
+              "x": 24,
+              "z": 5
+            },
+            {
+              "team": 1,
+              "carrier": 2,
+              "x": 0,
+              "z": 7
+            }
+          ],
+          "events": [
+            {
+              "tick": 2361,
+              "type": "respawn",
+              "actor": 11,
+              "team": 1
+            },
+            {
+              "tick": 2392,
+              "type": "steal",
+              "actor": 7,
+              "team": 1,
+              "x": 24,
+              "z": 5
+            }
+          ],
+          "commands": [
+            {
+              "op": "go",
+              "x": 0,
+              "z": 7
+            }
+          ]
+        },
+        {
+          "score": [
+            1,
+            2
+          ],
+          "flags": [
+            {
+              "team": 0,
+              "carrier": 7,
+              "x": 24,
+              "z": 5
+            },
+            {
+              "team": 1,
+              "carrier": 2,
+              "x": 0,
+              "z": 2
+            }
+          ],
+          "events": [
+            {
+              "tick": 2361,
+              "type": "respawn",
+              "actor": 11,
+              "team": 1
+            },
+            {
+              "tick": 2392,
+              "type": "steal",
+              "actor": 7,
+              "team": 1,
+              "x": 24,
+              "z": 5
+            }
+          ],
+          "commands": [
+            {
+              "op": "go",
+              "x": 0,
+              "z": 2
+            }
+          ]
+        },
+        {
+          "score": [
+            1,
+            2
+          ],
+          "flags": [
+            {
+              "team": 0,
+              "carrier": 7,
+              "x": 24,
+              "z": 5
+            },
+            {
+              "team": 1,
+              "carrier": 2,
+              "x": 0,
+              "z": 8
+            }
+          ],
+          "events": [
+            {
+              "tick": 2361,
+              "type": "respawn",
+              "actor": 11,
+              "team": 1
+            },
+            {
+              "tick": 2392,
+              "type": "steal",
+              "actor": 7,
+              "team": 1,
+              "x": 24,
+              "z": 5
+            }
+          ],
+          "commands": [
+            {
+              "op": "go",
+              "x": 0,
+              "z": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seat": 3,
+      "legalOrders": 19,
+      "outcomes": [
+        {
+          "score": [
+            1,
+            2
+          ],
+          "flags": [
+            {
+              "team": 0,
+              "carrier": 7,
+              "x": 24,
+              "z": 5
+            },
+            {
+              "team": 1,
+              "carrier": 2,
+              "x": 3,
+              "z": 5
+            }
+          ],
+          "events": [
+            {
+              "tick": 2361,
+              "type": "respawn",
+              "actor": 11,
+              "team": 1
+            },
+            {
+              "tick": 2392,
+              "type": "steal",
+              "actor": 7,
+              "team": 1,
+              "x": 24,
+              "z": 5
+            }
+          ],
+          "commands": [
+            {
+              "op": "wait"
+            },
+            {
+              "op": "look",
+              "dir": "N"
+            },
+            {
+              "op": "look",
+              "dir": "W"
+            },
+            {
+              "op": "look",
+              "dir": "S"
+            },
+            {
+              "op": "go",
+              "x": 24,
+              "z": 4
+            },
+            {
+              "op": "go",
+              "x": 23,
+              "z": 5
+            },
+            {
+              "op": "go",
+              "x": 24,
+              "z": 6
+            },
+            {
+              "op": "go",
+              "x": 25,
+              "z": 5
+            },
+            {
+              "op": "go",
+              "x": 25,
+              "z": 4
+            },
+            {
+              "op": "go",
+              "x": 25,
+              "z": 6
+            },
+            {
+              "op": "go",
+              "x": 26,
+              "z": 5
+            },
+            {
+              "op": "go",
+              "x": 25,
+              "z": 3
+            },
+            {
+              "op": "go",
+              "x": 26,
+              "z": 4
+            },
+            {
+              "op": "go",
+              "x": 25,
+              "z": 7
+            },
+            {
+              "op": "go",
+              "x": 26,
+              "z": 6
+            },
+            {
+              "op": "go",
+              "x": 26,
+              "z": 3
+            },
+            {
+              "op": "go",
+              "x": 26,
+              "z": 7
+            },
+            {
+              "op": "go",
+              "x": 26,
+              "z": 2
+            },
+            {
+              "op": "go",
+              "x": 26,
+              "z": 8
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

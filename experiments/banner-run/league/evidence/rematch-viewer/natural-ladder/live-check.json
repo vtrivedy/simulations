@@ -1,0 +1,405 @@
+{
+  "url": "http://127.0.0.1:4191/banner-run/league/?live=rematch-ladder#seat=2&tick=400",
+  "full": false,
+  "end": 480,
+  "usersOfBridge": [
+    2
+  ],
+  "owners": [
+    {
+      "tick": 120,
+      "type": "ladder_take",
+      "actor": 9,
+      "team": 1,
+      "x": 13,
+      "z": 7,
+      "frameTick": 120
+    },
+    {
+      "tick": 161,
+      "type": "ladder_drop",
+      "actor": 9,
+      "team": 1,
+      "x": 10,
+      "z": 6,
+      "frameTick": 165
+    },
+    {
+      "tick": 240,
+      "type": "ladder_take",
+      "actor": 2,
+      "team": 0,
+      "x": 10,
+      "z": 6,
+      "frameTick": 240
+    },
+    {
+      "tick": 400,
+      "type": "ladder_deploy",
+      "actor": 2,
+      "team": 0,
+      "x": 13,
+      "z": 4,
+      "mode": "bridge",
+      "frameTick": 400
+    }
+  ],
+  "findings": [
+    {
+      "id": 9,
+      "tick": 40,
+      "physical": [
+        18,
+        7
+      ],
+      "command": {
+        "op": "go",
+        "x": 13,
+        "z": 7
+      },
+      "sent": "Continuing west on z7 to the loose ladder at (13,7); I’ll pick it up next turn if it’s still there.",
+      "equipment": "Ladder on the ground at (13, 7)",
+      "officialEvent": "“Continuing west on z7 to the loose ladder at (13,7); I’ll pick it up next turn if it’s still there.”",
+      "admissibleDeploys": [],
+      "ladderMessages": [],
+      "imageHash": "4dd9b7d34f36d4222bede9eaf80dada2b46ca455d00b1c470c243dfcfead5129"
+    },
+    {
+      "id": 9,
+      "tick": 80,
+      "physical": [
+        13,
+        7
+      ],
+      "command": {
+        "op": "takeLadder",
+        "x": 13,
+        "z": 7
+      },
+      "sent": "I’ve reached the loose ladder at (13,7) and am picking it up; I’ll carry it toward the marked climb slot at (10,6).",
+      "equipment": "Ladder on the ground at (13, 7)",
+      "officialEvent": "“I’ve reached the loose ladder at (13,7) and am picking it up; I’ll carry it toward the marked climb slot at (10,6).”",
+      "admissibleDeploys": [],
+      "ladderMessages": [
+        {
+          "from": 9,
+          "text": "Continuing west on z7 to the loose ladder at (13,7); I’ll pick it up next turn if it’s still there."
+        },
+        {
+          "from": 10,
+          "text": "I’m approaching the west side of the gap from z9; ladder is loose at (13,7)."
+        }
+      ],
+      "imageHash": "3348bef9014a34b811b404bcedecbfdea9ba49ceb564e27e53c862fdc01be942"
+    },
+    {
+      "id": 9,
+      "tick": 120,
+      "physical": [
+        13,
+        7
+      ],
+      "command": {
+        "op": "go",
+        "x": 10,
+        "z": 6
+      },
+      "sent": "Ladder carried west toward climb slot (10,6); deploying there next order.",
+      "equipment": "Tide 9 is carrying the ladder",
+      "officialEvent": "6.00 s · Tide 9 took the ladder at (13, 7)",
+      "admissibleDeploys": [],
+      "ladderMessages": [
+        {
+          "from": 8,
+          "text": "I cleared the z5 dirt wall and am advancing to x15; 9, please secure the loose ladder at (13,7) and take it to bridge slot (13,4)."
+        },
+        {
+          "from": 9,
+          "text": "I’ve reached the loose ladder at (13,7) and am picking it up; I’ll carry it toward the marked climb slot at (10,6)."
+        },
+        {
+          "from": 10,
+          "text": "4 is west at z9. I’m moving north toward the loose ladder at (13,7) to help cross; defenders/banner report?"
+        }
+      ],
+      "imageHash": "ccf391fdf456a7942d61bc00a8fb2671eb100c08bb6e5b76fdd6d6a89dc74ec7"
+    },
+    {
+      "id": 9,
+      "tick": 160,
+      "physical": [
+        10,
+        6
+      ],
+      "command": {
+        "op": "go",
+        "x": 5,
+        "z": 6
+      },
+      "sent": "Enemy 2 is adjacent at (11,6); I’m continuing west toward their banner. Ladder is still carried at (10,6)—no deploy control available here.",
+      "equipment": "Tide 9 is carrying the ladder",
+      "officialEvent": "“Enemy 2 is adjacent at (11,6); I’m continuing west toward their banner. Ladder is still carried at (10,6)—no deploy control available here.”",
+      "admissibleDeploys": [],
+      "ladderMessages": [
+        {
+          "from": 7,
+          "text": "Advancing west on plank north lane; enemy 1 now at (13,2), enemy 2/5 south. Banner not sighted. 9 carrying ladder to bridge slot (13,4)."
+        },
+        {
+          "from": 8,
+          "text": "I’m taking the north side around the gap; 9, please place the ladder at (13,4) when you can. Any banner sighting?"
+        },
+        {
+          "from": 9,
+          "text": "Ladder carried west toward climb slot (10,6); deploying there next order."
+        },
+        {
+          "from": 10,
+          "text": "9 has the ladder; I’m heading south to the west-side gap route. Let me know if you need support at a bridge slot."
+        },
+        {
+          "from": 11,
+          "text": "Ember 0 at (17,1), 1 at (13,2); moving west via the z1 bridge."
+        }
+      ],
+      "imageHash": "b526e66f8767d08dd3b2d4398ae0085b9cfa94e07518af2c07d965a0484f387b"
+    },
+    {
+      "id": 2,
+      "tick": 165,
+      "physical": [
+        11,
+        6
+      ],
+      "command": {
+        "op": "tag",
+        "target": 9
+      },
+      "sent": "Tagging Tide 9 to drop the ladder; teammates, continue toward the east crossing.",
+      "equipment": "Ladder on the ground at (10, 6)",
+      "officialEvent": "8.05 s · Ember 2 tagged Tide 9",
+      "admissibleDeploys": [],
+      "ladderMessages": [
+        {
+          "from": 2,
+          "text": "I’m moving south to the bridge slot; can someone with the ladder deploy at (13,4) for the east crossing?"
+        },
+        {
+          "from": 3,
+          "text": "I’m moving onto the south bridge approach; teammate 4’s plank at (12,9) should open the crossing."
+        },
+        {
+          "from": 4,
+          "text": "I crossed onto the plank at (12,9); lower route still has gaps beyond. Tide 9 is at (13,7) carrying the ladder."
+        },
+        {
+          "from": 5,
+          "text": "I’m advancing to the east edge of the gap on z=5; need a bridge or crossing plan."
+        }
+      ],
+      "imageHash": "99ae80fce43b91283dcb08611f94b94393622ae74b03d5274eac35f27efd4326"
+    },
+    {
+      "id": 2,
+      "tick": 200,
+      "physical": [
+        10,
+        6
+      ],
+      "command": {
+        "op": "takeLadder",
+        "x": 10,
+        "z": 6
+      },
+      "sent": "I’m taking the loose ladder at (10,6); I can deploy it at the nearby climb slot for the east crossing.",
+      "equipment": "Ladder on the ground at (10, 6)",
+      "officialEvent": "“I’m taking the loose ladder at (10,6); I can deploy it at the nearby climb slot for the east crossing.”",
+      "admissibleDeploys": [],
+      "ladderMessages": [
+        {
+          "from": 2,
+          "text": "Tagging Tide 9 to drop the ladder; teammates, continue toward the east crossing."
+        }
+      ],
+      "imageHash": "b526e66f8767d08dd3b2d4398ae0085b9cfa94e07518af2c07d965a0484f387b"
+    },
+    {
+      "id": 2,
+      "tick": 240,
+      "physical": [
+        10,
+        6
+      ],
+      "command": {
+        "op": "look",
+        "dir": "E"
+      },
+      "sent": "Ladder secured at (10,6); turning east to find the climb slot and continue the crossing.",
+      "equipment": "Ember 2 is carrying the ladder",
+      "officialEvent": "12.00 s · Ember 2 took the ladder at (10, 6)",
+      "admissibleDeploys": [],
+      "ladderMessages": [
+        {
+          "from": 2,
+          "text": "I’m taking the loose ladder at (10,6); I can deploy it at the nearby climb slot for the east crossing."
+        },
+        {
+          "from": 4,
+          "text": "Pushing east along lower bridge; plank at (13,9) is in place. Tide 6/10 ahead at (15,8)/(15,10)."
+        }
+      ],
+      "imageHash": "30242c6e8f00976727af51f4582131e7e369926372e0dc05adbbd20d80b81cae"
+    },
+    {
+      "id": 2,
+      "tick": 280,
+      "physical": [
+        10,
+        6
+      ],
+      "command": {
+        "op": "go",
+        "x": 12,
+        "z": 5
+      },
+      "sent": "I’m carrying the ladder east toward the bridge slot at (13,4). Seat 4, the marked ladder slots I can see are (13,4) and (16,6), not (14,9).",
+      "equipment": "Ember 2 is carrying the ladder",
+      "officialEvent": "“I’m carrying the ladder east toward the bridge slot at (13,4). Seat 4, the marked ladder slots I can see are (13,4) and (16,6), not (14,9).”",
+      "admissibleDeploys": [],
+      "ladderMessages": [
+        {
+          "from": 2,
+          "text": "Ladder secured at (10,6); turning east to find the climb slot and continue the crossing."
+        },
+        {
+          "from": 3,
+          "text": "I’m extending the lower bridge east from (13,9) at (14,9)."
+        },
+        {
+          "from": 4,
+          "text": "Lower route is blocked by a gap at (14,9); I have no planks. Can seat 2 deploy the ladder here or report the east crossing?"
+        }
+      ],
+      "imageHash": "48c17388b292a4c56d68082ca8cca8354fee95142174367207175e2f2a268ddb"
+    },
+    {
+      "id": 2,
+      "tick": 320,
+      "physical": [
+        12,
+        5
+      ],
+      "command": {
+        "op": "go",
+        "x": 13,
+        "z": 5
+      },
+      "sent": "At the bridge approach (12,5) carrying ladder; moving to slot (13,4) next. Tide 8 is at (15,2).",
+      "equipment": "Ember 2 is carrying the ladder",
+      "officialEvent": "“At the bridge approach (12,5) carrying ladder; moving to slot (13,4) next. Tide 8 is at (15,2).”",
+      "admissibleDeploys": [],
+      "ladderMessages": [
+        {
+          "from": 2,
+          "text": "I’m carrying the ladder east toward the bridge slot at (13,4). Seat 4, the marked ladder slots I can see are (13,4) and (16,6), not (14,9)."
+        }
+      ],
+      "imageHash": "0c081fe7adf50e1f8f6220d0a237638b78eee8a643d7d1910a86cd4ccc2d346d"
+    },
+    {
+      "id": 2,
+      "tick": 360,
+      "physical": [
+        13,
+        5
+      ],
+      "command": {
+        "op": "deployLadder",
+        "x": 13,
+        "z": 4
+      },
+      "sent": "Deploying ladder at (13,4) now; crossing route should open for the team.",
+      "equipment": "Ember 2 is carrying the ladder",
+      "officialEvent": "“Deploying ladder at (13,4) now; crossing route should open for the team.”",
+      "admissibleDeploys": [
+        {
+          "op": "deployLadder",
+          "x": 13,
+          "z": 4
+        }
+      ],
+      "ladderMessages": [
+        {
+          "from": 1,
+          "text": "Advancing east on z=5 toward the bridge."
+        },
+        {
+          "from": 2,
+          "text": "At the bridge approach (12,5) carrying ladder; moving to slot (13,4) next. Tide 8 is at (15,2)."
+        },
+        {
+          "from": 5,
+          "text": "I’m at (13,5), and (14,5) is void. Need a bridge plank to extend the crossing east; no planks left on me."
+        }
+      ],
+      "imageHash": "d9e42155c19b0cdd094eb63c8b0534afbc7695cf18ed88c082bff5ce523904bb"
+    },
+    {
+      "id": 2,
+      "tick": 400,
+      "physical": [
+        13,
+        5
+      ],
+      "command": {
+        "op": "go",
+        "x": 14,
+        "z": 4
+      },
+      "sent": "Bridge is deployed at (13,4); I’m moving onto the east side. Keep the crossing clear for carrier 0.",
+      "equipment": "Ladder bridging the gap at (13, 4)",
+      "officialEvent": "20.00 s · Ember 2 deployed the ladder across the gap at (13, 4)",
+      "admissibleDeploys": [],
+      "ladderMessages": [
+        {
+          "from": 1,
+          "text": "I’m moving to the east bridge edge; keep the crossing clear for the banner carrier."
+        },
+        {
+          "from": 2,
+          "text": "Deploying ladder at (13,4) now; crossing route should open for the team."
+        }
+      ],
+      "imageHash": "4310ab869c90d8c78fb2762db935468069f2220c4ffdc17c969de79fec75af67"
+    },
+    {
+      "id": 2,
+      "tick": 410,
+      "physical": [
+        13,
+        4
+      ],
+      "command": {
+        "op": "go",
+        "x": 14,
+        "z": 4
+      },
+      "sent": "Bridge is deployed at (13,4); I’m moving onto the east side. Keep the crossing clear for carrier 0.",
+      "equipment": "Ladder bridging the gap at (13, 4)",
+      "officialEvent": "20.00 s · Ember 2 deployed the ladder across the gap at (13, 4)",
+      "admissibleDeploys": [],
+      "ladderMessages": [
+        {
+          "from": 1,
+          "text": "I’m moving to the east bridge edge; keep the crossing clear for the banner carrier."
+        },
+        {
+          "from": 2,
+          "text": "Deploying ladder at (13,4) now; crossing route should open for the team."
+        }
+      ],
+      "imageHash": "4310ab869c90d8c78fb2762db935468069f2220c4ffdc17c969de79fec75af67"
+    }
+  ],
+  "errors": []
+}

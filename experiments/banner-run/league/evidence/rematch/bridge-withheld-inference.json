@@ -1,0 +1,25 @@
+{
+  "source": "luna",
+  "startTick": 440,
+  "endTick": 600,
+  "score": [
+    0,
+    0
+  ],
+  "turns": 4,
+  "seats": 12,
+  "decisions": 48,
+  "verifiedImages": 48,
+  "receiptsVerified": 48,
+  "gamePromptsReconstructed": 48,
+  "acceptedPromptsKnown": 48,
+  "retriesWithRecordedPrompt": 0,
+  "retriesWithMissingPrompt": 0,
+  "checkpointsVerified": 4,
+  "runtimeFilesVerified": 13,
+  "privateNoteLinks": 36,
+  "radioDeliveries": 263,
+  "outputTokens": 9289,
+  "medianCallMs": 7198,
+  "retried": 0
+}

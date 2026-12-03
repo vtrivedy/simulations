@@ -1,0 +1,30 @@
+{
+  "seed": 63,
+  "protocolVersion": "1.16.5",
+  "initialActors": 12,
+  "stationary": {
+    "frames": 8,
+    "blocks": 0,
+    "teleports": 0
+  },
+  "live": {
+    "block": "oak_planks",
+    "actorX": 5.5,
+    "flagAtHome": "air",
+    "heldItem": null,
+    "score": null
+  },
+  "wait": {
+    "wallMs": 1200,
+    "before": 6000,
+    "after": 6000,
+    "age": 80,
+    "entityXAfter": 5.5
+  },
+  "late": {
+    "actorX": 5.5,
+    "flagAtHome": "air",
+    "heldItem": null,
+    "score": null
+  }
+}

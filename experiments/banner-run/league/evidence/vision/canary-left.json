@@ -1,0 +1,17 @@
+{
+  "name": "left",
+  "prompt": "Look at the provided 3D image. Is the blue-shirted player on screen-left or screen-right relative to the red-shirted player? When no image is attached say unavailable. Do not use tools.",
+  "argcImage": 1,
+  "imageSha256": "90e96db86cd80c06127bf400eb8fcb5bbe78b1802f5d5f0151e3e727f883c028",
+  "expected": "left",
+  "answer": "left",
+  "ok": true,
+  "attempts": 1,
+  "usage": {
+    "inputTokens": 13814,
+    "cachedInputTokens": 0,
+    "outputTokens": 15,
+    "reasoningOutputTokens": 0
+  },
+  "latencyMs": 3549
+}

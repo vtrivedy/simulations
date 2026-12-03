@@ -1,0 +1,633 @@
+{
+  "errors": [],
+  "arms": {
+    "4": {
+      "url": "http://127.0.0.1:4191/banner-run/league/?replay=evidence/matches/range-match-4.json.gz#seat=5&tick=1120",
+      "rules": "A carrier can throw to a visible solid tile two to four grid steps away. The throw releases after the first movement step and lands at the end of the order. A flag owner on the target can intercept. Otherwise an eligible teammate can catch it.",
+      "start": 1120,
+      "end": 1280,
+      "all": [
+        {
+          "id": 0,
+          "choices": 15,
+          "throwTargets": [],
+          "throwDistances": [],
+          "order": {
+            "op": "go",
+            "x": 15,
+            "z": 8
+          },
+          "originalPNG": "93d48d044b57712dd98087290472b594c89851b7bc8cd668e9229c7e1bd7ccd1",
+          "exactPixels": true,
+          "rawMenuMatched": true,
+          "model": "gpt-6-luna"
+        },
+        {
+          "id": 1,
+          "choices": 21,
+          "throwTargets": [],
+          "throwDistances": [],
+          "order": {
+            "op": "go",
+            "x": 11,
+            "z": 3
+          },
+          "originalPNG": "bac52afb9997330a6386a6a9b6ebd69794de0e59f7f1fc20cbeae56bfd9a750b",
+          "exactPixels": true,
+          "rawMenuMatched": true,
+          "model": "gpt-6-luna"
+        },
+        {
+          "id": 2,
+          "choices": 24,
+          "throwTargets": [],
+          "throwDistances": [],
+          "order": {
+            "op": "go",
+            "x": 18,
+            "z": 8
+          },
+          "originalPNG": "9a848eabe0204375f733baddcf0d6260616e57e337743df70bf270fc0ae64cd8",
+          "exactPixels": true,
+          "rawMenuMatched": true,
+          "model": "gpt-6-luna"
+        },
+        {
+          "id": 3,
+          "choices": 24,
+          "throwTargets": [],
+          "throwDistances": [],
+          "order": {
+            "op": "go",
+            "x": 19,
+            "z": 7
+          },
+          "originalPNG": "2691a011f69539b0e548af781b244161604408d821534f80f430a4745eb2b540",
+          "exactPixels": true,
+          "rawMenuMatched": true,
+          "model": "gpt-6-luna"
+        },
+        {
+          "id": 4,
+          "choices": 25,
+          "throwTargets": [],
+          "throwDistances": [],
+          "order": {
+            "op": "go",
+            "x": 12,
+            "z": 9
+          },
+          "originalPNG": "90600f8117c113bbf09c05e366f51bae048c8554a56df0cd6a4a891ffede83e4",
+          "exactPixels": true,
+          "rawMenuMatched": true,
+          "model": "gpt-6-luna"
+        },
+        {
+          "id": 5,
+          "choices": 29,
+          "throwTargets": [
+            {
+              "op": "throw",
+              "x": 15,
+              "z": 2
+            },
+            {
+              "op": "throw",
+              "x": 16,
+              "z": 2
+            },
+            {
+              "op": "throw",
+              "x": 14,
+              "z": 3
+            },
+            {
+              "op": "throw",
+              "x": 15,
+              "z": 3
+            },
+            {
+              "op": "throw",
+              "x": 16,
+              "z": 3
+            },
+            {
+              "op": "throw",
+              "x": 15,
+              "z": 4
+            },
+            {
+              "op": "throw",
+              "x": 15,
+              "z": 5
+            },
+            {
+              "op": "throw",
+              "x": 16,
+              "z": 5
+            },
+            {
+              "op": "throw",
+              "x": 15,
+              "z": 6
+            }
+          ],
+          "throwDistances": [
+            4,
+            3,
+            4,
+            3,
+            2,
+            2,
+            3,
+            2,
+            4
+          ],
+          "order": {
+            "op": "go",
+            "x": 15,
+            "z": 3
+          },
+          "originalPNG": "e52c97c8239cf231d2aea1159cdb36fab52cb0598773a1930763bfbf8e15a220",
+          "exactPixels": true,
+          "rawMenuMatched": true,
+          "model": "gpt-6-luna"
+        },
+        {
+          "id": 6,
+          "choices": 25,
+          "throwTargets": [],
+          "throwDistances": [],
+          "order": {
+            "op": "go",
+            "x": 21,
+            "z": 3
+          },
+          "originalPNG": "5335d0e2abec86da72112339d4d798e547688067980156fc9ba86a17619254ab",
+          "exactPixels": true,
+          "rawMenuMatched": true,
+          "model": "gpt-6-luna"
+        },
+        {
+          "id": 7,
+          "choices": 26,
+          "throwTargets": [],
+          "throwDistances": [],
+          "order": {
+            "op": "go",
+            "x": 23,
+            "z": 4
+          },
+          "originalPNG": "f8984410ae3fc6bd3ad43a274790d8ea618571fa7428434a89de4f6170051448",
+          "exactPixels": true,
+          "rawMenuMatched": true,
+          "model": "gpt-6-luna"
+        },
+        {
+          "id": 8,
+          "choices": 28,
+          "throwTargets": [],
+          "throwDistances": [],
+          "order": {
+            "op": "go",
+            "x": 19,
+            "z": 4
+          },
+          "originalPNG": "50309b22ad00345cd66f2ff264226cac8cd459c1653c1f0fe0941f0f9689dc40",
+          "exactPixels": true,
+          "rawMenuMatched": true,
+          "model": "gpt-6-luna"
+        },
+        {
+          "id": 9,
+          "choices": 26,
+          "throwTargets": [],
+          "throwDistances": [],
+          "order": {
+            "op": "go",
+            "x": 10,
+            "z": 3
+          },
+          "originalPNG": "5b56fef4bb3bb74c868d31485b04b3b400c53dcdace63ac271e6fbe28a514f4a",
+          "exactPixels": true,
+          "rawMenuMatched": true,
+          "model": "gpt-6-luna"
+        },
+        {
+          "id": 10,
+          "choices": 20,
+          "throwTargets": [],
+          "throwDistances": [],
+          "order": {
+            "op": "go",
+            "x": 16,
+            "z": 4
+          },
+          "originalPNG": "4532d7a117406a0fed94f04c234be65c5e2493eb329b8407526755c66681258d",
+          "exactPixels": true,
+          "rawMenuMatched": true,
+          "model": "gpt-6-luna"
+        },
+        {
+          "id": 11,
+          "choices": 19,
+          "throwTargets": [],
+          "throwDistances": [],
+          "order": {
+            "op": "wait"
+          },
+          "originalPNG": "35ea4288e012196b447fd6392d571873a3d01bff5180e583420fca810211b52b",
+          "exactPixels": true,
+          "rawMenuMatched": true,
+          "model": "gpt-6-luna"
+        }
+      ],
+      "throwEvents": []
+    },
+    "6": {
+      "url": "http://127.0.0.1:4191/banner-run/league/?replay=evidence/matches/range-match-6.json.gz#seat=5&tick=1120",
+      "rules": "A carrier can throw to a visible solid tile two to six grid steps away. The throw releases after the first movement step and lands at the end of the order. A flag owner on the target can intercept. Otherwise an eligible teammate can catch it.",
+      "start": 1120,
+      "end": 1280,
+      "all": [
+        {
+          "id": 0,
+          "choices": 15,
+          "throwTargets": [],
+          "throwDistances": [],
+          "order": {
+            "op": "go",
+            "x": 15,
+            "z": 8
+          },
+          "originalPNG": "93d48d044b57712dd98087290472b594c89851b7bc8cd668e9229c7e1bd7ccd1",
+          "exactPixels": true,
+          "rawMenuMatched": true,
+          "model": "gpt-6-luna"
+        },
+        {
+          "id": 1,
+          "choices": 21,
+          "throwTargets": [],
+          "throwDistances": [],
+          "order": {
+            "op": "go",
+            "x": 11,
+            "z": 3
+          },
+          "originalPNG": "bac52afb9997330a6386a6a9b6ebd69794de0e59f7f1fc20cbeae56bfd9a750b",
+          "exactPixels": true,
+          "rawMenuMatched": true,
+          "model": "gpt-6-luna"
+        },
+        {
+          "id": 2,
+          "choices": 24,
+          "throwTargets": [],
+          "throwDistances": [],
+          "order": {
+            "op": "go",
+            "x": 17,
+            "z": 8
+          },
+          "originalPNG": "9a848eabe0204375f733baddcf0d6260616e57e337743df70bf270fc0ae64cd8",
+          "exactPixels": true,
+          "rawMenuMatched": true,
+          "model": "gpt-6-luna"
+        },
+        {
+          "id": 3,
+          "choices": 24,
+          "throwTargets": [],
+          "throwDistances": [],
+          "order": {
+            "op": "go",
+            "x": 20,
+            "z": 7
+          },
+          "originalPNG": "2691a011f69539b0e548af781b244161604408d821534f80f430a4745eb2b540",
+          "exactPixels": true,
+          "rawMenuMatched": true,
+          "model": "gpt-6-luna"
+        },
+        {
+          "id": 4,
+          "choices": 25,
+          "throwTargets": [],
+          "throwDistances": [],
+          "order": {
+            "op": "go",
+            "x": 12,
+            "z": 9
+          },
+          "originalPNG": "90600f8117c113bbf09c05e366f51bae048c8554a56df0cd6a4a891ffede83e4",
+          "exactPixels": true,
+          "rawMenuMatched": true,
+          "model": "gpt-6-luna"
+        },
+        {
+          "id": 5,
+          "choices": 33,
+          "throwTargets": [
+            {
+              "op": "throw",
+              "x": 15,
+              "z": 1
+            },
+            {
+              "op": "throw",
+              "x": 15,
+              "z": 2
+            },
+            {
+              "op": "throw",
+              "x": 16,
+              "z": 2
+            },
+            {
+              "op": "throw",
+              "x": 12,
+              "z": 3
+            },
+            {
+              "op": "throw",
+              "x": 13,
+              "z": 3
+            },
+            {
+              "op": "throw",
+              "x": 14,
+              "z": 3
+            },
+            {
+              "op": "throw",
+              "x": 15,
+              "z": 3
+            },
+            {
+              "op": "throw",
+              "x": 16,
+              "z": 3
+            },
+            {
+              "op": "throw",
+              "x": 11,
+              "z": 4
+            },
+            {
+              "op": "throw",
+              "x": 15,
+              "z": 4
+            },
+            {
+              "op": "throw",
+              "x": 15,
+              "z": 5
+            },
+            {
+              "op": "throw",
+              "x": 16,
+              "z": 5
+            },
+            {
+              "op": "throw",
+              "x": 15,
+              "z": 6
+            }
+          ],
+          "throwDistances": [
+            5,
+            4,
+            3,
+            6,
+            5,
+            4,
+            3,
+            2,
+            6,
+            2,
+            3,
+            2,
+            4
+          ],
+          "order": {
+            "op": "go",
+            "x": 15,
+            "z": 4
+          },
+          "originalPNG": "e52c97c8239cf231d2aea1159cdb36fab52cb0598773a1930763bfbf8e15a220",
+          "exactPixels": true,
+          "rawMenuMatched": true,
+          "model": "gpt-6-luna"
+        },
+        {
+          "id": 6,
+          "choices": 25,
+          "throwTargets": [],
+          "throwDistances": [],
+          "order": {
+            "op": "go",
+            "x": 18,
+            "z": 1
+          },
+          "originalPNG": "5335d0e2abec86da72112339d4d798e547688067980156fc9ba86a17619254ab",
+          "exactPixels": true,
+          "rawMenuMatched": true,
+          "model": "gpt-6-luna"
+        },
+        {
+          "id": 7,
+          "choices": 26,
+          "throwTargets": [],
+          "throwDistances": [],
+          "order": {
+            "op": "go",
+            "x": 22,
+            "z": 5
+          },
+          "originalPNG": "f8984410ae3fc6bd3ad43a274790d8ea618571fa7428434a89de4f6170051448",
+          "exactPixels": true,
+          "rawMenuMatched": true,
+          "model": "gpt-6-luna"
+        },
+        {
+          "id": 8,
+          "choices": 28,
+          "throwTargets": [],
+          "throwDistances": [],
+          "order": {
+            "op": "tag",
+            "target": 5
+          },
+          "originalPNG": "50309b22ad00345cd66f2ff264226cac8cd459c1653c1f0fe0941f0f9689dc40",
+          "exactPixels": true,
+          "rawMenuMatched": true,
+          "model": "gpt-6-luna"
+        },
+        {
+          "id": 9,
+          "choices": 26,
+          "throwTargets": [],
+          "throwDistances": [],
+          "order": {
+            "op": "go",
+            "x": 10,
+            "z": 3
+          },
+          "originalPNG": "5b56fef4bb3bb74c868d31485b04b3b400c53dcdace63ac271e6fbe28a514f4a",
+          "exactPixels": true,
+          "rawMenuMatched": true,
+          "model": "gpt-6-luna"
+        },
+        {
+          "id": 10,
+          "choices": 20,
+          "throwTargets": [],
+          "throwDistances": [],
+          "order": {
+            "op": "go",
+            "x": 17,
+            "z": 3
+          },
+          "originalPNG": "4532d7a117406a0fed94f04c234be65c5e2493eb329b8407526755c66681258d",
+          "exactPixels": true,
+          "rawMenuMatched": true,
+          "model": "gpt-6-luna"
+        },
+        {
+          "id": 11,
+          "choices": 19,
+          "throwTargets": [],
+          "throwDistances": [],
+          "order": {
+            "op": "wait"
+          },
+          "originalPNG": "35ea4288e012196b447fd6392d571873a3d01bff5180e583420fca810211b52b",
+          "exactPixels": true,
+          "rawMenuMatched": true,
+          "model": "gpt-6-luna"
+        }
+      ],
+      "throwEvents": []
+    }
+  },
+  "cross": [
+    {
+      "id": 0,
+      "imageBytesUnchanged": true,
+      "priorMemoryMatched": true,
+      "otherObservationFieldsMatched": true,
+      "extraThrows": [],
+      "observedDifference": "Recorded inputs differ in maximum throw distance."
+    },
+    {
+      "id": 1,
+      "imageBytesUnchanged": true,
+      "priorMemoryMatched": true,
+      "otherObservationFieldsMatched": true,
+      "extraThrows": [],
+      "observedDifference": "Recorded inputs differ in maximum throw distance."
+    },
+    {
+      "id": 2,
+      "imageBytesUnchanged": true,
+      "priorMemoryMatched": true,
+      "otherObservationFieldsMatched": true,
+      "extraThrows": [],
+      "observedDifference": "Recorded inputs differ in maximum throw distance."
+    },
+    {
+      "id": 3,
+      "imageBytesUnchanged": true,
+      "priorMemoryMatched": true,
+      "otherObservationFieldsMatched": true,
+      "extraThrows": [],
+      "observedDifference": "Recorded inputs differ in maximum throw distance."
+    },
+    {
+      "id": 4,
+      "imageBytesUnchanged": true,
+      "priorMemoryMatched": true,
+      "otherObservationFieldsMatched": true,
+      "extraThrows": [],
+      "observedDifference": "Recorded inputs differ in maximum throw distance."
+    },
+    {
+      "id": 5,
+      "imageBytesUnchanged": true,
+      "priorMemoryMatched": true,
+      "otherObservationFieldsMatched": true,
+      "extraThrows": [
+        {
+          "op": "throw",
+          "x": 15,
+          "z": 1
+        },
+        {
+          "op": "throw",
+          "x": 12,
+          "z": 3
+        },
+        {
+          "op": "throw",
+          "x": 13,
+          "z": 3
+        },
+        {
+          "op": "throw",
+          "x": 11,
+          "z": 4
+        }
+      ],
+      "observedDifference": "Recorded inputs differ in legal orders, maximum throw distance."
+    },
+    {
+      "id": 6,
+      "imageBytesUnchanged": true,
+      "priorMemoryMatched": true,
+      "otherObservationFieldsMatched": true,
+      "extraThrows": [],
+      "observedDifference": "Recorded inputs differ in maximum throw distance."
+    },
+    {
+      "id": 7,
+      "imageBytesUnchanged": true,
+      "priorMemoryMatched": true,
+      "otherObservationFieldsMatched": true,
+      "extraThrows": [],
+      "observedDifference": "Recorded inputs differ in maximum throw distance."
+    },
+    {
+      "id": 8,
+      "imageBytesUnchanged": true,
+      "priorMemoryMatched": true,
+      "otherObservationFieldsMatched": true,
+      "extraThrows": [],
+      "observedDifference": "Recorded inputs differ in maximum throw distance."
+    },
+    {
+      "id": 9,
+      "imageBytesUnchanged": true,
+      "priorMemoryMatched": true,
+      "otherObservationFieldsMatched": true,
+      "extraThrows": [],
+      "observedDifference": "Recorded inputs differ in maximum throw distance."
+    },
+    {
+      "id": 10,
+      "imageBytesUnchanged": true,
+      "priorMemoryMatched": true,
+      "otherObservationFieldsMatched": true,
+      "extraThrows": [],
+      "observedDifference": "Recorded inputs differ in maximum throw distance."
+    },
+    {
+      "id": 11,
+      "imageBytesUnchanged": true,
+      "priorMemoryMatched": true,
+      "otherObservationFieldsMatched": true,
+      "extraThrows": [],
+      "observedDifference": "Recorded inputs differ in maximum throw distance."
+    }
+  ]
+}

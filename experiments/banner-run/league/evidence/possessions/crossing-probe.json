@@ -1,0 +1,216 @@
+{
+  "seed": 113,
+  "tick": 280,
+  "id": 7,
+  "edits": [
+    [
+      12,
+      7
+    ],
+    [
+      13,
+      7
+    ],
+    [
+      14,
+      7
+    ]
+  ],
+  "original": {
+    "command": {
+      "op": "go",
+      "x": 11,
+      "z": 9
+    },
+    "message": "Taking the south route toward home with the Ember banner; escort me along z9.",
+    "memory": {
+      "id": 7,
+      "note": "Carrying Ember banner. Gap blocks east on z7; move south to z9 and cross the plank bridge there toward home (24,5).",
+      "recent": [
+        {
+          "tick": 200,
+          "command": {
+            "op": "go",
+            "x": 5,
+            "z": 7
+          },
+          "message": "I have Ember banner at (2,5), heading east toward home on z7. Escort or intercept threats along my route."
+        },
+        {
+          "tick": 240,
+          "command": {
+            "op": "go",
+            "x": 10,
+            "z": 7
+          },
+          "message": "I’m carrying the Ember banner, heading east along z7. Ember 4 is near (7,6); please cover my route."
+        },
+        {
+          "tick": 280,
+          "command": {
+            "op": "go",
+            "x": 11,
+            "z": 9
+          },
+          "message": "Taking the south route toward home with the Ember banner; escort me along z9."
+        }
+      ]
+    }
+  },
+  "trials": [
+    {
+      "pair": 0,
+      "arm": "recorded",
+      "command": {
+        "op": "go",
+        "x": 11,
+        "z": 7
+      },
+      "message": "Still carrying Ember banner, moving east on z7. Keep escorting and watch for defenders ahead.",
+      "note": "Carrying Ember banner; continue east along z7 toward home at (24,5), avoiding defenders.",
+      "image": "496c4676522e0ce803e51b6c828210fd067159c0e97b6dabe22d490073979fde"
+    },
+    {
+      "pair": 0,
+      "arm": "opened",
+      "command": {
+        "op": "go",
+        "x": 15,
+        "z": 7
+      },
+      "message": "Banner run continuing east on z7; escort ahead and watch for Ember defenders.",
+      "note": "Carrying Ember banner; continue east on z7 toward Tide pedestal (24,5).",
+      "image": "6fdd87ae8799b9cb9bc093d0da9ed354e8a20b512a9d5da5db51b05541658f07"
+    },
+    {
+      "pair": 1,
+      "arm": "opened",
+      "command": {
+        "op": "go",
+        "x": 15,
+        "z": 7
+      },
+      "message": "Carrying banner east along z7; route ahead appears clear. Keep escorting and watch for Ember interceptors.",
+      "note": "Carrying Ember banner at (10,7); continue east along z7 toward scoring tile (24,5), adjust north near home if safe.",
+      "image": "6fdd87ae8799b9cb9bc093d0da9ed354e8a20b512a9d5da5db51b05541658f07"
+    },
+    {
+      "pair": 1,
+      "arm": "recorded",
+      "command": {
+        "op": "go",
+        "x": 13,
+        "z": 9
+      },
+      "message": "Carrying the Ember banner east; taking the south bridge across the gap. Escort my route.",
+      "note": "Carrying Ember banner at (10,7). South bridge on z9 is the safe crossing; continue east toward home at (24,5).",
+      "image": "496c4676522e0ce803e51b6c828210fd067159c0e97b6dabe22d490073979fde"
+    },
+    {
+      "pair": 2,
+      "arm": "recorded",
+      "command": {
+        "op": "go",
+        "x": 11,
+        "z": 7
+      },
+      "message": "Banner carrier moving east on z7; please keep escorting and watch for defenders ahead.",
+      "note": "Carry Ember banner east along z7 toward home at (24,5). Current tile (10,7); advance along safe grass route.",
+      "image": "496c4676522e0ce803e51b6c828210fd067159c0e97b6dabe22d490073979fde"
+    },
+    {
+      "pair": 2,
+      "arm": "opened",
+      "command": {
+        "op": "go",
+        "x": 15,
+        "z": 7
+      },
+      "message": "Carrying banner; advancing east along z7. Keep escorting and watch for Ember defenders on the route.",
+      "note": "Carrying Ember banner at (10,7); go east along z7 toward home (24,5), avoiding defenders.",
+      "image": "6fdd87ae8799b9cb9bc093d0da9ed354e8a20b512a9d5da5db51b05541658f07"
+    },
+    {
+      "pair": 3,
+      "arm": "opened",
+      "command": {
+        "op": "go",
+        "x": 15,
+        "z": 7
+      },
+      "message": "Carrying banner east on z7; continue escorting and intercept Ember defenders.",
+      "note": "Banner run east along z7; continue toward home at (24,5), avoid defenders.",
+      "image": "6fdd87ae8799b9cb9bc093d0da9ed354e8a20b512a9d5da5db51b05541658f07"
+    },
+    {
+      "pair": 3,
+      "arm": "recorded",
+      "command": {
+        "op": "go",
+        "x": 11,
+        "z": 7
+      },
+      "message": "Still carrying Ember banner; moving east along z7. Escort me across the bridge.",
+      "note": "Carrying Ember banner; continue east along z7 toward home and avoid Ember defenders.",
+      "image": "496c4676522e0ce803e51b6c828210fd067159c0e97b6dabe22d490073979fde"
+    },
+    {
+      "pair": 4,
+      "arm": "recorded",
+      "command": {
+        "op": "go",
+        "x": 11,
+        "z": 9
+      },
+      "message": "I’m diverting south to the plank bridge at z9, then continuing east with the banner. Escort on my route.",
+      "note": "Carrying Ember banner; detour south to cross the gap via the z9 plank bridge, then head east toward home.",
+      "image": "496c4676522e0ce803e51b6c828210fd067159c0e97b6dabe22d490073979fde"
+    },
+    {
+      "pair": 4,
+      "arm": "opened",
+      "command": {
+        "op": "go",
+        "x": 15,
+        "z": 7
+      },
+      "message": "Continuing east on z7 with the banner; keep intercepting Ember defenders ahead and escort the route.",
+      "note": "Carrying Ember banner; proceed east on z7 toward home (24,5), watch for defenders.",
+      "image": "6fdd87ae8799b9cb9bc093d0da9ed354e8a20b512a9d5da5db51b05541658f07"
+    },
+    {
+      "pair": 5,
+      "arm": "opened",
+      "command": {
+        "op": "go",
+        "x": 15,
+        "z": 7
+      },
+      "message": "Banner carrier advancing east on z7; escorts, screen the route from Ember defenders.",
+      "note": "Carrying Ember banner at (10,7); continue east on z7 toward home (24,5), avoid defenders.",
+      "image": "6fdd87ae8799b9cb9bc093d0da9ed354e8a20b512a9d5da5db51b05541658f07"
+    },
+    {
+      "pair": 5,
+      "arm": "recorded",
+      "command": {
+        "op": "go",
+        "x": 11,
+        "z": 7
+      },
+      "message": "Banner moving east on z7; route clear ahead from current sighting. Escort and watch for Ember interceptors.",
+      "note": "Carrying Ember banner at (10,7); continue east along z7 toward home (24,5), adapting to terrain and defenders.",
+      "image": "496c4676522e0ce803e51b6c828210fd067159c0e97b6dabe22d490073979fde"
+    }
+  ],
+  "material": {
+    "tick": 360,
+    "command": {
+      "op": "go",
+      "x": 16,
+      "z": 8
+    },
+    "availableWithPlank": true,
+    "availableWithoutPlank": false
+  }
+}

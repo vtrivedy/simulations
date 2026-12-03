@@ -1,0 +1,54 @@
+[
+  {
+    "width": 1280,
+    "height": 860,
+    "match": "luna-field-113",
+    "chapter": "Next raid · Tide 6 sees Ember 3 at the previous crossing",
+    "tick": 1880,
+    "seat": 6,
+    "view": "Tide 6 · Observation at 94.00 s",
+    "pixels": [
+      320,
+      200
+    ]
+  },
+  {
+    "width": 1280,
+    "height": 860,
+    "match": "luna-challenge-113",
+    "chapter": "Next raid · Tide 9 takes a different crossing",
+    "tick": 1610,
+    "seat": 9,
+    "view": "Tide 9 · Observation at 80.00 s",
+    "pixels": [
+      320,
+      200
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "match": "luna-field-113",
+    "chapter": "Next raid · Tide 6 sees Ember 3 at the previous crossing",
+    "tick": 1880,
+    "seat": 6,
+    "view": "Tide 6 · Observation at 94.00 s",
+    "pixels": [
+      320,
+      200
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "match": "luna-challenge-113",
+    "chapter": "Next raid · Tide 9 takes a different crossing",
+    "tick": 1610,
+    "seat": 9,
+    "view": "Tide 9 · Observation at 80.00 s",
+    "pixels": [
+      320,
+      200
+    ]
+  }
+]

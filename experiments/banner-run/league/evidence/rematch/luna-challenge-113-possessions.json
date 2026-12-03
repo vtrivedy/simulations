@@ -1,0 +1,555 @@
+{
+  "seed": 113,
+  "source": "luna",
+  "complete": true,
+  "start": 0,
+  "end": 1712,
+  "score": [
+    2,
+    3
+  ],
+  "events": {
+    "dig": 3,
+    "place": 1,
+    "steal": 5,
+    "mark": 28,
+    "tag": 3,
+    "capture": 5,
+    "respawn": 3
+  },
+  "measuredGroundCrossings": [
+    {
+      "period": 1,
+      "team": 1,
+      "carrier": 6,
+      "entryTick": 400,
+      "exitTick": 410,
+      "lane": "south",
+      "z": 9,
+      "observers": [
+        {
+          "tick": 400,
+          "seat": 5,
+          "observedSeat": 6,
+          "x": 13,
+          "z": 9,
+          "order": {
+            "op": "go",
+            "x": 18,
+            "z": 3
+          },
+          "message": "Seat 1, keep west on z5; I’m moving ahead on the north flank to escort."
+        }
+      ]
+    },
+    {
+      "period": 1,
+      "team": 0,
+      "carrier": 1,
+      "entryTick": 620,
+      "exitTick": 625,
+      "lane": "north",
+      "z": 3,
+      "observers": [
+        {
+          "tick": 560,
+          "seat": 7,
+          "observedSeat": 1,
+          "x": 17,
+          "z": 4,
+          "order": {
+            "op": "go",
+            "x": 11,
+            "z": 6
+          },
+          "message": "Ember 1 carrying our banner at (17,4), with 2/3/4 nearby. I’m moving north to intercept; 6/9, protect the scoring route."
+        },
+        {
+          "tick": 560,
+          "seat": 9,
+          "observedSeat": 1,
+          "x": 17,
+          "z": 4,
+          "order": {
+            "op": "go",
+            "x": 19,
+            "z": 4
+          },
+          "message": "1 carries our banner at (17,4); I’m closing from the east. 6, 8, support and challenge 1; don’t leave our banner unguarded."
+        },
+        {
+          "tick": 600,
+          "seat": 7,
+          "observedSeat": 1,
+          "x": 15,
+          "z": 3,
+          "order": {
+            "op": "go",
+            "x": 10,
+            "z": 3
+          },
+          "message": "Carrier 1 is currently at (15,3) with 2 and 4 nearby; I’m closing from the west. 6/9, keep pressure on 1."
+        },
+        {
+          "tick": 600,
+          "seat": 9,
+          "observedSeat": 1,
+          "x": 15,
+          "z": 3,
+          "order": {
+            "op": "go",
+            "x": 16,
+            "z": 3
+          },
+          "message": "Closing on Ember 1 at (15,3) to challenge the banner carrier. 6/8, cover our pedestal."
+        }
+      ]
+    },
+    {
+      "period": 1,
+      "team": 1,
+      "carrier": 8,
+      "entryTick": 1000,
+      "exitTick": 1010,
+      "lane": "south",
+      "z": 9,
+      "observers": [
+        {
+          "tick": 960,
+          "seat": 2,
+          "observedSeat": 8,
+          "x": 10,
+          "z": 7,
+          "order": {
+            "op": "go",
+            "x": 9,
+            "z": 7
+          },
+          "message": "Closing east to tag Tide 8; others, converge on (5,7) and tag if you can."
+        },
+        {
+          "tick": 960,
+          "seat": 3,
+          "observedSeat": 8,
+          "x": 10,
+          "z": 7,
+          "order": {
+            "op": "go",
+            "x": 9,
+            "z": 3
+          },
+          "message": "Tide 8 carrying our banner at (10,7); I’m moving west to intercept. Tag if you have a clear two-stage opportunity."
+        },
+        {
+          "tick": 960,
+          "seat": 4,
+          "observedSeat": 8,
+          "x": 10,
+          "z": 7,
+          "order": {
+            "op": "go",
+            "x": 9,
+            "z": 7
+          },
+          "message": "Tide 8 carrying Ember banner at (10,7), moving east. I’m closing to intercept; nearby defenders, pursue and tag/recover."
+        },
+        {
+          "tick": 1000,
+          "seat": 2,
+          "observedSeat": 8,
+          "x": 13,
+          "z": 9,
+          "order": {
+            "op": "go",
+            "x": 12,
+            "z": 9
+          },
+          "message": "Tide 8 is at (13,9) with our banner; I'm moving to intercept. Seat 4/5, keep pursuing and recover if it drops."
+        },
+        {
+          "tick": 1000,
+          "seat": 4,
+          "observedSeat": 8,
+          "x": 13,
+          "z": 9,
+          "order": {
+            "op": "go",
+            "x": 12,
+            "z": 9
+          },
+          "message": "Tide 8 is at (13,9) with our banner; I’m closing to mark for a tag. Seat 2/5, converge to recover if dropped."
+        }
+      ]
+    },
+    {
+      "period": 1,
+      "team": 0,
+      "carrier": 1,
+      "entryTick": 1180,
+      "exitTick": 1185,
+      "lane": "north",
+      "z": 3,
+      "observers": [
+        {
+          "tick": 1160,
+          "seat": 8,
+          "observedSeat": 1,
+          "x": 15,
+          "z": 3,
+          "order": {
+            "op": "go",
+            "x": 19,
+            "z": 4
+          },
+          "message": "I’m closing on Ember 1 from the east; 9 is already near them. Keep pressure on the carrier and recover our banner if it drops."
+        },
+        {
+          "tick": 1160,
+          "seat": 9,
+          "observedSeat": 1,
+          "x": 15,
+          "z": 3,
+          "order": {
+            "op": "go",
+            "x": 15,
+            "z": 3
+          },
+          "message": "Carrier 1 has our flag at (15,3); I’m closing to intercept. Teammates, recover it if dropped."
+        }
+      ]
+    },
+    {
+      "period": 1,
+      "team": 1,
+      "carrier": 9,
+      "entryTick": 1610,
+      "exitTick": 1620,
+      "lane": "north",
+      "z": 3,
+      "observers": [
+        {
+          "tick": 1560,
+          "seat": 0,
+          "observedSeat": 9,
+          "x": 9,
+          "z": 4,
+          "order": {
+            "op": "tag",
+            "target": 9
+          },
+          "message": "Ember 2, recover our banner at (9,4) after the tag. I’m tagging Tide 9 again; Ember 3, continue securing pedestal."
+        },
+        {
+          "tick": 1560,
+          "seat": 1,
+          "observedSeat": 9,
+          "x": 9,
+          "z": 4,
+          "order": {
+            "op": "tag",
+            "target": 9
+          },
+          "message": "Carrier 9 is adjacent on our side. I’m tagging to drop the banner; Ember 0/2, recover it, and 3/5 secure the pedestal."
+        },
+        {
+          "tick": 1560,
+          "seat": 2,
+          "observedSeat": 9,
+          "x": 9,
+          "z": 4,
+          "order": {
+            "op": "go",
+            "x": 8,
+            "z": 4
+          },
+          "message": "Closing to Tide 9 at (9,4) to help recover our flag; Ember 0, continue the tag."
+        },
+        {
+          "tick": 1560,
+          "seat": 4,
+          "observedSeat": 9,
+          "x": 9,
+          "z": 4,
+          "order": {
+            "op": "go",
+            "x": 9,
+            "z": 3
+          },
+          "message": "Closing to Tide 9 at (9,4) so I can tag if the mark expires; teammates at pedestal, recover our flag when it drops."
+        },
+        {
+          "tick": 1600,
+          "seat": 0,
+          "observedSeat": 9,
+          "x": 12,
+          "z": 3,
+          "order": {
+            "op": "go",
+            "x": 11,
+            "z": 3
+          },
+          "message": "Closing on Tide 9 at (12,3); Ember 2/4, keep pressure and recover our banner if it drops."
+        },
+        {
+          "tick": 1600,
+          "seat": 2,
+          "observedSeat": 9,
+          "x": 12,
+          "z": 3,
+          "order": {
+            "op": "go",
+            "x": 12,
+            "z": 3
+          },
+          "message": "I’m moving onto Tide 9 at (12,3) to recover our dropped banner if Ember 0’s tag lands."
+        }
+      ]
+    }
+  ],
+  "nextRaids": [
+    {
+      "scoringTeam": 1,
+      "score": {
+        "type": "capture",
+        "tick": 520,
+        "actor": 6
+      },
+      "previousPickup": 248,
+      "previousCrossing": {
+        "seat": 6,
+        "z": 9,
+        "tick": 400
+      },
+      "nextPickup": {
+        "type": "steal",
+        "tick": 848,
+        "actor": 8
+      },
+      "nextOutcome": {
+        "type": "capture",
+        "tick": 1120,
+        "actor": 8
+      },
+      "nextCrossing": {
+        "seat": 8,
+        "z": 9,
+        "tick": 1000
+      },
+      "directWitnesses": [
+        {
+          "seat": 5,
+          "tick": 400,
+          "carrier": 6,
+          "position": [
+            13,
+            9
+          ]
+        }
+      ],
+      "coverage": [
+        {
+          "seat": 5,
+          "bank": [
+            12,
+            9
+          ],
+          "longestSampledTicks": 0,
+          "firstTwoSecondStay": null,
+          "pickupFrameTick": 850,
+          "atPickupFrame": false
+        }
+      ],
+      "seenByCarrier": []
+    },
+    {
+      "scoringTeam": 0,
+      "score": {
+        "type": "capture",
+        "tick": 720,
+        "actor": 1
+      },
+      "previousPickup": 288,
+      "previousCrossing": {
+        "seat": 1,
+        "z": 3,
+        "tick": 620
+      },
+      "nextPickup": {
+        "type": "steal",
+        "tick": 1040,
+        "actor": 1
+      },
+      "nextOutcome": {
+        "type": "capture",
+        "tick": 1280,
+        "actor": 1
+      },
+      "nextCrossing": {
+        "seat": 1,
+        "z": 3,
+        "tick": 1180
+      },
+      "directWitnesses": [],
+      "coverage": [],
+      "seenByCarrier": []
+    },
+    {
+      "scoringTeam": 1,
+      "score": {
+        "type": "capture",
+        "tick": 1120,
+        "actor": 8
+      },
+      "previousPickup": 848,
+      "previousCrossing": {
+        "seat": 8,
+        "z": 9,
+        "tick": 1000
+      },
+      "nextPickup": {
+        "type": "steal",
+        "tick": 1408,
+        "actor": 9
+      },
+      "nextOutcome": {
+        "type": "capture",
+        "tick": 1712,
+        "actor": 9
+      },
+      "nextCrossing": {
+        "seat": 9,
+        "z": 3,
+        "tick": 1610
+      },
+      "directWitnesses": [
+        {
+          "seat": 2,
+          "tick": 1000,
+          "carrier": 8,
+          "position": [
+            13,
+            9
+          ]
+        },
+        {
+          "seat": 4,
+          "tick": 1000,
+          "carrier": 8,
+          "position": [
+            13,
+            9
+          ]
+        }
+      ],
+      "coverage": [
+        {
+          "seat": 2,
+          "bank": [
+            12,
+            9
+          ],
+          "longestSampledTicks": 0,
+          "firstTwoSecondStay": null,
+          "pickupFrameTick": 1410,
+          "atPickupFrame": false
+        },
+        {
+          "seat": 4,
+          "bank": [
+            12,
+            9
+          ],
+          "longestSampledTicks": 0,
+          "firstTwoSecondStay": null,
+          "pickupFrameTick": 1410,
+          "atPickupFrame": false
+        }
+      ],
+      "seenByCarrier": []
+    },
+    {
+      "scoringTeam": 0,
+      "score": {
+        "type": "capture",
+        "tick": 1280,
+        "actor": 1
+      },
+      "previousPickup": 1040,
+      "previousCrossing": {
+        "seat": 1,
+        "z": 3,
+        "tick": 1180
+      },
+      "nextPickup": null,
+      "nextOutcome": null,
+      "nextCrossing": null,
+      "directWitnesses": [],
+      "coverage": [],
+      "seenByCarrier": []
+    },
+    {
+      "scoringTeam": 1,
+      "score": {
+        "type": "capture",
+        "tick": 1712,
+        "actor": 9
+      },
+      "previousPickup": 1408,
+      "previousCrossing": {
+        "seat": 9,
+        "z": 3,
+        "tick": 1610
+      },
+      "nextPickup": null,
+      "nextOutcome": null,
+      "nextCrossing": null,
+      "directWitnesses": [
+        {
+          "seat": 0,
+          "tick": 1600,
+          "carrier": 9,
+          "position": [
+            12,
+            3
+          ]
+        },
+        {
+          "seat": 2,
+          "tick": 1600,
+          "carrier": 9,
+          "position": [
+            12,
+            3
+          ]
+        }
+      ],
+      "coverage": [],
+      "seenByCarrier": []
+    }
+  ],
+  "opportunities": [
+    {
+      "carrierOrders": 16,
+      "eligibleHandoffs": 7,
+      "throwsAvailable": 0,
+      "leadAvailable": 0,
+      "leadWithVisibleReceiver": 0,
+      "contestedLead": 0,
+      "throwsOrdered": 0,
+      "ladderAvailable": 0,
+      "ladderOrdered": 0
+    },
+    {
+      "carrierOrders": 19,
+      "eligibleHandoffs": 5,
+      "throwsAvailable": 0,
+      "leadAvailable": 0,
+      "leadWithVisibleReceiver": 0,
+      "contestedLead": 0,
+      "throwsOrdered": 0,
+      "ladderAvailable": 0,
+      "ladderOrdered": 0
+    }
+  ],
+  "throws": []
+}

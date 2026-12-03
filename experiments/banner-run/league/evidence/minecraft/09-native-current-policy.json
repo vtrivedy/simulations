@@ -1,0 +1,185 @@
+{
+  "source": "scripted (balanced vs balanced)",
+  "seed": 651,
+  "protocol": "1.16.5",
+  "sockets": 13,
+  "finalTick": 2400,
+  "score": [
+    1,
+    2
+  ],
+  "events": {
+    "place": 1,
+    "dig": 2,
+    "steal": 16,
+    "drop": 12,
+    "tag": 45,
+    "return": 8,
+    "respawn": 44,
+    "capture": 3
+  },
+  "checks": {
+    "barriers": 60,
+    "frames": 481,
+    "actorIdentities": 5412,
+    "activePoses": 5412,
+    "hidden": 360,
+    "carrierItems": 284,
+    "scoreboards": 481,
+    "issuedMessages": 39
+  },
+  "duringWait": {
+    "before": 0,
+    "after": 0,
+    "wallMs": 1251,
+    "otherReplies": 11
+  },
+  "seats": [
+    {
+      "id": 0,
+      "profile": "Ember1",
+      "entityId": 1,
+      "observations": 60,
+      "replies": 60,
+      "clockChecks": 60,
+      "positionChecks": 60,
+      "inboxMessages": 14,
+      "observedBytes": 187408,
+      "replyBytes": 12586
+    },
+    {
+      "id": 1,
+      "profile": "Ember2",
+      "entityId": 2,
+      "observations": 60,
+      "replies": 60,
+      "clockChecks": 60,
+      "positionChecks": 60,
+      "inboxMessages": 14,
+      "observedBytes": 157172,
+      "replyBytes": 11126
+    },
+    {
+      "id": 2,
+      "profile": "Ember3",
+      "entityId": 3,
+      "observations": 60,
+      "replies": 60,
+      "clockChecks": 60,
+      "positionChecks": 60,
+      "inboxMessages": 14,
+      "observedBytes": 167301,
+      "replyBytes": 12255
+    },
+    {
+      "id": 3,
+      "profile": "Ember4",
+      "entityId": 4,
+      "observations": 60,
+      "replies": 60,
+      "clockChecks": 60,
+      "positionChecks": 60,
+      "inboxMessages": 14,
+      "observedBytes": 165520,
+      "replyBytes": 14225
+    },
+    {
+      "id": 4,
+      "profile": "Ember5",
+      "entityId": 5,
+      "observations": 60,
+      "replies": 60,
+      "clockChecks": 60,
+      "positionChecks": 60,
+      "inboxMessages": 14,
+      "observedBytes": 169818,
+      "replyBytes": 9147
+    },
+    {
+      "id": 5,
+      "profile": "Ember6",
+      "entityId": 6,
+      "observations": 60,
+      "replies": 60,
+      "clockChecks": 60,
+      "positionChecks": 60,
+      "inboxMessages": 14,
+      "observedBytes": 171751,
+      "replyBytes": 11227
+    },
+    {
+      "id": 6,
+      "profile": "Tide1",
+      "entityId": 7,
+      "observations": 60,
+      "replies": 60,
+      "clockChecks": 60,
+      "positionChecks": 60,
+      "inboxMessages": 25,
+      "observedBytes": 199594,
+      "replyBytes": 12637
+    },
+    {
+      "id": 7,
+      "profile": "Tide2",
+      "entityId": 8,
+      "observations": 60,
+      "replies": 60,
+      "clockChecks": 60,
+      "positionChecks": 60,
+      "inboxMessages": 25,
+      "observedBytes": 167664,
+      "replyBytes": 12289
+    },
+    {
+      "id": 8,
+      "profile": "Tide3",
+      "entityId": 9,
+      "observations": 60,
+      "replies": 60,
+      "clockChecks": 60,
+      "positionChecks": 60,
+      "inboxMessages": 25,
+      "observedBytes": 164454,
+      "replyBytes": 9797
+    },
+    {
+      "id": 9,
+      "profile": "Tide4",
+      "entityId": 10,
+      "observations": 60,
+      "replies": 60,
+      "clockChecks": 60,
+      "positionChecks": 60,
+      "inboxMessages": 25,
+      "observedBytes": 169835,
+      "replyBytes": 12990
+    },
+    {
+      "id": 10,
+      "profile": "Tide5",
+      "entityId": 11,
+      "observations": 60,
+      "replies": 60,
+      "clockChecks": 60,
+      "positionChecks": 60,
+      "inboxMessages": 25,
+      "observedBytes": 161408,
+      "replyBytes": 10077
+    },
+    {
+      "id": 11,
+      "profile": "Tide6",
+      "entityId": 12,
+      "observations": 60,
+      "replies": 60,
+      "clockChecks": 60,
+      "positionChecks": 60,
+      "inboxMessages": 25,
+      "observedBytes": 168450,
+      "replyBytes": 13869
+    }
+  ],
+  "engineSHA256": "25e103ad7ac622454611272911d55dd3e62f4036442ec11501acd5ad73f94561",
+  "policySHA256": "22be5c5596701229f07a5b393d9b1f54207b21c023517eb737e1d22c5d8c5edf"
+}

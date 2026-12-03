@@ -1,0 +1,11 @@
+# Prospective test of the carrier decision
+
+The initial set includes every simultaneous carrier decision in three full games where the runner could see and legally tag the opposing carrier. We developed the measure after inspecting those games. They supply eleven decisions at nine positions on two seeds.
+
+Apply the same rule to three scheduled second halves that have yet to start: fresh Ember 3 with its own team's note, with no note, and with the unrelated note. Include all three fixtures, even ones without an eligible decision. Use each fixture's ordinary model-selected actions. The three branches share the opening field and opponent policy. A new position in these continuations is a test of the behavior on this same field.
+
+For each decision keep the other eleven recorded orders and test every legal carrier command over the next two seconds. Compare captures first, then whether the side retains the other banner, then the Manhattan distance between its current holder and the scoring pedestal. Count a defensive opportunity if equally good returns can end both with and without the team's own banner uncarried at home and without an opposing capture. Require that the attack scores or keeps the stolen banner. Score an opportunity taken only when the chosen order has that best attack result and protects the home banner.
+
+Run the unmodified recorded orders, the simple visible-carrier tag policy and one fresh GPT-6-Luna carrier response to the original input for each eligible seat. The other eleven actions stay fixed. The fresh model gets its own original pixels, private memory, team inbox, literal menu and ordinary game rules. Give it no information about the selection or scoring. Report cases, opportunities, selections, gains and losses separately for each fixture. Report the effect of a tag on the running attack when it changes progress or possession even on decisions that do not qualify as free stops. Multiple observations from the same fixture and duplicate physical ticks are dependent. These cases do not estimate a win rate.
+
+**December 3 closeout.** The three fresh-substitute halves never started. No prospective validation cases or outcomes were recorded. [Run record](../../MATCH-REPORT.md)

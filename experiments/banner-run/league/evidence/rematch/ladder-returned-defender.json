@@ -1,0 +1,1364 @@
+{
+  "seed": 7147,
+  "ruleset": "f9cddb2fe6e0a4fa07e556572c1e472c9d5f5ccf0dfc2b2015f561fea511fef3",
+  "scope": "Change only Tide 11’s tag on Ember 2 to a wait at 92, then replay every original 94-second order after checking legality. Separately vary Ember 2’s order from its actual position after respawn at 96 and retain the other eleven. The alternative stops before any new model can react.",
+  "paths": [
+    {
+      "tide11": "recorded tag",
+      "at94": {
+        "tick": 1880,
+        "ember2": {
+          "x": 5,
+          "z": 5,
+          "carrying": null,
+          "wait": 1
+        },
+        "flagState": [
+          {
+            "team": 0,
+            "x": 24,
+            "z": 5,
+            "home": [
+              24,
+              5
+            ],
+            "carrier": 8
+          },
+          {
+            "team": 1,
+            "x": 2,
+            "z": 5,
+            "home": [
+              2,
+              5
+            ],
+            "carrier": null
+          }
+        ],
+        "canTagCarrier": false,
+        "events": [
+          {
+            "tick": 1841,
+            "type": "respawn",
+            "actor": 7,
+            "team": 1
+          },
+          {
+            "tick": 1841,
+            "type": "tag",
+            "actor": 11,
+            "team": 1,
+            "target": 2,
+            "x": 5,
+            "z": 5
+          },
+          {
+            "tick": 1841,
+            "type": "tag",
+            "actor": 1,
+            "team": 0,
+            "target": 10,
+            "x": 17,
+            "z": 5
+          },
+          {
+            "tick": 1848,
+            "type": "steal",
+            "actor": 8,
+            "team": 1,
+            "x": 24,
+            "z": 5
+          }
+        ]
+      },
+      "at96": {
+        "tick": 1920,
+        "ember2": {
+          "x": 23,
+          "z": 5,
+          "carrying": null,
+          "wait": 0
+        },
+        "flagState": [
+          {
+            "team": 0,
+            "x": 23,
+            "z": 5,
+            "home": [
+              24,
+              5
+            ],
+            "carrier": 8
+          },
+          {
+            "team": 1,
+            "x": 2,
+            "z": 5,
+            "home": [
+              2,
+              5
+            ],
+            "carrier": null
+          }
+        ],
+        "canTagCarrier": true,
+        "events": [
+          {
+            "tick": 1841,
+            "type": "respawn",
+            "actor": 7,
+            "team": 1
+          },
+          {
+            "tick": 1841,
+            "type": "tag",
+            "actor": 11,
+            "team": 1,
+            "target": 2,
+            "x": 5,
+            "z": 5
+          },
+          {
+            "tick": 1841,
+            "type": "tag",
+            "actor": 1,
+            "team": 0,
+            "target": 10,
+            "x": 17,
+            "z": 5
+          },
+          {
+            "tick": 1848,
+            "type": "steal",
+            "actor": 8,
+            "team": 1,
+            "x": 24,
+            "z": 5
+          },
+          {
+            "tick": 1881,
+            "type": "respawn",
+            "actor": 2,
+            "team": 0
+          },
+          {
+            "tick": 1881,
+            "type": "respawn",
+            "actor": 10,
+            "team": 1
+          }
+        ]
+      }
+    },
+    {
+      "tide11": "wait",
+      "at94": {
+        "tick": 1880,
+        "ember2": {
+          "x": 2,
+          "z": 5,
+          "carrying": 1,
+          "wait": 0
+        },
+        "flagState": [
+          {
+            "team": 0,
+            "x": 24,
+            "z": 5,
+            "home": [
+              24,
+              5
+            ],
+            "carrier": 8
+          },
+          {
+            "team": 1,
+            "x": 2,
+            "z": 5,
+            "home": [
+              2,
+              5
+            ],
+            "carrier": 2
+          }
+        ],
+        "canTagCarrier": false,
+        "events": [
+          {
+            "tick": 1841,
+            "type": "respawn",
+            "actor": 7,
+            "team": 1
+          },
+          {
+            "tick": 1841,
+            "type": "tag",
+            "actor": 1,
+            "team": 0,
+            "target": 10,
+            "x": 17,
+            "z": 5
+          },
+          {
+            "tick": 1848,
+            "type": "steal",
+            "actor": 8,
+            "team": 1,
+            "x": 24,
+            "z": 5
+          },
+          {
+            "tick": 1864,
+            "type": "steal",
+            "actor": 2,
+            "team": 0,
+            "x": 2,
+            "z": 5
+          }
+        ]
+      },
+      "at96": {
+        "tick": 1920,
+        "ember2": {
+          "x": 2,
+          "z": 5,
+          "carrying": 1,
+          "wait": 0
+        },
+        "flagState": [
+          {
+            "team": 0,
+            "x": 23,
+            "z": 5,
+            "home": [
+              24,
+              5
+            ],
+            "carrier": 8
+          },
+          {
+            "team": 1,
+            "x": 2,
+            "z": 5,
+            "home": [
+              2,
+              5
+            ],
+            "carrier": 2
+          }
+        ],
+        "canTagCarrier": false,
+        "events": [
+          {
+            "tick": 1841,
+            "type": "respawn",
+            "actor": 7,
+            "team": 1
+          },
+          {
+            "tick": 1841,
+            "type": "tag",
+            "actor": 1,
+            "team": 0,
+            "target": 10,
+            "x": 17,
+            "z": 5
+          },
+          {
+            "tick": 1848,
+            "type": "steal",
+            "actor": 8,
+            "team": 1,
+            "x": 24,
+            "z": 5
+          },
+          {
+            "tick": 1864,
+            "type": "steal",
+            "actor": 2,
+            "team": 0,
+            "x": 2,
+            "z": 5
+          },
+          {
+            "tick": 1881,
+            "type": "respawn",
+            "actor": 10,
+            "team": 1
+          }
+        ]
+      }
+    }
+  ],
+  "alternatives": [
+    {
+      "command": {
+        "op": "wait"
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "look",
+        "dir": "N"
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "look",
+        "dir": "S"
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "look",
+        "dir": "E"
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "go",
+        "x": 23,
+        "z": 4
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "go",
+        "x": 22,
+        "z": 5
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "go",
+        "x": 23,
+        "z": 6
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "go",
+        "x": 24,
+        "z": 5
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "go",
+        "x": 22,
+        "z": 4
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "go",
+        "x": 21,
+        "z": 5
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "go",
+        "x": 22,
+        "z": 6
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "go",
+        "x": 22,
+        "z": 3
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "go",
+        "x": 21,
+        "z": 4
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "go",
+        "x": 20,
+        "z": 5
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "go",
+        "x": 21,
+        "z": 6
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "go",
+        "x": 22,
+        "z": 7
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "go",
+        "x": 21,
+        "z": 3
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "go",
+        "x": 20,
+        "z": 4
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "go",
+        "x": 19,
+        "z": 5
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "go",
+        "x": 20,
+        "z": 6
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "go",
+        "x": 21,
+        "z": 7
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "go",
+        "x": 21,
+        "z": 2
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "go",
+        "x": 20,
+        "z": 3
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "go",
+        "x": 19,
+        "z": 4
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "go",
+        "x": 18,
+        "z": 5
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "go",
+        "x": 21,
+        "z": 8
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "tag",
+        "target": 6
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 18,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": 8
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "command": {
+        "op": "tag",
+        "target": 8
+      },
+      "emberFlag": {
+        "team": 0,
+        "x": 24,
+        "z": 5,
+        "home": [
+          24,
+          5
+        ],
+        "carrier": null
+      },
+      "events": [
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 9,
+          "team": 1,
+          "target": 3,
+          "x": 3,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 4,
+          "team": 0,
+          "target": 6,
+          "x": 20,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "drop",
+          "actor": 8,
+          "team": 1,
+          "x": 23,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "tag",
+          "actor": 2,
+          "team": 0,
+          "target": 8,
+          "x": 23,
+          "z": 5
+        },
+        {
+          "tick": 1921,
+          "type": "return",
+          "actor": 2,
+          "team": 0
+        }
+      ]
+    }
+  ],
+  "radio": [
+    {
+      "id": 11,
+      "tick": 1840,
+      "message": "Tagging Ember 2 at (5,5) to protect the west lane; no banner visible here."
+    },
+    {
+      "id": 2,
+      "tick": 1840,
+      "message": "Going for Tide’s banner now; defenders 9 and 11 are at (2,5) and (4,5)."
+    },
+    {
+      "id": 2,
+      "tick": 1920,
+      "message": "Tide 8 has our banner at (23,5); I’m tagging them now. Recover our dropped flag here."
+    }
+  ]
+}

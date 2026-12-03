@@ -1,0 +1,15 @@
+{
+  "viewport": [
+    1000,
+    420
+  ],
+  "source": "synthetic 12-player fixture, two teams, two flags; shared renderer",
+  "sampledRGBPixelCounts": {
+    "ef7858": 413,
+    "59c2de": 401,
+    "b6d865": 0,
+    "b899eb": 0,
+    "f75739": 7,
+    "36b0e0": 7
+  }
+}

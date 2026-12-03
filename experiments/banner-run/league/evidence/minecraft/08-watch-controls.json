@@ -1,0 +1,14 @@
+{
+  "source": "scripted",
+  "seed": 652,
+  "pausedStart": 0,
+  "singleStep": 5,
+  "restartThenPause": 5,
+  "finalTick": 2400,
+  "radioMessages": 38,
+  "privateChannel": "Ember",
+  "sample": [
+    "[Ember radio · delivered at 360] Ember4: Ready for handoff",
+    "[Ember radio · delivered at 360] Ember6: Ready for handoff"
+  ]
+}

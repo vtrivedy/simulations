@@ -1,0 +1,13 @@
+{
+  "source": "Deliberate two-attempt recorder check. The independent CLI capture was compared with the receipt and the viewer. Other eleven orders from the original restart. Excluded from league matches.",
+  "url": "http://127.0.0.1:4191/banner-run/league/?replay=evidence/rematch-viewer/prompts/recorder-check.json.gz&journal=evidence/rematch-viewer/prompts/recorder-check-journal.jsonl.gz#seat=7&tick=1200&camera=seat",
+  "player": 7,
+  "tick": 1200,
+  "attempts": 2,
+  "acceptedPromptSHA256": "950dd7e228837fcc53920d95adadd916d9a406b16a1b99760f1dca9da3c9c35a",
+  "acceptedUTF8Bytes": 7102,
+  "initialPromptSHA256": "36fe850ebb6e8e074f795d67314698c797d6a43c45abd69d8546086ffa756abd",
+  "originalImageSHA256": "59989fd77c235c9d55836df9a2ad7151a2096bc1f3941b0374f0c1c77d0a266f",
+  "acceptedMatchesIndependentCapture": true,
+  "replyMatchesReceipt": true
+}

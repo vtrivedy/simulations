@@ -1,0 +1,230 @@
+{
+  "seed": 7147,
+  "throughTick": 2400,
+  "complete": true,
+  "scope": "Record sampled steps onto installed equipment. For an observed run onto an already installed, unoccupied slot, restore its original terrain, park the ladder at its original starting square and regenerate the runner’s legal waypoints. This is an effect on one order’s reachable destination. It does not simulate removing the ladder midgame or infer intent.",
+  "summary": {
+    "placements": 1,
+    "steps": 5,
+    "opponentSteps": 2,
+    "users": [
+      2,
+      7,
+      3,
+      6
+    ],
+    "testedOrders": 5,
+    "opponentOrdersRequiringLadder": 1,
+    "builderTeamOrdersRequiringLadder": 1
+  },
+  "placements": [
+    {
+      "tick": 400,
+      "type": "ladder_deploy",
+      "actor": 2,
+      "team": 0,
+      "x": 13,
+      "z": 4,
+      "mode": "bridge"
+    }
+  ],
+  "steps": [
+    {
+      "seat": 2,
+      "team": 0,
+      "installedBy": 2,
+      "installedAt": 400,
+      "at": [
+        13,
+        4
+      ],
+      "holding": null,
+      "tick": 410,
+      "from": [
+        13,
+        5
+      ]
+    },
+    {
+      "seat": 7,
+      "team": 1,
+      "installedBy": 2,
+      "installedAt": 400,
+      "at": [
+        13,
+        4
+      ],
+      "holding": null,
+      "tick": 865,
+      "from": [
+        14,
+        4
+      ]
+    },
+    {
+      "seat": 3,
+      "team": 0,
+      "installedBy": 2,
+      "installedAt": 400,
+      "at": [
+        13,
+        4
+      ],
+      "holding": null,
+      "tick": 1050,
+      "from": [
+        13,
+        5
+      ]
+    },
+    {
+      "seat": 2,
+      "team": 0,
+      "installedBy": 2,
+      "installedAt": 400,
+      "at": [
+        13,
+        4
+      ],
+      "holding": null,
+      "tick": 1290,
+      "from": [
+        13,
+        5
+      ]
+    },
+    {
+      "seat": 6,
+      "team": 1,
+      "installedBy": 2,
+      "installedAt": 400,
+      "at": [
+        13,
+        4
+      ],
+      "holding": null,
+      "tick": 1810,
+      "from": [
+        12,
+        4
+      ]
+    }
+  ],
+  "orders": [
+    {
+      "seat": 2,
+      "team": 0,
+      "installedBy": 2,
+      "installedAt": 400,
+      "at": [
+        13,
+        4
+      ],
+      "holding": null,
+      "tick": 400,
+      "from": [
+        13,
+        5
+      ],
+      "waypoint": {
+        "op": "go",
+        "x": 14,
+        "z": 4
+      },
+      "radio": "Bridge is deployed at (13,4); I’m moving onto the east side. Keep the crossing clear for carrier 0.",
+      "result": "waypoint-requires-ladder"
+    },
+    {
+      "seat": 7,
+      "team": 1,
+      "installedBy": 2,
+      "installedAt": 400,
+      "at": [
+        13,
+        4
+      ],
+      "holding": null,
+      "tick": 840,
+      "from": [
+        15,
+        3
+      ],
+      "waypoint": {
+        "op": "go",
+        "x": 13,
+        "z": 5
+      },
+      "radio": "I’m closing toward 11 and Ember 2 from the north; still no banner sighting. Please call if someone spots or carries it.",
+      "result": "waypoint-still-reachable"
+    },
+    {
+      "seat": 3,
+      "team": 0,
+      "installedBy": 2,
+      "installedAt": 400,
+      "at": [
+        13,
+        4
+      ],
+      "holding": null,
+      "tick": 1040,
+      "from": [
+        13,
+        5
+      ],
+      "waypoint": {
+        "op": "go",
+        "x": 15,
+        "z": 4
+      },
+      "radio": "Tide 8 is at (15,5); I’m moving east to support the return. Banner not visible here.",
+      "result": "waypoint-still-reachable"
+    },
+    {
+      "seat": 2,
+      "team": 0,
+      "installedBy": 2,
+      "installedAt": 400,
+      "at": [
+        13,
+        4
+      ],
+      "holding": null,
+      "tick": 1280,
+      "from": [
+        13,
+        5
+      ],
+      "waypoint": {
+        "op": "go",
+        "x": 10,
+        "z": 4
+      },
+      "radio": "Tide 8 is at (13,5), Tide 11 at (9,5), Tide 7 at (9,2); no banner visible here. I’m routing north around the defenders.",
+      "result": "waypoint-still-reachable"
+    },
+    {
+      "seat": 6,
+      "team": 1,
+      "installedBy": 2,
+      "installedAt": 400,
+      "at": [
+        13,
+        4
+      ],
+      "holding": null,
+      "tick": 1800,
+      "from": [
+        12,
+        4
+      ],
+      "waypoint": {
+        "op": "go",
+        "x": 16,
+        "z": 4
+      },
+      "radio": "Moving east on the north lane to support the push; no banner sighting here.",
+      "result": "waypoint-requires-ladder"
+    }
+  ]
+}

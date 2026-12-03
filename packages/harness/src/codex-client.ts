@@ -22,6 +22,8 @@ export interface CodexCallResult<T> {
   reasoningEffort: ReasoningEffort;
   latencyMs: number;
   attempts: number;
+  /** Exact stdin of a successful retry, including the previous attempt's error. */
+  acceptedPrompt?: string;
   usage: CodexUsage;
   error?: string;
 }
@@ -353,6 +355,7 @@ export class CodexJsonClient {
             reasoningEffort: this.reasoningEffort,
             latencyMs: Date.now() - startedAt,
             attempts: attempt,
+            ...(attempt > 1 ? { acceptedPrompt: effectivePrompt } : {}),
             usage: totalUsage,
           };
         }
@@ -365,6 +368,7 @@ export class CodexJsonClient {
           reasoningEffort: this.reasoningEffort,
           latencyMs: Date.now() - startedAt,
           attempts: attempt,
+          ...(attempt > 1 ? { acceptedPrompt: effectivePrompt } : {}),
           usage: totalUsage,
         };
       } catch (err) {

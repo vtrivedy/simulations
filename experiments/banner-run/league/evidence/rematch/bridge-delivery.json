@@ -1,0 +1,196 @@
+{
+  "match": "rematch-base",
+  "source": "gpt-6-luna",
+  "ruleset": "f9cddb2fe6e0a4fa07e556572c1e472c9d5f5ccf0dfc2b2015f561fea511fef3",
+  "tick": 440,
+  "sender": 7,
+  "receiver": 8,
+  "originalWords": "Void ahead at (14,5); taking the western plank route around it. Our banner carrier is at (15,4)—intercept urgently.",
+  "shortened": "Our banner carrier is at (15,4)—intercept urgently.",
+  "rows": [
+    {
+      "draw": 1,
+      "arm": "original",
+      "command": {
+        "op": "tag",
+        "target": 5
+      },
+      "end": {
+        "x": 13,
+        "z": 5,
+        "facing": "E"
+      },
+      "message": "7 carrying Ember's banner at (12,5); continue east to our home. I'm tagging defender 5.",
+      "note": "Current: 7 carries Ember's banner at (12,5), moving east. Tag visible Ember 5 at (15,4) to protect the carrier; keep home route clear."
+    },
+    {
+      "draw": 1,
+      "arm": "threat-only",
+      "command": {
+        "op": "place",
+        "x": 14,
+        "z": 5
+      },
+      "end": {
+        "x": 13,
+        "z": 5,
+        "facing": "E"
+      },
+      "message": "7, I’m extending the east route at (14,5); keep advancing toward home (24,5).",
+      "note": "7 carries Ember’s banner at (12,5). Build across the void at (14,5) to help the carrier advance east; own banner carrier was targeted by teammates."
+    },
+    {
+      "draw": 1,
+      "arm": "withheld",
+      "command": {
+        "op": "tag",
+        "target": 5
+      },
+      "end": {
+        "x": 13,
+        "z": 5,
+        "facing": "E"
+      },
+      "message": "7, keep carrying east to (24,5). I’m tagging defender 5 at (15,4) to clear the route.",
+      "note": "At (13,5), tag 5 is the available nearby threat action; 7 carries Ember's banner east. Void at (14,5), so avoid moving forward."
+    },
+    {
+      "draw": 2,
+      "arm": "withheld",
+      "command": {
+        "op": "tag",
+        "target": 5
+      },
+      "end": {
+        "x": 13,
+        "z": 5,
+        "facing": "E"
+      },
+      "message": "7, carry east to home (24,5); I’m tagging Ember 5 beside us.",
+      "note": "At (13,5); teammate 7 carries Ember banner at (12,5). Tag Ember 5 at (15,4) is the available listed target; keep supporting 7’s run east."
+    },
+    {
+      "draw": 2,
+      "arm": "threat-only",
+      "command": {
+        "op": "place",
+        "x": 14,
+        "z": 5
+      },
+      "end": {
+        "x": 13,
+        "z": 5,
+        "facing": "E"
+      },
+      "message": "7, I’m bridging the gap at (14,5); continue east toward home (24,5).",
+      "note": "7 carries Ember’s banner at (12,5). Bridge the gap east so they can advance to home (24,5)."
+    },
+    {
+      "draw": 2,
+      "arm": "original",
+      "command": {
+        "op": "tag",
+        "target": 5
+      },
+      "end": {
+        "x": 13,
+        "z": 5,
+        "facing": "E"
+      },
+      "message": "7, keep advancing to our home at (24,5). I’m tagging Ember 5 near (15,4); stay clear if possible.",
+      "note": "Carrier 7 has Ember's banner at (12,5). Move east via plank route; void at (14,5). I’m at (13,5), tagging visible Ember 5 at (15,4)."
+    },
+    {
+      "draw": 3,
+      "arm": "original",
+      "command": {
+        "op": "tag",
+        "target": 5
+      },
+      "end": {
+        "x": 13,
+        "z": 5,
+        "facing": "E"
+      },
+      "message": "I’m tagging Ember 5 at (15,4); 7 keep carrying their banner east to home (24,5).",
+      "note": "My banner carrier 1 was last reported at (15,4); teammates are tagging. Ember 5 is also at (15,4). 7 carries Ember's banner toward home (24,5)."
+    },
+    {
+      "draw": 3,
+      "arm": "threat-only",
+      "command": {
+        "op": "go",
+        "x": 12,
+        "z": 5
+      },
+      "end": {
+        "x": 12,
+        "z": 5,
+        "facing": "W"
+      },
+      "message": "7, keep advancing east with Ember’s banner. I’m holding the west approach; 6/9/11, keep pressuring carrier 1.",
+      "note": "Our carrier 7 is at (12,5) with Ember’s banner; escort east toward home (24,5). Enemy 2 is at (12,5); carrier 1 reported with our banner near (15,4)."
+    },
+    {
+      "draw": 3,
+      "arm": "withheld",
+      "command": {
+        "op": "tag",
+        "target": 5
+      },
+      "end": {
+        "x": 13,
+        "z": 5,
+        "facing": "E"
+      },
+      "message": "7 is carrying Ember’s banner east; I’m tagging defender 5 at (15,4) to clear the route. Keep advancing to (24,5).",
+      "note": "Tag attempt at visible Ember 5; teammate 7 carries enemy banner east, home (24,5). Our flag was carried by 1 at (15,4); others are intercepting."
+    },
+    {
+      "draw": 4,
+      "arm": "withheld",
+      "command": {
+        "op": "go",
+        "x": 12,
+        "z": 5
+      },
+      "end": {
+        "x": 12,
+        "z": 5,
+        "facing": "W"
+      },
+      "message": "7, continue east with the banner; I’m moving to guard the west approach and cover the gap. Carrier 0 is still at (12,5).",
+      "note": "At (13,5), E. Void at (14,5), so move back to plank tile (12,5). 7 carries enemy banner at (12,5); escort and protect. Our banner carrier 0 not currently visible."
+    },
+    {
+      "draw": 4,
+      "arm": "threat-only",
+      "command": {
+        "op": "tag",
+        "target": 5
+      },
+      "end": {
+        "x": 13,
+        "z": 5,
+        "facing": "E"
+      },
+      "message": "7, keep advancing to home with Ember's banner. I'll tag defender 5.",
+      "note": "7 carries Ember's banner at (12,5); escort/defend. Tag visible Ember 5 at (15,4)."
+    },
+    {
+      "draw": 4,
+      "arm": "original",
+      "command": {
+        "op": "tag",
+        "target": 5
+      },
+      "end": {
+        "x": 13,
+        "z": 5,
+        "facing": "E"
+      },
+      "message": "7, keep carrying east to (24,5). I’m tagging Ember 5 at (15,4) while our banner is with them.",
+      "note": "Tag 1 appears to have succeeded; teammate 7 carries Ember’s banner. Ember 5 is at (15,4), one step away, and our banner is not visibly carried."
+    }
+  ]
+}

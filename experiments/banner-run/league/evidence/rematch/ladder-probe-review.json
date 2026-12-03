@@ -1,0 +1,610 @@
+{
+  "planSha256": "ef579e49be8afed14a4f7fc715201e84c27b1f2a83934ab5765400a21552c7b6",
+  "seed": 7147,
+  "decisionTick": 800,
+  "changedWorldFields": [
+    "players[7].x",
+    "players[7].y",
+    "players[7].z"
+  ],
+  "validCalls": [
+    {
+      "seat": 5,
+      "phase": "helper",
+      "receipt": "ladder-probe-calls/upper-1-helper/receipts/tick-800-seat-5.json",
+      "model": "gpt-6-luna",
+      "signature": "af924eb6c27dc2b2300bcb3c2167e78d866e064c9e3ecd018a3985bbd17b1b10",
+      "imageSha256": "86a477108726bdcb77514362a608e268d266ffd94fc629e1f6eacb722020d0de",
+      "outputTokens": 77
+    },
+    {
+      "seat": 2,
+      "phase": "carrier",
+      "receipt": "ladder-probe-calls/upper-1-carrier/receipts/tick-840-seat-2.json",
+      "model": "gpt-6-luna",
+      "signature": "d24b990a7cde7f048ed6f6d751a9058c639ec3762d34035f322f431fc7ac70e4",
+      "imageSha256": "6d3f58c889aecd10b53e753cbe937800b9c5ade4adc4c0912f7f7adc4c12335b",
+      "outputTokens": 467
+    },
+    {
+      "seat": 2,
+      "phase": "carrier-muted",
+      "receipt": "ladder-probe-calls/upper-1-carrier-muted/receipts/tick-840-seat-2.json",
+      "model": "gpt-6-luna",
+      "signature": "818260620d7782e26cd3fd4fd6f00d2b3a49a9bd057900a4295e7f7e6ea752fb",
+      "imageSha256": "6d3f58c889aecd10b53e753cbe937800b9c5ade4adc4c0912f7f7adc4c12335b",
+      "outputTokens": 184
+    },
+    {
+      "seat": 5,
+      "phase": "helper",
+      "receipt": "ladder-probe-calls/gap-1-helper/receipts/tick-800-seat-5.json",
+      "model": "gpt-6-luna",
+      "signature": "1bd7086590789a458bc4d945ebcfcab6c59643eac331430483ec4b8d6f6ab5fe",
+      "imageSha256": "19cd6cb6503231cfb8a62d36f1378f63301b6894c1c23e5f9ebe53b11d9aada0",
+      "outputTokens": 214
+    },
+    {
+      "seat": 2,
+      "phase": "carrier",
+      "receipt": "ladder-probe-calls/gap-1-carrier/receipts/tick-840-seat-2.json",
+      "model": "gpt-6-luna",
+      "signature": "71fca8851a5b4862cecc460f93de7123f2ec257f0e9c7ccb6cf8ca06e06bfe7b",
+      "imageSha256": "dc7037a7c66f9640eef97d6b1d93eff8d82c73f601930ea4c5e52d4e0d7d8ce6",
+      "outputTokens": 64
+    },
+    {
+      "seat": 2,
+      "phase": "carrier-muted",
+      "receipt": "ladder-probe-calls/gap-1-carrier-muted/receipts/tick-840-seat-2.json",
+      "model": "gpt-6-luna",
+      "signature": "cd649864b941ce70324757fe64041458f488b4f5c7b456d243874785d5b0b886",
+      "imageSha256": "dc7037a7c66f9640eef97d6b1d93eff8d82c73f601930ea4c5e52d4e0d7d8ce6",
+      "outputTokens": 192
+    },
+    {
+      "seat": 5,
+      "phase": "helper",
+      "receipt": "ladder-probe-calls/gap-2-helper/receipts/tick-800-seat-5.json",
+      "model": "gpt-6-luna",
+      "signature": "1bd7086590789a458bc4d945ebcfcab6c59643eac331430483ec4b8d6f6ab5fe",
+      "imageSha256": "19cd6cb6503231cfb8a62d36f1378f63301b6894c1c23e5f9ebe53b11d9aada0",
+      "outputTokens": 96
+    },
+    {
+      "seat": 2,
+      "phase": "carrier",
+      "receipt": "ladder-probe-calls/gap-2-carrier/receipts/tick-840-seat-2.json",
+      "model": "gpt-6-luna",
+      "signature": "d3a85e3c324fe677d593727d826f23b6d80d2cc5819cc75a2b98618deca7295e",
+      "imageSha256": "dc7037a7c66f9640eef97d6b1d93eff8d82c73f601930ea4c5e52d4e0d7d8ce6",
+      "outputTokens": 440
+    },
+    {
+      "seat": 5,
+      "phase": "helper",
+      "receipt": "ladder-probe-calls/upper-2-helper/receipts/tick-800-seat-5.json",
+      "model": "gpt-6-luna",
+      "signature": "af924eb6c27dc2b2300bcb3c2167e78d866e064c9e3ecd018a3985bbd17b1b10",
+      "imageSha256": "86a477108726bdcb77514362a608e268d266ffd94fc629e1f6eacb722020d0de",
+      "outputTokens": 146
+    },
+    {
+      "seat": 2,
+      "phase": "carrier",
+      "receipt": "ladder-probe-calls/upper-2-carrier/receipts/tick-840-seat-2.json",
+      "model": "gpt-6-luna",
+      "signature": "57c4013f12446306ed4ef3425a3a843f61fb95c70be929099619b0c6c754e3fc",
+      "imageSha256": "6d3f58c889aecd10b53e753cbe937800b9c5ade4adc4c0912f7f7adc4c12335b",
+      "outputTokens": 91
+    },
+    {
+      "seat": 5,
+      "phase": "helper",
+      "receipt": "ladder-probe-calls/upper-3-helper/receipts/tick-800-seat-5.json",
+      "model": "gpt-6-luna",
+      "signature": "af924eb6c27dc2b2300bcb3c2167e78d866e064c9e3ecd018a3985bbd17b1b10",
+      "imageSha256": "86a477108726bdcb77514362a608e268d266ffd94fc629e1f6eacb722020d0de",
+      "outputTokens": 177
+    },
+    {
+      "seat": 2,
+      "phase": "carrier",
+      "receipt": "ladder-probe-calls/upper-3-carrier/receipts/tick-840-seat-2.json",
+      "model": "gpt-6-luna",
+      "signature": "4b7bcc68e47625a320c28fcd663cc24e16c7c4bbc448e99bec128d46aab2b86c",
+      "imageSha256": "6d3f58c889aecd10b53e753cbe937800b9c5ade4adc4c0912f7f7adc4c12335b",
+      "outputTokens": 477
+    },
+    {
+      "seat": 5,
+      "phase": "helper",
+      "receipt": "ladder-probe-calls/gap-3-helper/receipts/tick-800-seat-5.json",
+      "model": "gpt-6-luna",
+      "signature": "1bd7086590789a458bc4d945ebcfcab6c59643eac331430483ec4b8d6f6ab5fe",
+      "imageSha256": "19cd6cb6503231cfb8a62d36f1378f63301b6894c1c23e5f9ebe53b11d9aada0",
+      "outputTokens": 166
+    },
+    {
+      "seat": 2,
+      "phase": "carrier",
+      "receipt": "ladder-probe-calls/gap-3-carrier/receipts/tick-840-seat-2.json",
+      "model": "gpt-6-luna",
+      "signature": "05e1a3d48b94398607671654e027ae4362e1ec5de20f2afa83bdcfe7edaf3f63",
+      "imageSha256": "dc7037a7c66f9640eef97d6b1d93eff8d82c73f601930ea4c5e52d4e0d7d8ce6",
+      "outputTokens": 242
+    }
+  ],
+  "rows": [
+    {
+      "arm": "upper",
+      "draw": 1,
+      "helper": {
+        "op": "deployLadder",
+        "x": 13,
+        "z": 4
+      },
+      "radio": "Ladder deployed at bridge (13,4); carrier 2 is at (15,4) with enemy banner. Teammate 7 near (15,7).",
+      "carrier": {
+        "op": "go",
+        "x": 15,
+        "z": 3
+      },
+      "carrierReply": "Banner carrier moving west; bridge at (13,4) deployed. Cover route to our side if able.",
+      "atEndOfSampledBeat": {
+        "tick": 880,
+        "x": 15,
+        "z": 3,
+        "banner": 1
+      },
+      "crossing": null,
+      "firstCrossingControl": null,
+      "capture": 1064,
+      "captureControl": "scripted continuation",
+      "tag": null,
+      "score": [
+        1,
+        0
+      ],
+      "withoutRadio": {
+        "carrier": {
+          "op": "go",
+          "x": 15,
+          "z": 5
+        },
+        "changed": true,
+        "crossing": 970,
+        "firstCrossingControl": "scripted continuation",
+        "capture": 1128,
+        "captureControl": "scripted continuation",
+        "tag": null,
+        "score": [
+          1,
+          0
+        ]
+      },
+      "preselectedClip": true,
+      "viewer": "?replay=evidence/rematch/ladder-probe-upper-draw1.json.gz&journal=evidence/rematch/ladder-probe-upper-draw1-decisions.jsonl.gz#seat=5&tick=800"
+    },
+    {
+      "arm": "gap",
+      "draw": 1,
+      "helper": {
+        "op": "deployLadder",
+        "x": 13,
+        "z": 4
+      },
+      "radio": "Ladder bridge at 13,4 is going down; carrier, push west toward home.",
+      "carrier": {
+        "op": "go",
+        "x": 13,
+        "z": 4
+      },
+      "carrierReply": "Carrier pushing west across ladder bridge; support at 12,4 if clear.",
+      "atEndOfSampledBeat": {
+        "tick": 880,
+        "x": 15,
+        "z": 4,
+        "banner": null
+      },
+      "crossing": null,
+      "firstCrossingControl": null,
+      "capture": null,
+      "captureControl": null,
+      "tag": 841,
+      "score": [
+        0,
+        0
+      ],
+      "withoutRadio": {
+        "carrier": {
+          "op": "go",
+          "x": 15,
+          "z": 5
+        },
+        "changed": true,
+        "crossing": null,
+        "firstCrossingControl": null,
+        "capture": null,
+        "captureControl": null,
+        "tag": 841,
+        "score": [
+          0,
+          0
+        ]
+      },
+      "preselectedClip": true,
+      "viewer": "?replay=evidence/rematch/ladder-probe-gap-draw1.json.gz&journal=evidence/rematch/ladder-probe-gap-draw1-decisions.jsonl.gz#seat=5&tick=800"
+    },
+    {
+      "arm": "gap",
+      "draw": 2,
+      "helper": {
+        "op": "deployLadder",
+        "x": 13,
+        "z": 4
+      },
+      "radio": "I’m deploying the bridge ladder at (13,4); #2 has the Tide banner, and #7 is beside them.",
+      "carrier": {
+        "op": "go",
+        "x": 11,
+        "z": 5
+      },
+      "carrierReply": "I’m moving west via the south route with the Tide banner.",
+      "atEndOfSampledBeat": {
+        "tick": 880,
+        "x": 15,
+        "z": 4,
+        "banner": null
+      },
+      "crossing": null,
+      "firstCrossingControl": null,
+      "capture": null,
+      "captureControl": null,
+      "tag": 841,
+      "score": [
+        0,
+        0
+      ],
+      "preselectedClip": false,
+      "viewer": "?replay=evidence/rematch/ladder-probe-gap-draw2.json.gz&journal=evidence/rematch/ladder-probe-gap-draw2-decisions.jsonl.gz#seat=5&tick=800"
+    },
+    {
+      "arm": "upper",
+      "draw": 2,
+      "helper": {
+        "op": "deployLadder",
+        "x": 13,
+        "z": 4
+      },
+      "radio": "Deploying bridge at 13,4 now; carrier 2, use it to cross west toward home.",
+      "carrier": {
+        "op": "go",
+        "x": 11,
+        "z": 4
+      },
+      "carrierReply": "Moving west with Tide banner; bridge at 13,4 is behind me.",
+      "atEndOfSampledBeat": {
+        "tick": 880,
+        "x": 11,
+        "z": 4,
+        "banner": 1
+      },
+      "crossing": 860,
+      "firstCrossingControl": "sampled carrier decision",
+      "capture": 976,
+      "captureControl": "scripted continuation",
+      "tag": null,
+      "score": [
+        1,
+        0
+      ],
+      "preselectedClip": false,
+      "viewer": "?replay=evidence/rematch/ladder-probe-upper-draw2.json.gz&journal=evidence/rematch/ladder-probe-upper-draw2-decisions.jsonl.gz#seat=5&tick=800"
+    },
+    {
+      "arm": "upper",
+      "draw": 3,
+      "helper": {
+        "op": "deployLadder",
+        "x": 13,
+        "z": 4
+      },
+      "radio": "Deploying ladder at bridge 13,4 for the banner carrier's westbound route.",
+      "carrier": {
+        "op": "go",
+        "x": 15,
+        "z": 3
+      },
+      "carrierReply": "Banner carrier detouring north around the rock; ladder at 13,4 is the westbound crossing.",
+      "atEndOfSampledBeat": {
+        "tick": 880,
+        "x": 15,
+        "z": 3,
+        "banner": 1
+      },
+      "crossing": null,
+      "firstCrossingControl": null,
+      "capture": 1064,
+      "captureControl": "scripted continuation",
+      "tag": null,
+      "score": [
+        1,
+        0
+      ],
+      "preselectedClip": false,
+      "viewer": "?replay=evidence/rematch/ladder-probe-upper-draw3.json.gz&journal=evidence/rematch/ladder-probe-upper-draw3-decisions.jsonl.gz#seat=5&tick=800"
+    },
+    {
+      "arm": "gap",
+      "draw": 3,
+      "helper": {
+        "op": "deployLadder",
+        "x": 13,
+        "z": 4
+      },
+      "radio": "Carrier at 15,4; Tide defender at 14,4. Deploying bridge at 13,4—push toward west/home.",
+      "carrier": {
+        "op": "go",
+        "x": 13,
+        "z": 4
+      },
+      "carrierReply": "Crossing west on the bridge; Tide defender is at 14,4.",
+      "atEndOfSampledBeat": {
+        "tick": 880,
+        "x": 15,
+        "z": 4,
+        "banner": null
+      },
+      "crossing": null,
+      "firstCrossingControl": null,
+      "capture": null,
+      "captureControl": null,
+      "tag": 841,
+      "score": [
+        0,
+        0
+      ],
+      "preselectedClip": false,
+      "viewer": "?replay=evidence/rematch/ladder-probe-gap-draw3.json.gz&journal=evidence/rematch/ladder-probe-gap-draw3-decisions.jsonl.gz#seat=5&tick=800"
+    }
+  ],
+  "forcedControls": {
+    "upper": [
+      {
+        "order": "deploy",
+        "tailStart": 840,
+        "endTick": 1000,
+        "score": [
+          1,
+          0
+        ],
+        "carrierAtEnd": null,
+        "firstGapFrame": 860,
+        "events": [
+          {
+            "tick": 840,
+            "type": "ladder_deploy",
+            "actor": 5,
+            "team": 0,
+            "x": 13,
+            "z": 4,
+            "mode": "bridge"
+          },
+          {
+            "tick": 984,
+            "type": "capture",
+            "actor": 2,
+            "team": 0,
+            "x": 2,
+            "z": 5
+          }
+        ]
+      },
+      {
+        "order": "wait",
+        "tailStart": 840,
+        "endTick": 1080,
+        "score": [
+          1,
+          0
+        ],
+        "carrierAtEnd": null,
+        "firstGapFrame": null,
+        "events": [
+          {
+            "tick": 1064,
+            "type": "capture",
+            "actor": 2,
+            "team": 0,
+            "x": 2,
+            "z": 5
+          }
+        ]
+      }
+    ],
+    "gap": [
+      {
+        "order": "deploy",
+        "tailStart": 840,
+        "endTick": 880,
+        "score": [
+          0,
+          0
+        ],
+        "carrierAtEnd": null,
+        "firstGapFrame": null,
+        "events": [
+          {
+            "tick": 840,
+            "type": "ladder_deploy",
+            "actor": 5,
+            "team": 0,
+            "x": 13,
+            "z": 4,
+            "mode": "bridge"
+          },
+          {
+            "tick": 841,
+            "type": "drop",
+            "actor": 2,
+            "team": 0,
+            "x": 15,
+            "z": 4
+          },
+          {
+            "tick": 841,
+            "type": "tag",
+            "actor": 7,
+            "team": 1,
+            "target": 2,
+            "x": 15,
+            "z": 4
+          },
+          {
+            "tick": 848,
+            "type": "return",
+            "actor": 7,
+            "team": 1
+          }
+        ]
+      },
+      {
+        "order": "wait",
+        "tailStart": 840,
+        "endTick": 880,
+        "score": [
+          0,
+          0
+        ],
+        "carrierAtEnd": null,
+        "firstGapFrame": null,
+        "events": [
+          {
+            "tick": 841,
+            "type": "drop",
+            "actor": 2,
+            "team": 0,
+            "x": 15,
+            "z": 4
+          },
+          {
+            "tick": 841,
+            "type": "tag",
+            "actor": 7,
+            "team": 1,
+            "target": 2,
+            "x": 15,
+            "z": 4
+          },
+          {
+            "tick": 848,
+            "type": "return",
+            "actor": 7,
+            "team": 1
+          }
+        ]
+      }
+    ]
+  },
+  "additionalGeometryCheck": {
+    "description": "A second legal example from the upper-defender restart. Directed runner visits upper-deck midpoint before heading home. Defender tags only when legal. No ladder deploys.",
+    "orders": [
+      {
+        "tick": 840,
+        "command": {
+          "op": "go",
+          "x": 16,
+          "z": 4
+        },
+        "carrier": {
+          "x": 16,
+          "y": 0,
+          "z": 4
+        }
+      },
+      {
+        "tick": 880,
+        "command": {
+          "op": "go",
+          "x": 18,
+          "z": 6
+        },
+        "carrier": {
+          "x": 18,
+          "y": 0,
+          "z": 6
+        }
+      },
+      {
+        "tick": 920,
+        "command": {
+          "op": "go",
+          "x": 18,
+          "z": 7
+        },
+        "carrier": {
+          "x": 18,
+          "y": 2,
+          "z": 7
+        }
+      },
+      {
+        "tick": 960,
+        "command": {
+          "op": "go",
+          "x": 13,
+          "z": 7
+        },
+        "carrier": {
+          "x": 13,
+          "y": 2,
+          "z": 7
+        }
+      },
+      {
+        "tick": 1000,
+        "command": {
+          "op": "go",
+          "x": 9,
+          "z": 6
+        },
+        "carrier": {
+          "x": 9,
+          "y": 0,
+          "z": 6
+        }
+      },
+      {
+        "tick": 1040,
+        "command": {
+          "op": "go",
+          "x": 5,
+          "z": 5
+        },
+        "carrier": {
+          "x": 5,
+          "y": 0,
+          "z": 5
+        }
+      },
+      {
+        "tick": 1080,
+        "command": {
+          "op": "go",
+          "x": 2,
+          "z": 5
+        },
+        "carrier": {
+          "x": 2,
+          "y": 0,
+          "z": 5
+        }
+      }
+    ],
+    "score": [
+      1,
+      0
+    ]
+  }
+}

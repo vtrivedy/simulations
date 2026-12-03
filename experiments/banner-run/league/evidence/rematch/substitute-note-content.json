@@ -1,0 +1,76 @@
+{
+  "rematch-base": {
+    "archive": "f06562be263db9fb818dc58a3bc6b540ca5ed8ea497beb4b5b32a475aa47034c",
+    "length": 240,
+    "text": "0 Attack bypassing north; banner last seen hom | 1 At (23,3), facing W; I can support east-side | 2 South route worked; banner was last home at  | 4 Carrier 7 last reported westbound near (8,5 | 5 Tick 1200 halftime: own banner last seen ho",
+    "authors": [
+      {
+        "author": 0,
+        "written": "Attack bypassing north; banner last seen home (24,5).",
+        "retained": "Attack bypassing north; banner last seen hom",
+        "omitted": "e (24,5)."
+      },
+      {
+        "author": 1,
+        "written": "At (23,3), facing W; I can support east-side attack after reset.",
+        "retained": "At (23,3), facing W; I can support east-side",
+        "omitted": " attack after reset."
+      },
+      {
+        "author": 2,
+        "written": "South route worked; banner was last home at (24,5).",
+        "retained": "South route worked; banner was last home at ",
+        "omitted": "(24,5)."
+      },
+      {
+        "author": 4,
+        "written": "Carrier 7 last reported westbound near (8,5); Tide 9 tagged.",
+        "retained": "Carrier 7 last reported westbound near (8,5",
+        "omitted": "); Tide 9 tagged."
+      },
+      {
+        "author": 5,
+        "written": "Tick 1200 halftime: own banner last seen home (24,5); Tide 6/8 near.",
+        "retained": "Tick 1200 halftime: own banner last seen ho",
+        "omitted": "me (24,5); Tide 6/8 near."
+      }
+    ]
+  },
+  "rematch-ladder": {
+    "archive": "693760d303122a013d3ca449d965886b0a1450d0caacdc3478d52f8a8a5a434e",
+    "length": 240,
+    "text": "0 Halftime reset: flags and bodies reset; edit | 1 Halftime reset: flags back at pedestals; coo | 2 I’m at (23,5); banner reset at home (24,5). | 3 At (23,7), east lower lane; no flags or play | 5 I'm at (23,4), near home (24,5); no flags v",
+    "authors": [
+      {
+        "author": 0,
+        "written": "Halftime reset: flags and bodies reset; edits persist.",
+        "retained": "Halftime reset: flags and bodies reset; edit",
+        "omitted": "s persist."
+      },
+      {
+        "author": 1,
+        "written": "Halftime reset: flags back at pedestals; coordinate carrier sightings.",
+        "retained": "Halftime reset: flags back at pedestals; coo",
+        "omitted": "rdinate carrier sightings."
+      },
+      {
+        "author": 2,
+        "written": "I’m at (23,5); banner reset at home (24,5).",
+        "retained": "I’m at (23,5); banner reset at home (24,5).",
+        "omitted": ""
+      },
+      {
+        "author": 3,
+        "written": "At (23,7), east lower lane; no flags or players in view.",
+        "retained": "At (23,7), east lower lane; no flags or play",
+        "omitted": "ers in view."
+      },
+      {
+        "author": 5,
+        "written": "I'm at (23,4), near home (24,5); no flags visible.",
+        "retained": "I'm at (23,4), near home (24,5); no flags v",
+        "omitted": "isible."
+      }
+    ]
+  }
+}

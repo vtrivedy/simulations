@@ -1,0 +1,10 @@
+{
+  "url": "http://127.0.0.1:4191/banner-run/league/?live=rematch-base",
+  "latest": "Game time 22.00 s · 6 of 12 orders recorded · game clock paused.",
+  "end": 440,
+  "recoveredSeat": 4,
+  "recoveredTick": 200,
+  "imageSHA256": "1877c1625dd64a6cc8efda6ee14d3b4ea546e1b5b4f6ee29e4c73f59d16764d7",
+  "matchPixels": true,
+  "errors": []
+}

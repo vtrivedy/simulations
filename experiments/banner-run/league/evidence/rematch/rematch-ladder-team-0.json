@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "sourceSeries": "6cfa69a5c4356853f97b3446d82274c88f19402b903f8599acceab23358401e6",
+  "team": 0,
+  "notes": [
+    "Two seconds remain in half; sprint north-east toward scoring tile (24,5).",
+    "Pushed east from (6,2) to support Seat 5 near our scoring route.",
+    "Tagged carrier 10 at home; banner should drop on/near (24,5). Recover if still there.",
+    "Last seconds of half 2. Tide banner absent here; seat 5 likely carries east. Advance toward home along route.",
+    "Tide 6 and 8 are both at (18,5); tagged 6 to help clear our half.",
+    "Tide 10 carries Ember banner at (24,5); tag to drop it for teammate recovery."
+  ],
+  "source": "luna",
+  "ruleset": "f9cddb2fe6e0a4fa07e556572c1e472c9d5f5ccf0dfc2b2015f561fea511fef3",
+  "seed": 7147,
+  "score": [
+    1,
+    2
+  ],
+  "throughTick": 2400
+}

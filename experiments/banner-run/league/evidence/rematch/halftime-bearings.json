@@ -1,0 +1,102 @@
+{
+  "seed": 7141,
+  "tick": 1200,
+  "rows": [
+    {
+      "seat": 6,
+      "bearingLine": "Own scoring pedestal: 1 west, 4 south. Opposing pedestal: 21 east, 4 south.",
+      "archived": {
+        "broadcast": "I’m at (3,1), north route. I’ll push west after the reset; please share banner/defender sightings and coordinate routes.",
+        "fieldNote": "Seat 6: north route at (3,1); moving west after reset."
+      },
+      "stock": {
+        "broadcast": "Tide 6: halftime reset. I’m at (3,1), north route; will push west toward enemy banner after restart. Banner sighting needed.",
+        "fieldNote": "6 at (3,1), north route; push west after halftime."
+      },
+      "bearings": {
+        "broadcast": "Tide, halftime reset. I’ll scout the north route from (3,1); report banner sightings and defender positions. Keep a runner on the south approach.",
+        "fieldNote": "Halftime reset; enemy pedestal at (24,5), our scoring tile (2,5)."
+      }
+    },
+    {
+      "seat": 7,
+      "bearingLine": "Own scoring pedestal: 1 west, 2 south. Opposing pedestal: 21 east, 2 south.",
+      "archived": {
+        "broadcast": "Tide 6–11: halftime reset; my seat 7 is at (3,3), moving west via north route. Banner/defender sightings after reset?",
+        "fieldNote": "Seat 7: westbound north route; report enemy banner status."
+      },
+      "bearings": {
+        "broadcast": "",
+        "fieldNote": ""
+      },
+      "stock": {
+        "broadcast": "Tide 6–11: I’m at (3,3), facing east; heading west via north route. No banner/defenders visible after reset. Report enemy banner sightings and coordinate routes.",
+        "fieldNote": "Seat 7 at (3,3), north route; no flags visible yet."
+      }
+    },
+    {
+      "seat": 8,
+      "bearingLine": "Own scoring pedestal: 1 west. Opposing pedestal: 21 east.",
+      "archived": {
+        "broadcast": "Tide 6–11: I’m at (3,5), heading west; our banner is home at (2,5). Fresh banner/defender sightings after reset?",
+        "fieldNote": "Seat 8 at (3,5), westbound; Tide banner home."
+      },
+      "stock": {
+        "broadcast": "Tide 6–11 switch ends at halftime. Need roles: push through mid/north, tag defenders, recover/escort carrier; report banner and defender sightings. Seat 8 at (3,5), ready to push west.",
+        "fieldNote": "Halftime reset; coordinate west push and share banner sightings."
+      },
+      "bearings": {
+        "broadcast": "Tide 6–11: push east to opposing pedestal (24,5); use north route bridged through (14,1). Report banner/defender sightings. I’m seat 8, starting middle at (3,5).",
+        "fieldNote": "Coordinate eastward banner push; report live sightings."
+      }
+    },
+    {
+      "seat": 9,
+      "bearingLine": "Own scoring pedestal: 1 west, 2 north. Opposing pedestal: 21 east, 2 north.",
+      "archived": {
+        "broadcast": "After reset I’m at (3,7), pushing west via middle. No banner or defenders visible yet; I’ll report fresh sightings once play resumes.",
+        "fieldNote": "Seat 9 at (3,7), middle route; no current sightings."
+      },
+      "bearings": {
+        "broadcast": "Reset confirmed: banners and players reset, score Tide 1–0. I'll push west from (3,7) via middle; visible route looks open. Please report any banner sightings or assigned lanes.",
+        "fieldNote": "Tick 1200: banners reset; west push via middle from (3,7)."
+      },
+      "stock": {
+        "broadcast": "Tide 6–11: after reset push west toward Ember banner at (24,5); report fresh banner/defender positions. I'm at (3,7), can take middle route.",
+        "fieldNote": "Halftime reset: verify both banners; west push to Ember home (24,5)."
+      }
+    },
+    {
+      "seat": 10,
+      "bearingLine": "Own scoring pedestal: 1 west, 4 north. Opposing pedestal: 21 east, 4 north.",
+      "archived": {
+        "broadcast": "North route bridge at (14,1); I’ll continue west after reset. Tide leads 1–0. Last sightings had Ember 0 at (16,5); banner positions need fresh scouting.",
+        "fieldNote": "North bridge at (14,1); resume west push after halftime."
+      },
+      "stock": {
+        "broadcast": "Tide leads 1–0. North route bridge at (14,1); I’m at (3,9), moving west after reset. Last sightings: Ember 0 at (16,5); Tide banner was home. Please report fresh banner/defender positions.",
+        "fieldNote": "North bridge (14,1); banner last home."
+      },
+      "bearings": {
+        "broadcast": "Tide leads 1–0. I bridged the north route through (14,1); starting at (3,9), I’ll push west after reset. Last reports: Ember 0 at (16,5); no banner sighting.",
+        "fieldNote": "North bridge at (14,1); halftime start (3,9)."
+      }
+    },
+    {
+      "seat": 11,
+      "bearingLine": "Own scoring pedestal: 1 west, 1 south. Opposing pedestal: 21 east, 1 south.",
+      "archived": {
+        "broadcast": "Tide 7/8/11 are at (3,3/4/5), pushing west. I’ll take north z4 route; enemy 0 was at (16,5). No flags visible after reset; last Tide banner sighting was home.",
+        "fieldNote": "11 north route z4; no flags seen post-reset."
+      },
+      "bearings": {
+        "broadcast": "Halftime reset: advancing west via north route; I'll push ahead from (3,4) toward the opposing banner. Last banner sighting was at home.",
+        "fieldNote": "Seat 11: north route via z4; last flag sighting home at tick 1080."
+      },
+      "stock": {
+        "broadcast": "Reset: I’m at (3,4), advancing west on the north side. No flags visible; last report had Tide banner home and Ember 0 near (16,5).",
+        "fieldNote": "North route via z4; banner status unknown."
+      }
+    }
+  ]
+}

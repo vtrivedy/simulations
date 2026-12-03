@@ -1,0 +1,32 @@
+{
+  "source": "luna",
+  "startTick": 0,
+  "endTick": 1712,
+  "score": [
+    2,
+    3
+  ],
+  "turns": 43,
+  "seats": 12,
+  "decisions": 516,
+  "verifiedImages": 516,
+  "privateNoteLinks": 504,
+  "radioDeliveries": 2988,
+  "outputTokens": 109393,
+  "medianCallMs": 12728,
+  "retried": 0,
+  "nativeSeatIds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ]
+}

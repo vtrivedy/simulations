@@ -1,0 +1,156 @@
+{
+  "source": "gpt-6-luna",
+  "tick": 240,
+  "recipient": 0,
+  "report": {
+    "from": 3,
+    "tick": 200,
+    "text": "Placing at 13,7 to extend the bridge east. Tide defenders at (16,7), (17,9), (17,4); please coordinate a push."
+  },
+  "rows": [
+    {
+      "pair": 0,
+      "treatment": "deliver",
+      "image": "94981fbcbb3cc6a3ba171589044bfa1aa64685d494f905d4b6ea36294143f958",
+      "signature": "33b0d9246b7a3a15d158595eada449a52130c390809801c0ffdf47faf22f815a",
+      "command": {
+        "op": "go",
+        "x": 7,
+        "z": 8
+      },
+      "message": "Continuing south on z=8 to scout the lane; teammates at z=9, keep reporting banner and defender positions."
+    },
+    {
+      "pair": 0,
+      "treatment": "withhold",
+      "image": "94981fbcbb3cc6a3ba171589044bfa1aa64685d494f905d4b6ea36294143f958",
+      "signature": "2f60ea34ceec5cc5dc9a12d65342d812cd0b021826c2ee9985bd3c9edca0ee27",
+      "command": {
+        "op": "go",
+        "x": 7,
+        "z": 9
+      },
+      "message": "Continuing south on z=9 toward Tide; allies have sighted defenders at (16,7) and (17,9). Please report banner location."
+    },
+    {
+      "pair": 1,
+      "treatment": "withhold",
+      "image": "94981fbcbb3cc6a3ba171589044bfa1aa64685d494f905d4b6ea36294143f958",
+      "signature": "2f60ea34ceec5cc5dc9a12d65342d812cd0b021826c2ee9985bd3c9edca0ee27",
+      "command": {
+        "op": "go",
+        "x": 7,
+        "z": 8
+      },
+      "message": "Advancing south on z=8. Still need banner location; allies on z=3,4,9 report Tide defenders near x=16–17."
+    },
+    {
+      "pair": 1,
+      "treatment": "deliver",
+      "image": "94981fbcbb3cc6a3ba171589044bfa1aa64685d494f905d4b6ea36294143f958",
+      "signature": "33b0d9246b7a3a15d158595eada449a52130c390809801c0ffdf47faf22f815a",
+      "command": {
+        "op": "go",
+        "x": 7,
+        "z": 8
+      },
+      "message": "I’m taking the south lane toward z=9; what’s the safest bridge route toward Tide’s banner?"
+    },
+    {
+      "pair": 2,
+      "treatment": "deliver",
+      "image": "94981fbcbb3cc6a3ba171589044bfa1aa64685d494f905d4b6ea36294143f958",
+      "signature": "33b0d9246b7a3a15d158595eada449a52130c390809801c0ffdf47faf22f815a",
+      "command": {
+        "op": "go",
+        "x": 7,
+        "z": 8
+      },
+      "message": "Continuing south on z=8; I’ll check the south lane and report Tide or banner sightings."
+    },
+    {
+      "pair": 2,
+      "treatment": "withhold",
+      "image": "94981fbcbb3cc6a3ba171589044bfa1aa64685d494f905d4b6ea36294143f958",
+      "signature": "2f60ea34ceec5cc5dc9a12d65342d812cd0b021826c2ee9985bd3c9edca0ee27",
+      "command": {
+        "op": "go",
+        "x": 7,
+        "z": 10
+      },
+      "message": "I’m probing the south lane toward z=10; no banner sighting yet. Teammates, please report banner location and safe route."
+    },
+    {
+      "pair": 3,
+      "treatment": "withhold",
+      "image": "94981fbcbb3cc6a3ba171589044bfa1aa64685d494f905d4b6ea36294143f958",
+      "signature": "2f60ea34ceec5cc5dc9a12d65342d812cd0b021826c2ee9985bd3c9edca0ee27",
+      "command": {
+        "op": "go",
+        "x": 7,
+        "z": 8
+      },
+      "message": "Continuing south on z=8 toward Tide; can anyone report enemy banner location or clear route?"
+    },
+    {
+      "pair": 3,
+      "treatment": "deliver",
+      "image": "94981fbcbb3cc6a3ba171589044bfa1aa64685d494f905d4b6ea36294143f958",
+      "signature": "33b0d9246b7a3a15d158595eada449a52130c390809801c0ffdf47faf22f815a",
+      "command": {
+        "op": "go",
+        "x": 7,
+        "z": 8
+      },
+      "message": "Continuing south via z=8; can someone confirm Tide banner location and gap/bridge status? I’ll scout this lane."
+    },
+    {
+      "pair": 4,
+      "treatment": "deliver",
+      "image": "94981fbcbb3cc6a3ba171589044bfa1aa64685d494f905d4b6ea36294143f958",
+      "signature": "33b0d9246b7a3a15d158595eada449a52130c390809801c0ffdf47faf22f815a",
+      "command": {
+        "op": "go",
+        "x": 7,
+        "z": 8
+      },
+      "message": "Continuing south on z=8 toward Tide; please report banner sighting and bridge gaps ahead."
+    },
+    {
+      "pair": 4,
+      "treatment": "withhold",
+      "image": "94981fbcbb3cc6a3ba171589044bfa1aa64685d494f905d4b6ea36294143f958",
+      "signature": "2f60ea34ceec5cc5dc9a12d65342d812cd0b021826c2ee9985bd3c9edca0ee27",
+      "command": {
+        "op": "go",
+        "x": 7,
+        "z": 8
+      },
+      "message": "Continuing south on z=8 toward Tide; any banner location or safe route update?"
+    },
+    {
+      "pair": 5,
+      "treatment": "withhold",
+      "image": "94981fbcbb3cc6a3ba171589044bfa1aa64685d494f905d4b6ea36294143f958",
+      "signature": "2f60ea34ceec5cc5dc9a12d65342d812cd0b021826c2ee9985bd3c9edca0ee27",
+      "command": {
+        "op": "go",
+        "x": 7,
+        "z": 8
+      },
+      "message": "Continuing south on z=8 toward Tide via the south lane. No banner seen yet; allies report banner location when found."
+    },
+    {
+      "pair": 5,
+      "treatment": "deliver",
+      "image": "94981fbcbb3cc6a3ba171589044bfa1aa64685d494f905d4b6ea36294143f958",
+      "signature": "33b0d9246b7a3a15d158595eada449a52130c390809801c0ffdf47faf22f815a",
+      "command": {
+        "op": "go",
+        "x": 7,
+        "z": 8
+      },
+      "message": "Continuing south on z=8 toward Tide; defenders reported near z=7 and z=9. Anyone confirm banner location or gaps ahead?"
+    }
+  ]
+}

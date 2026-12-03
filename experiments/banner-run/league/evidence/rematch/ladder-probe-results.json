@@ -1,0 +1,980 @@
+{
+  "seed": 7147,
+  "startTick": 800,
+  "draws": 3,
+  "rows": [
+    {
+      "arm": "upper",
+      "draw": 1,
+      "h": {
+        "action": {
+          "command": {
+            "op": "deployLadder",
+            "x": 13,
+            "z": 4
+          },
+          "message": "Ladder deployed at bridge (13,4); carrier 2 is at (15,4) with enemy banner. Teammate 7 near (15,7).",
+          "memory": {
+            "id": 5,
+            "note": "Ladder at bridge (13,4) now; can retrieve later.",
+            "recent": [
+              {
+                "tick": 800,
+                "command": {
+                  "op": "deployLadder",
+                  "x": 13,
+                  "z": 4
+                },
+                "message": "Ladder deployed at bridge (13,4); carrier 2 is at (15,4) with enemy banner. Teammate 7 near (15,7)."
+              }
+            ]
+          }
+        },
+        "seat": 5,
+        "phase": "helper",
+        "signature": "af924eb6c27dc2b2300bcb3c2167e78d866e064c9e3ecd018a3985bbd17b1b10",
+        "model": "gpt-6-luna",
+        "outputTokens": 77,
+        "input": "ladder-probe-calls/upper-1-helper/input.json",
+        "receipt": "ladder-probe-calls/upper-1-helper/receipts/tick-800-seat-5.json"
+      },
+      "c": {
+        "action": {
+          "command": {
+            "op": "go",
+            "x": 15,
+            "z": 3
+          },
+          "message": "Banner carrier moving west; bridge at (13,4) deployed. Cover route to our side if able.",
+          "memory": {
+            "id": 2,
+            "note": "Tide banner carried. Rock blocks direct west at (14,4); move north to route around, then west toward bridge/home before halftime.",
+            "recent": [
+              {
+                "tick": 840,
+                "command": {
+                  "op": "go",
+                  "x": 15,
+                  "z": 3
+                },
+                "message": "Banner carrier moving west; bridge at (13,4) deployed. Cover route to our side if able."
+              }
+            ]
+          }
+        },
+        "seat": 2,
+        "phase": "carrier",
+        "signature": "d24b990a7cde7f048ed6f6d751a9058c639ec3762d34035f322f431fc7ac70e4",
+        "model": "gpt-6-luna",
+        "outputTokens": 467,
+        "input": "ladder-probe-calls/upper-1-carrier/input.json",
+        "receipt": "ladder-probe-calls/upper-1-carrier/receipts/tick-840-seat-2.json"
+      },
+      "received": [
+        {
+          "from": 5,
+          "tick": 800,
+          "text": "Ladder deployed at bridge (13,4); carrier 2 is at (15,4) with enemy banner. Teammate 7 near (15,7)."
+        }
+      ],
+      "defenderOrder": {
+        "op": "wait"
+      },
+      "physical": {
+        "tailStart": 880,
+        "endTick": 1080,
+        "score": [
+          1,
+          0
+        ],
+        "carrierAtEnd": null,
+        "firstGapFrame": null,
+        "events": [
+          {
+            "tick": 840,
+            "type": "ladder_deploy",
+            "actor": 5,
+            "team": 0,
+            "x": 13,
+            "z": 4,
+            "mode": "bridge"
+          },
+          {
+            "tick": 1064,
+            "type": "capture",
+            "actor": 2,
+            "team": 0,
+            "x": 2,
+            "z": 5
+          }
+        ]
+      },
+      "muted": {
+        "action": {
+          "command": {
+            "op": "go",
+            "x": 15,
+            "z": 5
+          },
+          "message": "",
+          "memory": {
+            "id": 2,
+            "note": "",
+            "recent": [
+              {
+                "tick": 840,
+                "command": {
+                  "op": "go",
+                  "x": 15,
+                  "z": 5
+                },
+                "message": ""
+              }
+            ]
+          }
+        },
+        "seat": 2,
+        "phase": "carrier-muted",
+        "signature": "818260620d7782e26cd3fd4fd6f00d2b3a49a9bd057900a4295e7f7e6ea752fb",
+        "model": "gpt-6-luna",
+        "outputTokens": 184,
+        "input": "ladder-probe-calls/upper-1-carrier-muted/input.json",
+        "receipt": "ladder-probe-calls/upper-1-carrier-muted/receipts/tick-840-seat-2.json",
+        "orderChanged": true,
+        "physical": {
+          "tailStart": 880,
+          "endTick": 1160,
+          "score": [
+            1,
+            0
+          ],
+          "carrierAtEnd": null,
+          "firstGapFrame": 970,
+          "events": [
+            {
+              "tick": 840,
+              "type": "ladder_deploy",
+              "actor": 5,
+              "team": 0,
+              "x": 13,
+              "z": 4,
+              "mode": "bridge"
+            },
+            {
+              "tick": 1128,
+              "type": "capture",
+              "actor": 2,
+              "team": 0,
+              "x": 2,
+              "z": 5
+            }
+          ]
+        }
+      },
+      "replay": "ladder-probe-upper-draw1.json.gz"
+    },
+    {
+      "arm": "gap",
+      "draw": 1,
+      "h": {
+        "action": {
+          "command": {
+            "op": "deployLadder",
+            "x": 13,
+            "z": 4
+          },
+          "message": "Ladder bridge at 13,4 is going down; carrier, push west toward home.",
+          "memory": {
+            "id": 5,
+            "note": "Deployed shared ladder at bridge slot (13,4) to open the westward route for the flag carrier.",
+            "recent": [
+              {
+                "tick": 800,
+                "command": {
+                  "op": "deployLadder",
+                  "x": 13,
+                  "z": 4
+                },
+                "message": "Ladder bridge at 13,4 is going down; carrier, push west toward home."
+              }
+            ]
+          }
+        },
+        "seat": 5,
+        "phase": "helper",
+        "signature": "1bd7086590789a458bc4d945ebcfcab6c59643eac331430483ec4b8d6f6ab5fe",
+        "model": "gpt-6-luna",
+        "outputTokens": 214,
+        "input": "ladder-probe-calls/gap-1-helper/input.json",
+        "receipt": "ladder-probe-calls/gap-1-helper/receipts/tick-800-seat-5.json"
+      },
+      "c": {
+        "action": {
+          "command": {
+            "op": "go",
+            "x": 13,
+            "z": 4
+          },
+          "message": "Carrier pushing west across ladder bridge; support at 12,4 if clear.",
+          "memory": {
+            "id": 2,
+            "note": "Carrying Tide banner; west route via bridge at 13,4. Enemy defender adjacent at 14,4.",
+            "recent": [
+              {
+                "tick": 840,
+                "command": {
+                  "op": "go",
+                  "x": 13,
+                  "z": 4
+                },
+                "message": "Carrier pushing west across ladder bridge; support at 12,4 if clear."
+              }
+            ]
+          }
+        },
+        "seat": 2,
+        "phase": "carrier",
+        "signature": "71fca8851a5b4862cecc460f93de7123f2ec257f0e9c7ccb6cf8ca06e06bfe7b",
+        "model": "gpt-6-luna",
+        "outputTokens": 64,
+        "input": "ladder-probe-calls/gap-1-carrier/input.json",
+        "receipt": "ladder-probe-calls/gap-1-carrier/receipts/tick-840-seat-2.json"
+      },
+      "received": [
+        {
+          "from": 5,
+          "tick": 800,
+          "text": "Ladder bridge at 13,4 is going down; carrier, push west toward home."
+        }
+      ],
+      "defenderOrder": {
+        "op": "tag",
+        "target": 2
+      },
+      "physical": {
+        "tailStart": 880,
+        "endTick": 880,
+        "score": [
+          0,
+          0
+        ],
+        "carrierAtEnd": null,
+        "firstGapFrame": null,
+        "events": [
+          {
+            "tick": 840,
+            "type": "ladder_deploy",
+            "actor": 5,
+            "team": 0,
+            "x": 13,
+            "z": 4,
+            "mode": "bridge"
+          },
+          {
+            "tick": 841,
+            "type": "drop",
+            "actor": 2,
+            "team": 0,
+            "x": 15,
+            "z": 4
+          },
+          {
+            "tick": 841,
+            "type": "tag",
+            "actor": 7,
+            "team": 1,
+            "target": 2,
+            "x": 15,
+            "z": 4
+          },
+          {
+            "tick": 848,
+            "type": "return",
+            "actor": 7,
+            "team": 1
+          }
+        ]
+      },
+      "muted": {
+        "action": {
+          "command": {
+            "op": "go",
+            "x": 15,
+            "z": 5
+          },
+          "message": "",
+          "memory": {
+            "id": 2,
+            "note": "Carrying Tide banner; route west is blocked by rock at (14,4), so move south to find the crossing.",
+            "recent": [
+              {
+                "tick": 840,
+                "command": {
+                  "op": "go",
+                  "x": 15,
+                  "z": 5
+                },
+                "message": ""
+              }
+            ]
+          }
+        },
+        "seat": 2,
+        "phase": "carrier-muted",
+        "signature": "cd649864b941ce70324757fe64041458f488b4f5c7b456d243874785d5b0b886",
+        "model": "gpt-6-luna",
+        "outputTokens": 192,
+        "input": "ladder-probe-calls/gap-1-carrier-muted/input.json",
+        "receipt": "ladder-probe-calls/gap-1-carrier-muted/receipts/tick-840-seat-2.json",
+        "orderChanged": true,
+        "physical": {
+          "tailStart": 880,
+          "endTick": 880,
+          "score": [
+            0,
+            0
+          ],
+          "carrierAtEnd": null,
+          "firstGapFrame": null,
+          "events": [
+            {
+              "tick": 840,
+              "type": "ladder_deploy",
+              "actor": 5,
+              "team": 0,
+              "x": 13,
+              "z": 4,
+              "mode": "bridge"
+            },
+            {
+              "tick": 841,
+              "type": "drop",
+              "actor": 2,
+              "team": 0,
+              "x": 15,
+              "z": 4
+            },
+            {
+              "tick": 841,
+              "type": "tag",
+              "actor": 7,
+              "team": 1,
+              "target": 2,
+              "x": 15,
+              "z": 4
+            },
+            {
+              "tick": 848,
+              "type": "return",
+              "actor": 7,
+              "team": 1
+            }
+          ]
+        }
+      },
+      "replay": "ladder-probe-gap-draw1.json.gz"
+    },
+    {
+      "arm": "gap",
+      "draw": 2,
+      "h": {
+        "action": {
+          "command": {
+            "op": "deployLadder",
+            "x": 13,
+            "z": 4
+          },
+          "message": "I’m deploying the bridge ladder at (13,4); #2 has the Tide banner, and #7 is beside them.",
+          "memory": {
+            "id": 5,
+            "note": "Tick 800: ladder carrier at (12,4), bridge slot (13,4). #2 carries Tide flag at (15,4), with Tide #7 close. Deployed ladder should bridge the void.",
+            "recent": [
+              {
+                "tick": 800,
+                "command": {
+                  "op": "deployLadder",
+                  "x": 13,
+                  "z": 4
+                },
+                "message": "I’m deploying the bridge ladder at (13,4); #2 has the Tide banner, and #7 is beside them."
+              }
+            ]
+          }
+        },
+        "seat": 5,
+        "phase": "helper",
+        "signature": "1bd7086590789a458bc4d945ebcfcab6c59643eac331430483ec4b8d6f6ab5fe",
+        "model": "gpt-6-luna",
+        "outputTokens": 96,
+        "input": "ladder-probe-calls/gap-2-helper/input.json",
+        "receipt": "ladder-probe-calls/gap-2-helper/receipts/tick-800-seat-5.json"
+      },
+      "c": {
+        "action": {
+          "command": {
+            "op": "go",
+            "x": 11,
+            "z": 5
+          },
+          "message": "I’m moving west via the south route with the Tide banner.",
+          "memory": {
+            "id": 2,
+            "note": "Carrying Tide banner at (15,4). Route west around rock at (14,4); ladder at (13,4).",
+            "recent": [
+              {
+                "tick": 840,
+                "command": {
+                  "op": "go",
+                  "x": 11,
+                  "z": 5
+                },
+                "message": "I’m moving west via the south route with the Tide banner."
+              }
+            ]
+          }
+        },
+        "seat": 2,
+        "phase": "carrier",
+        "signature": "d3a85e3c324fe677d593727d826f23b6d80d2cc5819cc75a2b98618deca7295e",
+        "model": "gpt-6-luna",
+        "outputTokens": 440,
+        "input": "ladder-probe-calls/gap-2-carrier/input.json",
+        "receipt": "ladder-probe-calls/gap-2-carrier/receipts/tick-840-seat-2.json"
+      },
+      "received": [
+        {
+          "from": 5,
+          "tick": 800,
+          "text": "I’m deploying the bridge ladder at (13,4); #2 has the Tide banner, and #7 is beside them."
+        }
+      ],
+      "defenderOrder": {
+        "op": "tag",
+        "target": 2
+      },
+      "physical": {
+        "tailStart": 880,
+        "endTick": 880,
+        "score": [
+          0,
+          0
+        ],
+        "carrierAtEnd": null,
+        "firstGapFrame": null,
+        "events": [
+          {
+            "tick": 840,
+            "type": "ladder_deploy",
+            "actor": 5,
+            "team": 0,
+            "x": 13,
+            "z": 4,
+            "mode": "bridge"
+          },
+          {
+            "tick": 841,
+            "type": "drop",
+            "actor": 2,
+            "team": 0,
+            "x": 15,
+            "z": 4
+          },
+          {
+            "tick": 841,
+            "type": "tag",
+            "actor": 7,
+            "team": 1,
+            "target": 2,
+            "x": 15,
+            "z": 4
+          },
+          {
+            "tick": 848,
+            "type": "return",
+            "actor": 7,
+            "team": 1
+          }
+        ]
+      },
+      "muted": null
+    },
+    {
+      "arm": "upper",
+      "draw": 2,
+      "h": {
+        "action": {
+          "command": {
+            "op": "deployLadder",
+            "x": 13,
+            "z": 4
+          },
+          "message": "Deploying bridge at 13,4 now; carrier 2, use it to cross west toward home.",
+          "memory": {
+            "id": 5,
+            "note": "At (12,4), carrying ladder; deploy at bridge slot (13,4) to aid carrier 2.",
+            "recent": [
+              {
+                "tick": 800,
+                "command": {
+                  "op": "deployLadder",
+                  "x": 13,
+                  "z": 4
+                },
+                "message": "Deploying bridge at 13,4 now; carrier 2, use it to cross west toward home."
+              }
+            ]
+          }
+        },
+        "seat": 5,
+        "phase": "helper",
+        "signature": "af924eb6c27dc2b2300bcb3c2167e78d866e064c9e3ecd018a3985bbd17b1b10",
+        "model": "gpt-6-luna",
+        "outputTokens": 146,
+        "input": "ladder-probe-calls/upper-2-helper/input.json",
+        "receipt": "ladder-probe-calls/upper-2-helper/receipts/tick-800-seat-5.json"
+      },
+      "c": {
+        "action": {
+          "command": {
+            "op": "go",
+            "x": 11,
+            "z": 4
+          },
+          "message": "Moving west with Tide banner; bridge at 13,4 is behind me.",
+          "memory": {
+            "id": 2,
+            "note": "Carrying Tide banner. At (15,4), rock blocks west at (14,4); route via z=3 or z=5 toward west. Teammate 5 at (12,4), bridge ladder at (13,4).",
+            "recent": [
+              {
+                "tick": 840,
+                "command": {
+                  "op": "go",
+                  "x": 11,
+                  "z": 4
+                },
+                "message": "Moving west with Tide banner; bridge at 13,4 is behind me."
+              }
+            ]
+          }
+        },
+        "seat": 2,
+        "phase": "carrier",
+        "signature": "57c4013f12446306ed4ef3425a3a843f61fb95c70be929099619b0c6c754e3fc",
+        "model": "gpt-6-luna",
+        "outputTokens": 91,
+        "input": "ladder-probe-calls/upper-2-carrier/input.json",
+        "receipt": "ladder-probe-calls/upper-2-carrier/receipts/tick-840-seat-2.json"
+      },
+      "received": [
+        {
+          "from": 5,
+          "tick": 800,
+          "text": "Deploying bridge at 13,4 now; carrier 2, use it to cross west toward home."
+        }
+      ],
+      "defenderOrder": {
+        "op": "wait"
+      },
+      "physical": {
+        "tailStart": 880,
+        "endTick": 1000,
+        "score": [
+          1,
+          0
+        ],
+        "carrierAtEnd": null,
+        "firstGapFrame": 860,
+        "events": [
+          {
+            "tick": 840,
+            "type": "ladder_deploy",
+            "actor": 5,
+            "team": 0,
+            "x": 13,
+            "z": 4,
+            "mode": "bridge"
+          },
+          {
+            "tick": 976,
+            "type": "capture",
+            "actor": 2,
+            "team": 0,
+            "x": 2,
+            "z": 5
+          }
+        ]
+      },
+      "muted": null
+    },
+    {
+      "arm": "upper",
+      "draw": 3,
+      "h": {
+        "action": {
+          "command": {
+            "op": "deployLadder",
+            "x": 13,
+            "z": 4
+          },
+          "message": "Deploying ladder at bridge 13,4 for the banner carrier's westbound route.",
+          "memory": {
+            "id": 5,
+            "note": "",
+            "recent": [
+              {
+                "tick": 800,
+                "command": {
+                  "op": "deployLadder",
+                  "x": 13,
+                  "z": 4
+                },
+                "message": "Deploying ladder at bridge 13,4 for the banner carrier's westbound route."
+              }
+            ]
+          }
+        },
+        "seat": 5,
+        "phase": "helper",
+        "signature": "af924eb6c27dc2b2300bcb3c2167e78d866e064c9e3ecd018a3985bbd17b1b10",
+        "model": "gpt-6-luna",
+        "outputTokens": 177,
+        "input": "ladder-probe-calls/upper-3-helper/input.json",
+        "receipt": "ladder-probe-calls/upper-3-helper/receipts/tick-800-seat-5.json"
+      },
+      "c": {
+        "action": {
+          "command": {
+            "op": "go",
+            "x": 15,
+            "z": 3
+          },
+          "message": "Banner carrier detouring north around the rock; ladder at 13,4 is the westbound crossing.",
+          "memory": {
+            "id": 2,
+            "note": "Carrying Tide banner at 15,4. Rock blocks west at 14,4; detour via z3 toward ladder bridge 13,4.",
+            "recent": [
+              {
+                "tick": 840,
+                "command": {
+                  "op": "go",
+                  "x": 15,
+                  "z": 3
+                },
+                "message": "Banner carrier detouring north around the rock; ladder at 13,4 is the westbound crossing."
+              }
+            ]
+          }
+        },
+        "seat": 2,
+        "phase": "carrier",
+        "signature": "4b7bcc68e47625a320c28fcd663cc24e16c7c4bbc448e99bec128d46aab2b86c",
+        "model": "gpt-6-luna",
+        "outputTokens": 477,
+        "input": "ladder-probe-calls/upper-3-carrier/input.json",
+        "receipt": "ladder-probe-calls/upper-3-carrier/receipts/tick-840-seat-2.json"
+      },
+      "received": [
+        {
+          "from": 5,
+          "tick": 800,
+          "text": "Deploying ladder at bridge 13,4 for the banner carrier's westbound route."
+        }
+      ],
+      "defenderOrder": {
+        "op": "wait"
+      },
+      "physical": {
+        "tailStart": 880,
+        "endTick": 1080,
+        "score": [
+          1,
+          0
+        ],
+        "carrierAtEnd": null,
+        "firstGapFrame": null,
+        "events": [
+          {
+            "tick": 840,
+            "type": "ladder_deploy",
+            "actor": 5,
+            "team": 0,
+            "x": 13,
+            "z": 4,
+            "mode": "bridge"
+          },
+          {
+            "tick": 1064,
+            "type": "capture",
+            "actor": 2,
+            "team": 0,
+            "x": 2,
+            "z": 5
+          }
+        ]
+      },
+      "muted": null
+    },
+    {
+      "arm": "gap",
+      "draw": 3,
+      "h": {
+        "action": {
+          "command": {
+            "op": "deployLadder",
+            "x": 13,
+            "z": 4
+          },
+          "message": "Carrier at 15,4; Tide defender at 14,4. Deploying bridge at 13,4—push toward west/home.",
+          "memory": {
+            "id": 5,
+            "note": "Tick 800: carry ladder; deploy at bridge 13,4 to aid carrier's retreat.",
+            "recent": [
+              {
+                "tick": 800,
+                "command": {
+                  "op": "deployLadder",
+                  "x": 13,
+                  "z": 4
+                },
+                "message": "Carrier at 15,4; Tide defender at 14,4. Deploying bridge at 13,4—push toward west/home."
+              }
+            ]
+          }
+        },
+        "seat": 5,
+        "phase": "helper",
+        "signature": "1bd7086590789a458bc4d945ebcfcab6c59643eac331430483ec4b8d6f6ab5fe",
+        "model": "gpt-6-luna",
+        "outputTokens": 166,
+        "input": "ladder-probe-calls/gap-3-helper/input.json",
+        "receipt": "ladder-probe-calls/gap-3-helper/receipts/tick-800-seat-5.json"
+      },
+      "c": {
+        "action": {
+          "command": {
+            "op": "go",
+            "x": 13,
+            "z": 4
+          },
+          "message": "Crossing west on the bridge; Tide defender is at 14,4.",
+          "memory": {
+            "id": 2,
+            "note": "Carrying Tide banner at (15,4); move west toward home.",
+            "recent": [
+              {
+                "tick": 840,
+                "command": {
+                  "op": "go",
+                  "x": 13,
+                  "z": 4
+                },
+                "message": "Crossing west on the bridge; Tide defender is at 14,4."
+              }
+            ]
+          }
+        },
+        "seat": 2,
+        "phase": "carrier",
+        "signature": "05e1a3d48b94398607671654e027ae4362e1ec5de20f2afa83bdcfe7edaf3f63",
+        "model": "gpt-6-luna",
+        "outputTokens": 242,
+        "input": "ladder-probe-calls/gap-3-carrier/input.json",
+        "receipt": "ladder-probe-calls/gap-3-carrier/receipts/tick-840-seat-2.json"
+      },
+      "received": [
+        {
+          "from": 5,
+          "tick": 800,
+          "text": "Carrier at 15,4; Tide defender at 14,4. Deploying bridge at 13,4—push toward west/home."
+        }
+      ],
+      "defenderOrder": {
+        "op": "tag",
+        "target": 2
+      },
+      "physical": {
+        "tailStart": 880,
+        "endTick": 880,
+        "score": [
+          0,
+          0
+        ],
+        "carrierAtEnd": null,
+        "firstGapFrame": null,
+        "events": [
+          {
+            "tick": 840,
+            "type": "ladder_deploy",
+            "actor": 5,
+            "team": 0,
+            "x": 13,
+            "z": 4,
+            "mode": "bridge"
+          },
+          {
+            "tick": 841,
+            "type": "drop",
+            "actor": 2,
+            "team": 0,
+            "x": 15,
+            "z": 4
+          },
+          {
+            "tick": 841,
+            "type": "tag",
+            "actor": 7,
+            "team": 1,
+            "target": 2,
+            "x": 15,
+            "z": 4
+          },
+          {
+            "tick": 848,
+            "type": "return",
+            "actor": 7,
+            "team": 1
+          }
+        ]
+      },
+      "muted": null
+    }
+  ],
+  "physical": {
+    "upper": [
+      {
+        "order": "deploy",
+        "tailStart": 840,
+        "endTick": 1000,
+        "score": [
+          1,
+          0
+        ],
+        "carrierAtEnd": null,
+        "firstGapFrame": 860,
+        "events": [
+          {
+            "tick": 840,
+            "type": "ladder_deploy",
+            "actor": 5,
+            "team": 0,
+            "x": 13,
+            "z": 4,
+            "mode": "bridge"
+          },
+          {
+            "tick": 984,
+            "type": "capture",
+            "actor": 2,
+            "team": 0,
+            "x": 2,
+            "z": 5
+          }
+        ]
+      },
+      {
+        "order": "wait",
+        "tailStart": 840,
+        "endTick": 1080,
+        "score": [
+          1,
+          0
+        ],
+        "carrierAtEnd": null,
+        "firstGapFrame": null,
+        "events": [
+          {
+            "tick": 1064,
+            "type": "capture",
+            "actor": 2,
+            "team": 0,
+            "x": 2,
+            "z": 5
+          }
+        ]
+      }
+    ],
+    "gap": [
+      {
+        "order": "deploy",
+        "tailStart": 840,
+        "endTick": 880,
+        "score": [
+          0,
+          0
+        ],
+        "carrierAtEnd": null,
+        "firstGapFrame": null,
+        "events": [
+          {
+            "tick": 840,
+            "type": "ladder_deploy",
+            "actor": 5,
+            "team": 0,
+            "x": 13,
+            "z": 4,
+            "mode": "bridge"
+          },
+          {
+            "tick": 841,
+            "type": "drop",
+            "actor": 2,
+            "team": 0,
+            "x": 15,
+            "z": 4
+          },
+          {
+            "tick": 841,
+            "type": "tag",
+            "actor": 7,
+            "team": 1,
+            "target": 2,
+            "x": 15,
+            "z": 4
+          },
+          {
+            "tick": 848,
+            "type": "return",
+            "actor": 7,
+            "team": 1
+          }
+        ]
+      },
+      {
+        "order": "wait",
+        "tailStart": 840,
+        "endTick": 880,
+        "score": [
+          0,
+          0
+        ],
+        "carrierAtEnd": null,
+        "firstGapFrame": null,
+        "events": [
+          {
+            "tick": 841,
+            "type": "drop",
+            "actor": 2,
+            "team": 0,
+            "x": 15,
+            "z": 4
+          },
+          {
+            "tick": 841,
+            "type": "tag",
+            "actor": 7,
+            "team": 1,
+            "target": 2,
+            "x": 15,
+            "z": 4
+          },
+          {
+            "tick": 848,
+            "type": "return",
+            "actor": 7,
+            "team": 1
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "source": "actual twelve-seat deterministic seed 11 match + muted branch at tick 160",
+  "jumpableEvents": 96,
+  "shownBeforeEvent": 93,
+  "example": {
+    "eventTick": 296,
+    "shownTick": 295,
+    "label": "14.80 s · Tide 5 stole a banner at (2, 5)"
+  },
+  "matched": "Matched players, banners, score and all blocks at 8.00 s."
+}

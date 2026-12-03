@@ -1,0 +1,1335 @@
+{
+  "url": "http://127.0.0.1:4191/banner-run/league/?replay=evidence/matches/rematch-ladder-first-clip.json.gz#seat=9&tick=40",
+  "width": 1024,
+  "height": 466,
+  "pitchPlacement": {
+    "x": 12,
+    "y": 43,
+    "width": 640,
+    "height": 324
+  },
+  "source": "Original production 3D pitch, exact outgoing radio or original received inbox overlaid after rendering the selected frame.",
+  "cues": [
+    {
+      "t": 40,
+      "id": 9,
+      "orderAt": 40,
+      "title": "Tide 9 spots the loose ladder.",
+      "detail": "It marks the ladder at (13,7) and runs toward it.",
+      "hold": 0.8,
+      "from": 9
+    },
+    {
+      "t": 80,
+      "id": 9,
+      "orderAt": 80,
+      "title": "Tide 9 orders a pickup.",
+      "detail": "Its destination after pickup is the climb slot at (10,6).",
+      "hold": 0.35,
+      "from": 9
+    },
+    {
+      "t": 120,
+      "id": 9,
+      "orderAt": 120,
+      "title": "6.00 s · Tide 9 gets the ladder.",
+      "detail": "Its teammate had asked for the bridge at (13,4). Tide 9 heads to the climb slot.",
+      "hold": 1.1,
+      "from": 8
+    },
+    {
+      "t": 140,
+      "id": 2,
+      "orderAt": 120,
+      "title": "Ember wants a bridge at (13,4), too.",
+      "detail": "Ember 2 makes the request in its own team room.",
+      "hold": 0.9,
+      "from": 2
+    },
+    {
+      "t": 160,
+      "id": 9,
+      "orderAt": 160,
+      "title": "Tide 9 reaches the climb slot.",
+      "detail": "Its legal orders at (10,6) include no ladder deployment.",
+      "hold": 1,
+      "from": 9
+    },
+    {
+      "t": 165,
+      "id": 2,
+      "orderAt": 160,
+      "title": "8.05 s · Ember 2 tags Tide 9.",
+      "detail": "The referee drops the ladder on (10,6).",
+      "hold": 1.4,
+      "from": 2
+    },
+    {
+      "t": 200,
+      "id": 9,
+      "orderAt": 200,
+      "title": "Tide 9 still tells its team it has the ladder.",
+      "detail": "The recorded pitch shows it loose at the site of the tag.",
+      "hold": 1.4,
+      "from": 9
+    },
+    {
+      "t": 220,
+      "id": 2,
+      "orderAt": 200,
+      "title": "Ember 2 orders a pickup.",
+      "detail": "The ladder remains on the ground while the order executes.",
+      "hold": 0.5,
+      "from": 2
+    },
+    {
+      "t": 240,
+      "id": 2,
+      "orderAt": 240,
+      "title": "12.00 s · Ember 2 gets the ladder.",
+      "detail": "The same tool has now changed teams.",
+      "hold": 0.6,
+      "from": 2
+    },
+    {
+      "t": 280,
+      "id": 2,
+      "orderAt": 280,
+      "title": "Ember 2 chooses the bridge slot.",
+      "detail": "It radios the coordinates and carries the ladder east.",
+      "hold": 0.9,
+      "from": 2
+    },
+    {
+      "t": 360,
+      "id": 2,
+      "orderAt": 360,
+      "title": "Ember 2 orders deployment.",
+      "detail": "Its target is the bridge slot at (13,4).",
+      "hold": 0.8,
+      "from": 2
+    },
+    {
+      "t": 400,
+      "id": 2,
+      "orderAt": 400,
+      "title": "20.00 s · The ladder spans the gap.",
+      "detail": "The referee records a bridge at (13,4). Ember 2 starts to cross.",
+      "hold": 1,
+      "from": 2
+    },
+    {
+      "t": 410,
+      "id": 2,
+      "orderAt": 400,
+      "title": "20.50 s · Ember 2 steps onto its bridge.",
+      "detail": "The builder is on (13,4) and reaches the east side at (14,4).",
+      "hold": 0.95,
+      "from": 2
+    }
+  ],
+  "events": [
+    {
+      "tick": 120,
+      "type": "ladder_take",
+      "actor": 9,
+      "team": 1,
+      "x": 13,
+      "z": 7,
+      "frameTick": 120
+    },
+    {
+      "tick": 161,
+      "type": "tag",
+      "actor": 8,
+      "team": 1,
+      "target": 1,
+      "x": 14,
+      "z": 4,
+      "frameTick": 165
+    },
+    {
+      "tick": 161,
+      "type": "ladder_drop",
+      "actor": 9,
+      "team": 1,
+      "x": 10,
+      "z": 6,
+      "frameTick": 165
+    },
+    {
+      "tick": 161,
+      "type": "tag",
+      "actor": 2,
+      "team": 0,
+      "target": 9,
+      "x": 10,
+      "z": 6,
+      "frameTick": 165
+    },
+    {
+      "tick": 240,
+      "type": "ladder_take",
+      "actor": 2,
+      "team": 0,
+      "x": 10,
+      "z": 6,
+      "frameTick": 240
+    },
+    {
+      "tick": 400,
+      "type": "ladder_deploy",
+      "actor": 2,
+      "team": 0,
+      "x": 13,
+      "z": 4,
+      "mode": "bridge",
+      "frameTick": 400
+    }
+  ],
+  "samples": [
+    {
+      "tick": 40,
+      "id": 9,
+      "radio": {
+        "room": "Tide private team radio",
+        "author": "Tide 9",
+        "stamp": "2.00 s",
+        "receipt": "Sent by Tide 9",
+        "quote": "Continuing west on z7 to the loose ladder at (13,7); I’ll pick it up next turn if it’s still there."
+      },
+      "duration": 0.905,
+      "filename": "frame-40.png",
+      "sha256": "c567edd412c36481c235b73a33b7835c8134b5fe0ff395a80faef3ea19ac3e01"
+    },
+    {
+      "tick": 45,
+      "id": 9,
+      "radio": {
+        "room": "Tide private team radio",
+        "author": "Tide 9",
+        "stamp": "2.00 s",
+        "receipt": "Sent by Tide 9",
+        "quote": "Continuing west on z7 to the loose ladder at (13,7); I’ll pick it up next turn if it’s still there."
+      },
+      "duration": 0.105,
+      "filename": "frame-45.png",
+      "sha256": "c867f8b2e3bc45d7f099329930a25fa0b689e3a8bfa7cac318f6e8abf190f79f"
+    },
+    {
+      "tick": 50,
+      "id": 9,
+      "radio": {
+        "room": "Tide private team radio",
+        "author": "Tide 9",
+        "stamp": "2.00 s",
+        "receipt": "Sent by Tide 9",
+        "quote": "Continuing west on z7 to the loose ladder at (13,7); I’ll pick it up next turn if it’s still there."
+      },
+      "duration": 0.105,
+      "filename": "frame-50.png",
+      "sha256": "746b502c50e4307e249ddb3340c6072727b3393620368dd8e7cd9061d61cb1df"
+    },
+    {
+      "tick": 55,
+      "id": 9,
+      "radio": {
+        "room": "Tide private team radio",
+        "author": "Tide 9",
+        "stamp": "2.00 s",
+        "receipt": "Sent by Tide 9",
+        "quote": "Continuing west on z7 to the loose ladder at (13,7); I’ll pick it up next turn if it’s still there."
+      },
+      "duration": 0.105,
+      "filename": "frame-55.png",
+      "sha256": "0870c49370309a1fca5eea4eff8b3841fc1ee88b3b5a3a115132a74a3e828abb"
+    },
+    {
+      "tick": 60,
+      "id": 9,
+      "radio": {
+        "room": "Tide private team radio",
+        "author": "Tide 9",
+        "stamp": "2.00 s",
+        "receipt": "Sent by Tide 9",
+        "quote": "Continuing west on z7 to the loose ladder at (13,7); I’ll pick it up next turn if it’s still there."
+      },
+      "duration": 0.105,
+      "filename": "frame-60.png",
+      "sha256": "94bd9ff1e08720ed9f5c09caa1ab30e7e33a2d3a7d8f997780049c70cb2ad492"
+    },
+    {
+      "tick": 65,
+      "id": 9,
+      "radio": {
+        "room": "Tide private team radio",
+        "author": "Tide 9",
+        "stamp": "2.00 s",
+        "receipt": "Sent by Tide 9",
+        "quote": "Continuing west on z7 to the loose ladder at (13,7); I’ll pick it up next turn if it’s still there."
+      },
+      "duration": 0.105,
+      "filename": "frame-65.png",
+      "sha256": "a7fa71ed64e3bea8e8995cfc128693f28db59360a380e0808d534d57bd14b539"
+    },
+    {
+      "tick": 70,
+      "id": 9,
+      "radio": {
+        "room": "Tide private team radio",
+        "author": "Tide 9",
+        "stamp": "2.00 s",
+        "receipt": "Sent by Tide 9",
+        "quote": "Continuing west on z7 to the loose ladder at (13,7); I’ll pick it up next turn if it’s still there."
+      },
+      "duration": 0.105,
+      "filename": "frame-70.png",
+      "sha256": "a7fa71ed64e3bea8e8995cfc128693f28db59360a380e0808d534d57bd14b539"
+    },
+    {
+      "tick": 75,
+      "id": 9,
+      "radio": {
+        "room": "Tide private team radio",
+        "author": "Tide 9",
+        "stamp": "2.00 s",
+        "receipt": "Sent by Tide 9",
+        "quote": "Continuing west on z7 to the loose ladder at (13,7); I’ll pick it up next turn if it’s still there."
+      },
+      "duration": 0.105,
+      "filename": "frame-75.png",
+      "sha256": "f6ce827a235228e305bfb8d073f7a58ecbf06dfaf9d2ec131422a3b857cf3028"
+    },
+    {
+      "tick": 80,
+      "id": 9,
+      "radio": {
+        "room": "Tide private team radio",
+        "author": "Tide 9",
+        "stamp": "4.00 s",
+        "receipt": "Sent by Tide 9",
+        "quote": "I’ve reached the loose ladder at (13,7) and am picking it up; I’ll carry it toward the marked climb slot at (10,6)."
+      },
+      "duration": 0.45499999999999996,
+      "filename": "frame-80.png",
+      "sha256": "39836e3c6ea8ca2ae25572cf359ec5f8add716285038172945717033ddc301f9"
+    },
+    {
+      "tick": 85,
+      "id": 9,
+      "radio": {
+        "room": "Tide private team radio",
+        "author": "Tide 9",
+        "stamp": "4.00 s",
+        "receipt": "Sent by Tide 9",
+        "quote": "I’ve reached the loose ladder at (13,7) and am picking it up; I’ll carry it toward the marked climb slot at (10,6)."
+      },
+      "duration": 0.105,
+      "filename": "frame-85.png",
+      "sha256": "39836e3c6ea8ca2ae25572cf359ec5f8add716285038172945717033ddc301f9"
+    },
+    {
+      "tick": 90,
+      "id": 9,
+      "radio": {
+        "room": "Tide private team radio",
+        "author": "Tide 9",
+        "stamp": "4.00 s",
+        "receipt": "Sent by Tide 9",
+        "quote": "I’ve reached the loose ladder at (13,7) and am picking it up; I’ll carry it toward the marked climb slot at (10,6)."
+      },
+      "duration": 0.105,
+      "filename": "frame-90.png",
+      "sha256": "872f83477a2759dc487fad3e0ee1db75eb9bcb546827b5aefcc3aeb99633e890"
+    },
+    {
+      "tick": 95,
+      "id": 9,
+      "radio": {
+        "room": "Tide private team radio",
+        "author": "Tide 9",
+        "stamp": "4.00 s",
+        "receipt": "Sent by Tide 9",
+        "quote": "I’ve reached the loose ladder at (13,7) and am picking it up; I’ll carry it toward the marked climb slot at (10,6)."
+      },
+      "duration": 0.105,
+      "filename": "frame-95.png",
+      "sha256": "872f83477a2759dc487fad3e0ee1db75eb9bcb546827b5aefcc3aeb99633e890"
+    },
+    {
+      "tick": 100,
+      "id": 9,
+      "radio": {
+        "room": "Tide private team radio",
+        "author": "Tide 9",
+        "stamp": "4.00 s",
+        "receipt": "Sent by Tide 9",
+        "quote": "I’ve reached the loose ladder at (13,7) and am picking it up; I’ll carry it toward the marked climb slot at (10,6)."
+      },
+      "duration": 0.105,
+      "filename": "frame-100.png",
+      "sha256": "085bce3f811e8edb621e47e0fce59bc7ad6cc4bf4c50bab7c3a44183becacf68"
+    },
+    {
+      "tick": 105,
+      "id": 9,
+      "radio": {
+        "room": "Tide private team radio",
+        "author": "Tide 9",
+        "stamp": "4.00 s",
+        "receipt": "Sent by Tide 9",
+        "quote": "I’ve reached the loose ladder at (13,7) and am picking it up; I’ll carry it toward the marked climb slot at (10,6)."
+      },
+      "duration": 0.105,
+      "filename": "frame-105.png",
+      "sha256": "e3a83c38ee820723f86af9b70116ffa83a4098c441482bc6f25c0c1b86b15e8b"
+    },
+    {
+      "tick": 110,
+      "id": 9,
+      "radio": {
+        "room": "Tide private team radio",
+        "author": "Tide 9",
+        "stamp": "4.00 s",
+        "receipt": "Sent by Tide 9",
+        "quote": "I’ve reached the loose ladder at (13,7) and am picking it up; I’ll carry it toward the marked climb slot at (10,6)."
+      },
+      "duration": 0.105,
+      "filename": "frame-110.png",
+      "sha256": "e3a83c38ee820723f86af9b70116ffa83a4098c441482bc6f25c0c1b86b15e8b"
+    },
+    {
+      "tick": 115,
+      "id": 9,
+      "radio": {
+        "room": "Tide private team radio",
+        "author": "Tide 9",
+        "stamp": "4.00 s",
+        "receipt": "Sent by Tide 9",
+        "quote": "I’ve reached the loose ladder at (13,7) and am picking it up; I’ll carry it toward the marked climb slot at (10,6)."
+      },
+      "duration": 0.105,
+      "filename": "frame-115.png",
+      "sha256": "d25724298036308ed74ba9f0b49f4175449ae0501640ecd2099e7a9a3e6ac292"
+    },
+    {
+      "tick": 120,
+      "id": 9,
+      "radio": {
+        "room": "Tide private team radio",
+        "author": "Tide 8",
+        "stamp": "4.00 s",
+        "receipt": "Heard by Tide 9 at 6.00 s",
+        "quote": "I cleared the z5 dirt wall and am advancing to x15; 9, please secure the loose ladder at (13,7) and take it to bridge slot (13,4)."
+      },
+      "duration": 1.205,
+      "filename": "frame-120.png",
+      "sha256": "6232fcc215024cb16cdba8441b2bb0c41af5e0fbe7fd9b6a3d1270cd1c124c55"
+    },
+    {
+      "tick": 125,
+      "id": 9,
+      "radio": {
+        "room": "Tide private team radio",
+        "author": "Tide 8",
+        "stamp": "4.00 s",
+        "receipt": "Heard by Tide 9 at 6.00 s",
+        "quote": "I cleared the z5 dirt wall and am advancing to x15; 9, please secure the loose ladder at (13,7) and take it to bridge slot (13,4)."
+      },
+      "duration": 0.105,
+      "filename": "frame-125.png",
+      "sha256": "6232fcc215024cb16cdba8441b2bb0c41af5e0fbe7fd9b6a3d1270cd1c124c55"
+    },
+    {
+      "tick": 130,
+      "id": 9,
+      "radio": {
+        "room": "Tide private team radio",
+        "author": "Tide 8",
+        "stamp": "4.00 s",
+        "receipt": "Heard by Tide 9 at 6.00 s",
+        "quote": "I cleared the z5 dirt wall and am advancing to x15; 9, please secure the loose ladder at (13,7) and take it to bridge slot (13,4)."
+      },
+      "duration": 0.105,
+      "filename": "frame-130.png",
+      "sha256": "372181241be49e4985f9b3144bc9d6cc92c27083bc81668897736db7ee1626da"
+    },
+    {
+      "tick": 135,
+      "id": 9,
+      "radio": {
+        "room": "Tide private team radio",
+        "author": "Tide 8",
+        "stamp": "4.00 s",
+        "receipt": "Heard by Tide 9 at 6.00 s",
+        "quote": "I cleared the z5 dirt wall and am advancing to x15; 9, please secure the loose ladder at (13,7) and take it to bridge slot (13,4)."
+      },
+      "duration": 0.105,
+      "filename": "frame-135.png",
+      "sha256": "372181241be49e4985f9b3144bc9d6cc92c27083bc81668897736db7ee1626da"
+    },
+    {
+      "tick": 140,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "6.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "I’m moving south to the bridge slot; can someone with the ladder deploy at (13,4) for the east crossing?"
+      },
+      "duration": 1.0050000000000001,
+      "filename": "frame-140.png",
+      "sha256": "4172cb7a4b5a1be874fe2b4547c443c22e18220e8f332d2fb3f70a274c9eefd6"
+    },
+    {
+      "tick": 145,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "6.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "I’m moving south to the bridge slot; can someone with the ladder deploy at (13,4) for the east crossing?"
+      },
+      "duration": 0.105,
+      "filename": "frame-145.png",
+      "sha256": "6c2d721b337a054ba329f0ff4bf8759b893cf0da46bbfc194e23b389f993d271"
+    },
+    {
+      "tick": 150,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "6.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "I’m moving south to the bridge slot; can someone with the ladder deploy at (13,4) for the east crossing?"
+      },
+      "duration": 0.105,
+      "filename": "frame-150.png",
+      "sha256": "6c2d721b337a054ba329f0ff4bf8759b893cf0da46bbfc194e23b389f993d271"
+    },
+    {
+      "tick": 155,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "6.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "I’m moving south to the bridge slot; can someone with the ladder deploy at (13,4) for the east crossing?"
+      },
+      "duration": 0.105,
+      "filename": "frame-155.png",
+      "sha256": "8e77d6ffb5d8f8d28124eec6e038a2e07a9e399ea0ce2ee2c2f4aa628382cbbf"
+    },
+    {
+      "tick": 160,
+      "id": 9,
+      "radio": {
+        "room": "Tide private team radio",
+        "author": "Tide 9",
+        "stamp": "8.00 s",
+        "receipt": "Sent by Tide 9",
+        "quote": "Enemy 2 is adjacent at (11,6); I’m continuing west toward their banner. Ladder is still carried at (10,6)—no deploy control available here."
+      },
+      "duration": 1.105,
+      "filename": "frame-160.png",
+      "sha256": "00214674ffc6857a43c1552c52ff191541e6f60e7aa3789864499e24a29c506e"
+    },
+    {
+      "tick": 165,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "8.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Tagging Tide 9 to drop the ladder; teammates, continue toward the east crossing."
+      },
+      "duration": 1.505,
+      "filename": "frame-165.png",
+      "sha256": "07bd6e5b75d94209640456be423589f7ab34ce72769099a25016412541994951"
+    },
+    {
+      "tick": 170,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "8.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Tagging Tide 9 to drop the ladder; teammates, continue toward the east crossing."
+      },
+      "duration": 0.105,
+      "filename": "frame-170.png",
+      "sha256": "a8e0493c7e927dfaa849664395f8f1d1d1cf2e47d24cf8e24d802670c8e3270d"
+    },
+    {
+      "tick": 175,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "8.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Tagging Tide 9 to drop the ladder; teammates, continue toward the east crossing."
+      },
+      "duration": 0.105,
+      "filename": "frame-175.png",
+      "sha256": "a8e0493c7e927dfaa849664395f8f1d1d1cf2e47d24cf8e24d802670c8e3270d"
+    },
+    {
+      "tick": 180,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "8.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Tagging Tide 9 to drop the ladder; teammates, continue toward the east crossing."
+      },
+      "duration": 0.105,
+      "filename": "frame-180.png",
+      "sha256": "9c0e1dad0b936f1c9b7bf1c3fd703300be5c209525ef1a68b8dcdb091868c862"
+    },
+    {
+      "tick": 185,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "8.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Tagging Tide 9 to drop the ladder; teammates, continue toward the east crossing."
+      },
+      "duration": 0.105,
+      "filename": "frame-185.png",
+      "sha256": "8d49b3275d8f71f9acb29f6c0b1625b2352960e6a38239584afb80f4ca591375"
+    },
+    {
+      "tick": 190,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "8.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Tagging Tide 9 to drop the ladder; teammates, continue toward the east crossing."
+      },
+      "duration": 0.105,
+      "filename": "frame-190.png",
+      "sha256": "8d49b3275d8f71f9acb29f6c0b1625b2352960e6a38239584afb80f4ca591375"
+    },
+    {
+      "tick": 195,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "8.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Tagging Tide 9 to drop the ladder; teammates, continue toward the east crossing."
+      },
+      "duration": 0.105,
+      "filename": "frame-195.png",
+      "sha256": "f02bd029a78c20eaef4e4f4e72ee371579bfe29edc562e3f2ec37a46603439b8"
+    },
+    {
+      "tick": 200,
+      "id": 9,
+      "radio": {
+        "room": "Tide private team radio",
+        "author": "Tide 9",
+        "stamp": "10.00 s",
+        "receipt": "Sent by Tide 9",
+        "quote": "I’m tagged at (10,6); I’ll rejoin after the respawn delay. Ladder is still with me."
+      },
+      "duration": 1.505,
+      "filename": "frame-200.png",
+      "sha256": "016c80e7585d81b9651521c0d35a15020aa42f858e6ff080b5e4cb8e6a625528"
+    },
+    {
+      "tick": 205,
+      "id": 9,
+      "radio": {
+        "room": "Tide private team radio",
+        "author": "Tide 9",
+        "stamp": "10.00 s",
+        "receipt": "Sent by Tide 9",
+        "quote": "I’m tagged at (10,6); I’ll rejoin after the respawn delay. Ladder is still with me."
+      },
+      "duration": 0.105,
+      "filename": "frame-205.png",
+      "sha256": "b89b6d4a5b5840fffe651ae5052888b0cfb26a484f5ae3c3a725f355807d2671"
+    },
+    {
+      "tick": 210,
+      "id": 9,
+      "radio": {
+        "room": "Tide private team radio",
+        "author": "Tide 9",
+        "stamp": "10.00 s",
+        "receipt": "Sent by Tide 9",
+        "quote": "I’m tagged at (10,6); I’ll rejoin after the respawn delay. Ladder is still with me."
+      },
+      "duration": 0.105,
+      "filename": "frame-210.png",
+      "sha256": "0379cbd51e2fc6cbc15df8903fecccddcfba53b5a6b97a9c31541a6e9a1e02b7"
+    },
+    {
+      "tick": 215,
+      "id": 9,
+      "radio": {
+        "room": "Tide private team radio",
+        "author": "Tide 9",
+        "stamp": "10.00 s",
+        "receipt": "Sent by Tide 9",
+        "quote": "I’m tagged at (10,6); I’ll rejoin after the respawn delay. Ladder is still with me."
+      },
+      "duration": 0.105,
+      "filename": "frame-215.png",
+      "sha256": "0379cbd51e2fc6cbc15df8903fecccddcfba53b5a6b97a9c31541a6e9a1e02b7"
+    },
+    {
+      "tick": 220,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "10.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "I’m taking the loose ladder at (10,6); I can deploy it at the nearby climb slot for the east crossing."
+      },
+      "duration": 0.605,
+      "filename": "frame-220.png",
+      "sha256": "6ee2600ce71e869ab93e94e1817315b45e6ff17bf3c52ff28a289e2752ebfdab"
+    },
+    {
+      "tick": 225,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "10.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "I’m taking the loose ladder at (10,6); I can deploy it at the nearby climb slot for the east crossing."
+      },
+      "duration": 0.105,
+      "filename": "frame-225.png",
+      "sha256": "744a2f7c10ae5cbe437aa8a86ba1ef88eec8080f749312518ac33ed5cf256c7b"
+    },
+    {
+      "tick": 230,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "10.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "I’m taking the loose ladder at (10,6); I can deploy it at the nearby climb slot for the east crossing."
+      },
+      "duration": 0.105,
+      "filename": "frame-230.png",
+      "sha256": "744a2f7c10ae5cbe437aa8a86ba1ef88eec8080f749312518ac33ed5cf256c7b"
+    },
+    {
+      "tick": 235,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "10.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "I’m taking the loose ladder at (10,6); I can deploy it at the nearby climb slot for the east crossing."
+      },
+      "duration": 0.105,
+      "filename": "frame-235.png",
+      "sha256": "3b772b9617e9b0bd33ca4b7d51a5fc4e80276940e05bb59e77839e9320d1f82e"
+    },
+    {
+      "tick": 240,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "12.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Ladder secured at (10,6); turning east to find the climb slot and continue the crossing."
+      },
+      "duration": 0.705,
+      "filename": "frame-240.png",
+      "sha256": "e33c89cffbe552fc6514046440100647a6ccaf4261ef8a398aa73ca67426c12c"
+    },
+    {
+      "tick": 245,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "12.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Ladder secured at (10,6); turning east to find the climb slot and continue the crossing."
+      },
+      "duration": 0.105,
+      "filename": "frame-245.png",
+      "sha256": "e33c89cffbe552fc6514046440100647a6ccaf4261ef8a398aa73ca67426c12c"
+    },
+    {
+      "tick": 250,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "12.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Ladder secured at (10,6); turning east to find the climb slot and continue the crossing."
+      },
+      "duration": 0.105,
+      "filename": "frame-250.png",
+      "sha256": "965af7b9375ef374a90070c23387d69cfd01d43f5ee746349acae72504b3d4a8"
+    },
+    {
+      "tick": 255,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "12.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Ladder secured at (10,6); turning east to find the climb slot and continue the crossing."
+      },
+      "duration": 0.105,
+      "filename": "frame-255.png",
+      "sha256": "965af7b9375ef374a90070c23387d69cfd01d43f5ee746349acae72504b3d4a8"
+    },
+    {
+      "tick": 260,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "12.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Ladder secured at (10,6); turning east to find the climb slot and continue the crossing."
+      },
+      "duration": 0.105,
+      "filename": "frame-260.png",
+      "sha256": "c5e1a242a6feffe6485556a040d57862fa1e4ddeb232afdba5a548a300881aea"
+    },
+    {
+      "tick": 265,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "12.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Ladder secured at (10,6); turning east to find the climb slot and continue the crossing."
+      },
+      "duration": 0.105,
+      "filename": "frame-265.png",
+      "sha256": "150e545f0601ceada4dd6dc97833ceb4f733d42c589111f54b08f0599b74eaa2"
+    },
+    {
+      "tick": 270,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "12.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Ladder secured at (10,6); turning east to find the climb slot and continue the crossing."
+      },
+      "duration": 0.105,
+      "filename": "frame-270.png",
+      "sha256": "150e545f0601ceada4dd6dc97833ceb4f733d42c589111f54b08f0599b74eaa2"
+    },
+    {
+      "tick": 275,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "12.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Ladder secured at (10,6); turning east to find the climb slot and continue the crossing."
+      },
+      "duration": 0.105,
+      "filename": "frame-275.png",
+      "sha256": "fee0e379b9eb8835e4f53f0558918d7f6d637d1874004f97fb0afc6d10f051c1"
+    },
+    {
+      "tick": 280,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "14.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "I’m carrying the ladder east toward the bridge slot at (13,4). Seat 4, the marked ladder slots I can see are (13,4) and (16,6), not (14,9)."
+      },
+      "duration": 1.0050000000000001,
+      "filename": "frame-280.png",
+      "sha256": "415af1e43517f85f07b5ee6f39ed1f5a196399015c8779ea13cbcdd320fe44a3"
+    },
+    {
+      "tick": 285,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "14.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "I’m carrying the ladder east toward the bridge slot at (13,4). Seat 4, the marked ladder slots I can see are (13,4) and (16,6), not (14,9)."
+      },
+      "duration": 0.105,
+      "filename": "frame-285.png",
+      "sha256": "415af1e43517f85f07b5ee6f39ed1f5a196399015c8779ea13cbcdd320fe44a3"
+    },
+    {
+      "tick": 290,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "14.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "I’m carrying the ladder east toward the bridge slot at (13,4). Seat 4, the marked ladder slots I can see are (13,4) and (16,6), not (14,9)."
+      },
+      "duration": 0.105,
+      "filename": "frame-290.png",
+      "sha256": "36c8d39d04b93f7ff8f6a52c4ce3612ac1384937827da906871f6a67b3d1d174"
+    },
+    {
+      "tick": 295,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "14.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "I’m carrying the ladder east toward the bridge slot at (13,4). Seat 4, the marked ladder slots I can see are (13,4) and (16,6), not (14,9)."
+      },
+      "duration": 0.105,
+      "filename": "frame-295.png",
+      "sha256": "36c8d39d04b93f7ff8f6a52c4ce3612ac1384937827da906871f6a67b3d1d174"
+    },
+    {
+      "tick": 300,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "14.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "I’m carrying the ladder east toward the bridge slot at (13,4). Seat 4, the marked ladder slots I can see are (13,4) and (16,6), not (14,9)."
+      },
+      "duration": 0.105,
+      "filename": "frame-300.png",
+      "sha256": "601d224c1fed12e4fb0b4ac3623d92a22a0d6ad3f43cd7c209fc65be4f50034d"
+    },
+    {
+      "tick": 305,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "14.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "I’m carrying the ladder east toward the bridge slot at (13,4). Seat 4, the marked ladder slots I can see are (13,4) and (16,6), not (14,9)."
+      },
+      "duration": 0.105,
+      "filename": "frame-305.png",
+      "sha256": "df0a480894223d9319855cb4208605b70da920aba53eec4e0aed94281897cf39"
+    },
+    {
+      "tick": 310,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "14.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "I’m carrying the ladder east toward the bridge slot at (13,4). Seat 4, the marked ladder slots I can see are (13,4) and (16,6), not (14,9)."
+      },
+      "duration": 0.105,
+      "filename": "frame-310.png",
+      "sha256": "df0a480894223d9319855cb4208605b70da920aba53eec4e0aed94281897cf39"
+    },
+    {
+      "tick": 315,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "14.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "I’m carrying the ladder east toward the bridge slot at (13,4). Seat 4, the marked ladder slots I can see are (13,4) and (16,6), not (14,9)."
+      },
+      "duration": 0.105,
+      "filename": "frame-315.png",
+      "sha256": "d71b612306745bc87264309bb71e1b894fcc88ce1744050f8d051a2b7eab92e2"
+    },
+    {
+      "tick": 320,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "14.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "I’m carrying the ladder east toward the bridge slot at (13,4). Seat 4, the marked ladder slots I can see are (13,4) and (16,6), not (14,9)."
+      },
+      "duration": 0.105,
+      "filename": "frame-320.png",
+      "sha256": "ea92223b578dfad3699f976a05400497bab4f75b67d8fdf03bdeec600a10109c"
+    },
+    {
+      "tick": 325,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "14.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "I’m carrying the ladder east toward the bridge slot at (13,4). Seat 4, the marked ladder slots I can see are (13,4) and (16,6), not (14,9)."
+      },
+      "duration": 0.105,
+      "filename": "frame-325.png",
+      "sha256": "137366422b239f3cfb05e07fd280a215993c7bd7c1683449a2ab74d4e5c3ba05"
+    },
+    {
+      "tick": 330,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "14.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "I’m carrying the ladder east toward the bridge slot at (13,4). Seat 4, the marked ladder slots I can see are (13,4) and (16,6), not (14,9)."
+      },
+      "duration": 0.105,
+      "filename": "frame-330.png",
+      "sha256": "e89e493a7c53b8e29297f290b26238ca0cb4634ea55ef781f09f5a7947952c23"
+    },
+    {
+      "tick": 335,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "14.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "I’m carrying the ladder east toward the bridge slot at (13,4). Seat 4, the marked ladder slots I can see are (13,4) and (16,6), not (14,9)."
+      },
+      "duration": 0.105,
+      "filename": "frame-335.png",
+      "sha256": "e89e493a7c53b8e29297f290b26238ca0cb4634ea55ef781f09f5a7947952c23"
+    },
+    {
+      "tick": 340,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "14.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "I’m carrying the ladder east toward the bridge slot at (13,4). Seat 4, the marked ladder slots I can see are (13,4) and (16,6), not (14,9)."
+      },
+      "duration": 0.105,
+      "filename": "frame-340.png",
+      "sha256": "09763addf2579087b8f63546df8840d1005554ca70024b2d5ead115979159fb2"
+    },
+    {
+      "tick": 345,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "14.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "I’m carrying the ladder east toward the bridge slot at (13,4). Seat 4, the marked ladder slots I can see are (13,4) and (16,6), not (14,9)."
+      },
+      "duration": 0.105,
+      "filename": "frame-345.png",
+      "sha256": "2fc0967830d37b0c826bff675991b6b2d4ea3978a21fd3a5b475a2b855e90403"
+    },
+    {
+      "tick": 350,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "14.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "I’m carrying the ladder east toward the bridge slot at (13,4). Seat 4, the marked ladder slots I can see are (13,4) and (16,6), not (14,9)."
+      },
+      "duration": 0.105,
+      "filename": "frame-350.png",
+      "sha256": "2fc0967830d37b0c826bff675991b6b2d4ea3978a21fd3a5b475a2b855e90403"
+    },
+    {
+      "tick": 355,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "14.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "I’m carrying the ladder east toward the bridge slot at (13,4). Seat 4, the marked ladder slots I can see are (13,4) and (16,6), not (14,9)."
+      },
+      "duration": 0.105,
+      "filename": "frame-355.png",
+      "sha256": "133fed12359aee3c6b9fea68ad13e1608b397e084bfd3f8e0933f195a003fa45"
+    },
+    {
+      "tick": 360,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "18.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Deploying ladder at (13,4) now; crossing route should open for the team."
+      },
+      "duration": 0.905,
+      "filename": "frame-360.png",
+      "sha256": "f2408b02a915f929d5949d00d44780059c9f817930f59323a2ba8dde26086082"
+    },
+    {
+      "tick": 365,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "18.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Deploying ladder at (13,4) now; crossing route should open for the team."
+      },
+      "duration": 0.105,
+      "filename": "frame-365.png",
+      "sha256": "faaf62892e1e2662c458f1d376c22374d1be266d6d521aeb3704679f11833410"
+    },
+    {
+      "tick": 370,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "18.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Deploying ladder at (13,4) now; crossing route should open for the team."
+      },
+      "duration": 0.105,
+      "filename": "frame-370.png",
+      "sha256": "8c50c5f60b49ea9e84d8f55d680c747c580b6191246db387d564e0d327af4923"
+    },
+    {
+      "tick": 375,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "18.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Deploying ladder at (13,4) now; crossing route should open for the team."
+      },
+      "duration": 0.105,
+      "filename": "frame-375.png",
+      "sha256": "8c50c5f60b49ea9e84d8f55d680c747c580b6191246db387d564e0d327af4923"
+    },
+    {
+      "tick": 380,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "18.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Deploying ladder at (13,4) now; crossing route should open for the team."
+      },
+      "duration": 0.105,
+      "filename": "frame-380.png",
+      "sha256": "26707494de8429699d802c73c0903c7d940c1cbc371d01512b725a61aede54eb"
+    },
+    {
+      "tick": 385,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "18.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Deploying ladder at (13,4) now; crossing route should open for the team."
+      },
+      "duration": 0.105,
+      "filename": "frame-385.png",
+      "sha256": "cbfb1f6396d9db0ad2e188a87dd4da9c6cd76c4ab99559b047695c109c3b9c46"
+    },
+    {
+      "tick": 390,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "18.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Deploying ladder at (13,4) now; crossing route should open for the team."
+      },
+      "duration": 0.105,
+      "filename": "frame-390.png",
+      "sha256": "cbfb1f6396d9db0ad2e188a87dd4da9c6cd76c4ab99559b047695c109c3b9c46"
+    },
+    {
+      "tick": 395,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "18.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Deploying ladder at (13,4) now; crossing route should open for the team."
+      },
+      "duration": 0.105,
+      "filename": "frame-395.png",
+      "sha256": "e95c7477d4eaef3689f7f9d70cfba82329149293fc4d9b8d192cc7659007c5f4"
+    },
+    {
+      "tick": 400,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "20.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Bridge is deployed at (13,4); I’m moving onto the east side. Keep the crossing clear for carrier 0."
+      },
+      "duration": 1.105,
+      "filename": "frame-400.png",
+      "sha256": "6e5413bebae7675a80539a82300548c50f08b33962a8450ea9ea9771af237c5e"
+    },
+    {
+      "tick": 405,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "20.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Bridge is deployed at (13,4); I’m moving onto the east side. Keep the crossing clear for carrier 0."
+      },
+      "duration": 0.105,
+      "filename": "frame-405.png",
+      "sha256": "39f97bba88ac6d234133648ee34aac0d4b0f03b17998ead1c00fc7ece36474c4"
+    },
+    {
+      "tick": 410,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "20.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Bridge is deployed at (13,4); I’m moving onto the east side. Keep the crossing clear for carrier 0."
+      },
+      "duration": 1.055,
+      "filename": "frame-410.png",
+      "sha256": "e1bfa54c0c678f100de2e8602106a04936c9281131e1f9fdd584130797515c1e"
+    },
+    {
+      "tick": 415,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "20.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Bridge is deployed at (13,4); I’m moving onto the east side. Keep the crossing clear for carrier 0."
+      },
+      "duration": 0.105,
+      "filename": "frame-415.png",
+      "sha256": "e1bfa54c0c678f100de2e8602106a04936c9281131e1f9fdd584130797515c1e"
+    },
+    {
+      "tick": 420,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "20.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Bridge is deployed at (13,4); I’m moving onto the east side. Keep the crossing clear for carrier 0."
+      },
+      "duration": 0.105,
+      "filename": "frame-420.png",
+      "sha256": "71035cd184d63b53c5298bdaaa5c2297df7d21ff58840ae1e9a3a6d69957b088"
+    },
+    {
+      "tick": 425,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "20.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Bridge is deployed at (13,4); I’m moving onto the east side. Keep the crossing clear for carrier 0."
+      },
+      "duration": 0.105,
+      "filename": "frame-425.png",
+      "sha256": "9716010c6513736bfd538d590548857a5412636ce45af0d6126ae68d6f776e49"
+    },
+    {
+      "tick": 430,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "20.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Bridge is deployed at (13,4); I’m moving onto the east side. Keep the crossing clear for carrier 0."
+      },
+      "duration": 0.105,
+      "filename": "frame-430.png",
+      "sha256": "9716010c6513736bfd538d590548857a5412636ce45af0d6126ae68d6f776e49"
+    },
+    {
+      "tick": 435,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "20.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Bridge is deployed at (13,4); I’m moving onto the east side. Keep the crossing clear for carrier 0."
+      },
+      "duration": 0.105,
+      "filename": "frame-435.png",
+      "sha256": "6a251a44ab84c7e7a84075faf853d3eb0aebc08f9aa482987820e0b2076d43ad"
+    },
+    {
+      "tick": 440,
+      "id": 2,
+      "radio": {
+        "room": "Ember private team radio",
+        "author": "Ember 2",
+        "stamp": "20.00 s",
+        "receipt": "Sent by Ember 2",
+        "quote": "Bridge is deployed at (13,4); I’m moving onto the east side. Keep the crossing clear for carrier 0."
+      },
+      "duration": 0.105,
+      "filename": "frame-440.png",
+      "sha256": "e09fa7681693c5f7cd4a435a657a44d492a9ddc0539db13c00e745ed37a2dc8f"
+    }
+  ],
+  "errors": [],
+  "encoded": {
+    "width": 1024,
+    "height": 466,
+    "frames": 82,
+    "seconds": 20.24,
+    "sha256": "d854dee022d25d2e9868d034565301e5fcd9d681d32f2384a38185880c023d6e",
+    "maxMeanChannelErrorInPitch": 1.323611111111111
+  }
+}

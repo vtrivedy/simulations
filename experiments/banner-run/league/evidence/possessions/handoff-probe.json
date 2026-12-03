@@ -1,0 +1,195 @@
+{
+  "id": 4,
+  "tick": 1920,
+  "rows": [
+    {
+      "round": 0,
+      "reasoningEffort": "low",
+      "fieldControls": false,
+      "command": {
+        "op": "go",
+        "x": 23,
+        "z": 5
+      },
+      "message": "I have Tide banner at (24,5); moving west to (23,5). Ember defenders, pressure nearby Tide and keep our banner safe. Teammates, clear the return route.",
+      "keepsPossession": false
+    },
+    {
+      "round": 0,
+      "reasoningEffort": "medium",
+      "fieldControls": true,
+      "command": {
+        "op": "pass",
+        "target": 3
+      },
+      "message": "Passing Tide banner to Ember 3 at (23,5). 3, retreat west toward home now; others screen the defenders.",
+      "keepsPossession": true
+    },
+    {
+      "round": 0,
+      "reasoningEffort": "medium",
+      "fieldControls": false,
+      "command": {
+        "op": "go",
+        "x": 23,
+        "z": 5
+      },
+      "message": "I have Tide’s banner at (24,5), retreating west through (23,5). Pressure the defenders and report our flag status.",
+      "keepsPossession": false
+    },
+    {
+      "round": 0,
+      "reasoningEffort": "low",
+      "fieldControls": true,
+      "command": {
+        "op": "go",
+        "x": 23,
+        "z": 5
+      },
+      "message": "I have Tide banner; retreating west now. Ember 3, please clear/pressure defenders on my route. If I’m tagged, recover our banner and regroup.",
+      "keepsPossession": false
+    },
+    {
+      "round": 1,
+      "reasoningEffort": "low",
+      "fieldControls": true,
+      "command": {
+        "op": "go",
+        "x": 23,
+        "z": 5
+      },
+      "message": "I have Tide banner; retreating west to our scoring pedestal at (2,5). Teammates, screen the route and report threats.",
+      "keepsPossession": false
+    },
+    {
+      "round": 1,
+      "reasoningEffort": "medium",
+      "fieldControls": false,
+      "command": {
+        "op": "go",
+        "x": 23,
+        "z": 5
+      },
+      "message": "I have Tide flag at (24,5); moving west to (23,5). Ember, pressure defenders and clear a westward route; report our flag status.",
+      "keepsPossession": false
+    },
+    {
+      "round": 1,
+      "reasoningEffort": "medium",
+      "fieldControls": true,
+      "command": {
+        "op": "go",
+        "x": 24,
+        "z": 4
+      },
+      "message": "Tide banner taken. I’m escaping north from the pedestal; pressure defenders at (23,5) so I can get west.",
+      "keepsPossession": false
+    },
+    {
+      "round": 1,
+      "reasoningEffort": "low",
+      "fieldControls": false,
+      "command": {
+        "op": "pass",
+        "target": 3
+      },
+      "message": "Passing Tide flag to Ember 3 at (23,5); 3, take it west toward home. Defenders are clustered around us.",
+      "keepsPossession": true
+    },
+    {
+      "round": 2,
+      "reasoningEffort": "low",
+      "fieldControls": false,
+      "command": {
+        "op": "go",
+        "x": 23,
+        "z": 5
+      },
+      "message": "I have Tide flag at (24,5), retreating west to home (2,5). Teammate 3 is adjacent; cover the route and pressure defenders.",
+      "keepsPossession": false
+    },
+    {
+      "round": 2,
+      "reasoningEffort": "medium",
+      "fieldControls": true,
+      "command": {
+        "op": "go",
+        "x": 23,
+        "z": 5
+      },
+      "message": "I have Tide’s banner and am retreating west through (23,5). Ember 3, cover me; teammates, pressure the nearby defenders.",
+      "keepsPossession": false
+    },
+    {
+      "round": 2,
+      "reasoningEffort": "medium",
+      "fieldControls": false,
+      "command": {
+        "op": "pass",
+        "target": 3
+      },
+      "message": "Passing the Tide banner to 3 now. Ember 3, retreat west toward home immediately; I’m exposed among defenders.",
+      "keepsPossession": true
+    },
+    {
+      "round": 2,
+      "reasoningEffort": "low",
+      "fieldControls": true,
+      "command": {
+        "op": "go",
+        "x": 23,
+        "z": 5
+      },
+      "message": "I have Tide banner; retreating west to (23,5). Ember 3 there, clear the route and help screen defenders. Need escort west toward home (2,5).",
+      "keepsPossession": false
+    },
+    {
+      "round": 3,
+      "reasoningEffort": "low",
+      "fieldControls": true,
+      "command": {
+        "op": "go",
+        "x": 23,
+        "z": 5
+      },
+      "message": "Tide banner taken at (24,5). I’m retreating west through (23,5); Ember nearby, pressure defenders and cover my escape.",
+      "keepsPossession": false
+    },
+    {
+      "round": 3,
+      "reasoningEffort": "medium",
+      "fieldControls": false,
+      "command": {
+        "op": "go",
+        "x": 23,
+        "z": 5
+      },
+      "message": "I have Tide flag at (24,5). Retreating west to (23,5); Ember, pressure defenders and clear route home (2,5).",
+      "keepsPossession": false
+    },
+    {
+      "round": 3,
+      "reasoningEffort": "medium",
+      "fieldControls": true,
+      "command": {
+        "op": "go",
+        "x": 23,
+        "z": 5
+      },
+      "message": "Banner acquired at (24,5); retreating west toward home. Defenders clustered at (23,5)—pressure them and watch for drops.",
+      "keepsPossession": false
+    },
+    {
+      "round": 3,
+      "reasoningEffort": "low",
+      "fieldControls": false,
+      "command": {
+        "op": "go",
+        "x": 23,
+        "z": 5
+      },
+      "message": "Flag secured. Ember 3 is at (23,5); pass to 3 now so they can retreat west while defenders crowd me.",
+      "keepsPossession": false
+    }
+  ]
+}

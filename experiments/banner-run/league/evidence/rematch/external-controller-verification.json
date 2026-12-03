@@ -1,0 +1,23 @@
+{
+  "source": "mixed",
+  "runtime": "50c9d9c26a7b2f77b348649c481de95556b2e67ce43179ebae62c01d93fb1b5c",
+  "complete": true,
+  "start": 0,
+  "tick": 160,
+  "seriesScore": [
+    0,
+    0
+  ],
+  "turns": 4,
+  "checkedViews": 48,
+  "frames": 32,
+  "halftimeChanges": 1,
+  "nativeSessions": [
+    {
+      "from": 0,
+      "through": 160,
+      "seats": 12
+    }
+  ],
+  "finalDigest": "b30f227c9fd2150eac1e6f2080c8fd6c1c205961e495101d3104a3290fdc2d5f"
+}

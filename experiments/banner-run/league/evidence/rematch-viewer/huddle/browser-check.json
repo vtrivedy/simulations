@@ -1,0 +1,103 @@
+{
+  "source": "evidence/matches/rematch-ends-clip.json.gz",
+  "archive": "f06562be263db9fb818dc58a3bc6b540ca5ed8ea497beb4b5b32a475aa47034c",
+  "writers": [
+    {
+      "id": 0,
+      "imageSHA256": "8518576f777cf994bff90becb563c95a40ed4ae0be8f0191c2bd1977115dd320",
+      "pixels": true,
+      "priorAndPromptAndReturnedWritingMatch": true
+    },
+    {
+      "id": 1,
+      "imageSHA256": "5039fc5055890544014135655698c645b247871928b8505146c2762727122415",
+      "pixels": true,
+      "priorAndPromptAndReturnedWritingMatch": true
+    },
+    {
+      "id": 2,
+      "imageSHA256": "9132587907240895700a58161e149ce65d2200cd9762707b5df91a5d38359951",
+      "pixels": true,
+      "priorAndPromptAndReturnedWritingMatch": true
+    },
+    {
+      "id": 3,
+      "imageSHA256": "04ede3b59b627d695a95e68c7d9d16100cb216a165b0e8ac15bbed36f50057d4",
+      "pixels": true,
+      "priorAndPromptAndReturnedWritingMatch": true
+    },
+    {
+      "id": 4,
+      "imageSHA256": "8a56b6e58f992212ec8b8bf24fca1918e6649ca515fe6e27661917605213b9a5",
+      "pixels": true,
+      "priorAndPromptAndReturnedWritingMatch": true
+    },
+    {
+      "id": 5,
+      "imageSHA256": "5dab48a065eeeaa2994cb2cb1da2bc6f39b2e5c525075484715b9a5828cbc560",
+      "pixels": true,
+      "priorAndPromptAndReturnedWritingMatch": true
+    },
+    {
+      "id": 6,
+      "imageSHA256": "d912b4f4fad8ef82af4610bdc3c89778e3faa27b9ff2cd1ae66e5ab49ba7d6fa",
+      "pixels": true,
+      "priorAndPromptAndReturnedWritingMatch": true
+    },
+    {
+      "id": 7,
+      "imageSHA256": "59989fd77c235c9d55836df9a2ad7151a2096bc1f3941b0374f0c1c77d0a266f",
+      "pixels": true,
+      "priorAndPromptAndReturnedWritingMatch": true
+    },
+    {
+      "id": 8,
+      "imageSHA256": "de12d9855ede089fe579fd5f7cf29071ba69e0423b1605e87b1332d6d00e0b20",
+      "pixels": true,
+      "priorAndPromptAndReturnedWritingMatch": true
+    },
+    {
+      "id": 9,
+      "imageSHA256": "f1cd1a29ed0560147098563b851ede33d0614007baddd0bfbb7afc788e62da5f",
+      "pixels": true,
+      "priorAndPromptAndReturnedWritingMatch": true
+    },
+    {
+      "id": 10,
+      "imageSHA256": "57dd33df5339989cf53a67a0a2f483fb65c9645f37884c8662b480a959fbd76b",
+      "pixels": true,
+      "priorAndPromptAndReturnedWritingMatch": true
+    },
+    {
+      "id": 11,
+      "imageSHA256": "455cbeb9bb5563d3dc75c646daa2b8083101777f1d95a015ac2031b7ec9d8cb9",
+      "pixels": true,
+      "priorAndPromptAndReturnedWritingMatch": true
+    }
+  ],
+  "errors": [],
+  "deepLink": "http://127.0.0.1:4191/banner-run/league/?replay=evidence/matches/rematch-ends-clip.json.gz#seat=11&tick=1200&writing=1",
+  "atTheSameTick": {
+    "writingPhase": "halftime-writing",
+    "movementAdmission": {
+      "status": "returning"
+    },
+    "movementPhaseMessages": 6,
+    "distinctPrompts": true
+  },
+  "mobile": {
+    "viewport": 390,
+    "page": 390,
+    "panel": 358.8125
+  },
+  "live": "Tide 7 · 60.00 s · writing before the roster announcement",
+  "rejected": [
+    "memory",
+    "phase",
+    "signature",
+    "archive",
+    "output",
+    "image",
+    "absent"
+  ]
+}

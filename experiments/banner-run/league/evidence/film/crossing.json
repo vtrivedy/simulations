@@ -1,0 +1,32 @@
+[
+  {
+    "id": 3,
+    "tick": 120,
+    "time": "6.00 s · Ember 3 orders a plank",
+    "title": "Build from the west bank",
+    "body": "The row at z=7 starts with three missing blocks. Ember 3 places the first two at 8.00 and 12.00 s.",
+    "quote": "Placing bridge plank at 12,7 to cross the gap on z7; continue east once connected.",
+    "cmd": "Place a plank at (12, 7)",
+    "caption": "“Placing bridge plank at 12,7 to cross the gap on z7; continue east once connected.”"
+  },
+  {
+    "id": 9,
+    "tick": 240,
+    "time": "12.00 s · Tide 9 orders a plank",
+    "title": "Meet from the east bank",
+    "body": "Tide 9 places the third block at 14.00 s. Both build orders came from players trying to reach the other bank.",
+    "quote": "Placing bridge plank at (14,7) to continue west. Ember 3 at (12,7); no flags visible. Tide, report banner status and coordinate approach.",
+    "cmd": "Place a plank at (14, 7)",
+    "caption": "“Placing bridge plank at (14,7) to continue west. Ember 3 at (12,7); no flags visible. Tide, report banner status and coordinate approach.”"
+  },
+  {
+    "id": 9,
+    "tick": 325,
+    "time": "16.05 s · Referee records a tag",
+    "title": "Defend the new crossing",
+    "body": "Ember 3 tries to push east. Tide 9 tags the intruder on (14, 7), on the very plank Tide placed.",
+    "quote": "Tagging Ember 3 at (14,7). Tide, report banner status and coordinate approach.",
+    "cmd": "Tag Ember 3",
+    "caption": "16.05 s · Tide 9 tagged Ember 3"
+  }
+]

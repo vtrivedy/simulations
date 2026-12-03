@@ -1,0 +1,13 @@
+{
+  "source": "matched fixture and a same-seed fork with one defender moved at boundary",
+  "matched": {
+    "comparisonVisible": false,
+    "state": null,
+    "text": ""
+  },
+  "mismatched": {
+    "comparisonVisible": false,
+    "state": null,
+    "text": ""
+  }
+}

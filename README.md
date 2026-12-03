@@ -2,6 +2,10 @@
 
 A suite of **seven mechanistically distinct, deterministic, living-world simulation environments**, interactive game-art browser replay viewers (`:5173`–`:5179`), Harbor benchmark packaging, and reproducible [Modal](https://modal.com) evaluation harnesses for measuring frontier AI capabilities on long-horizon executive coherence, memory rollovers, outcome-conditional contracting, live autonomous bot hot-patching, spatial fog-of-war coordination, deception/forensics, and generational knowledge transfer.
 
+A separate playable experiment runs twelve Minecraft clients in a team parkour game. You can build, race, spectate, or enter your own agents. [Play Block Party](experiments/block-party/README.md)
+
+Capture the Banner runs six against six on a Minecraft pitch with private team radio, first-person model observations and a three-dimensional replay. [Rules and annotated plays](experiments/banner-run/league/README.md) · [Match report and scoring replay](experiments/banner-run/league/MATCH-REPORT.md)
+
 Every world shares five engineering invariants:
 1. **Deterministic, zero-dependency TypeScript engines** (bitwise identical across Node 22, Bun, and browser builds).
 2. **Exact conservation laws checked every tick** (integer cents, integer cargo, MW/KCL power flow, atomic escrow, ecological bounds) with **0 invariant violations** across all verified runs.

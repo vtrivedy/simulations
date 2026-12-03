@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""Save the exact player prompt before replacing this process with the real CLI."""
+import hashlib
+import os
+from pathlib import Path
+import re
+import sys
+import tempfile
+import uuid
+
+cli = os.environ["BANNER_REAL_CODEX"]
+args = sys.argv[1:]
+if args[:1] == ["exec"] and args[-1:] == ["-"]:
+    run = Path(os.environ["BANNER_RECORDING_DIR"]).resolve()
+    images = [Path(arg[8:]).resolve() for arg in args if arg.startswith("--image=")]
+    if len(images) != 1:
+        raise SystemExit("Expected a single player image")
+    image = images[0]
+    if image.parent not in (run / "images", run / "halftime-images"):
+        raise SystemExit("Image is outside this fixture")
+    if not re.fullmatch(r"tick-\d+-seat-\d+\.png", image.name):
+        raise SystemExit("Unexpected player image name")
+    raw = sys.stdin.buffer.read()
+    folder = run / "prompt-captures" / image.parent.name / image.stem
+    folder.mkdir(parents=True, exist_ok=True)
+    digest = hashlib.sha256(raw).hexdigest()
+    with tempfile.NamedTemporaryFile(dir=folder, delete=False) as saved:
+        saved.write(raw)
+    os.replace(saved.name, folder / (digest + ".txt"))
+    # Keep the input paired to this invocation's actual reply. The frozen
+    # harness still reads its usual private output path when the CLI exits.
+    if "-o" in args:
+        index = args.index("-o") + 1
+        local_output = Path(args[index])
+        if local_output.resolve() != Path.cwd() / "output.json" or local_output.exists():
+            raise SystemExit("Unexpected player reply path")
+        outputs = folder / "replies"
+        outputs.mkdir(exist_ok=True)
+        reply = outputs / (digest + "-" + uuid.uuid4().hex + ".json")
+        local_output.symlink_to(reply)
+        args[index] = str(reply)
+    # The child keeps this PID, its cwd, stdout, stderr and timeout signals.
+    with tempfile.TemporaryFile() as incoming:
+        incoming.write(raw)
+        incoming.seek(0)
+        os.dup2(incoming.fileno(), 0)
+os.execv(cli, [cli, *args])

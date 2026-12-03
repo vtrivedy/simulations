@@ -1,0 +1,39 @@
+[
+  {
+    "round": 2, "team": 0, "focus": 63, "sequence": [41,50,54,63,66,69,70],
+    "bridge": 63, "runners": [0,1,2],
+    "text": "Ember2 called for a plank bridge at (11, 1). Both teammates endorsed that line before the build. All three crossed the new planks at floor height and finished in 4.23–4.53 s. The original crossing for this gap was at lane 9."
+  },
+  {
+    "round": 2, "team": 1, "focus": 77, "sequence": [51,52,63,65,67,68,77],
+    "bridge": 63, "runners": [3],
+    "text": "Ember’s shortcut from another team’s perspective. Tide1 told teammates it would run lane 5, then locked lane 1 after Ember’s public build and crossed the planks. Tide2 and Tide3 stuck to lane 5 and fell. Ember’s private plan never reached Tide."
+  },
+  {
+    "round": 1, "team": 1, "focus": 13, "sequence": [1,4,5,13,23,29,30,37],
+    "bridge": 23, "runners": [3,4,5],
+    "text": "Tide1 proposed lane 1. After hearing two teammates argue for the center, it explicitly switched to lane 5 and built there. All three crossed that bridge. Only Tide2 changed lanes for the later gaps and finished."
+  },
+  {
+    "round": 1, "team": 3, "focus": 25, "sequence": [7,8,18,23,25,34,36,38],
+    "text": "Violet and Tide independently picked the same center bridge at (4, 5). Both builders' first model decisions specify the same piece and anchor. Tide placed it first. On its next decision Violet1 placed an island at (4, 6). The teams had separate chat channels."
+  },
+  {
+    "round": 2, "team": 3, "focus": 64, "sequence": [47,56,57,61,64,73,74,76],
+    "text": "Violet2 first said the center was clear. After both teammates requested a bridge at (11, 5), it acknowledged the missing floor and built exactly there. Violet1 and Violet2 crossed the second gap, then fell at the still-open third gap."
+  },
+  {
+    "round": 3, "team": 3, "focus": 101, "sequence": [86,87,88,95,101,114,115,116],
+    "bridge": 101, "runners": [9,10,11],
+    "text": "Violet3 called the center clear. Both teammates flagged the missing floor in the last gap. Violet3 agreed, laid the requested planks at (19, 5), and all three crossed them. This time the straight center route reached the finish."
+  },
+  {
+    "round": 3, "team": 1, "focus": 103, "sequence": [79,82,92,101,103,105,108,109],
+    "bridge": 101, "runners": [3,4,5],
+    "text": "Tide agreed to pass because it believed the last center gap was already safe. It was open during their chat. Violet then bridged it, and all three Tide racers finished over Violet’s planks. Twelve finishes made the round a draw."
+  },
+  {
+    "round": 1, "team": 2, "focus": 24, "sequence": [11,20,21,22,24,31,32,33],
+    "text": "Lime agreed on a bridge and a straight lane 1 route. The announced bridge overlapped existing floor. Lime1 placed a hurdle instead, and all three racers fell in gap 2. Agreement in chat alone would have misclassified this as a successful plan."
+  }
+]
