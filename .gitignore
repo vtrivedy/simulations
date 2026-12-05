@@ -30,6 +30,7 @@ runs/
 replays/*.jsonl
 replays/*.mp4
 packages/ctf-viewer/videos/*.mp4
+packages/ctf-eval/llm-runs/pvp-*/
 jobs/
 *.log
 

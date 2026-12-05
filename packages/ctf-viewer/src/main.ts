@@ -31,6 +31,11 @@ interface BuiltinReplayEntry {
 
 const BUILTIN_REPLAYS: BuiltinReplayEntry[] = [
   {
+    id: 'pvp-codex-luna-vs-claude-haiku',
+    label: '8-Agent Autonomous MCP: 4× Codex (gpt-6-luna) vs 4× Claude Code (haiku-4-5)',
+    url: './replays/pvp-codex-luna-vs-claude-haiku.json',
+  },
+  {
     id: 'live-pure-4v4-ctf',
     label: 'PURE 4v4 CTF: gpt-6-luna vs claude-haiku-4-5',
     url: './replays/live-pure-4v4-ctf.json',
@@ -104,6 +109,8 @@ class CtfViewerApp {
   private canvas: HTMLCanvasElement;
 
   private primary: LoadedReplay | null = null;
+  private livePollTimer: number | null = null;
+  private livePollEntry: BuiltinReplayEntry | null = null;
   private fork: LoadedReplay | null = null;
   private forkComp: ForkComparison | null = null;
   private forkCompare = false;
@@ -220,7 +227,7 @@ class CtfViewerApp {
         const loaded = await fetchReplay(customReplay, 'custom', customReplay);
         this.setPrimaryReplay(loaded);
       } else {
-        await this.loadBuiltinReplay('live-4v4-bo5-luna-vs-haiku');
+        await this.loadBuiltinReplay(BUILTIN_REPLAYS[0]!.id);
       }
 
       if (customFork) {
@@ -239,9 +246,44 @@ class CtfViewerApp {
 
   private async loadBuiltinReplay(id: string): Promise<void> {
     const entry = BUILTIN_REPLAYS.find((r) => r.id === id) ?? BUILTIN_REPLAYS[0]!;
-    const loaded = await fetchReplay(entry.url, entry.id, entry.label);
+    if (this.livePollTimer !== null) {
+      window.clearInterval(this.livePollTimer);
+      this.livePollTimer = null;
+    }
+    this.livePollEntry = entry;
+    const loaded = await fetchReplay(`${entry.url}?t=${Date.now()}`, entry.id, entry.label);
     this.replaySelectEl.value = entry.id;
     this.setPrimaryReplay(loaded);
+
+    // Auto-follow live match if it is still in progress!
+    const maxBeats = Math.round((loaded.record.config?.limit ?? 800) / 20);
+    if (loaded.frameCount - 1 < maxBeats) {
+      this.beatFloat = Math.max(0, loaded.frameCount - 1);
+      this.syncHud(true);
+      this.livePollTimer = window.setInterval(async () => {
+        if (!this.primary || this.livePollEntry?.id !== entry.id) return;
+        try {
+          const fresh = await fetchReplay(`${entry.url}?t=${Date.now()}`, entry.id, entry.label);
+          if (fresh.frameCount > this.primary.frameCount) {
+            const wasAtTail = this.beatFloat >= this.primary.frameCount - 1.5;
+            const prevBeat = this.beatFloat;
+            this.primary = fresh;
+            this.scrubberEl.max = String(Math.max(0, fresh.frameCount - 1));
+            this.beatFloat = wasAtTail ? fresh.frameCount - 1 : prevBeat;
+            const isStillLive = fresh.frameCount - 1 < maxBeats;
+            this.hudMapTagEl.textContent = `${isStillLive ? '🔴 LIVE · ' : ''}${formatMapFamily(fresh.record.family).toUpperCase()} · #${fresh.record.seed}`;
+            this.rebuildTimelineTicks();
+            this.syncHud(true);
+            if (!isStillLive && this.livePollTimer !== null) {
+              window.clearInterval(this.livePollTimer);
+              this.livePollTimer = null;
+            }
+          }
+        } catch {
+          // Ignore transient partial write
+        }
+      }, 2000);
+    }
   }
 
   private setPrimaryReplay(loaded: LoadedReplay): void {
@@ -250,7 +292,9 @@ class CtfViewerApp {
     this.lastUiBeat = -1;
     this.scrubberEl.max = String(Math.max(0, loaded.frameCount - 1));
     this.scrubberEl.value = '0';
-    this.hudMapTagEl.textContent = `${formatMapFamily(loaded.record.family).toUpperCase()} · #${loaded.record.seed}`;
+    const maxBeatsLive = Math.round((loaded.record.config?.limit ?? 800) / 20);
+    const livePrefix = loaded.frameCount - 1 < maxBeatsLive ? '🔴 LIVE · ' : '';
+    this.hudMapTagEl.textContent = `${livePrefix}${formatMapFamily(loaded.record.family).toUpperCase()} · #${loaded.record.seed}`;
 
     // Support optional teamModels (e.g. ["gpt-6-luna", "claude-haiku-4-5"]) cleanly in top scoreboard!
     const teamModels = loaded.record.meta?.teamModels ?? loaded.record.teamModels;

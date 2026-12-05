@@ -229,7 +229,7 @@ function accumulateFrameTelemetry(acc: VerbTelemetry, frame: ReplayFrame): void 
   }
 }
 
-function formatTriggerLabel(trigger: string): string {
+function formatTriggerLabel(trigger?: string): string {
   switch (trigger) {
     case 'kickoff':
       return 'Kickoff Draft';
@@ -240,13 +240,13 @@ function formatTriggerLabel(trigger: string): string {
     case 'timeout':
       return 'Tactical Timeout';
     default:
-      return trigger.replace(/_/g, ' ');
+      return (trigger ?? 'plan').replace(/_/g, ' ');
   }
 }
 
 function coachEventToIntervention(ev: CoachEvent): CoachIntervention {
   const teamName = TEAM_NAMES[ev.team] ?? `Team ${ev.team}`;
-  const trigLabel = formatTriggerLabel(ev.trigger);
+  const trigLabel = formatTriggerLabel(ev.trigger ?? (ev as unknown as { kind?: string }).kind);
   const kind = ev.patchApplied
     ? 'halftime_patch'
     : ev.kitsChanged
@@ -262,14 +262,17 @@ function coachEventToIntervention(ev: CoachEvent): CoachIntervention {
   else if (ev.directive) badges.push('Directive');
 
   const title = `${teamName} ${trigLabel}${badges.length > 0 ? ` — ${badges.join(' + ')}` : ''}`;
+  const rawSummary = (ev as unknown as { summary?: string }).summary;
+  const effectiveDirective = ev.directive ?? rawSummary;
   const summaryParts: string[] = [];
   if (ev.directive) summaryParts.push(`Directive: "${ev.directive}"`);
+  else if (rawSummary) summaryParts.push(rawSummary);
   if (ev.rationale) summaryParts.push(ev.rationale);
   if (ev.rolledBack && ev.rollbackReason) {
     summaryParts.push(`Rollback reason: ${ev.rollbackReason}`);
   }
   if (summaryParts.length === 0) {
-    summaryParts.push(`Coach ${ev.coachId} evaluated beat ${ev.beat} (${ev.trigger}).`);
+    summaryParts.push(`${teamName} beat ${ev.beat} (${trigLabel}).`);
   }
 
   return {
@@ -278,7 +281,7 @@ function coachEventToIntervention(ev: CoachEvent): CoachIntervention {
     kind,
     title,
     summary: summaryParts.join(' '),
-    directive: ev.directive,
+    directive: effectiveDirective,
     rationale: ev.rationale,
     patchApplied: ev.patchApplied,
     rolledBack: ev.rolledBack,

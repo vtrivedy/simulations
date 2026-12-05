@@ -1,0 +1,334 @@
+{
+  "wallTimeSec": 560,
+  "match": {
+    "format": "pure-4v4-8agent-autonomous-mcp",
+    "map": "broken_river",
+    "seed": 404,
+    "beatsConfigured": 36,
+    "beatsPlayed": 36,
+    "teamSize": 4,
+    "pureRules": true,
+    "teamModels": [
+      "4× codex:gpt-6-luna",
+      "4× claude-code:claude-haiku-4-5"
+    ],
+    "score": [
+      0,
+      1
+    ],
+    "winner": 1,
+    "winnerName": "Tide",
+    "tiebreak": {
+      "winner": 1,
+      "emberBestDist": 5,
+      "tideBestDist": 0
+    },
+    "finalStateHash": "0e3a669080dac7cf",
+    "telemetry": {
+      "commands": {
+        "wait": [
+          13,
+          21
+        ],
+        "look": [
+          0,
+          0
+        ],
+        "go": [
+          125,
+          114
+        ],
+        "tag": [
+          4,
+          5
+        ],
+        "pass": [
+          0,
+          0
+        ],
+        "throw": [
+          0,
+          0
+        ],
+        "place": [
+          1,
+          4
+        ],
+        "demo": [
+          1,
+          0
+        ],
+        "dig": [
+          0,
+          0
+        ],
+        "beacon": [
+          0,
+          0
+        ],
+        "smoke": [
+          0,
+          0
+        ],
+        "bola": [
+          0,
+          0
+        ]
+      },
+      "tagsLanded": [
+        3,
+        2
+      ],
+      "steals": [
+        3,
+        3
+      ],
+      "captures": [
+        0,
+        1
+      ],
+      "returns": [
+        1,
+        0
+      ],
+      "drops": [
+        1,
+        2
+      ],
+      "handoffs": [
+        0,
+        0
+      ],
+      "throwsLaunched": [
+        0,
+        0
+      ],
+      "throwsCaught": [
+        0,
+        0
+      ],
+      "throwsIntercepted": [
+        0,
+        0
+      ],
+      "beaconsPlaced": [
+        0,
+        0
+      ],
+      "beaconsSmashed": [
+        0,
+        0
+      ],
+      "smokesThrown": [
+        0,
+        0
+      ],
+      "bolasLanded": [
+        0,
+        0
+      ],
+      "planksPlaced": [
+        0,
+        4
+      ],
+      "planksDemoed": [
+        1,
+        0
+      ],
+      "dirtDug": [
+        0,
+        0
+      ],
+      "radioSent": [
+        144,
+        144
+      ],
+      "faults": [
+        0,
+        0
+      ],
+      "illegalCommands": [
+        0,
+        0
+      ]
+    },
+    "mcpCallsBySeat": {
+      "E0": 37,
+      "E1": 38,
+      "E2": 37,
+      "E3": 38,
+      "T4": 38,
+      "T5": 37,
+      "T6": 38,
+      "T7": 37
+    },
+    "done": true,
+    "startedAt": "2026-12-05T07:25:33.608Z",
+    "updatedAt": "2026-12-05T07:34:53.690Z"
+  },
+  "mcpOnlyVerifiedAll8": true,
+  "seats": [
+    {
+      "seatId": 0,
+      "callsign": "E0",
+      "harness": "codex",
+      "model": "gpt-6-luna",
+      "exitCode": 0,
+      "durationMs": 549504,
+      "mcpToolCalls": {
+        "ctf_observe": 1,
+        "ctf_step": 36
+      },
+      "nonMcpToolCalls": [],
+      "usage": {
+        "input_tokens": 847988,
+        "cached_input_tokens": 808075,
+        "cache_hit_pct": 95.3,
+        "output_tokens": 2805
+      }
+    },
+    {
+      "seatId": 1,
+      "callsign": "E1",
+      "harness": "codex",
+      "model": "gpt-6-luna",
+      "exitCode": 0,
+      "durationMs": 549683,
+      "mcpToolCalls": {
+        "ctf_observe": 1,
+        "ctf_rules": 1,
+        "ctf_step": 36
+      },
+      "nonMcpToolCalls": [],
+      "usage": {
+        "input_tokens": 885129,
+        "cached_input_tokens": 844918,
+        "cache_hit_pct": 95.5,
+        "output_tokens": 1985
+      }
+    },
+    {
+      "seatId": 2,
+      "callsign": "E2",
+      "harness": "codex",
+      "model": "gpt-6-luna",
+      "exitCode": 0,
+      "durationMs": 549405,
+      "mcpToolCalls": {
+        "ctf_observe": 1,
+        "ctf_step": 36
+      },
+      "nonMcpToolCalls": [],
+      "usage": {
+        "input_tokens": 843840,
+        "cached_input_tokens": 804645,
+        "cache_hit_pct": 95.4,
+        "output_tokens": 1997
+      }
+    },
+    {
+      "seatId": 3,
+      "callsign": "E3",
+      "harness": "codex",
+      "model": "gpt-6-luna",
+      "exitCode": 0,
+      "durationMs": 549525,
+      "mcpToolCalls": {
+        "ctf_rules": 1,
+        "ctf_observe": 1,
+        "ctf_step": 36
+      },
+      "nonMcpToolCalls": [],
+      "usage": {
+        "input_tokens": 879618,
+        "cached_input_tokens": 839569,
+        "cache_hit_pct": 95.4,
+        "output_tokens": 2052
+      }
+    },
+    {
+      "seatId": 4,
+      "callsign": "T4",
+      "harness": "claude-code",
+      "model": "claude-haiku-4-5",
+      "exitCode": 0,
+      "durationMs": 559979,
+      "mcpToolCalls": {
+        "ctf_rules": 1,
+        "ctf_observe": 1,
+        "ctf_step": 36
+      },
+      "nonMcpToolCalls": [],
+      "usage": {
+        "num_turns": 39,
+        "total_cost_usd": 0.42908575000000004,
+        "cache_hit_pct": 95,
+        "output_tokens": 36853
+      }
+    },
+    {
+      "seatId": 5,
+      "callsign": "T5",
+      "harness": "claude-code",
+      "model": "claude-haiku-4-5",
+      "exitCode": 0,
+      "durationMs": 554740,
+      "mcpToolCalls": {
+        "ctf_observe": 1,
+        "ctf_step": 36
+      },
+      "nonMcpToolCalls": [],
+      "usage": {
+        "num_turns": 38,
+        "total_cost_usd": 0.27298725,
+        "cache_hit_pct": 94.4,
+        "output_tokens": 19506
+      }
+    },
+    {
+      "seatId": 6,
+      "callsign": "T6",
+      "harness": "claude-code",
+      "model": "claude-haiku-4-5",
+      "exitCode": 0,
+      "durationMs": 558690,
+      "mcpToolCalls": {
+        "ctf_rules": 1,
+        "ctf_observe": 1,
+        "ctf_step": 36
+      },
+      "nonMcpToolCalls": [],
+      "usage": {
+        "num_turns": 39,
+        "total_cost_usd": 0.26984775,
+        "cache_hit_pct": 94.4,
+        "output_tokens": 18710
+      }
+    },
+    {
+      "seatId": 7,
+      "callsign": "T7",
+      "harness": "claude-code",
+      "model": "claude-haiku-4-5",
+      "exitCode": 0,
+      "durationMs": 556895,
+      "mcpToolCalls": {
+        "ctf_observe": 1,
+        "ctf_step": 36
+      },
+      "nonMcpToolCalls": [],
+      "usage": {
+        "num_turns": 38,
+        "total_cost_usd": 0.47620939999999984,
+        "cache_hit_pct": 94.6,
+        "output_tokens": 44323
+      }
+    }
+  ],
+  "artifacts": {
+    "replay": "/Users/vivektrivedy/Documents/simulations/packages/ctf-eval/llm-runs/pvp-8agents-codex-vs-claude.json",
+    "viewerReplay": "/Users/vivektrivedy/Documents/simulations/packages/ctf-viewer/public/replays/pvp-codex-luna-vs-claude-haiku.json",
+    "events": "/Users/vivektrivedy/Documents/simulations/packages/ctf-eval/llm-runs/pvp-8agents-codex-vs-claude/events.jsonl",
+    "summary": "/Users/vivektrivedy/Documents/simulations/packages/ctf-eval/llm-runs/pvp-8agents-codex-vs-claude/pvp-summary.json"
+  }
+}
