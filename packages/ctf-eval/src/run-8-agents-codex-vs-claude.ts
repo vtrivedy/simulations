@@ -105,7 +105,7 @@ function buildSeatInstruction(seatId: number, beats: number): string {
     '1. Call `ctf_observe` once to see Beat 0.',
     `2. Then call \`ctf_step\` EVERY beat from Beat 0 to Beat ${beats - 1} until output says \`done: true\` ("MATCH OVER").`,
     '3. Include a crisp `radio` message (e.g. `"Bridging North (23,4) next beat"`, `"Enemy T5 crossing North!"`, `"Got flag at (35,12), escort Center!"`) every beat so your teammates can coordinate!',
-    '4. **Be fast & decisive:** Do NOT write long prose before calling `ctf_step` — go straight to the `ctf_step` tool call!',
+    '4. **Be fast & decisive:** Output ZERO prose before calling `ctf_step` — immediately invoke `ctf_step` every single beat!',
     '5. **NEVER STOP EARLY!** Keep calling `ctf_step` until `"MATCH OVER"` (`done: true`).',
   ].join('\n');
 }

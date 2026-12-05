@@ -1,11 +1,11 @@
 {
-  "wallTimeSec": 560,
+  "wallTimeSec": 489.4,
   "match": {
     "format": "pure-4v4-8agent-autonomous-mcp",
     "map": "broken_river",
-    "seed": 404,
-    "beatsConfigured": 36,
-    "beatsPlayed": 36,
+    "seed": 707,
+    "beatsConfigured": 70,
+    "beatsPlayed": 70,
     "teamSize": 4,
     "pureRules": true,
     "teamModels": [
@@ -14,33 +14,33 @@
     ],
     "score": [
       0,
-      1
+      0
     ],
-    "winner": 1,
-    "winnerName": "Tide",
+    "winner": "draw",
+    "winnerName": "Draw",
     "tiebreak": {
-      "winner": 1,
-      "emberBestDist": 5,
-      "tideBestDist": 0
+      "winner": null,
+      "emberBestDist": 17,
+      "tideBestDist": 17
     },
-    "finalStateHash": "0e3a669080dac7cf",
+    "finalStateHash": "f8a4e36929aaa025",
     "telemetry": {
       "commands": {
         "wait": [
-          13,
-          21
+          33,
+          18
         ],
         "look": [
           0,
           0
         ],
         "go": [
-          125,
-          114
+          213,
+          240
         ],
         "tag": [
-          4,
-          5
+          32,
+          20
         ],
         "pass": [
           0,
@@ -51,11 +51,11 @@
           0
         ],
         "place": [
-          1,
-          4
+          2,
+          2
         ],
         "demo": [
-          1,
+          0,
           0
         ],
         "dig": [
@@ -76,24 +76,24 @@
         ]
       },
       "tagsLanded": [
-        3,
-        2
+        16,
+        13
       ],
       "steals": [
-        3,
-        3
+        5,
+        5
       ],
       "captures": [
         0,
-        1
-      ],
-      "returns": [
-        1,
         0
       ],
+      "returns": [
+        2,
+        3
+      ],
       "drops": [
-        1,
-        2
+        3,
+        3
       ],
       "handoffs": [
         0,
@@ -128,11 +128,11 @@
         0
       ],
       "planksPlaced": [
-        0,
-        4
+        2,
+        1
       ],
       "planksDemoed": [
-        1,
+        0,
         0
       ],
       "dirtDug": [
@@ -140,8 +140,8 @@
         0
       ],
       "radioSent": [
-        144,
-        144
+        280,
+        280
       ],
       "faults": [
         0,
@@ -153,18 +153,18 @@
       ]
     },
     "mcpCallsBySeat": {
-      "E0": 37,
-      "E1": 38,
-      "E2": 37,
-      "E3": 38,
-      "T4": 38,
-      "T5": 37,
-      "T6": 38,
-      "T7": 37
+      "E0": 72,
+      "E1": 72,
+      "E2": 71,
+      "E3": 73,
+      "T4": 72,
+      "T5": 71,
+      "T6": 71,
+      "T7": 71
     },
     "done": true,
-    "startedAt": "2026-12-05T07:25:33.608Z",
-    "updatedAt": "2026-12-05T07:34:53.690Z"
+    "startedAt": "2026-12-05T17:59:13.842Z",
+    "updatedAt": "2026-12-05T18:07:23.333Z"
   },
   "mcpOnlyVerifiedAll8": true,
   "seats": [
@@ -174,17 +174,18 @@
       "harness": "codex",
       "model": "gpt-6-luna",
       "exitCode": 0,
-      "durationMs": 549504,
+      "durationMs": 480942,
       "mcpToolCalls": {
+        "ctf_rules": 1,
         "ctf_observe": 1,
-        "ctf_step": 36
+        "ctf_step": 70
       },
       "nonMcpToolCalls": [],
       "usage": {
-        "input_tokens": 847988,
-        "cached_input_tokens": 808075,
-        "cache_hit_pct": 95.3,
-        "output_tokens": 2805
+        "input_tokens": 2817044,
+        "cached_input_tokens": 2744158,
+        "cache_hit_pct": 97.4,
+        "output_tokens": 3867
       }
     },
     {
@@ -193,18 +194,18 @@
       "harness": "codex",
       "model": "gpt-6-luna",
       "exitCode": 0,
-      "durationMs": 549683,
+      "durationMs": 481317,
       "mcpToolCalls": {
-        "ctf_observe": 1,
         "ctf_rules": 1,
-        "ctf_step": 36
+        "ctf_observe": 1,
+        "ctf_step": 70
       },
       "nonMcpToolCalls": [],
       "usage": {
-        "input_tokens": 885129,
-        "cached_input_tokens": 844918,
-        "cache_hit_pct": 95.5,
-        "output_tokens": 1985
+        "input_tokens": 2804320,
+        "cached_input_tokens": 2731853,
+        "cache_hit_pct": 97.4,
+        "output_tokens": 3782
       }
     },
     {
@@ -213,17 +214,17 @@
       "harness": "codex",
       "model": "gpt-6-luna",
       "exitCode": 0,
-      "durationMs": 549405,
+      "durationMs": 480586,
       "mcpToolCalls": {
         "ctf_observe": 1,
-        "ctf_step": 36
+        "ctf_step": 70
       },
       "nonMcpToolCalls": [],
       "usage": {
-        "input_tokens": 843840,
-        "cached_input_tokens": 804645,
-        "cache_hit_pct": 95.4,
-        "output_tokens": 1997
+        "input_tokens": 2780299,
+        "cached_input_tokens": 2707637,
+        "cache_hit_pct": 97.4,
+        "output_tokens": 4031
       }
     },
     {
@@ -232,18 +233,18 @@
       "harness": "codex",
       "model": "gpt-6-luna",
       "exitCode": 0,
-      "durationMs": 549525,
+      "durationMs": 481463,
       "mcpToolCalls": {
         "ctf_rules": 1,
-        "ctf_observe": 1,
-        "ctf_step": 36
+        "ctf_observe": 2,
+        "ctf_step": 70
       },
       "nonMcpToolCalls": [],
       "usage": {
-        "input_tokens": 879618,
-        "cached_input_tokens": 839569,
-        "cache_hit_pct": 95.4,
-        "output_tokens": 2052
+        "input_tokens": 2941931,
+        "cached_input_tokens": 2867089,
+        "cache_hit_pct": 97.5,
+        "output_tokens": 4308
       }
     },
     {
@@ -252,18 +253,18 @@
       "harness": "claude-code",
       "model": "claude-haiku-4-5",
       "exitCode": 0,
-      "durationMs": 559979,
+      "durationMs": 489343,
       "mcpToolCalls": {
         "ctf_rules": 1,
         "ctf_observe": 1,
-        "ctf_step": 36
+        "ctf_step": 70
       },
       "nonMcpToolCalls": [],
       "usage": {
-        "num_turns": 39,
-        "total_cost_usd": 0.42908575000000004,
-        "cache_hit_pct": 95,
-        "output_tokens": 36853
+        "num_turns": 73,
+        "total_cost_usd": 0.6606739000000001,
+        "cache_hit_pct": 97.3,
+        "output_tokens": 31577
       }
     },
     {
@@ -272,17 +273,17 @@
       "harness": "claude-code",
       "model": "claude-haiku-4-5",
       "exitCode": 0,
-      "durationMs": 554740,
+      "durationMs": 488503,
       "mcpToolCalls": {
         "ctf_observe": 1,
-        "ctf_step": 36
+        "ctf_step": 70
       },
       "nonMcpToolCalls": [],
       "usage": {
-        "num_turns": 38,
-        "total_cost_usd": 0.27298725,
-        "cache_hit_pct": 94.4,
-        "output_tokens": 19506
+        "num_turns": 72,
+        "total_cost_usd": 0.5911248499999998,
+        "cache_hit_pct": 97.2,
+        "output_tokens": 26883
       }
     },
     {
@@ -291,18 +292,17 @@
       "harness": "claude-code",
       "model": "claude-haiku-4-5",
       "exitCode": 0,
-      "durationMs": 558690,
+      "durationMs": 487376,
       "mcpToolCalls": {
-        "ctf_rules": 1,
         "ctf_observe": 1,
-        "ctf_step": 36
+        "ctf_step": 70
       },
       "nonMcpToolCalls": [],
       "usage": {
-        "num_turns": 39,
-        "total_cost_usd": 0.26984775,
-        "cache_hit_pct": 94.4,
-        "output_tokens": 18710
+        "num_turns": 72,
+        "total_cost_usd": 0.5835747,
+        "cache_hit_pct": 97.1,
+        "output_tokens": 25725
       }
     },
     {
@@ -311,17 +311,17 @@
       "harness": "claude-code",
       "model": "claude-haiku-4-5",
       "exitCode": 0,
-      "durationMs": 556895,
+      "durationMs": 487760,
       "mcpToolCalls": {
         "ctf_observe": 1,
-        "ctf_step": 36
+        "ctf_step": 70
       },
       "nonMcpToolCalls": [],
       "usage": {
-        "num_turns": 38,
-        "total_cost_usd": 0.47620939999999984,
-        "cache_hit_pct": 94.6,
-        "output_tokens": 44323
+        "num_turns": 72,
+        "total_cost_usd": 0.7197231000000003,
+        "cache_hit_pct": 97.2,
+        "output_tokens": 39276
       }
     }
   ],
