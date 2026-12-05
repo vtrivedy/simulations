@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "game": "banner_run_v2",
+  "benchmark_id": "banner-run-v2-gar-v1",
+  "title": "Banner Run v2 — 6v6 Fog-of-War CTF Team Controller Autoresearch",
+  "variant": "recipe",
+  "editable_paths": [
+    "team/controller.js",
+    "configs/train.json",
+    "configs/smoke.json"
+  ],
+  "budget": {
+    "accounting": "allocated_worker_wall_time",
+    "default_mode": "seconds",
+    "seconds_mode": {
+      "research_seconds": 3600,
+      "smoke_research_seconds": 120
+    },
+    "usd_mode": {
+      "research_usd": 10.0,
+      "smoke_research_usd": 1.0,
+      "wall_seconds": 7200,
+      "smoke_wall_seconds": 600
+    }
+  },
+  "evaluation": {
+    "primary_metric": "paired_win_rate_0_100",
+    "secondary_metrics": [
+      "bradley_terry_elo",
+      "cluster_bootstrap_ci_95",
+      "captures_per_match",
+      "verb_utilization_rate"
+    ],
+    "score_scale": [0, 100],
+    "practice_anchors": [
+      "rush_runners",
+      "fortress_turtle",
+      "engineer_bridge",
+      "relay_pass"
+    ],
+    "full_ladder": [
+      "random_walk",
+      "rush_runners",
+      "fortress_turtle",
+      "engineer_bridge",
+      "relay_pass",
+      "adaptive_tactician"
+    ],
+    "paired_seats": true,
+    "map_families": [
+      "twin_bridges",
+      "high_ridge",
+      "split_islands"
+    ]
+  },
+  "sandbox": {
+    "max_code_chars": 65536,
+    "max_ops_per_beat": 50000,
+    "timeout_ms": 25,
+    "deterministic": true
+  }
+}

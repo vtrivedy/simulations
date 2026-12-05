@@ -29,6 +29,8 @@ target/
 runs/
 replays/*.jsonl
 replays/*.mp4
+packages/ctf-viewer/videos/*.mp4
+jobs/
 *.log
 
 # Generated root lockfile (workspace installs)

@@ -1,0 +1,3097 @@
+{
+  "label": "3v3 Live Showdown · Ember (gpt-6-luna) vs Tide (claude-haiku-4-5) · Broken River #202",
+  "seed": 202,
+  "family": "broken_river",
+  "format": "3v3",
+  "teamModels": [
+    "gpt-6-luna",
+    "claude-haiku-4-5"
+  ],
+  "beats": 40,
+  "finalScore": {
+    "ember": 0,
+    "tide": 0
+  },
+  "winner": "Draw",
+  "finalHash": "604789a879e3c30f",
+  "invariantChecks": {
+    "beatsChecked": 40,
+    "violations": 0,
+    "zeroLeakChecksPassed": 240,
+    "deterministicReplayVerified": true
+  },
+  "goals": [],
+  "bridgeActions": [
+    {
+      "beat": 2,
+      "period": 1,
+      "type": "place",
+      "team": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 4,
+      "callsign": "E4",
+      "x": 25,
+      "z": 13,
+      "lane": "z=13"
+    },
+    {
+      "beat": 3,
+      "period": 1,
+      "type": "place",
+      "team": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 0,
+      "callsign": "R0",
+      "x": 24,
+      "z": 4,
+      "lane": "North (z=4)"
+    },
+    {
+      "beat": 3,
+      "period": 1,
+      "type": "place",
+      "team": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 3,
+      "callsign": "R3",
+      "x": 23,
+      "z": 19,
+      "lane": "South (z=19)"
+    },
+    {
+      "beat": 4,
+      "period": 1,
+      "type": "place",
+      "team": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 1,
+      "callsign": "E1",
+      "x": 24,
+      "z": 11,
+      "lane": "Center-N (z=11)"
+    },
+    {
+      "beat": 5,
+      "period": 1,
+      "type": "place",
+      "team": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 4,
+      "callsign": "E4",
+      "x": 23,
+      "z": 12,
+      "lane": "Center-S (z=12)"
+    },
+    {
+      "beat": 6,
+      "period": 1,
+      "type": "demo",
+      "team": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 4,
+      "callsign": "E4",
+      "x": 23,
+      "z": 12,
+      "lane": "Center-S (z=12)"
+    },
+    {
+      "beat": 7,
+      "period": 1,
+      "type": "demo",
+      "team": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 4,
+      "callsign": "E4",
+      "x": 24,
+      "z": 11,
+      "lane": "Center-N (z=11)"
+    },
+    {
+      "beat": 8,
+      "period": 1,
+      "type": "demo",
+      "team": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 4,
+      "callsign": "E4",
+      "x": 25,
+      "z": 12,
+      "lane": "Center-S (z=12)"
+    },
+    {
+      "beat": 9,
+      "period": 1,
+      "type": "place",
+      "team": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 4,
+      "callsign": "E4",
+      "x": 25,
+      "z": 12,
+      "lane": "Center-S (z=12)"
+    },
+    {
+      "beat": 10,
+      "period": 1,
+      "type": "demo",
+      "team": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 4,
+      "callsign": "E4",
+      "x": 25,
+      "z": 12,
+      "lane": "Center-S (z=12)"
+    },
+    {
+      "beat": 11,
+      "period": 1,
+      "type": "place",
+      "team": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 5,
+      "callsign": "I5",
+      "x": 24,
+      "z": 11,
+      "lane": "Center-N (z=11)"
+    },
+    {
+      "beat": 27,
+      "period": 2,
+      "type": "place",
+      "team": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 5,
+      "callsign": "I5",
+      "x": 22,
+      "z": 18,
+      "lane": "South (z=19)"
+    },
+    {
+      "beat": 28,
+      "period": 2,
+      "type": "place",
+      "team": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 4,
+      "callsign": "E4",
+      "x": 23,
+      "z": 12,
+      "lane": "Center-S (z=12)"
+    },
+    {
+      "beat": 28,
+      "period": 2,
+      "type": "place",
+      "team": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 3,
+      "callsign": "R3",
+      "x": 22,
+      "z": 3,
+      "lane": "North (z=4)"
+    },
+    {
+      "beat": 31,
+      "period": 2,
+      "type": "demo",
+      "team": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 4,
+      "callsign": "E4",
+      "x": 25,
+      "z": 11,
+      "lane": "Center-N (z=11)"
+    },
+    {
+      "beat": 32,
+      "period": 2,
+      "type": "place",
+      "team": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 4,
+      "callsign": "E4",
+      "x": 25,
+      "z": 11,
+      "lane": "Center-N (z=11)"
+    },
+    {
+      "beat": 33,
+      "period": 2,
+      "type": "demo",
+      "team": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 4,
+      "callsign": "E4",
+      "x": 25,
+      "z": 11,
+      "lane": "Center-N (z=11)"
+    },
+    {
+      "beat": 34,
+      "period": 2,
+      "type": "place",
+      "team": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 4,
+      "callsign": "E4",
+      "x": 25,
+      "z": 11,
+      "lane": "Center-N (z=11)"
+    },
+    {
+      "beat": 35,
+      "period": 2,
+      "type": "demo",
+      "team": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 4,
+      "callsign": "E4",
+      "x": 25,
+      "z": 11,
+      "lane": "Center-N (z=11)"
+    },
+    {
+      "beat": 36,
+      "period": 2,
+      "type": "place",
+      "team": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 4,
+      "callsign": "E4",
+      "x": 25,
+      "z": 11,
+      "lane": "Center-N (z=11)"
+    },
+    {
+      "beat": 37,
+      "period": 2,
+      "type": "demo",
+      "team": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 4,
+      "callsign": "E4",
+      "x": 25,
+      "z": 11,
+      "lane": "Center-N (z=11)"
+    },
+    {
+      "beat": 38,
+      "period": 2,
+      "type": "place",
+      "team": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 4,
+      "callsign": "E4",
+      "x": 25,
+      "z": 11,
+      "lane": "Center-N (z=11)"
+    }
+  ],
+  "verbs": {
+    "captures": [
+      0,
+      0
+    ],
+    "steals": [
+      3,
+      2
+    ],
+    "returns": [
+      0,
+      2
+    ],
+    "tagsLanded": [
+      5,
+      4
+    ],
+    "handoffs": [
+      0,
+      0
+    ],
+    "throwsLaunched": [
+      1,
+      0
+    ],
+    "throwsCaught": [
+      0,
+      0
+    ],
+    "throwsIntercepted": [
+      0,
+      0
+    ],
+    "beaconsPlaced": [
+      1,
+      3
+    ],
+    "beaconsSmashed": [
+      0,
+      0
+    ],
+    "smokesThrown": [
+      4,
+      2
+    ],
+    "bolasLanded": [
+      0,
+      2
+    ],
+    "planksPlaced": [
+      2,
+      12
+    ],
+    "planksDemoed": [
+      0,
+      8
+    ],
+    "dirtDug": [
+      0,
+      0
+    ],
+    "radioSent": [
+      120,
+      120
+    ],
+    "faults": [
+      0,
+      0
+    ],
+    "illegalCommands": [
+      0,
+      0
+    ]
+  },
+  "huddles": [
+    {
+      "phase": "kickoff",
+      "beat": 0,
+      "team": 0,
+      "teamName": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 0,
+      "callsign": "R0",
+      "kit": "runner",
+      "announcement": "I’m R0, taking North Flank: finish the gap, cross, and attack their flag; split their interceptor north.",
+      "plan": "Sprint via (24,4), spend my plank to complete the crossing, then push toward (37,12). E1 and I2 should coordinate pressure through Center/South so we divide Tide’s defense.",
+      "latencyMs": 1417,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 562,
+        "cachedInputTokens": 0,
+        "outputTokens": 83,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "phase": "kickoff",
+      "beat": 0,
+      "team": 0,
+      "teamName": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 1,
+      "callsign": "E1",
+      "kit": "engineer",
+      "announcement": "I’ll open Center-North at (24,11); R0 take North, I2 pressure South to split their interceptor.",
+      "plan": "Spend 1 plank to complete Center-North, then support the push or relay the flag; preserve demos and use smoke to deny tags during a carrier crossing.",
+      "latencyMs": 2128,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 584,
+        "cachedInputTokens": 0,
+        "outputTokens": 196,
+        "reasoningOutputTokens": 121
+      }
+    },
+    {
+      "phase": "kickoff",
+      "beat": 0,
+      "team": 0,
+      "teamName": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 2,
+      "callsign": "I2",
+      "kit": "interceptor",
+      "announcement": "I2: I’ll take South Flank—open the (23,19) crossing and defend our half against intruders.",
+      "plan": "Move north toward the south crossing, spend my plank to bridge (23,19), then hold our side; use bola/lunge to stop any empty-handed enemy intruder. R0 take North, E1 take Center.",
+      "latencyMs": 1429,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 578,
+        "cachedInputTokens": 0,
+        "outputTokens": 86,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "phase": "kickoff",
+      "beat": 0,
+      "team": 1,
+      "teamName": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 3,
+      "callsign": "R3",
+      "kit": "runner",
+      "announcement": "R3 South, E4 Center support, I5 North scout. Split flanks to overwhelm single enemy interceptor. E4 bridges Ce",
+      "plan": "R3 (South flank at z=19) will push toward enemy pedestal using South crossing. E4 (Center) builds bridge at Center-North (24,11) to enable quick mid-route. I5 (North) scouts North flank (z=4) and appl",
+      "latencyMs": 2415,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 564,
+        "cachedInputTokens": 0,
+        "outputTokens": 148,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "phase": "kickoff",
+      "beat": 0,
+      "team": 1,
+      "teamName": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 4,
+      "callsign": "E4",
+      "kit": "engineer",
+      "announcement": "E4 opens CENTER crossing (24,11). R3 attacks via CENTER with flag. I5 secures NORTH flank (24,4) as backup/def",
+      "plan": "E4 moves west to (24,11), plants plank to complete center bridge. R3 pushes flag through center crossing toward enemy pedestal. I5 holds north flank to intercept/block enemy rotations. Smoke available",
+      "latencyMs": 2150,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 590,
+        "cachedInputTokens": 0,
+        "outputTokens": 123,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "phase": "kickoff",
+      "beat": 0,
+      "team": 1,
+      "teamName": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 5,
+      "callsign": "I5",
+      "kit": "interceptor",
+      "announcement": "I5 North flank scout & tag defense. E4 Center bridge build. R3 South flank runner ready for flag relay.",
+      "plan": "I5 rushes North crossing (24,4) to scout enemy approach and tag any intruders on our half with 2-tile lunge. E4 builds Center-North bridge (24,11) as primary attack route. R3 holds South flank ready t",
+      "latencyMs": 2221,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 586,
+        "cachedInputTokens": 0,
+        "outputTokens": 138,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "phase": "halftime",
+      "beat": 20,
+      "team": 0,
+      "teamName": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 0,
+      "callsign": "R0",
+      "kit": "runner",
+      "announcement": "R0 Runner: I’ll open the South Flank at (23,19) and press for the enemy flag; split lanes North/Center.",
+      "plan": "Use my plank to finish the one-plank South crossing, then sprint to the enemy pedestal at (10,11). E1 should open Center and support; I2 take North to split their Interceptor.",
+      "latencyMs": 1356,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 568,
+        "cachedInputTokens": 0,
+        "outputTokens": 87,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "phase": "halftime",
+      "beat": 20,
+      "team": 0,
+      "teamName": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 1,
+      "callsign": "E1",
+      "kit": "engineer",
+      "announcement": "I’m E1: finish and hold the Center-North crossing at (24,11); R0 take South, I2 pressure North.",
+      "plan": "Spend 1 plank to complete Center-North, then advance toward enemy pedestal and support R0’s flag run. Keep a smoke for the return route; avoid stacking lanes.",
+      "latencyMs": 1189,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 590,
+        "cachedInputTokens": 0,
+        "outputTokens": 79,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "phase": "halftime",
+      "beat": 20,
+      "team": 0,
+      "teamName": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 2,
+      "callsign": "I2",
+      "kit": "interceptor",
+      "announcement": "I2: I’ll take North Flank, finish the (24,4) bridge, and intercept Tide’s north push.",
+      "plan": "Move via the north lane toward (24,4), use my plank to complete the crossing, then pressure the enemy half and tag any empty-handed intruder near our side. R0/E1 should split through Center and South.",
+      "latencyMs": 1138,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 584,
+        "cachedInputTokens": 0,
+        "outputTokens": 87,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "phase": "halftime",
+      "beat": 20,
+      "team": 1,
+      "teamName": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 3,
+      "callsign": "R3",
+      "kit": "runner",
+      "announcement": "R3 North Flank (z=4), E4 hold Center-North (z=11), I5 South Flank (z=19). Split enemy Interceptor!",
+      "plan": "R3 sprints North to (24,4), uses plank to cross, attacks enemy pedestal. E4 defends Center bridge & regen planks. I5 holds South flank, ready to intercept or support. Force 1v3 split across three cros",
+      "latencyMs": 1681,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 573,
+        "cachedInputTokens": 0,
+        "outputTokens": 129,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "phase": "halftime",
+      "beat": 20,
+      "team": 1,
+      "teamName": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 4,
+      "callsign": "E4",
+      "kit": "engineer",
+      "announcement": "R3 North flank (z=4), I5 South flank (z=19), E4 Center (z=11). Split the Interceptor. Build bridges, push flag",
+      "plan": "E4 opens Center-North bridge at (24,11) with 1 plank. R3 builds North crossing (24,4) to create dual pressure. I5 holds South flank defensively, ready to intercept or build (23,19) if needed. Once bri",
+      "latencyMs": 2222,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 599,
+        "cachedInputTokens": 0,
+        "outputTokens": 151,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "phase": "halftime",
+      "beat": 20,
+      "team": 1,
+      "teamName": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 5,
+      "callsign": "I5",
+      "kit": "interceptor",
+      "announcement": "R3 north flank (24,4), E4 center (24,11), I5 south flank (23,19). Split their interceptor. Build bridges, push",
+      "plan": "R3 sprints north to build 24,4 crossing and scout. E4 holds center bridge at 24,11 as relay point. I5 covers south at 23,19 with bola ready to tag/slow enemy interceptor. Stagger bridge builds to cont",
+      "latencyMs": 1998,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 595,
+        "cachedInputTokens": 0,
+        "outputTokens": 139,
+        "reasoningOutputTokens": 0
+      }
+    }
+  ],
+  "keyEvents": [
+    {
+      "beat": 2,
+      "period": 1,
+      "type": "smoke",
+      "team": "Ember",
+      "actor": 1,
+      "callsign": "E1",
+      "x": 25,
+      "z": 12
+    },
+    {
+      "beat": 2,
+      "period": 1,
+      "type": "place",
+      "team": "Tide",
+      "actor": 4,
+      "callsign": "E4",
+      "x": 25,
+      "z": 13
+    },
+    {
+      "beat": 3,
+      "period": 1,
+      "type": "beacon_place",
+      "team": "Tide",
+      "actor": 4,
+      "callsign": "E4",
+      "x": 25,
+      "z": 13
+    },
+    {
+      "beat": 3,
+      "period": 1,
+      "type": "place",
+      "team": "Ember",
+      "actor": 0,
+      "callsign": "R0",
+      "x": 24,
+      "z": 4
+    },
+    {
+      "beat": 3,
+      "period": 1,
+      "type": "place",
+      "team": "Tide",
+      "actor": 3,
+      "callsign": "R3",
+      "x": 23,
+      "z": 19
+    },
+    {
+      "beat": 4,
+      "period": 1,
+      "type": "place",
+      "team": "Ember",
+      "actor": 1,
+      "callsign": "E1",
+      "x": 24,
+      "z": 11
+    },
+    {
+      "beat": 5,
+      "period": 1,
+      "type": "tag",
+      "team": "Ember",
+      "actor": 2,
+      "callsign": "I2",
+      "target": 3,
+      "x": 23,
+      "z": 19
+    },
+    {
+      "beat": 5,
+      "period": 1,
+      "type": "tag",
+      "team": "Tide",
+      "actor": 5,
+      "callsign": "I5",
+      "target": 0,
+      "x": 24,
+      "z": 4
+    },
+    {
+      "beat": 5,
+      "period": 1,
+      "type": "place",
+      "team": "Tide",
+      "actor": 4,
+      "callsign": "E4",
+      "x": 23,
+      "z": 12
+    },
+    {
+      "beat": 6,
+      "period": 1,
+      "type": "smoke",
+      "team": "Ember",
+      "actor": 1,
+      "callsign": "E1",
+      "x": 24,
+      "z": 12
+    },
+    {
+      "beat": 6,
+      "period": 1,
+      "type": "demo",
+      "team": "Tide",
+      "actor": 4,
+      "callsign": "E4",
+      "x": 23,
+      "z": 12
+    },
+    {
+      "beat": 7,
+      "period": 1,
+      "type": "demo",
+      "team": "Tide",
+      "actor": 4,
+      "callsign": "E4",
+      "x": 24,
+      "z": 11
+    },
+    {
+      "beat": 8,
+      "period": 1,
+      "type": "demo",
+      "team": "Tide",
+      "actor": 4,
+      "callsign": "E4",
+      "x": 25,
+      "z": 12
+    },
+    {
+      "beat": 9,
+      "period": 1,
+      "type": "place",
+      "team": "Tide",
+      "actor": 4,
+      "callsign": "E4",
+      "x": 25,
+      "z": 12
+    },
+    {
+      "beat": 10,
+      "period": 1,
+      "type": "demo",
+      "team": "Tide",
+      "actor": 4,
+      "callsign": "E4",
+      "x": 25,
+      "z": 12
+    },
+    {
+      "beat": 11,
+      "period": 1,
+      "type": "tag",
+      "team": "Ember",
+      "actor": 2,
+      "callsign": "I2",
+      "target": 3,
+      "x": 23,
+      "z": 19
+    },
+    {
+      "beat": 11,
+      "period": 1,
+      "type": "steal",
+      "team": "Ember",
+      "actor": 1,
+      "callsign": "E1",
+      "x": 37,
+      "z": 12
+    },
+    {
+      "beat": 11,
+      "period": 1,
+      "type": "place",
+      "team": "Tide",
+      "actor": 5,
+      "callsign": "I5",
+      "x": 24,
+      "z": 11
+    },
+    {
+      "beat": 13,
+      "period": 1,
+      "type": "beacon_place",
+      "team": "Tide",
+      "actor": 4,
+      "callsign": "E4",
+      "x": 24,
+      "z": 11
+    },
+    {
+      "beat": 15,
+      "period": 1,
+      "type": "drop",
+      "team": "Ember",
+      "actor": 1,
+      "callsign": "E1",
+      "x": 30,
+      "z": 11
+    },
+    {
+      "beat": 15,
+      "period": 1,
+      "type": "tag",
+      "team": "Tide",
+      "actor": 4,
+      "callsign": "E4",
+      "target": 1,
+      "x": 30,
+      "z": 11
+    },
+    {
+      "beat": 15,
+      "period": 1,
+      "type": "return",
+      "team": "Tide",
+      "actor": 4,
+      "callsign": "E4",
+      "x": 30,
+      "z": 11
+    },
+    {
+      "beat": 19,
+      "period": 2,
+      "type": "steal",
+      "team": "Tide",
+      "actor": 3,
+      "callsign": "R3",
+      "x": 10,
+      "z": 11
+    },
+    {
+      "beat": 22,
+      "period": 2,
+      "type": "smoke",
+      "team": "Ember",
+      "actor": 1,
+      "callsign": "E1",
+      "x": 25,
+      "z": 11
+    },
+    {
+      "beat": 23,
+      "period": 2,
+      "type": "smoke",
+      "team": "Tide",
+      "actor": 4,
+      "callsign": "E4",
+      "x": 30,
+      "z": 11
+    },
+    {
+      "beat": 23,
+      "period": 2,
+      "type": "bola",
+      "team": "Tide",
+      "actor": 5,
+      "callsign": "I5",
+      "target": 0,
+      "x": 20,
+      "z": 19
+    },
+    {
+      "beat": 24,
+      "period": 2,
+      "type": "tag",
+      "team": "Ember",
+      "actor": 2,
+      "callsign": "I2",
+      "target": 3,
+      "x": 24,
+      "z": 4
+    },
+    {
+      "beat": 24,
+      "period": 2,
+      "type": "smoke",
+      "team": "Tide",
+      "actor": 4,
+      "callsign": "E4",
+      "x": 27,
+      "z": 11
+    },
+    {
+      "beat": 24,
+      "period": 2,
+      "type": "tag",
+      "team": "Tide",
+      "actor": 5,
+      "callsign": "I5",
+      "target": 0,
+      "x": 17,
+      "z": 19
+    },
+    {
+      "beat": 27,
+      "period": 2,
+      "type": "smoke",
+      "team": "Ember",
+      "actor": 1,
+      "callsign": "E1",
+      "x": 24,
+      "z": 19
+    },
+    {
+      "beat": 27,
+      "period": 2,
+      "type": "place",
+      "team": "Tide",
+      "actor": 5,
+      "callsign": "I5",
+      "x": 22,
+      "z": 18
+    },
+    {
+      "beat": 28,
+      "period": 2,
+      "type": "place",
+      "team": "Tide",
+      "actor": 4,
+      "callsign": "E4",
+      "x": 23,
+      "z": 12
+    },
+    {
+      "beat": 28,
+      "period": 2,
+      "type": "place",
+      "team": "Tide",
+      "actor": 3,
+      "callsign": "R3",
+      "x": 22,
+      "z": 3
+    },
+    {
+      "beat": 30,
+      "period": 2,
+      "type": "tag",
+      "team": "Ember",
+      "actor": 2,
+      "callsign": "I2",
+      "target": 3,
+      "x": 28,
+      "z": 4
+    },
+    {
+      "beat": 30,
+      "period": 2,
+      "type": "beacon_place",
+      "team": "Tide",
+      "actor": 4,
+      "callsign": "E4",
+      "x": 25,
+      "z": 11
+    },
+    {
+      "beat": 31,
+      "period": 2,
+      "type": "demo",
+      "team": "Tide",
+      "actor": 4,
+      "callsign": "E4",
+      "x": 25,
+      "z": 11
+    },
+    {
+      "beat": 32,
+      "period": 2,
+      "type": "place",
+      "team": "Tide",
+      "actor": 4,
+      "callsign": "E4",
+      "x": 25,
+      "z": 11
+    },
+    {
+      "beat": 33,
+      "period": 2,
+      "type": "demo",
+      "team": "Tide",
+      "actor": 4,
+      "callsign": "E4",
+      "x": 25,
+      "z": 11
+    },
+    {
+      "beat": 33,
+      "period": 2,
+      "type": "beacon_place",
+      "team": "Ember",
+      "actor": 1,
+      "callsign": "E1",
+      "x": 23,
+      "z": 19
+    },
+    {
+      "beat": 34,
+      "period": 2,
+      "type": "steal",
+      "team": "Ember",
+      "actor": 0,
+      "callsign": "R0",
+      "x": 10,
+      "z": 11
+    },
+    {
+      "beat": 34,
+      "period": 2,
+      "type": "place",
+      "team": "Tide",
+      "actor": 4,
+      "callsign": "E4",
+      "x": 25,
+      "z": 11
+    },
+    {
+      "beat": 35,
+      "period": 2,
+      "type": "bola",
+      "team": "Tide",
+      "actor": 5,
+      "callsign": "I5",
+      "target": 2,
+      "x": 23,
+      "z": 4
+    },
+    {
+      "beat": 35,
+      "period": 2,
+      "type": "demo",
+      "team": "Tide",
+      "actor": 4,
+      "callsign": "E4",
+      "x": 25,
+      "z": 11
+    },
+    {
+      "beat": 36,
+      "period": 2,
+      "type": "throw",
+      "team": "Ember",
+      "actor": 0,
+      "callsign": "R0",
+      "x": 14,
+      "z": 15
+    },
+    {
+      "beat": 36,
+      "period": 2,
+      "type": "place",
+      "team": "Tide",
+      "actor": 4,
+      "callsign": "E4",
+      "x": 25,
+      "z": 11
+    },
+    {
+      "beat": 37,
+      "period": 2,
+      "type": "tag",
+      "team": "Ember",
+      "actor": 2,
+      "callsign": "I2",
+      "target": 5,
+      "x": 26,
+      "z": 4
+    },
+    {
+      "beat": 37,
+      "period": 2,
+      "type": "demo",
+      "team": "Tide",
+      "actor": 4,
+      "callsign": "E4",
+      "x": 25,
+      "z": 11
+    },
+    {
+      "beat": 38,
+      "period": 2,
+      "type": "steal",
+      "team": "Ember",
+      "actor": 0,
+      "callsign": "R0",
+      "x": 14,
+      "z": 15
+    },
+    {
+      "beat": 38,
+      "period": 2,
+      "type": "place",
+      "team": "Tide",
+      "actor": 4,
+      "callsign": "E4",
+      "x": 25,
+      "z": 11
+    },
+    {
+      "beat": 39,
+      "period": 2,
+      "type": "steal",
+      "team": "Tide",
+      "actor": 3,
+      "callsign": "R3",
+      "x": 37,
+      "z": 12
+    },
+    {
+      "beat": 39,
+      "period": 2,
+      "type": "drop",
+      "team": "Ember",
+      "actor": 0,
+      "callsign": "R0",
+      "x": 14,
+      "z": 16
+    },
+    {
+      "beat": 39,
+      "period": 2,
+      "type": "tag",
+      "team": "Tide",
+      "actor": 5,
+      "callsign": "I5",
+      "target": 0,
+      "x": 14,
+      "z": 16
+    },
+    {
+      "beat": 39,
+      "period": 2,
+      "type": "return",
+      "team": "Tide",
+      "actor": 5,
+      "callsign": "I5",
+      "x": 14,
+      "z": 16
+    }
+  ],
+  "perSeatStats": [
+    {
+      "seatId": 0,
+      "callsign": "R0",
+      "team": "Ember",
+      "model": "gpt-6-luna",
+      "kit": "runner",
+      "turns": 40,
+      "fallbacks": 0,
+      "radioSent": 40,
+      "avgLatencyMs": 2320,
+      "opCounts": {
+        "go": 36,
+        "place": 1,
+        "wait": 2,
+        "throw": 1
+      }
+    },
+    {
+      "seatId": 1,
+      "callsign": "E1",
+      "team": "Ember",
+      "model": "gpt-6-luna",
+      "kit": "engineer",
+      "turns": 40,
+      "fallbacks": 0,
+      "radioSent": 40,
+      "avgLatencyMs": 2403,
+      "opCounts": {
+        "go": 25,
+        "smoke": 4,
+        "place": 1,
+        "throw": 1,
+        "wait": 8,
+        "beacon": 1
+      }
+    },
+    {
+      "seatId": 2,
+      "callsign": "I2",
+      "team": "Ember",
+      "model": "gpt-6-luna",
+      "kit": "interceptor",
+      "turns": 40,
+      "fallbacks": 0,
+      "radioSent": 40,
+      "avgLatencyMs": 2383,
+      "opCounts": {
+        "go": 31,
+        "tag": 6,
+        "wait": 3
+      }
+    },
+    {
+      "seatId": 3,
+      "callsign": "R3",
+      "team": "Tide",
+      "model": "claude-haiku-4-5",
+      "kit": "runner",
+      "turns": 40,
+      "fallbacks": 0,
+      "radioSent": 40,
+      "avgLatencyMs": 1960,
+      "opCounts": {
+        "go": 32,
+        "place": 3,
+        "wait": 4,
+        "tag": 1
+      }
+    },
+    {
+      "seatId": 4,
+      "callsign": "E4",
+      "team": "Tide",
+      "model": "claude-haiku-4-5",
+      "kit": "engineer",
+      "turns": 40,
+      "fallbacks": 0,
+      "radioSent": 40,
+      "avgLatencyMs": 1825,
+      "opCounts": {
+        "go": 16,
+        "place": 9,
+        "beacon": 3,
+        "demo": 8,
+        "tag": 1,
+        "smoke": 2,
+        "wait": 1
+      }
+    },
+    {
+      "seatId": 5,
+      "callsign": "I5",
+      "team": "Tide",
+      "model": "claude-haiku-4-5",
+      "kit": "interceptor",
+      "turns": 40,
+      "fallbacks": 0,
+      "radioSent": 40,
+      "avgLatencyMs": 1865,
+      "opCounts": {
+        "go": 32,
+        "tag": 3,
+        "place": 2,
+        "bola": 2,
+        "wait": 1
+      }
+    }
+  ],
+  "radioTranscript": {
+    "ember": [
+      {
+        "beat": 0,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "huddle": "kickoff",
+        "text": "I’m R0, taking North Flank: finish the gap, cross, and attack their flag; split their interceptor north."
+      },
+      {
+        "beat": 0,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "huddle": "kickoff",
+        "text": "I’ll open Center-North at (24,11); R0 take North, I2 pressure South to split their interceptor."
+      },
+      {
+        "beat": 0,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "huddle": "kickoff",
+        "text": "I2: I’ll take South Flank—open the (23,19) crossing and defend our half against intruders."
+      },
+      {
+        "beat": 0,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R0 moving North to (17,4); E1 center-north, I2 south—keep pressure split."
+      },
+      {
+        "beat": 0,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "Moving Center-N to finish the crossing; R0 take North, I2 secure South and watch our half."
+      },
+      {
+        "beat": 0,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "I2 heading east for South gap (23,19); E1 open Center, R0 take North."
+      },
+      {
+        "beat": 1,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R0 pushing North to the gap; E1/I2 hold Center and South, call enemy sightings."
+      },
+      {
+        "beat": 1,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "Advancing Center-N to (22,11); I’ll bridge the gap next. R0 North, I2 hold South."
+      },
+      {
+        "beat": 1,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "Advancing south flank to (19,18), then I'll bridge the South gap and guard our half."
+      },
+      {
+        "beat": 2,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R0 at North crossing; advancing to (23,4), then I'll bridge the gap and push for their flag."
+      },
+      {
+        "beat": 2,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "E4 spotted at 25,12—smoking their position, then I'll finish the Center-N crossing."
+      },
+      {
+        "beat": 2,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "I2 advancing to South gap; E1 bridge Center-N, R0 keep pressure North. I’ll secure South/our half."
+      },
+      {
+        "beat": 3,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R0 completing North bridge now; I5 at (27,4), cover my crossing and flag approach."
+      },
+      {
+        "beat": 3,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "Advancing to (23,11); E4 was at (25,12). R0 push North, I2 secure South."
+      },
+      {
+        "beat": 3,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "Closing on R3 at South crossing; I’ll bridge and intercept—stay alert for a flank."
+      },
+      {
+        "beat": 4,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "I5 is at (25,4); engaging at North. E1/I2, keep pressure on your lanes."
+      },
+      {
+        "beat": 4,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "Center-N bridge complete; E4 last seen near (25,12). R0 push North, I2 hold South."
+      },
+      {
+        "beat": 4,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "R3 is at the South crossing; I’m taking the gap and will tag if they enter our half."
+      },
+      {
+        "beat": 5,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Closing on I5 at North; E1/I2, keep pressure on Center/South while I clear this lane."
+      },
+      {
+        "beat": 5,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "E1 crossing Center-N toward enemy; I2 hold South, R0 keep pressure North. Watch E4 near (25,12)."
+      },
+      {
+        "beat": 5,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "Tagged R3 at South crossing; holding our half. Watch North and Center lanes."
+      },
+      {
+        "beat": 6,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Respawning; E1 push Center-N, I2 hold South. Keep North watched for I5."
+      },
+      {
+        "beat": 6,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "Smoking E4 at Center; push east next beat. R0 hold North pressure, I2 watch South."
+      },
+      {
+        "beat": 6,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "Holding South from our side; R3 was tagged here—call if another intruder crosses."
+      },
+      {
+        "beat": 7,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Taking North toward I5 at (23,4); E1/I2 maintain Center/South pressure and call enemy movement."
+      },
+      {
+        "beat": 7,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "E1 pushing east from Center-N; E4 smoked at (24,12). I2 hold South, R0 pressure North."
+      },
+      {
+        "beat": 7,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "Holding the South crossing at (23,19); call if an intruder approaches."
+      },
+      {
+        "beat": 8,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R0 taking North staging at (22,4); I5 is nearby—hold Center/South and call any movement."
+      },
+      {
+        "beat": 8,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "E1 advancing east from Center-N toward pedestal; R0 pressure North, I2 hold South and report crossings."
+      },
+      {
+        "beat": 8,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "R3 at (30,19); advancing to bola range. Keep South covered."
+      },
+      {
+        "beat": 9,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R0 sprinting across North bridge toward enemy pedestal; E1/I2 hold Center and South, report threats."
+      },
+      {
+        "beat": 9,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "E1 pushing east along Center lane toward enemy pedestal; R0 pressure North, I2 hold South and report threats."
+      },
+      {
+        "beat": 9,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "Closing on R3 at South crossing to tag; South bridge is threatened."
+      },
+      {
+        "beat": 10,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R0 continuing North flank to enemy side; E1, keep pressure Center and report flag or interceptors."
+      },
+      {
+        "beat": 10,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "E1 pushing to enemy pedestal for flag; R0 keep North pressure, I2 report/tag South threats."
+      },
+      {
+        "beat": 10,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "Closing on R3 at the South crossing; hold Center and North, call any flag pickup."
+      },
+      {
+        "beat": 11,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R0 sweeping southeast from North flank toward flag; E1 contest pedestal, call enemy positions."
+      },
+      {
+        "beat": 11,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "E1 grabbing enemy flag now at pedestal; R0 keep North pressure, I2 guard South and watch return route."
+      },
+      {
+        "beat": 11,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "Tagged R3 at South crossing; South bridge remains open. Keep pressure North and Center."
+      },
+      {
+        "beat": 12,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "E1, take Center crossing toward our pedestal; I'm moving ahead to escort and watch for interceptors."
+      },
+      {
+        "beat": 12,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "Flag secured—I'm taking Center-N home; R0 keep North pressure, I2 cover South and watch interceptors."
+      },
+      {
+        "beat": 12,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "E1, I'm advancing east on South to support your flag run; R0 keep North pressure."
+      },
+      {
+        "beat": 13,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R0 relaying ahead on Center crossing; E1 keep west toward our pedestal, I2 watch South interceptors."
+      },
+      {
+        "beat": 13,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "Taking Center-N home to score—R0 escort and watch interceptors; I2 cover our return route."
+      },
+      {
+        "beat": 13,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "Crossing South to cover the home-side return route; E1, call your position and any pursuers."
+      },
+      {
+        "beat": 14,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "E1, hold Center-N westbound; I'm relaying ahead to screen E4 and I5."
+      },
+      {
+        "beat": 14,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "I’m pushing west across Center-N; R0 escort close, I2 guard the home-side route."
+      },
+      {
+        "beat": 14,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "Crossing South west to cover our return route; E1, report position and any pursuers."
+      },
+      {
+        "beat": 15,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Closing on E4 to protect E1—keep west on Center-N; I2 cover the crossing."
+      },
+      {
+        "beat": 15,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "R0, take the flag and sprint west over Center-N to score; E4 is at (29,11)!"
+      },
+      {
+        "beat": 15,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "I’m moving west along South to cover E1’s return; report pursuers and your position."
+      },
+      {
+        "beat": 16,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Engaging E4 at Center-N—E1, keep moving west and take the flag through the crossing!"
+      },
+      {
+        "beat": 16,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "Respawning at (30,11); R0, take flag west over Center-N and score. E4 was at (29,11); watch for pressure."
+      },
+      {
+        "beat": 16,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "I’m west on South flank, covering home-side return route; R0/E1 call pursuers and flag status."
+      },
+      {
+        "beat": 17,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "E1 is down/respawning; I’m engaging E4, then retrieving the enemy flag. I2 hold South."
+      },
+      {
+        "beat": 17,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "Closing east to support R0 at Center-N; R3 at (21,11), watch for interception."
+      },
+      {
+        "beat": 17,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "Advancing to South crossing; call out any pursuers or flag movement."
+      },
+      {
+        "beat": 18,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Engaging E4 at Center-N now; E1 support east, I2 hold South and watch return route."
+      },
+      {
+        "beat": 18,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "Moving west to engage R3 and clear R0's return lane; R0, keep crossing Center-N."
+      },
+      {
+        "beat": 18,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "I’m advancing to South crossing to intercept; R0/E1 report enemy flag or pursuer movement."
+      },
+      {
+        "beat": 19,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Sprinting east for the enemy flag; E1, contain E4 and keep Center-N clear. I2 hold South."
+      },
+      {
+        "beat": 19,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "Moving west to pressure R3 and clear R0’s return lane; R0 continue Center-N, I2 watch south."
+      },
+      {
+        "beat": 19,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "Holding South at (22,19); crossing is open. R0/E1, call any flag or pursuer movement."
+      },
+      {
+        "beat": 20,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "huddle": "halftime",
+        "text": "R0 Runner: I’ll open the South Flank at (23,19) and press for the enemy flag; split lanes North/Center."
+      },
+      {
+        "beat": 20,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "huddle": "halftime",
+        "text": "I’m E1: finish and hold the Center-North crossing at (24,11); R0 take South, I2 pressure North."
+      },
+      {
+        "beat": 20,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "huddle": "halftime",
+        "text": "I2: I’ll take North Flank, finish the (24,4) bridge, and intercept Tide’s north push."
+      },
+      {
+        "beat": 20,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Taking South crossing now; I2 hold North, E1 secure Center and watch my return lane."
+      },
+      {
+        "beat": 20,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "Heading to Center-North to finish the bridge and clear R0’s return lane; I2 hold North, R0 press South."
+      },
+      {
+        "beat": 20,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "Taking North crossing; R0 hold South, E1 keep Center-N clear. Call enemy flag or north pursuers."
+      },
+      {
+        "beat": 21,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Taking the open South crossing toward enemy flag; I2 cover my return, E1 clear Center-N."
+      },
+      {
+        "beat": 21,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "Moving west to secure Center-N bridge; R0 take South, I2 hold North and call pursuers."
+      },
+      {
+        "beat": 21,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "Moving west via North; I'll cover the north return lane. Call any Tide pursuers or flag movement."
+      },
+      {
+        "beat": 22,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Pushing west across South now; flag route direct. Keep return crossings clear and call any interceptors."
+      },
+      {
+        "beat": 22,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "Smoking Center-N to blind E4 and deny tags; R0 press South, I2 hold North."
+      },
+      {
+        "beat": 22,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "Advancing to North crossing; I'll build the North gap and cover our return lane. Call any pursuers."
+      },
+      {
+        "beat": 23,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Taking the northwest flank toward their flag; I5 is on me—watch South and call defenders."
+      },
+      {
+        "beat": 23,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "Advancing Center-N to clear the return lane; R0 press South, I2 watch North and call pursuers."
+      },
+      {
+        "beat": 23,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "R3 at North gap—closing to intercept on our half; runner return via South remains clear."
+      },
+      {
+        "beat": 24,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "I5 is on my trail; continuing west toward their flag. Keep South return crossing clear and call defenders."
+      },
+      {
+        "beat": 24,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "E4 at (26,11); engaging at Center-N. R0, keep South route; I2, hold North."
+      },
+      {
+        "beat": 24,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "Tagging R3 at North now—R0, continue South; E1, keep Center clear."
+      },
+      {
+        "beat": 25,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Respawning for 6; keep South crossing clear and call any defenders near the enemy flag."
+      },
+      {
+        "beat": 25,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "E4 at Center; I'm moving south. R0 keep pushing—South return crossing remains priority."
+      },
+      {
+        "beat": 25,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "North held; R3 tagged. R0 keep South return route, E1 call if Center threat shifts north."
+      },
+      {
+        "beat": 26,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Taking South crossing west to enemy flag; E1 keep return lane open and call any defenders."
+      },
+      {
+        "beat": 26,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "South crossing is intact; rotating there to secure R0's return route. Center remains clear."
+      },
+      {
+        "beat": 26,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "North held; no threats visible. E1, call any northbound intruders; R0, South return lane stays clear."
+      },
+      {
+        "beat": 27,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R0 pushing west via South crossing; E1 hold return lane and call any defenders near enemy flag."
+      },
+      {
+        "beat": 27,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "Smoking South crossing to blind I5—R0, push through now; I5 at (22,19)."
+      },
+      {
+        "beat": 27,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "R3 visible west at (17,4); I’m holding North crossing. E1, keep South return lane clear."
+      },
+      {
+        "beat": 28,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Pushing west across South now; E1, I5 was at (22,19)—secure return lane and call defenders."
+      },
+      {
+        "beat": 28,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "Moving to South return lane; R0, report flag status and any defenders at the west exit."
+      },
+      {
+        "beat": 28,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "R3 at (17,4), likely approaching North—I'm taking the crossing to intercept; keep South return lane clear."
+      },
+      {
+        "beat": 29,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Crossing west now; E1, secure South return lane and watch for I5 near (22,19)."
+      },
+      {
+        "beat": 29,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "E1 moving onto South crossing to cover your return; report flag status and west-exit defenders."
+      },
+      {
+        "beat": 29,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "R3 at (22,4); moving east to seal North exit. R0 keep pushing; E1 hold South return."
+      },
+      {
+        "beat": 30,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Pushing west toward flag; I5 is at (21,16). E1 hold South return lane and watch west exit."
+      },
+      {
+        "beat": 30,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "Moving onto South crossing to cover R0; I5 last seen at (22,19)—call flag status and west-exit threats."
+      },
+      {
+        "beat": 30,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "Tagged R3 at North exit; R0 keep pushing South, E1 hold the return lane."
+      },
+      {
+        "beat": 31,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R0 advancing west to enemy pedestal; no flag status yet. I5 last at (21,16); E1 hold South return."
+      },
+      {
+        "beat": 31,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "Holding South crossing for R0's return. I5 last seen west/north at (21,16); report flag and exit threats."
+      },
+      {
+        "beat": 31,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "Holding North crossing; R3 tagged at north exit. R0, report flag status; E1 keep South covered."
+      },
+      {
+        "beat": 32,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R0 moving NW for enemy flag; no threats in sight. E1 hold South crossing for my return."
+      },
+      {
+        "beat": 32,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "R0, status flag? South crossing held; I5 last seen west/north at (21,16)."
+      },
+      {
+        "beat": 32,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "I’m holding the North crossing at (24,4). R0, report flag status; I5 last seen south/west."
+      },
+      {
+        "beat": 33,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Closing on enemy flag now; E1 keep South crossing clear for my return, report threats."
+      },
+      {
+        "beat": 33,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "R0, report flag status and return route. South crossing held; beaconing west approach."
+      },
+      {
+        "beat": 33,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "Holding North crossing; R3 at (17,4), I5 at (21,7). R0, report flag status and return route."
+      },
+      {
+        "beat": 34,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Grabbing flag now; E1 keep South crossing clear for my return. I5 last seen near (21,16)."
+      },
+      {
+        "beat": 34,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "R0, South crossing is clear and beaconed; report flag status/route. I’m holding the return."
+      },
+      {
+        "beat": 34,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "R3 and I5 are approaching North crossing at (22,4)/(21,4); closing to intercept. E1 hold South."
+      },
+      {
+        "beat": 35,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Flag secured; taking the South route to E1. Keep the crossing clear and watch for I5."
+      },
+      {
+        "beat": 35,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "South crossing remains clear; beacon watching west approach. R0, report flag status and return route; I5 last "
+      },
+      {
+        "beat": 35,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "I5 is on North crossing; moving onto our half to tag any intruder. R0, status?"
+      },
+      {
+        "beat": 36,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Flag secured; relaying it southeast toward South route. E1 keep crossing clear; I5 avoid North."
+      },
+      {
+        "beat": 36,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "R0, South crossing clear; I'm holding at (24,19). I5 last seen near (21,16)—watch west approach."
+      },
+      {
+        "beat": 36,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "Tagging R3 on our half; E1 keep South clear for R0’s return."
+      },
+      {
+        "beat": 37,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Closing on loose flag at (14,15); E1 hold South crossing for my return."
+      },
+      {
+        "beat": 37,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "South crossing clear; I'm holding east exit. R0, push straight to pedestal—report any I5 contact."
+      },
+      {
+        "beat": 37,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "Tagging I5 at North now. R0, keep returning via South; E1 hold crossing clear."
+      },
+      {
+        "beat": 38,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Recovering loose flag now; E1 keep South crossing clear for my return."
+      },
+      {
+        "beat": 38,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "South bridge stays clear; R0, cross straight east to pedestal. I’m holding the exit."
+      },
+      {
+        "beat": 38,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "I5 tagged/cleared at North; moving toward center to cover R0's South return."
+      },
+      {
+        "beat": 39,
+        "seatId": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "E1, keep South clear—I’m carrying through the South crossing; I2 cover the center approach."
+      },
+      {
+        "beat": 39,
+        "seatId": 1,
+        "callsign": "E1",
+        "kit": "engineer",
+        "text": "South crossing clear; moving east to escort R0. Push flag straight to pedestal!"
+      },
+      {
+        "beat": 39,
+        "seatId": 2,
+        "callsign": "I2",
+        "kit": "interceptor",
+        "text": "Moving to center to intercept E4; E1 keep South clear, R0 finish the flag return!"
+      }
+    ],
+    "tide": [
+      {
+        "beat": 0,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "huddle": "kickoff",
+        "text": "R3 South, E4 Center support, I5 North scout. Split flanks to overwhelm single enemy interceptor. E4 bridges Ce"
+      },
+      {
+        "beat": 0,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "huddle": "kickoff",
+        "text": "E4 opens CENTER crossing (24,11). R3 attacks via CENTER with flag. I5 secures NORTH flank (24,4) as backup/def"
+      },
+      {
+        "beat": 0,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "huddle": "kickoff",
+        "text": "I5 North flank scout & tag defense. E4 Center bridge build. R3 South flank runner ready for flag relay."
+      },
+      {
+        "beat": 0,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "R3 South flank push toward enemy pedestal via South crossing z=19. E4 building Center bridge (24,11), I5 secur"
+      },
+      {
+        "beat": 0,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "E4 moving to center bridge (24,11). Will plant plank to complete crossing for R3 flag push. I5 holds North fla"
+      },
+      {
+        "beat": 0,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "I5 North scout to (31,5). Secure NORTH crossing (24,4) gap. Watch for enemy intruders on own half. Ready 2-til"
+      },
+      {
+        "beat": 1,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "R3 pushing South flank toward (23,19) gap. Will plant plank solo to cross, then sprint enemy pedestal for flag"
+      },
+      {
+        "beat": 1,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "E4 advancing to (25,12) to plant plank at center gap (24,11). R3 flag push ready. Securing crossing for cap ru"
+      },
+      {
+        "beat": 1,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "I5 moving to North crossing (24,4) gap. Securing North flank. Ready to tag empty-handed intruders on own half "
+      },
+      {
+        "beat": 2,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "R3 advancing to (24,19) toward South crossing gap (23,19). Will plant plank next turn to solo cross, then spri"
+      },
+      {
+        "beat": 2,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "E4 planting plank at (25,13) to complete Center-S crossing (23,12). R3 flag push ready. Securing cap route."
+      },
+      {
+        "beat": 2,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "I5 moving to North crossing (24,4) gap. Securing North flank against enemy intruders. E4 builds CENTER, R3 Sou"
+      },
+      {
+        "beat": 3,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "R3 planting plank at (23,19) to complete South bridge. Solo crossing next turn, then sprinting enemy pedestal "
+      },
+      {
+        "beat": 3,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "BEACON at (25,13) to monitor Center-S crossing. R3 flag push active—need intel on enemy response. E1 engineer "
+      },
+      {
+        "beat": 3,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "I5 moving to (25,4) to secure North gap vs R0. E4 center bridge ready for R3 South push. Will tag R0 if empty-"
+      },
+      {
+        "beat": 4,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "R3 crossing South bridge (23,19) solo. I2 at (22,19) nearby—will sprint enemy ped after crossing. E4 Center re"
+      },
+      {
+        "beat": 4,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "E4 advancing to (24,12) to support R3 flag push through Center-S crossing. Ready to demo enemy counter-bridge "
+      },
+      {
+        "beat": 4,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "I5 closing on R0 at (23,4). Empty-handed runner—ready lunge-tag on own half. E4 Center bridge ready for R3 Sou"
+      },
+      {
+        "beat": 5,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "R3 crossing South bridge (23,19) solo now. I2 tagged last turn—clear path to enemy ped. E4 support Center-S cr"
+      },
+      {
+        "beat": 5,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "COMPLETING Center-S bridge at (23,12)! R3 flag push NOW. E1 at (23,11)—watch for counter. Beacon (25,13) monit"
+      },
+      {
+        "beat": 5,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "TAG R0 empty-handed on own half (x=25>24). Secure North gap, prevent enemy counter-intel. R3 South push active"
+      },
+      {
+        "beat": 6,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "R3 respawning (wait=1). South bridge (23,19) planted Turn 3—ready sprint enemy ped Turn 7. E4 Center-S support"
+      },
+      {
+        "beat": 6,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "DEMO (23,12) to destroy South bridge behind R3. Deny E1 counter-push. R3 flag secure to enemy ped. North I5 ho"
+      },
+      {
+        "beat": 6,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "I5 pushing West toward enemy ped to intercept E1 (23,11) defending R3's South flag push. Bola ready at range 4"
+      },
+      {
+        "beat": 7,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "R3 sprinting South bridge (23,19) to enemy ped. E4 demo (23,12) denies E1 counter. I5 intercepts Center. Flag "
+      },
+      {
+        "beat": 7,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "DEMO (24,11) destroy North bridge z=11. E1 isolated at (23,11). R3 flag sprint enemy ped secure. Lock down cen"
+      },
+      {
+        "beat": 7,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "I5 aggressive West toward E1 (23,11) defending R3 South push. Bola range 4 ready. Support cap, deny counter."
+      },
+      {
+        "beat": 8,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "R3 sprinting North crossing z=4 to flank enemy ped. E4 demo Center blocks E1 counter. I5 intercepts. Flag secu"
+      },
+      {
+        "beat": 8,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "DEMO (25,12) destroy Center-S bridge z=12. R3 flag sprint secure enemy ped. Lock down all crossings. E1 isolat"
+      },
+      {
+        "beat": 8,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "I5 pushing Center-N z=11 gap toward E1 (23,11). Bola ready range 4. Support R3 flag sprint, deny E1 counter-pu"
+      },
+      {
+        "beat": 9,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "R3 crossing South z=19 gap (23,19) toward enemy ped (10,11). E4 demo Center blocks E1. I5 aggressive vs E1. Fl"
+      },
+      {
+        "beat": 9,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "DEMO (25,12) z=12 Center-S bridge. R3 flag sprint enemy ped secure. E1 isolated (23,11). Lock crossings."
+      },
+      {
+        "beat": 9,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "I5 pushing Center-N z=11 gap toward E1 (29,11). Bola ready range 4. Support R3 flag sprint enemy ped, deny E1 "
+      },
+      {
+        "beat": 10,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "R3 crossing South z=19 gap@(23,19) toward enemy ped. E4 demo Center blocks E1. I5 aggressive vs E1. Flag sprin"
+      },
+      {
+        "beat": 10,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "DEMO (25,12) z=12 Center-S bridge NOW. R3 flag sprint enemy ped secure. E1 counter-push blocked. I5 holds Cent"
+      },
+      {
+        "beat": 10,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "I5 pushing East to (23,11) Center-N crossing. Aggressive vs E1 isolated at (29,11). Bola ready range 4. Suppor"
+      },
+      {
+        "beat": 11,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "R3 sprinting West toward enemy ped (10,11). E4 demo Center blocks E1. I5 holds aggressive. I2 at (25,19)—avoid"
+      },
+      {
+        "beat": 11,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "COMPLETE Center-N bridge (24,11)! R3 flag sprint secured South. I5 holds E1 at (29,11). Lock all crossings."
+      },
+      {
+        "beat": 11,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "COMPLETE Center-N bridge (24,11)! E1 isolated West. R3 flag sprint South secure. Lock all crossings."
+      },
+      {
+        "beat": 12,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "R3 respawning. E4 demo Center-S complete, I5 holds E1 isolated. South crossing secure for flag sprint West to "
+      },
+      {
+        "beat": 12,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "E4 moving to (25,11) to secure Center-N crossing z=11. R3 flag sprint South active. I5 holds E1 West. Lock bri"
+      },
+      {
+        "beat": 12,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "Push North z=4 crossing to flank E1 West. Center-N bridge secure. R3 flag sprint South locked. Cut E1 escape."
+      },
+      {
+        "beat": 13,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "R3 sprinting North toward z=4 crossing. E4/I5 hold Center-N bridge. I2 isolated South. Push flank to enemy ped"
+      },
+      {
+        "beat": 13,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "BEACON (24,11) Center-N bridge. Monitor E1 approach. R3 flag sprint South active. I5 holds West. Secure crossi"
+      },
+      {
+        "beat": 13,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "Push North z=4 crossing to flank E1 West. Center-N secure. R3 flag sprint South locked. Cut E1 escape route."
+      },
+      {
+        "beat": 14,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "R3 sprinting North to z=4 gap (24,4). E4/I5 lock Center-N bridge. Push flank toward enemy ped (10,11). I2 isol"
+      },
+      {
+        "beat": 14,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "Intercept E1 (33,11) CARRYING FLAG! Push East to tag carrier before escape. I5 holds West flank. R3 South spri"
+      },
+      {
+        "beat": 14,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "Push North z=4 gap(24,4) to flank E1 West. R3 flag sprint South secure. Center-N bridge locked. Cut escape."
+      },
+      {
+        "beat": 15,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "TAG E1 NOW! Enemy carrier at (30,11) with flag. Range 1 tag secures possession. E4/I5 lock bridges. Push to en"
+      },
+      {
+        "beat": 15,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "TAG E1 NOW! Carrier at (30,11) with flag. Intercept before escape East. R3 sprinting South to enemy ped. LOCK "
+      },
+      {
+        "beat": 15,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "Push North z=4 gap(24,4) to flank E1 West. R3 flag sprint South active. E4 locks Center-N. Cut escape route."
+      },
+      {
+        "beat": 16,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "Sprint West to enemy ped (10,11). Flag dropped at (30,11)—E4/I5 secure bridges. Full sprint score run!"
+      },
+      {
+        "beat": 16,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "TAG R0 at (29,11)! Secure flag possession. R3 sprints enemy ped. Lock Center-N bridge with beacon."
+      },
+      {
+        "beat": 16,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "Push North z=4 gap (24,4) to flank E1 escape West. R3 sprinting South with flag. Lock bridges, cut carrier rou"
+      },
+      {
+        "beat": 17,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "Sprint West toward enemy ped (10,11). Flag at (30,11) secured by E4/I5. Full speed score run—tag E1 if range 1"
+      },
+      {
+        "beat": 17,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "TAG R0 at (30,11)! Secure flag possession. R3 sprinting enemy ped with flag. Lock Center-N bridge."
+      },
+      {
+        "beat": 17,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "Push West (21,4) to flank E1 escape route. R3 sprinting enemy ped with flag. Cut carrier off before East retre"
+      },
+      {
+        "beat": 18,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "Sprint West to enemy ped (10,11) for score! E1 at (18,11) behind me. E4/I5 secure bridges & flag. Full speed r"
+      },
+      {
+        "beat": 18,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "TAG R0 at (29,11) to secure flag! R3 sprinting enemy ped. Lock bridges after tag."
+      },
+      {
+        "beat": 18,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "Push West (18,4) to cut E1 escape route. R3 sprinting enemy ped with flag. Flank carrier before East retreat. "
+      },
+      {
+        "beat": 19,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "Grab enemy flag at (10,11)! E4 secured bridges. Sprint East to (37,12) for score. E1 tagged—clear path!"
+      },
+      {
+        "beat": 19,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "TAG R0 at (30,11) to secure flag! R3 sprinting enemy ped. Lock Center-N bridge after tag."
+      },
+      {
+        "beat": 19,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "Push full West (15,4) to cut E1 escape. R3 sprinting enemy ped with flag. Lock bridges after E4 secures flag a"
+      },
+      {
+        "beat": 20,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "huddle": "halftime",
+        "text": "R3 North Flank (z=4), E4 hold Center-North (z=11), I5 South Flank (z=19). Split enemy Interceptor!"
+      },
+      {
+        "beat": 20,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "huddle": "halftime",
+        "text": "R3 North flank (z=4), I5 South flank (z=19), E4 Center (z=11). Split the Interceptor. Build bridges, push flag"
+      },
+      {
+        "beat": 20,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "huddle": "halftime",
+        "text": "R3 north flank (24,4), E4 center (24,11), I5 south flank (23,19). Split their interceptor. Build bridges, push"
+      },
+      {
+        "beat": 20,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "North flank to (17,4). Cross z=4 gap with plank, attack enemy ped solo. E4 holds Center, I5 South. Split defen"
+      },
+      {
+        "beat": 20,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "Push East toward enemy ped via Center-N crossing (24,11). R3 sprinting with flag—secure bridge approach & prep"
+      },
+      {
+        "beat": 20,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "South flank to (23,19) gap. Build bridge, bola ready to tag enemy interceptor. E4 holds center relay, R3 north"
+      },
+      {
+        "beat": 21,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "North flank sprint to (22,4). Cross z=4 gap with plank at (24,4), solo attack enemy ped (37,12). E4 Center, I5"
+      },
+      {
+        "beat": 21,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "Push East to (22,11) securing Center-N crossing. R3 sprinting with flag—hold bridge approach, prep demo if ene"
+      },
+      {
+        "beat": 21,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "South flank to (23,19) gap. Build bridge, bola ready. E4 holds center relay, R3 north with flag push. Split de"
+      },
+      {
+        "beat": 22,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "Moving to (23,4) to position at North z=4 gap. Will place plank at (24,4) next turn to cross solo toward enemy"
+      },
+      {
+        "beat": 22,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "Push East toward E1 at (26,11). Secure bridge approach, prep demo if E1 advances. R3 sprinting with flag—hold "
+      },
+      {
+        "beat": 22,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "South to (20,19) gap. Build bridge at z=19, bola ready to intercept enemy interceptor. E4 holds center relay, "
+      },
+      {
+        "beat": 23,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "Moving to (24,4) to position at North z=4 gap. Next turn: place plank, cross solo, sprint East to enemy ped fo"
+      },
+      {
+        "beat": 23,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "SMOKE E1@(30,11)! Blind enemy blocking Center-N. R3 flag sprint continues North. I5 South bridge ready. Hold r"
+      },
+      {
+        "beat": 23,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "BOLA R0 now—slow enemy runner to speed 2, prevent flag theft. R3 north solo attack continues. E4 center relay."
+      },
+      {
+        "beat": 24,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "Place plank at (24,3) to build North z=4 crossing. Solo sprint East to enemy ped next turn. E4 hold Center, I5"
+      },
+      {
+        "beat": 24,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "SMOKE E1@(27,11)—blind & block center relay. R3 flag sprint North continues untagged. I5 South bridge ready. H"
+      },
+      {
+        "beat": 24,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "TAG R0 now—slowed enemy runner at (18,19) prevents flag theft. R3 solo north with flag toward enemy ped. E4 ce"
+      },
+      {
+        "beat": 25,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "Respawning complete next turn. North z=4 plank ready to place at (24,3). Solo sprint East to enemy ped (37,12)"
+      },
+      {
+        "beat": 25,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "Move to (23,11) Center-N crossing. Support R3 flag sprint North z=4. Hold relay point, block E1 advance. Beaco"
+      },
+      {
+        "beat": 25,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "South bridge ready. Moving to (20,19) to secure z=19 gap crossing. Place plank next turn, relay flag home if R"
+      },
+      {
+        "beat": 26,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "Moving North to (17,4) to reach z=4 gap. Place plank (24,3) next turn, solo sprint East for enemy flag cap. E4"
+      },
+      {
+        "beat": 26,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "Hold Center-N relay at (24,11). Support R3 flag sprint North z=4. Monitor E1 advance; demo bridge if threatene"
+      },
+      {
+        "beat": 26,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "Moving to (22,19) to secure South z=19 crossing. Place plank next turn to build backup flag route. E4 holds ce"
+      },
+      {
+        "beat": 27,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "Moving to (22,4) to reach North z=4 gap. Place plank (24,3) next turn, solo sprint East for enemy flag cap. E4"
+      },
+      {
+        "beat": 27,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "Move to (23,11) Center-N crossing. Hold relay point for R3 flag sprint North z=4. Monitor E1 at (26,16). Ready"
+      },
+      {
+        "beat": 27,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "Placing plank at (22,18) to complete South z=19 bridge. Backup flag route ready. R3 sprinting North for enemy "
+      },
+      {
+        "beat": 28,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "Placing plank (22,3) to build North z=4 crossing. Solo sprint East next turn for enemy flag cap. E4 hold Cente"
+      },
+      {
+        "beat": 28,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "Placing plank at (23,12) to complete Center-S bridge. Supports R3 North sprint & backup flag route. E1 blocked"
+      },
+      {
+        "beat": 28,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "Moving North to support R3 flag sprint at z=4 gap. E4 holds Center relay. Ready to intercept E1 if he advances"
+      },
+      {
+        "beat": 29,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "Sprinting East to enemy pedestal (37,12) for flag cap. I2 at (24,4) blocked by North z=4 gap. E4 holds Center "
+      },
+      {
+        "beat": 29,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "Hold Center-N relay at (24,11). R3 sprinting North z=4 for enemy flag. Monitor beacons. Ready to support or de"
+      },
+      {
+        "beat": 29,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "Moving North to (21,16) to support R3 flag sprint at z=4 gap. E4 holds Center relay. Monitor E1 advance from ("
+      },
+      {
+        "beat": 30,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "Sprinting East full speed to enemy pedestal (37,12) for flag cap. I2 blocked North. E4 Center relay. I5 suppor"
+      },
+      {
+        "beat": 30,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "Beacon@(25,11) to monitor E1 advance & enemy flag return. Hold Center-N relay. R3 sprinting North z=4 for cap."
+      },
+      {
+        "beat": 30,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "Moving North to z=4 crossing to support R3 flag sprint. E4 holds Center relay. Monitor E1 at (26,16)—ready to "
+      },
+      {
+        "beat": 31,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "Respawning (6 turns). E4 holds Center-N relay (24,11). I5 North support. Plan: rejoin sprint East to (37,12) e"
+      },
+      {
+        "beat": 31,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "DEMO@(25,11) to collapse East bridge. R3 sprinting North z=4 for flag. Block enemy return via Center-N. I5 sup"
+      },
+      {
+        "beat": 31,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "Moving North to z=4 crossing to support R3 flag sprint. E4 holds Center relay. Monitor E1 advance—ready to int"
+      },
+      {
+        "beat": 32,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "Moving North to z=4 crossing. I5 support ready. E4 holds Center-N relay (24,11) hp=2. Sprint East to enemy ped"
+      },
+      {
+        "beat": 32,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "COMPLETE Center-N bridge@(25,11)! R3 sprinting North z=4 for flag. I5 supports. Block enemy return."
+      },
+      {
+        "beat": 32,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "Moving North z=4 to support R3 flag sprint. I2 at (25,4)—ready to bola/tag if advances. E4 holds Center relay."
+      },
+      {
+        "beat": 33,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "Sprinting North z=4 crossing toward enemy flag. I5 supports. E4 holds Center-N relay. Gap@(24,4) crossable—pus"
+      },
+      {
+        "beat": 33,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "DEMO@(25,11) collapse East bridge NOW. R3 sprinting North z=4 solo for flag. Block enemy return via Center-N. "
+      },
+      {
+        "beat": 33,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "Moving North z=4 to support R3 flag sprint. I2 visible at (24,4)—ready to bola/tag. E4 holds Center relay."
+      },
+      {
+        "beat": 34,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "Sprinting East full speed toward enemy pedestal. I5 North support vs I2. E4 Center-N relay ready. Flag grab in"
+      },
+      {
+        "beat": 34,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "COMPLETE Center-N bridge@(25,11)! R3 sprinting North z=4 solo for flag. I5 supports. Block enemy return via Ce"
+      },
+      {
+        "beat": 34,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "Push North z=4 crossing to (23,4). Support R3 flag sprint. Ready bola/tag vs I2 at gap. E4 demo bridge after R"
+      },
+      {
+        "beat": 35,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "Sprinting East full speed to enemy pedestal (37,12). I5 North support vs I2. E4 Center-N relay ready. Flag gra"
+      },
+      {
+        "beat": 35,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "DEMO@(25,11) collapse East bridge NOW. R3 sprinting North z=4 solo for flag. Block enemy return via Center-N. "
+      },
+      {
+        "beat": 35,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "BOLA I2 now—slow to speed 2, secure z=4 gap. R3 sprinting flag East uncontested. E4 holds Center relay. Push f"
+      },
+      {
+        "beat": 36,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "Sprinting East full speed to enemy flag@(37,12). I5 holding z=4 gap vs I2. E4 Center-N relay ready. Grab flag,"
+      },
+      {
+        "beat": 36,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "COMPLETE Center-N bridge@(25,11)! R3 flag sprint inbound. Hold relay vs enemy return. Beacons active."
+      },
+      {
+        "beat": 36,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "Push East full speed z=4. R3 sprinting flag solo—I2 slowed by bola. Open corridor to enemy pedestal. E4 holds "
+      },
+      {
+        "beat": 37,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "Sprinting to (38,7) toward enemy pedestal. Center-N crossing ready at z=11. E4 relay active. Flag grab imminen"
+      },
+      {
+        "beat": 37,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "DEMO@(25,11) collapse East bridge NOW. R3 flag sprint inbound North z=4. Block enemy return via Center-N. Hold"
+      },
+      {
+        "beat": 37,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "Push East z=4 full speed to (29,4). R3 flag sprint uncontested—I2 slowed by bola. Open corridor to enemy pedes"
+      },
+      {
+        "beat": 38,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "Sprinting to flag@(37,12) via Center-S z=12 crossing. E4 relay@(25,11) ready. Grab flag, pivot West to (10,11)"
+      },
+      {
+        "beat": 38,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "COMPLETE Center-N bridge@(25,11)! R3 flag sprint inbound. Relay active. Hold vs enemy return."
+      },
+      {
+        "beat": 38,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "Respawn complete. R3 flag sprint z=4 East unstoppable—I2 slowed by bola. E4 Center-N relay holds. Push East ne"
+      },
+      {
+        "beat": 39,
+        "seatId": 3,
+        "callsign": "R3",
+        "kit": "runner",
+        "text": "Grabbing flag NOW at (37,12). E4 relay@(25,11) ready. Center-N crossing z=11 open. Sprint West to (10,11) for "
+      },
+      {
+        "beat": 39,
+        "seatId": 4,
+        "callsign": "E4",
+        "kit": "engineer",
+        "text": "HOLD relay@(24,11). R3 flag sprint inbound Center-S z=12. Bridge(25,11) ready. Beacon(25,13) guards East. Read"
+      },
+      {
+        "beat": 39,
+        "seatId": 5,
+        "callsign": "I5",
+        "kit": "interceptor",
+        "text": "TAG R0 NOW! Enemy flag carrier at (14,15)—lunge tag stops return. R3 flag sprint West unstoppable to (10,11). "
+      }
+    ]
+  },
+  "llmTotals": {
+    "totalCalls": 252,
+    "fallbacks": 0,
+    "wallClockMs": 124360,
+    "teams": [
+      {
+        "team": 0,
+        "teamName": "Ember",
+        "model": "gpt-6-luna",
+        "provider": "openai",
+        "totalCalls": 126,
+        "huddleCalls": 6,
+        "beatCalls": 120,
+        "retries": 0,
+        "fallbacks": 0,
+        "totalLatencyMs": 292888,
+        "avgLatencyMs": 2325,
+        "usage": {
+          "inputTokens": 129889,
+          "cachedInputTokens": 0,
+          "outputTokens": 31726,
+          "reasoningOutputTokens": 22551
+        }
+      },
+      {
+        "team": 1,
+        "teamName": "Tide",
+        "model": "claude-haiku-4-5",
+        "provider": "anthropic",
+        "totalCalls": 126,
+        "huddleCalls": 6,
+        "beatCalls": 120,
+        "retries": 0,
+        "fallbacks": 0,
+        "totalLatencyMs": 238676,
+        "avgLatencyMs": 1894,
+        "usage": {
+          "inputTokens": 160658,
+          "cachedInputTokens": 0,
+          "outputTokens": 19840,
+          "reasoningOutputTokens": 0
+        }
+      }
+    ]
+  }
+}

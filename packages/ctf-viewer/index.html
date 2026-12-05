@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BANNER RUN v2 — Esports 3D &amp; Tactical Replay Viewer</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23F4EFE4'/%3E%3Cpath d='M7 6v20M7 7l10 3.5L7 14z' stroke='%23DF4A28' stroke-width='2.4' fill='%23DF4A28'/%3E%3Cpath d='M25 6v20M25 18l-10-3.5L25 11z' stroke='%231C73B8' stroke-width='2.4' fill='%231C73B8'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Full-bleed Sunlit Arena World Canvas -->
+      <canvas id="ctf-canvas" aria-label="Banner Run v2 3D Broadcast Arena"></canvas>
+
+      <!-- Drag-and-drop overlay -->
+      <div id="drop-overlay" class="drop-overlay" hidden>
+        <div class="drop-card">
+          <div class="drop-title">Drop Banner Run v2 Replay</div>
+          <div class="drop-sub">Supports <code>.json</code> and gzipped <code>.json.gz</code> (hold Shift to load as Fork)</div>
+        </div>
+      </div>
+
+      <!-- Compact Floating Top Broadcast Bar -->
+      <header id="hud-bar" class="hud-bar" role="banner">
+        <div class="hud-brand" title="Banner Run v2 Broadcast Viewer">
+          <span class="brand-pip" aria-hidden="true"></span>
+          <span class="brand-name">BANNER RUN</span>
+        </div>
+
+        <span class="hud-sep" aria-hidden="true"></span>
+
+        <!-- Ember vs Tide Scoreboard + Half + Clock -->
+        <div class="scoreboard" aria-label="Match Scoreboard">
+          <span class="team-chip team-ember">
+            <span class="team-dot"></span>
+            <span id="ember-team-lbl" class="team-lbl">EMB</span>
+            <strong id="score-ember" class="mono">0</strong>
+          </span>
+          <div class="clock-pill mono">
+            <span id="hud-half" class="half-badge">H1</span>
+            <span id="hud-clock">00:00</span>
+          </div>
+          <span class="team-chip team-tide">
+            <strong id="score-tide" class="mono">0</strong>
+            <span id="tide-team-lbl" class="team-lbl">TID</span>
+            <span class="team-dot"></span>
+          </span>
+        </div>
+
+        <span id="hud-map-tag" class="map-tag mono" title="Map family &amp; deterministic seed">TWIN BRIDGES · #42</span>
+
+        <span class="hud-sep" aria-hidden="true"></span>
+
+        <!-- Camera Mode Switcher + Smart Auto-Cam -->
+        <div class="seg-group" role="group" aria-label="Camera Mode">
+          <button id="btn-cam-3d" class="seg-btn is-active" type="button" title="3D Broadcast Cam (1)">3D</button>
+          <button id="btn-cam-2d" class="seg-btn" type="button" title="Tactical Overhead Cam (2)">2D</button>
+        </div>
+        <button id="btn-autocam" class="ov-btn autocam-btn is-active" type="button" title="Smart Broadcast Auto-Cam tracking goals, carriers, throws &amp; bridges (C)">
+          Auto-Cam
+        </button>
+
+        <!-- Fog-of-War & Seat Perspective Filter -->
+        <div class="seg-group" role="group" aria-label="Fog of War Perspective">
+          <button id="btn-fog-all" class="seg-btn is-active" type="button" title="Omniscient Broadcast View">All</button>
+          <button id="btn-fog-ember" class="seg-btn seg-ember" type="button" title="Ember Team Fog-of-War">Ember</button>
+          <button id="btn-fog-tide" class="seg-btn seg-tide" type="button" title="Tide Team Fog-of-War">Tide</button>
+          <button id="btn-fog-seat" class="seg-btn seg-seat" type="button" title="Selected Seat Fog-of-War (click any player)">Seat</button>
+        </div>
+
+        <span class="hud-sep" aria-hidden="true"></span>
+
+        <!-- Interactive Overlay Toggles -->
+        <div class="overlay-toggles" role="group" aria-label="Visual Overlays">
+          <button id="ov-cones" class="ov-btn" type="button" title="Toggle Vision Cones &amp; Beacon Coverage">Cones</button>
+          <button id="ov-radio" class="ov-btn is-active" type="button" title="Toggle Team Radio Message Arcs &amp; Speech Bubbles">Radio</button>
+          <button id="ov-arcs" class="ov-btn is-active" type="button" title="Toggle Parabolic Throw &amp; Bola Arcs">Arcs</button>
+          <button id="ov-heat" class="ov-btn" type="button" title="Toggle Carrier Heatmap">Heat</button>
+          <button id="ov-grid" class="ov-btn" type="button" title="Toggle Grid Coordinates">Grid</button>
+        </div>
+
+        <span class="hud-sep" aria-hidden="true"></span>
+
+        <!-- Fork Compare & Telemetry Drawer Controls -->
+        <button id="btn-fork" class="action-pill fork-pill" type="button" title="Toggle Split-Screen Counterfactual Fork Compare (F)">
+          Fork
+        </button>
+        <button id="btn-drawer" class="action-pill drawer-pill" type="button" title="Toggle Telemetry &amp; Forensics Drawer (D)" aria-expanded="false">
+          Telemetry <kbd>D</kbd>
+        </button>
+
+        <span class="hud-sep" aria-hidden="true"></span>
+
+        <!-- Replay Selector & File Loader (.json / .json.gz) -->
+        <div class="replay-loader">
+          <select id="replay-select" class="replay-select" aria-label="Select Replay"></select>
+          <label class="icon-btn" for="replay-file-input" title="Load .json or .json.gz replay (or drag &amp; drop)">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 10.5V2.5M4.8 5.5 8 2.3l3.2 3.2" />
+              <path d="M2.5 11.2v1.3a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-1.3" />
+            </svg>
+          </label>
+          <input id="replay-file-input" type="file" accept=".json,.gz,.json.gz" hidden />
+        </div>
+      </header>
+
+      <!-- Sleek Bottom-Left Broadcast Comms Ticker (toggled by Radio button; keeps 3D pitch clutter-free!) -->
+      <aside id="comms-ticker" class="comms-ticker" hidden aria-label="Live Team Comms Feed"></aside>
+
+      <!-- Compact Bottom Floating Timeline Scrubber Dock -->
+      <footer id="playback-dock" class="playback-dock" role="region" aria-label="Playback Timeline">
+        <!-- Live Coach Strategy Context Ribbon (visible when Mode B coach directives present) -->
+        <div id="strategy-ribbon" class="strategy-ribbon" hidden>
+          <div class="strat-pill strat-ember" title="Active Ember Strategy">
+            <span class="strat-dot"></span>
+            <span class="strat-lbl">EMBER PLAN:</span>
+            <span id="strat-ember-text" class="strat-text">—</span>
+          </div>
+          <div class="strat-pill strat-tide" title="Active Tide Strategy">
+            <span class="strat-dot"></span>
+            <span class="strat-lbl">TIDE PLAN:</span>
+            <span id="strat-tide-text" class="strat-text">—</span>
+          </div>
+        </div>
+
+        <div class="dock-top">
+          <div class="dock-controls">
+            <button id="btn-prev" class="icon-btn" type="button" title="Previous Beat (←)" aria-label="Previous Beat">
+              <svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor">
+                <rect x="2.5" y="3" width="2" height="10" rx="0.6" />
+                <path d="M13 3.2a.5.5 0 0 0-.77-.42L5.5 7.58a.5.5 0 0 0 0 .84l6.73 4.8a.5.5 0 0 0 .77-.42V3.2Z" />
+              </svg>
+            </button>
+            <button id="btn-play" class="icon-btn play-btn" type="button" title="Play / Pause (Space)" aria-label="Play or Pause">
+              <svg id="icon-play" viewBox="0 0 16 16" width="11" height="11" fill="currentColor" style="display: none">
+                <path d="M4.2 2.6a.6.6 0 0 1 .9-.52l8.1 4.9a.6.6 0 0 1 0 1.04l-8.1 4.9a.6.6 0 0 1-.9-.52V2.6Z" />
+              </svg>
+              <svg id="icon-pause" viewBox="0 0 16 16" width="11" height="11" fill="currentColor">
+                <rect x="3.5" y="2.5" width="3.2" height="11" rx="1" />
+                <rect x="9.3" y="2.5" width="3.2" height="11" rx="1" />
+              </svg>
+            </button>
+            <button id="btn-next" class="icon-btn" type="button" title="Next Beat (→)" aria-label="Next Beat">
+              <svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor">
+                <rect x="11.5" y="3" width="2" height="10" rx="0.6" />
+                <path d="M3 3.2a.5.5 0 0 1 .77-.42l6.73 4.8a.5.5 0 0 1 0 .84l-6.73 4.8A.5.5 0 0 1 3 12.8V3.2Z" />
+              </svg>
+            </button>
+            <button id="btn-speed" class="speed-btn mono" type="button" title="Playback Speed (0.5× – 8×)">1×</button>
+            <button id="btn-reset-cam" class="icon-btn" type="button" title="Reset Camera (R)" aria-label="Reset Camera">
+              <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" />
+              </svg>
+            </button>
+            <span id="beat-readout" class="beat-readout mono">B000/119</span>
+          </div>
+
+          <button id="headline-pill" class="headline-pill" type="button" title="Open Live Telemetry Feed (D)">
+            <span id="headline-dot" class="headline-dot" aria-hidden="true"></span>
+            <span id="headline-text" class="headline-text">Loading Banner Run v2 replay…</span>
+          </button>
+
+          <div class="tl-legend" aria-hidden="true">
+            <span><i class="lg-dot lg-goal"></i>Goal</span>
+            <span><i class="lg-dot lg-throw"></i>Throw</span>
+            <span><i class="lg-dot lg-bridge"></i>Bridge</span>
+            <span><i class="lg-dot lg-half"></i>Half</span>
+            <span><i class="lg-dot lg-coach"></i>Coach</span>
+          </div>
+        </div>
+
+        <div class="scrubber-wrap">
+          <div id="timeline-ticks" class="timeline-ticks"></div>
+          <input
+            id="scrubber"
+            class="scrubber"
+            type="range"
+            min="0"
+            max="119"
+            step="1"
+            value="0"
+            aria-label="Match Beat Scrubber"
+          />
+        </div>
+      </footer>
+
+      <!-- Collapsible Right Telemetry & Forensics Drawer (Hidden by Default!) -->
+      <aside id="telemetry-drawer" class="telemetry-drawer" hidden aria-label="Telemetry and Forensics Drawer">
+        <div class="drawer-head">
+          <div class="drawer-tabs" role="tablist">
+            <button id="tab-feed" class="drawer-tab is-active" type="button" role="tab" aria-selected="true">Feed</button>
+            <button id="tab-stats" class="drawer-tab" type="button" role="tab" aria-selected="false">Stats</button>
+            <button id="tab-coach" class="drawer-tab" type="button" role="tab" aria-selected="false">Coach / Diff</button>
+          </div>
+          <button id="btn-close-drawer" class="icon-btn" type="button" title="Close Drawer (D / Esc)" aria-label="Close Drawer">
+            ✕
+          </button>
+        </div>
+        <div id="drawer-body" class="drawer-body"></div>
+      </aside>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

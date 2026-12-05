@@ -1,0 +1,5166 @@
+{
+  "label": "4v4 Best-of-5 · Ember (gpt-6-luna) vs Tide (claude-haiku-4-5) · Broken River #303",
+  "seed": 303,
+  "family": "broken_river",
+  "format": "4v4-bo5",
+  "teamModels": [
+    "gpt-6-luna",
+    "claude-haiku-4-5"
+  ],
+  "totalRoundsPlayed": 3,
+  "totalBeatsPlayed": 56,
+  "seriesScore": {
+    "ember": 3,
+    "tide": 0
+  },
+  "seriesWinner": "Ember (gpt-6-luna)",
+  "finalHash": "e90e66f1e026b7c1",
+  "invariantChecks": {
+    "beatsChecked": 56,
+    "violations": 0,
+    "zeroLeakChecksPassed": 448
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "startGlobalBeat": 0,
+      "endGlobalBeat": 15,
+      "beatsPlayed": 16,
+      "emberSide": 0,
+      "tideSide": 1,
+      "relicCoord": [
+        23,
+        4
+      ],
+      "relicClaimedBy": {
+        "team": "Ember",
+        "callsign": "R0",
+        "beat": 6
+      },
+      "winner": "Ember",
+      "winnerTeamId": 0,
+      "winMethod": "capture",
+      "scorerCallsign": "R1",
+      "tiebreakDistances": {
+        "emberBestDist": 0,
+        "tideBestDist": 999
+      },
+      "seriesScoreAfter": [
+        1,
+        0
+      ],
+      "shieldBreaks": [
+        2,
+        1
+      ],
+      "kos": [
+        0,
+        0
+      ],
+      "steals": [
+        1,
+        0
+      ],
+      "planksPlaced": [
+        4,
+        0
+      ],
+      "planksDemoed": [
+        0,
+        0
+      ],
+      "smokesThrown": [
+        2,
+        0
+      ],
+      "bolasLanded": [
+        1,
+        0
+      ],
+      "throwsLaunched": [
+        0,
+        0
+      ],
+      "bridgesEndOfRound": "North z=4: INTACT | Center-N z=11: INTACT | Center-S z=12: INTACT | South z=19: INTACT"
+    },
+    {
+      "round": 2,
+      "startGlobalBeat": 16,
+      "endGlobalBeat": 35,
+      "beatsPlayed": 20,
+      "emberSide": 1,
+      "tideSide": 0,
+      "relicCoord": [
+        24,
+        19
+      ],
+      "relicClaimedBy": {
+        "team": "Ember",
+        "callsign": "R0",
+        "beat": 6
+      },
+      "winner": "Ember",
+      "winnerTeamId": 0,
+      "winMethod": "flag_progress",
+      "scorerCallsign": null,
+      "tiebreakDistances": {
+        "emberBestDist": 6,
+        "tideBestDist": 19
+      },
+      "seriesScoreAfter": [
+        2,
+        0
+      ],
+      "shieldBreaks": [
+        5,
+        1
+      ],
+      "kos": [
+        5,
+        0
+      ],
+      "steals": [
+        1,
+        4
+      ],
+      "planksPlaced": [
+        0,
+        0
+      ],
+      "planksDemoed": [
+        0,
+        0
+      ],
+      "smokesThrown": [
+        2,
+        2
+      ],
+      "bolasLanded": [
+        1,
+        0
+      ],
+      "throwsLaunched": [
+        1,
+        0
+      ],
+      "bridgesEndOfRound": "North z=4: INTACT | Center-N z=11: INTACT | Center-S z=12: INTACT | South z=19: INTACT"
+    },
+    {
+      "round": 3,
+      "startGlobalBeat": 36,
+      "endGlobalBeat": 55,
+      "beatsPlayed": 20,
+      "emberSide": 0,
+      "tideSide": 1,
+      "relicCoord": [
+        23,
+        4
+      ],
+      "relicClaimedBy": {
+        "team": "Tide",
+        "callsign": "R5",
+        "beat": 6
+      },
+      "winner": "Ember",
+      "winnerTeamId": 0,
+      "winMethod": "flag_progress",
+      "scorerCallsign": null,
+      "tiebreakDistances": {
+        "emberBestDist": 2,
+        "tideBestDist": 16
+      },
+      "seriesScoreAfter": [
+        3,
+        0
+      ],
+      "shieldBreaks": [
+        2,
+        1
+      ],
+      "kos": [
+        2,
+        0
+      ],
+      "steals": [
+        3,
+        1
+      ],
+      "planksPlaced": [
+        1,
+        0
+      ],
+      "planksDemoed": [
+        0,
+        1
+      ],
+      "smokesThrown": [
+        2,
+        2
+      ],
+      "bolasLanded": [
+        0,
+        0
+      ],
+      "throwsLaunched": [
+        3,
+        0
+      ],
+      "bridgesEndOfRound": "North z=4: INTACT | Center-N z=11: INTACT | Center-S z=12: INTACT | South z=19: INTACT"
+    }
+  ],
+  "totalShieldBreaks": [
+    9,
+    3
+  ],
+  "verbs": {
+    "captures": [
+      1,
+      0
+    ],
+    "steals": [
+      5,
+      5
+    ],
+    "returns": [
+      3,
+      0
+    ],
+    "tagsLanded": [
+      16,
+      3
+    ],
+    "handoffs": [
+      0,
+      0
+    ],
+    "throwsLaunched": [
+      4,
+      0
+    ],
+    "throwsCaught": [
+      1,
+      0
+    ],
+    "throwsIntercepted": [
+      0,
+      1
+    ],
+    "beaconsPlaced": [
+      1,
+      2
+    ],
+    "beaconsSmashed": [
+      1,
+      1
+    ],
+    "smokesThrown": [
+      6,
+      4
+    ],
+    "bolasLanded": [
+      2,
+      0
+    ],
+    "planksPlaced": [
+      5,
+      0
+    ],
+    "planksDemoed": [
+      0,
+      1
+    ],
+    "dirtDug": [
+      0,
+      0
+    ],
+    "radioSent": [
+      224,
+      224
+    ],
+    "faults": [
+      0,
+      0
+    ],
+    "illegalCommands": [
+      0,
+      0
+    ]
+  },
+  "lockerRoomEvents": [
+    {
+      "round": 1,
+      "globalBeat": 0,
+      "team": 0,
+      "teamName": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 0,
+      "callsign": "R0",
+      "kit": "runner",
+      "lane": "north",
+      "target": [
+        23,
+        4
+      ],
+      "message": "R0 rushes north for the Beat-6 Overdrive relic; R1 pressures south while E2 and I3 open center.",
+      "latencyMs": 2593,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 722,
+        "cachedInputTokens": 0,
+        "outputTokens": 153,
+        "reasoningOutputTokens": 102
+      }
+    },
+    {
+      "round": 1,
+      "globalBeat": 0,
+      "team": 0,
+      "teamName": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 1,
+      "callsign": "R1",
+      "kit": "runner",
+      "lane": "south",
+      "target": [
+        23,
+        19
+      ],
+      "message": "Take the south crossing; use my plank to cross, then sprint for the enemy flag.",
+      "latencyMs": 1644,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 722,
+        "cachedInputTokens": 0,
+        "outputTokens": 40,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "round": 1,
+      "globalBeat": 0,
+      "team": 0,
+      "teamName": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 2,
+      "callsign": "E2",
+      "kit": "engineer",
+      "lane": "center",
+      "target": [
+        24,
+        11
+      ],
+      "message": "I’ll bridge the north-center crossing and support a fast center push; runners contest north relic and south fl",
+      "latencyMs": 2315,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 744,
+        "cachedInputTokens": 0,
+        "outputTokens": 123,
+        "reasoningOutputTokens": 77
+      }
+    },
+    {
+      "round": 1,
+      "globalBeat": 0,
+      "team": 0,
+      "teamName": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 3,
+      "callsign": "I3",
+      "kit": "interceptor",
+      "lane": "center",
+      "target": [
+        23,
+        12
+      ],
+      "message": "Support E2 at the center crossing, then intercept any intruders pushing into our half.",
+      "latencyMs": 2146,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 737,
+        "cachedInputTokens": 0,
+        "outputTokens": 132,
+        "reasoningOutputTokens": 90
+      }
+    },
+    {
+      "round": 1,
+      "globalBeat": 0,
+      "team": 1,
+      "teamName": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 4,
+      "callsign": "R4",
+      "kit": "runner",
+      "lane": "south",
+      "target": [
+        23,
+        4
+      ],
+      "message": "R4 South lane: secure Relic at Beat 6, then sprint flag home via South crossing with plank support.",
+      "latencyMs": 1208,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 694,
+        "cachedInputTokens": 0,
+        "outputTokens": 63,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "round": 1,
+      "globalBeat": 0,
+      "team": 1,
+      "teamName": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 5,
+      "callsign": "R5",
+      "kit": "runner",
+      "lane": "north",
+      "target": [
+        23,
+        4
+      ],
+      "message": "R5 sprints north to secure Relic at Beat 6, then pivot to enemy flag with speed advantage.",
+      "latencyMs": 1139,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 694,
+        "cachedInputTokens": 0,
+        "outputTokens": 61,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "round": 1,
+      "globalBeat": 0,
+      "team": 1,
+      "teamName": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 6,
+      "callsign": "E6",
+      "kit": "engineer",
+      "lane": "center",
+      "target": [
+        24,
+        11
+      ],
+      "message": "E6 secures center crossing, plants demo at (24,11) gap, supports flag run with smoke cover.",
+      "latencyMs": 1235,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 720,
+        "cachedInputTokens": 0,
+        "outputTokens": 61,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "round": 1,
+      "globalBeat": 0,
+      "team": 1,
+      "teamName": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 7,
+      "callsign": "I7",
+      "kit": "interceptor",
+      "lane": "defend",
+      "target": [
+        24,
+        11
+      ],
+      "message": "I7 anchors center defense with vision dominance; E6 bridges Center-S gap while R5/R4 probe north/south for rel",
+      "latencyMs": 1344,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 715,
+        "cachedInputTokens": 0,
+        "outputTokens": 72,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "round": 2,
+      "globalBeat": 16,
+      "team": 0,
+      "teamName": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 0,
+      "callsign": "R0",
+      "kit": "runner",
+      "lane": "south",
+      "target": [
+        24,
+        19
+      ],
+      "message": "R0 takes the south relic at beat 6, then raids the enemy flag while teammates pressure north and center.",
+      "latencyMs": 1563,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 668,
+        "cachedInputTokens": 0,
+        "outputTokens": 130,
+        "reasoningOutputTokens": 83
+      }
+    },
+    {
+      "round": 2,
+      "globalBeat": 16,
+      "team": 0,
+      "teamName": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 1,
+      "callsign": "R1",
+      "kit": "runner",
+      "lane": "north",
+      "target": [
+        10,
+        11
+      ],
+      "message": "R1 rushes the north bridge to enemy flag while R0 contests the south relic and others support.",
+      "latencyMs": 1491,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 668,
+        "cachedInputTokens": 0,
+        "outputTokens": 129,
+        "reasoningOutputTokens": 84
+      }
+    },
+    {
+      "round": 2,
+      "globalBeat": 16,
+      "team": 0,
+      "teamName": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 2,
+      "callsign": "E2",
+      "kit": "engineer",
+      "lane": "center",
+      "target": [
+        10,
+        11
+      ],
+      "message": "E2 and I3 push center for the enemy flag; runners pressure both flanks and regroup to escort.",
+      "latencyMs": 2278,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 690,
+        "cachedInputTokens": 0,
+        "outputTokens": 211,
+        "reasoningOutputTokens": 165
+      }
+    },
+    {
+      "round": 2,
+      "globalBeat": 16,
+      "team": 0,
+      "teamName": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 3,
+      "callsign": "I3",
+      "kit": "interceptor",
+      "lane": "defend",
+      "target": [
+        37,
+        12
+      ],
+      "message": "I’ll guard our pedestal and intercept empty-handed intruders while the runners pressure both flanks.",
+      "latencyMs": 1501,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 683,
+        "cachedInputTokens": 0,
+        "outputTokens": 155,
+        "reasoningOutputTokens": 111
+      }
+    },
+    {
+      "round": 2,
+      "globalBeat": 16,
+      "team": 1,
+      "teamName": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 4,
+      "callsign": "R4",
+      "kit": "runner",
+      "lane": "north",
+      "target": [
+        37,
+        12
+      ],
+      "message": "R4 sprints north to secure early flag pressure; E6 holds center bridge; R5 + I7 cover south relic spawn at Bea",
+      "latencyMs": 1101,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 627,
+        "cachedInputTokens": 0,
+        "outputTokens": 72,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "round": 2,
+      "globalBeat": 16,
+      "team": 1,
+      "teamName": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 5,
+      "callsign": "R5",
+      "kit": "runner",
+      "lane": "south",
+      "target": [
+        24,
+        19
+      ],
+      "message": "R5 sprints south to secure OVERDRIVE RELIC at Beat 6, then pivot to enemy flag with speed boost for quick capt",
+      "latencyMs": 1100,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 627,
+        "cachedInputTokens": 0,
+        "outputTokens": 67,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "round": 2,
+      "globalBeat": 16,
+      "team": 1,
+      "teamName": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 6,
+      "callsign": "E6",
+      "kit": "engineer",
+      "lane": "center",
+      "target": [
+        24,
+        19
+      ],
+      "message": "E6 secures relic at beat 6, supports flag push through center with planks/demos; R5 south lane pressure.",
+      "latencyMs": 1048,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 653,
+        "cachedInputTokens": 0,
+        "outputTokens": 66,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "round": 2,
+      "globalBeat": 16,
+      "team": 1,
+      "teamName": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 7,
+      "callsign": "I7",
+      "kit": "interceptor",
+      "lane": "center",
+      "target": [
+        24,
+        12
+      ],
+      "message": "Intercept Ember's flag carrier at center crossings; I7 shadows enemy half with vision 9, tags empty runners, E",
+      "latencyMs": 1323,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 648,
+        "cachedInputTokens": 0,
+        "outputTokens": 76,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "round": 3,
+      "globalBeat": 36,
+      "team": 0,
+      "teamName": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 0,
+      "callsign": "R0",
+      "kit": "runner",
+      "lane": "north",
+      "target": [
+        23,
+        4
+      ],
+      "message": "I’ll take north, secure the Beat-6 Overdrive relic, then push the enemy flag; cover center and south.",
+      "latencyMs": 1384,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 677,
+        "cachedInputTokens": 0,
+        "outputTokens": 115,
+        "reasoningOutputTokens": 66
+      }
+    },
+    {
+      "round": 3,
+      "globalBeat": 36,
+      "team": 0,
+      "teamName": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 1,
+      "callsign": "R1",
+      "kit": "runner",
+      "lane": "south",
+      "target": [
+        37,
+        12
+      ],
+      "message": "I’ll take the south crossing and flank to the enemy flag while R0 contests the north relic.",
+      "latencyMs": 1646,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 677,
+        "cachedInputTokens": 0,
+        "outputTokens": 142,
+        "reasoningOutputTokens": 98
+      }
+    },
+    {
+      "round": 3,
+      "globalBeat": 36,
+      "team": 0,
+      "teamName": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 2,
+      "callsign": "E2",
+      "kit": "engineer",
+      "lane": "center",
+      "target": [
+        23,
+        11
+      ],
+      "message": "R0 claim the north relic; runners split-push while I reinforce the center crossing and escort the carrier.",
+      "latencyMs": 2777,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 699,
+        "cachedInputTokens": 0,
+        "outputTokens": 308,
+        "reasoningOutputTokens": 262
+      }
+    },
+    {
+      "round": 3,
+      "globalBeat": 36,
+      "team": 0,
+      "teamName": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 3,
+      "callsign": "I3",
+      "kit": "interceptor",
+      "lane": "defend",
+      "target": [
+        23,
+        12
+      ],
+      "message": "I’ll guard the center crossings and tag empty-handed intruders while our runners pressure both flanks.",
+      "latencyMs": 2000,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 692,
+        "cachedInputTokens": 0,
+        "outputTokens": 175,
+        "reasoningOutputTokens": 130
+      }
+    },
+    {
+      "round": 3,
+      "globalBeat": 36,
+      "team": 1,
+      "teamName": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 4,
+      "callsign": "R4",
+      "kit": "runner",
+      "lane": "south",
+      "target": [
+        10,
+        11
+      ],
+      "message": "R4 south lane to enemy flag; R5 north for Relic at Beat 6; E6/I7 center defense—aggressive flag pressure!",
+      "latencyMs": 1103,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 640,
+        "cachedInputTokens": 0,
+        "outputTokens": 72,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "round": 3,
+      "globalBeat": 36,
+      "team": 1,
+      "teamName": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 5,
+      "callsign": "R5",
+      "kit": "runner",
+      "lane": "north",
+      "target": [
+        23,
+        4
+      ],
+      "message": "Rush north to Relic at Beat 6, grab +1 speed boost, then sprint enemy flag south via North crossing—E6 support",
+      "latencyMs": 1105,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 640,
+        "cachedInputTokens": 0,
+        "outputTokens": 71,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "round": 3,
+      "globalBeat": 36,
+      "team": 1,
+      "teamName": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 6,
+      "callsign": "E6",
+      "kit": "engineer",
+      "lane": "north",
+      "target": [
+        23,
+        4
+      ],
+      "message": "E6 secures relic at beat 6, builds north crossing defense, supports runner flag push with smoke cover.",
+      "latencyMs": 1006,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 666,
+        "cachedInputTokens": 0,
+        "outputTokens": 61,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "round": 3,
+      "globalBeat": 36,
+      "team": 1,
+      "teamName": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 7,
+      "callsign": "I7",
+      "kit": "interceptor",
+      "lane": "center",
+      "target": [
+        23,
+        4
+      ],
+      "message": "Intercept Ember's flag carrier at center crossings; I'll tag-lock with bola while runners flank via north brid",
+      "latencyMs": 1154,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 661,
+        "cachedInputTokens": 0,
+        "outputTokens": 70,
+        "reasoningOutputTokens": 0
+      }
+    }
+  ],
+  "roundPlans": [
+    {
+      "beat": 0,
+      "round": 1,
+      "team": 0,
+      "arrows": [
+        {
+          "seatId": 0,
+          "kit": "runner",
+          "label": "R0 · NORTH",
+          "points": [
+            [
+              13,
+              4
+            ],
+            [
+              23,
+              4
+            ]
+          ]
+        },
+        {
+          "seatId": 1,
+          "kit": "runner",
+          "label": "R1 · SOUTH",
+          "points": [
+            [
+              13,
+              19
+            ],
+            [
+              23,
+              19
+            ]
+          ]
+        },
+        {
+          "seatId": 2,
+          "kit": "engineer",
+          "label": "E2 · CENTER",
+          "points": [
+            [
+              14,
+              11
+            ],
+            [
+              24,
+              11
+            ]
+          ]
+        },
+        {
+          "seatId": 3,
+          "kit": "interceptor",
+          "label": "I3 · CENTER",
+          "points": [
+            [
+              13,
+              12
+            ],
+            [
+              23,
+              12
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 0,
+      "round": 1,
+      "team": 1,
+      "arrows": [
+        {
+          "seatId": 4,
+          "kit": "runner",
+          "label": "R4 · SOUTH",
+          "points": [
+            [
+              34,
+              19
+            ],
+            [
+              23,
+              4
+            ]
+          ]
+        },
+        {
+          "seatId": 5,
+          "kit": "runner",
+          "label": "R5 · NORTH",
+          "points": [
+            [
+              34,
+              4
+            ],
+            [
+              23,
+              4
+            ]
+          ]
+        },
+        {
+          "seatId": 6,
+          "kit": "engineer",
+          "label": "E6 · CENTER",
+          "points": [
+            [
+              33,
+              12
+            ],
+            [
+              24,
+              11
+            ]
+          ]
+        },
+        {
+          "seatId": 7,
+          "kit": "interceptor",
+          "label": "I7 · DEFEND",
+          "points": [
+            [
+              34,
+              11
+            ],
+            [
+              24,
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 16,
+      "round": 2,
+      "team": 0,
+      "arrows": [
+        {
+          "seatId": 0,
+          "kit": "runner",
+          "label": "R0 · SOUTH",
+          "points": [
+            [
+              34,
+              19
+            ],
+            [
+              24,
+              19
+            ]
+          ]
+        },
+        {
+          "seatId": 1,
+          "kit": "runner",
+          "label": "R1 · NORTH",
+          "points": [
+            [
+              34,
+              4
+            ],
+            [
+              24,
+              4
+            ],
+            [
+              10,
+              11
+            ]
+          ]
+        },
+        {
+          "seatId": 2,
+          "kit": "engineer",
+          "label": "E2 · CENTER",
+          "points": [
+            [
+              33,
+              12
+            ],
+            [
+              23,
+              12
+            ],
+            [
+              10,
+              11
+            ]
+          ]
+        },
+        {
+          "seatId": 3,
+          "kit": "interceptor",
+          "label": "I3 · DEFEND",
+          "points": [
+            [
+              34,
+              11
+            ],
+            [
+              37,
+              12
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 16,
+      "round": 2,
+      "team": 1,
+      "arrows": [
+        {
+          "seatId": 4,
+          "kit": "runner",
+          "label": "R4 · NORTH",
+          "points": [
+            [
+              13,
+              4
+            ],
+            [
+              24,
+              4
+            ],
+            [
+              37,
+              12
+            ]
+          ]
+        },
+        {
+          "seatId": 5,
+          "kit": "runner",
+          "label": "R5 · SOUTH",
+          "points": [
+            [
+              13,
+              19
+            ],
+            [
+              24,
+              19
+            ]
+          ]
+        },
+        {
+          "seatId": 6,
+          "kit": "engineer",
+          "label": "E6 · CENTER",
+          "points": [
+            [
+              14,
+              11
+            ],
+            [
+              24,
+              19
+            ]
+          ]
+        },
+        {
+          "seatId": 7,
+          "kit": "interceptor",
+          "label": "I7 · CENTER",
+          "points": [
+            [
+              13,
+              12
+            ],
+            [
+              24,
+              12
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 36,
+      "round": 3,
+      "team": 0,
+      "arrows": [
+        {
+          "seatId": 0,
+          "kit": "runner",
+          "label": "R0 · NORTH",
+          "points": [
+            [
+              13,
+              4
+            ],
+            [
+              23,
+              4
+            ]
+          ]
+        },
+        {
+          "seatId": 1,
+          "kit": "runner",
+          "label": "R1 · SOUTH",
+          "points": [
+            [
+              13,
+              19
+            ],
+            [
+              23,
+              19
+            ],
+            [
+              37,
+              12
+            ]
+          ]
+        },
+        {
+          "seatId": 2,
+          "kit": "engineer",
+          "label": "E2 · CENTER",
+          "points": [
+            [
+              14,
+              11
+            ],
+            [
+              23,
+              11
+            ]
+          ]
+        },
+        {
+          "seatId": 3,
+          "kit": "interceptor",
+          "label": "I3 · DEFEND",
+          "points": [
+            [
+              13,
+              12
+            ],
+            [
+              23,
+              12
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 36,
+      "round": 3,
+      "team": 1,
+      "arrows": [
+        {
+          "seatId": 4,
+          "kit": "runner",
+          "label": "R4 · SOUTH",
+          "points": [
+            [
+              34,
+              19
+            ],
+            [
+              23,
+              19
+            ],
+            [
+              10,
+              11
+            ]
+          ]
+        },
+        {
+          "seatId": 5,
+          "kit": "runner",
+          "label": "R5 · NORTH",
+          "points": [
+            [
+              34,
+              4
+            ],
+            [
+              23,
+              4
+            ]
+          ]
+        },
+        {
+          "seatId": 6,
+          "kit": "engineer",
+          "label": "E6 · NORTH",
+          "points": [
+            [
+              33,
+              12
+            ],
+            [
+              23,
+              4
+            ]
+          ]
+        },
+        {
+          "seatId": 7,
+          "kit": "interceptor",
+          "label": "I7 · CENTER",
+          "points": [
+            [
+              34,
+              11
+            ],
+            [
+              23,
+              4
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "radioTranscript": {
+    "ember": [
+      {
+        "round": 1,
+        "beat": 0,
+        "globalBeat": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "isHuddle": true,
+        "text": "R0 rushes north for the Beat-6 Overdrive relic; R1 pressures south while E2 and I3 open center."
+      },
+      {
+        "round": 1,
+        "beat": 0,
+        "globalBeat": 0,
+        "callsign": "R1",
+        "kit": "runner",
+        "isHuddle": true,
+        "text": "Take the south crossing; use my plank to cross, then sprint for the enemy flag."
+      },
+      {
+        "round": 1,
+        "beat": 0,
+        "globalBeat": 0,
+        "callsign": "E2",
+        "kit": "engineer",
+        "isHuddle": true,
+        "text": "I’ll bridge the north-center crossing and support a fast center push; runners contest north relic and south fl"
+      },
+      {
+        "round": 1,
+        "beat": 0,
+        "globalBeat": 0,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "isHuddle": true,
+        "text": "Support E2 at the center crossing, then intercept any intruders pushing into our half."
+      },
+      {
+        "round": 1,
+        "beat": 0,
+        "globalBeat": 0,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R0 sprinting north toward the relic; E2, keep opening the crossing!"
+      },
+      {
+        "round": 1,
+        "beat": 0,
+        "globalBeat": 0,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "R1 sprinting east along the south lane; I’ll plank the z=19 gap and push for their flag."
+      },
+      {
+        "round": 1,
+        "beat": 0,
+        "globalBeat": 0,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "E2 advancing center crossing toward enemy flag; I3 cover my push, runners contest relic and south."
+      },
+      {
+        "round": 1,
+        "beat": 0,
+        "globalBeat": 0,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "I3 pushing center-s at (16,12); E2, bridge/support the crossing, then we advance."
+      },
+      {
+        "round": 1,
+        "beat": 1,
+        "globalBeat": 1,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R0 sprinting to North relic at (23,4); E2, bridge the gap for my follow-up push."
+      },
+      {
+        "round": 1,
+        "beat": 1,
+        "globalBeat": 1,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Advancing south lane to (22,19); then plank the gap and push for their flag."
+      },
+      {
+        "round": 1,
+        "beat": 1,
+        "globalBeat": 1,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Advancing to the north-center gap; I3, cover the crossing and push with me."
+      },
+      {
+        "round": 1,
+        "beat": 1,
+        "globalBeat": 1,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "I3 advancing center-s to support E2; hold crossing and call enemy positions."
+      },
+      {
+        "round": 1,
+        "beat": 2,
+        "globalBeat": 2,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R0 completing north bridge at (24,4); contest R5 across, then push relic/enemy flag."
+      },
+      {
+        "round": 1,
+        "beat": 2,
+        "globalBeat": 2,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Planking south gap now; R4 is nearby at (26,17)—cover my crossing and push."
+      },
+      {
+        "round": 1,
+        "beat": 2,
+        "globalBeat": 2,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Taking the center crossing edge; I3, keep advancing and cover my push."
+      },
+      {
+        "round": 1,
+        "beat": 2,
+        "globalBeat": 2,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "I3 taking center-s to cover E2; bridge the gap and call if the enemy pushes through."
+      },
+      {
+        "round": 1,
+        "beat": 3,
+        "globalBeat": 3,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Crossing to contest R5 at (25,4); cover north and meet me at the relic spawn."
+      },
+      {
+        "round": 1,
+        "beat": 3,
+        "globalBeat": 3,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "South crossing is open; pushing east toward their flag. Call out any threats on my route."
+      },
+      {
+        "round": 1,
+        "beat": 3,
+        "globalBeat": 3,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Bridge complete at (24,11); I3 cover the crossing—E6 and I7 stacked at (25,11)."
+      },
+      {
+        "round": 1,
+        "beat": 3,
+        "globalBeat": 3,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Completing center-s bridge now; E2, cross with me and watch enemy stack at 25,11."
+      },
+      {
+        "round": 1,
+        "beat": 4,
+        "globalBeat": 4,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Contesting R5 at north relic spawn; cover my push and follow through north."
+      },
+      {
+        "round": 1,
+        "beat": 4,
+        "globalBeat": 4,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "South route clear; pushing northeast toward enemy pedestal. Call threats ahead."
+      },
+      {
+        "round": 1,
+        "beat": 4,
+        "globalBeat": 4,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Smoking their stack at 25,11—push through with I3 and focus coordinated shield breaks!"
+      },
+      {
+        "round": 1,
+        "beat": 4,
+        "globalBeat": 4,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Holding center crossing; E2, watch the enemy stack at (25,11)."
+      },
+      {
+        "round": 1,
+        "beat": 5,
+        "globalBeat": 5,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Holding north for the Overdrive spawn—R1, keep pressure south; team, rotate north and cover me!"
+      },
+      {
+        "round": 1,
+        "beat": 5,
+        "globalBeat": 5,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "South lane clear—I'm pushing straight for their flag; cover the return route."
+      },
+      {
+        "round": 1,
+        "beat": 5,
+        "globalBeat": 5,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Crossing east with I3; press through the center bridge and keep focus on shield breaks."
+      },
+      {
+        "round": 1,
+        "beat": 5,
+        "globalBeat": 5,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Tagging I7 to crack shield—E2 focus them; R0 contest relic, R1 keep pushing south."
+      },
+      {
+        "round": 1,
+        "beat": 6,
+        "globalBeat": 6,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Holding the relic spawn this beat; R1 keep south pressure, team collapse north and focus R4/R5."
+      },
+      {
+        "round": 1,
+        "beat": 6,
+        "globalBeat": 6,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Going for enemy flag now—cover my return via south crossing; R0 hold north relic."
+      },
+      {
+        "round": 1,
+        "beat": 6,
+        "globalBeat": 6,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Pushing east through the smoked bridge to support R1's flag run; I3, keep pressure on cracked shields."
+      },
+      {
+        "round": 1,
+        "beat": 6,
+        "globalBeat": 6,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "E2, push through smoke and finish cracked I7; R0 hold north, R1 keep pressure south."
+      },
+      {
+        "round": 1,
+        "beat": 7,
+        "globalBeat": 7,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Engaging R4/R5 north—focus the stacked runners and collapse on my position!"
+      },
+      {
+        "round": 1,
+        "beat": 7,
+        "globalBeat": 7,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Flag grabbed—cover my south return crossing at z=19; R0 hold north and others screen pursuers."
+      },
+      {
+        "round": 1,
+        "beat": 7,
+        "globalBeat": 7,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Advancing east through the smoked bridge to support R1's flag run; I3, keep pressure on shields."
+      },
+      {
+        "round": 1,
+        "beat": 7,
+        "globalBeat": 7,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "E2, pushing east with you—find and finish cracked I7; R1, call if you secure flag."
+      },
+      {
+        "round": 1,
+        "beat": 8,
+        "globalBeat": 8,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R4/R5 stacked at north crossing—collapse on them now; I’m engaging at (23,4)."
+      },
+      {
+        "round": 1,
+        "beat": 8,
+        "globalBeat": 8,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Flag secured—sprinting west via center-north to score; cover my route!"
+      },
+      {
+        "round": 1,
+        "beat": 8,
+        "globalBeat": 8,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Moving south to screen R1's return at z=19; I3, stay on pursuers and call threats."
+      },
+      {
+        "round": 1,
+        "beat": 8,
+        "globalBeat": 8,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "R1, screening your south return—I'll push toward the z=19 crossing."
+      },
+      {
+        "round": 1,
+        "beat": 9,
+        "globalBeat": 9,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R1, I’m rotating south to cover your return—keep pushing for score!"
+      },
+      {
+        "round": 1,
+        "beat": 9,
+        "globalBeat": 9,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Sprint west on center-north route; score now!"
+      },
+      {
+        "round": 1,
+        "beat": 9,
+        "globalBeat": 9,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "R1, heard center-north—moving to cover your return; I3, intercept pursuers."
+      },
+      {
+        "round": 1,
+        "beat": 9,
+        "globalBeat": 9,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "R1, switching to center-north to screen your return; call enemy positions."
+      },
+      {
+        "round": 1,
+        "beat": 10,
+        "globalBeat": 10,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Engaging the stacked north-crossing enemies now—R1, keep sprinting west!"
+      },
+      {
+        "round": 1,
+        "beat": 10,
+        "globalBeat": 10,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Pushing center-north straight to our pedestal—cover me; score imminent!"
+      },
+      {
+        "round": 1,
+        "beat": 10,
+        "globalBeat": 10,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "R1, moving to center-north crossing at (24,11) to screen your westbound route; I3, call pursuers."
+      },
+      {
+        "round": 1,
+        "beat": 10,
+        "globalBeat": 10,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "KO I7 at north crossing; R0, keep pressure on R4/R5 while R1 scores center-north!"
+      },
+      {
+        "round": 1,
+        "beat": 11,
+        "globalBeat": 11,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R1, I’m taking the south crossing to relay ahead—keep west and score!"
+      },
+      {
+        "round": 1,
+        "beat": 11,
+        "globalBeat": 11,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "I’m sprinting west through center-north—screen the crossing and keep pursuers off me!"
+      },
+      {
+        "round": 1,
+        "beat": 11,
+        "globalBeat": 11,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "R1, I'm advancing west on center-north to screen your return; I3, track the north stack."
+      },
+      {
+        "round": 1,
+        "beat": 11,
+        "globalBeat": 11,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Finishing I7 at the north crossing—R1, sprint home; R0, pressure the runners!"
+      },
+      {
+        "round": 1,
+        "beat": 12,
+        "globalBeat": 12,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Pressuring the north stack now—R1, keep sprinting home; allies, finish cracked shields!"
+      },
+      {
+        "round": 1,
+        "beat": 12,
+        "globalBeat": 12,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Sprinting west to our pedestal—cover me until the flag scores!"
+      },
+      {
+        "round": 1,
+        "beat": 12,
+        "globalBeat": 12,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "R1, smoke on you—sprint west to our pedestal; I’m covering the crossing!"
+      },
+      {
+        "round": 1,
+        "beat": 12,
+        "globalBeat": 12,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "KOing I7 at the north crossing—R0, pressure R4/R5; R1, keep sprinting home!"
+      },
+      {
+        "round": 1,
+        "beat": 13,
+        "globalBeat": 13,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Engaging the north stack at 22,4—R1, keep sprinting home!"
+      },
+      {
+        "round": 1,
+        "beat": 13,
+        "globalBeat": 13,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Sprinting west to score—cover the crossing!"
+      },
+      {
+        "round": 1,
+        "beat": 13,
+        "globalBeat": 13,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "R1, sprint for pedestal—I'm relaying ahead west; team, keep pursuers off the carrier!"
+      },
+      {
+        "round": 1,
+        "beat": 13,
+        "globalBeat": 13,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Cracking E6’s shield; R0, finish R4/R5 while I pressure the engineer!"
+      },
+      {
+        "round": 1,
+        "beat": 14,
+        "globalBeat": 14,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Closing on the pursuers at 20,7—R1, keep sprinting west to score!"
+      },
+      {
+        "round": 1,
+        "beat": 14,
+        "globalBeat": 14,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Sprinting west to the pedestal—cover me until the capture scores!"
+      },
+      {
+        "round": 1,
+        "beat": 14,
+        "globalBeat": 14,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "R1, I’m moving ahead on the west lane—keep sprinting to the pedestal; team, block pursuers!"
+      },
+      {
+        "round": 1,
+        "beat": 14,
+        "globalBeat": 14,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Bola slowing R4 to buy R1 time; R0, finish the cracked shields and keep pressure off our carrier!"
+      },
+      {
+        "round": 1,
+        "beat": 15,
+        "globalBeat": 15,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Closing on R4 now—keep R1 sprinting west; I’m stopping the pursuers!"
+      },
+      {
+        "round": 1,
+        "beat": 15,
+        "globalBeat": 15,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Sprinting to our pedestal now—cover me until the capture scores!"
+      },
+      {
+        "round": 1,
+        "beat": 15,
+        "globalBeat": 15,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "R1, score now—I’m moving to the pedestal; team, keep pressure off the carrier!"
+      },
+      {
+        "round": 1,
+        "beat": 15,
+        "globalBeat": 15,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Holding the north crossing; R0, keep R4/R5 off R1 while I7 is pinned."
+      },
+      {
+        "round": 2,
+        "beat": 0,
+        "globalBeat": 16,
+        "callsign": "R0",
+        "kit": "runner",
+        "isHuddle": true,
+        "text": "R0 takes the south relic at beat 6, then raids the enemy flag while teammates pressure north and center."
+      },
+      {
+        "round": 2,
+        "beat": 0,
+        "globalBeat": 16,
+        "callsign": "R1",
+        "kit": "runner",
+        "isHuddle": true,
+        "text": "R1 rushes the north bridge to enemy flag while R0 contests the south relic and others support."
+      },
+      {
+        "round": 2,
+        "beat": 0,
+        "globalBeat": 16,
+        "callsign": "E2",
+        "kit": "engineer",
+        "isHuddle": true,
+        "text": "E2 and I3 push center for the enemy flag; runners pressure both flanks and regroup to escort."
+      },
+      {
+        "round": 2,
+        "beat": 0,
+        "globalBeat": 16,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "isHuddle": true,
+        "text": "I’ll guard our pedestal and intercept empty-handed intruders while the runners pressure both flanks."
+      },
+      {
+        "round": 2,
+        "beat": 0,
+        "globalBeat": 16,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Heading west south lane to contest the relic on spawn; keep pressure on north and center."
+      },
+      {
+        "round": 2,
+        "beat": 0,
+        "globalBeat": 16,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "R1 taking north bridge to enemy flag; R0 secure south relic, center pressure and escort on return."
+      },
+      {
+        "round": 2,
+        "beat": 0,
+        "globalBeat": 16,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Pushing center west toward enemy flag; I3, cover my advance and watch river."
+      },
+      {
+        "round": 2,
+        "beat": 0,
+        "globalBeat": 16,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "E2, push center; I’m moving to cover our pedestal and intercept intruders."
+      },
+      {
+        "round": 2,
+        "beat": 1,
+        "globalBeat": 17,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Taking south open crossing to (24,19); contest the relic on spawn and support the flag push."
+      },
+      {
+        "round": 2,
+        "beat": 1,
+        "globalBeat": 17,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Taking north bridge west toward enemy flag; R0 secure relic and coordinate return escort."
+      },
+      {
+        "round": 2,
+        "beat": 1,
+        "globalBeat": 17,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Advancing west through center; R1 take north flag, R0 secure relic, I3 watch our pedestal."
+      },
+      {
+        "round": 2,
+        "beat": 1,
+        "globalBeat": 17,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "E2, advancing to center cover; I’ll hold our side and intercept any river crossers."
+      },
+      {
+        "round": 2,
+        "beat": 2,
+        "globalBeat": 18,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R5 is on the relic lane—engaging now; hold pressure on the flag push."
+      },
+      {
+        "round": 2,
+        "beat": 2,
+        "globalBeat": 18,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Pushing west past R4 on north lane toward their flag; keep center pressure and prep escort."
+      },
+      {
+        "round": 2,
+        "beat": 2,
+        "globalBeat": 18,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Pushing west through center; R1 press north, R0 secure relic, I3 hold our flag."
+      },
+      {
+        "round": 2,
+        "beat": 2,
+        "globalBeat": 18,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "E2, keep pushing center; I’m moving up to cover the river crossing and intercept any intruders."
+      },
+      {
+        "round": 2,
+        "beat": 3,
+        "globalBeat": 19,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Closing on R5 at south crossing—focus fire and hold relic lane for its spawn."
+      },
+      {
+        "round": 2,
+        "beat": 3,
+        "globalBeat": 19,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Continuing north-lane push toward enemy flag; R0 keep relic lane contested, center prepare escort."
+      },
+      {
+        "round": 2,
+        "beat": 3,
+        "globalBeat": 19,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Engaging I7 at center; break their shield so R1 can press flag—R0 contest relic."
+      },
+      {
+        "round": 2,
+        "beat": 3,
+        "globalBeat": 19,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Tagging E6 to crack shield—E2, finish them; I7 is also crossing center!"
+      },
+      {
+        "round": 2,
+        "beat": 4,
+        "globalBeat": 20,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Holding the South relic spawn—R5 is adjacent; I’m keeping this lane contested."
+      },
+      {
+        "round": 2,
+        "beat": 4,
+        "globalBeat": 20,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Pressing directly for enemy flag; center escort be ready, R0 contest relic lane."
+      },
+      {
+        "round": 2,
+        "beat": 4,
+        "globalBeat": 20,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Smoking I7 to deny the tag; I3 finish cracked E6 while I push center next beat!"
+      },
+      {
+        "round": 2,
+        "beat": 4,
+        "globalBeat": 20,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Bolad E6 to slow—E2, finish the cracked shield; keep I7 off the center crossing!"
+      },
+      {
+        "round": 2,
+        "beat": 5,
+        "globalBeat": 21,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Holding South relic spawn—R5 is on me; I3, close in and finish the contest!"
+      },
+      {
+        "round": 2,
+        "beat": 5,
+        "globalBeat": 21,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Taking the direct SW route to grab; center, prepare escort and keep defenders off me."
+      },
+      {
+        "round": 2,
+        "beat": 5,
+        "globalBeat": 21,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "I’m pushing across center to support I3; finish cracked E6 and keep I7 off me."
+      },
+      {
+        "round": 2,
+        "beat": 5,
+        "globalBeat": 21,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Closing on cracked E6 at center; E2 finish them, then watch I7 crossing!"
+      },
+      {
+        "round": 2,
+        "beat": 6,
+        "globalBeat": 22,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Holding the relic spawn—R5 is adjacent; I3, close in and help secure this lane!"
+      },
+      {
+        "round": 2,
+        "beat": 6,
+        "globalBeat": 22,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Grabbing enemy flag now—escort converge center and clear defenders for my return route!"
+      },
+      {
+        "round": 2,
+        "beat": 6,
+        "globalBeat": 22,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "I3, finishing cracked E6 now—cover me, then push South relic lane!"
+      },
+      {
+        "round": 2,
+        "beat": 6,
+        "globalBeat": 22,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "E6 KO'd now—E2 push center; I7 may cross, keep R1's flag run covered!"
+      },
+      {
+        "round": 2,
+        "beat": 7,
+        "globalBeat": 23,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Pushing west through the South crossing to support R1's flag run—keep the return lane clear!"
+      },
+      {
+        "round": 2,
+        "beat": 7,
+        "globalBeat": 23,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Flag secured—sprinting east to our pedestal for the round win! Escort and intercept pursuers."
+      },
+      {
+        "round": 2,
+        "beat": 7,
+        "globalBeat": 23,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Smoke on I7—I'm at 1 HP; I3, hold center while I rotate south for relic."
+      },
+      {
+        "round": 2,
+        "beat": 7,
+        "globalBeat": 23,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "E2, hold I7 here; I’m contesting the South crossing and covering R1’s return."
+      },
+      {
+        "round": 2,
+        "beat": 8,
+        "globalBeat": 24,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R1, moving east on the South crossing to escort—call enemy positions and keep sprinting!"
+      },
+      {
+        "round": 2,
+        "beat": 8,
+        "globalBeat": 24,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Flag secured—I'm sprinting east through center-south; escort and clear the return lane!"
+      },
+      {
+        "round": 2,
+        "beat": 8,
+        "globalBeat": 24,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "R1 has the flag—I'm moving east to cover the return; I3 hold the South crossing!"
+      },
+      {
+        "round": 2,
+        "beat": 8,
+        "globalBeat": 24,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "R1, I'm moving east to escort your return; E2, stay alive and cover center."
+      },
+      {
+        "round": 2,
+        "beat": 9,
+        "globalBeat": 25,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R1, pushing east on the south lane to escort—call your position and any pursuers!"
+      },
+      {
+        "round": 2,
+        "beat": 9,
+        "globalBeat": 25,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Pushing east across South now—escort and clear E6 off my lane!"
+      },
+      {
+        "round": 2,
+        "beat": 9,
+        "globalBeat": 25,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Cracking R4's shield now—finish the carrier! R1, sprint to pedestal and score."
+      },
+      {
+        "round": 2,
+        "beat": 9,
+        "globalBeat": 25,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Tagging R4 now—shield break on our flag carrier! R1, keep sprinting east to score."
+      },
+      {
+        "round": 2,
+        "beat": 10,
+        "globalBeat": 26,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R1, I'm sprinting east on the south lane—keep pushing to our pedestal and call pursuers!"
+      },
+      {
+        "round": 2,
+        "beat": 10,
+        "globalBeat": 26,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Sprinting east through Center-S to score now—escort and clear E6 off my lane!"
+      },
+      {
+        "round": 2,
+        "beat": 10,
+        "globalBeat": 26,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "R1, pushing east to cover the return lane—keep sprinting to our pedestal!"
+      },
+      {
+        "round": 2,
+        "beat": 10,
+        "globalBeat": 26,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Pushing east to pressure R4 and clear the center lane—R1, sprint for the pedestal!"
+      },
+      {
+        "round": 2,
+        "beat": 11,
+        "globalBeat": 27,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R1, I'm moving north to cover the pedestal—keep sprinting and call any pursuers!"
+      },
+      {
+        "round": 2,
+        "beat": 11,
+        "globalBeat": 27,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Crossing Center-S east now—escort and clear E6; scoring this turn!"
+      },
+      {
+        "round": 2,
+        "beat": 11,
+        "globalBeat": 27,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "R1, I'm moving to our pedestal to cover your score—call any pursuers!"
+      },
+      {
+        "round": 2,
+        "beat": 11,
+        "globalBeat": 27,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "R1, I’m advancing east to escort you to our pedestal; E2 is at (32,12)."
+      },
+      {
+        "round": 2,
+        "beat": 12,
+        "globalBeat": 28,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R1, I'm closing to the south of our pedestal—score now; call any threats!"
+      },
+      {
+        "round": 2,
+        "beat": 12,
+        "globalBeat": 28,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Sprinting east to score—R0/E2, cover the lane and stop R5 pursuing!"
+      },
+      {
+        "round": 2,
+        "beat": 12,
+        "globalBeat": 28,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "At our pedestal to cover R1's score; call pursuers, I'll avoid fights at 1 HP."
+      },
+      {
+        "round": 2,
+        "beat": 12,
+        "globalBeat": 28,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Moving to 35,12 to cover the pedestal—R1, score now; call any pursuers!"
+      },
+      {
+        "round": 2,
+        "beat": 13,
+        "globalBeat": 29,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R1, score now—I'm joining E2 and I3 at pedestal; R5 is approaching from west-northwest."
+      },
+      {
+        "round": 2,
+        "beat": 13,
+        "globalBeat": 29,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Sprinting straight to pedestal to score—cover R5 and protect the lane!"
+      },
+      {
+        "round": 2,
+        "beat": 13,
+        "globalBeat": 29,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "R1, score now; I’m placing a sensor on the approach—call any pursuers."
+      },
+      {
+        "round": 2,
+        "beat": 13,
+        "globalBeat": 29,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "R1, score now; I'll hold the west approach and tag any intruder."
+      },
+      {
+        "round": 2,
+        "beat": 14,
+        "globalBeat": 30,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R1, score now! I'm engaging R5 at our pedestal; I3, help tag the pursuer."
+      },
+      {
+        "round": 2,
+        "beat": 14,
+        "globalBeat": 30,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "R0, catch at pedestal and score now! R5 is on my lane—team cover."
+      },
+      {
+        "round": 2,
+        "beat": 14,
+        "globalBeat": 30,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "R1, score now! I3, stop R5; I'm holding the south side at 37,13."
+      },
+      {
+        "round": 2,
+        "beat": 14,
+        "globalBeat": 30,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Tagging R5—R1, score now! R0/E2, focus R5 for the follow-up hit."
+      },
+      {
+        "round": 2,
+        "beat": 15,
+        "globalBeat": 31,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R5 down—R1, score now! I3/E2, secure the pedestal and finish the lane."
+      },
+      {
+        "round": 2,
+        "beat": 15,
+        "globalBeat": 31,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Tagging R5 now—recover our flag at pedestal and score immediately!"
+      },
+      {
+        "round": 2,
+        "beat": 15,
+        "globalBeat": 31,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Tagging R5 now—carrier down! R1, score at pedestal immediately."
+      },
+      {
+        "round": 2,
+        "beat": 15,
+        "globalBeat": 31,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Bola on R5 now—R0, finish the cracked shield; R1, score immediately!"
+      },
+      {
+        "round": 2,
+        "beat": 16,
+        "globalBeat": 32,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R1, recover our flag and score now; I'm clearing the pedestal tile and holding cover."
+      },
+      {
+        "round": 2,
+        "beat": 16,
+        "globalBeat": 32,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Recover our flag at the pedestal—R0, cap as soon as it's secured!"
+      },
+      {
+        "round": 2,
+        "beat": 16,
+        "globalBeat": 32,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "R1, score now—I'm holding the pedestal; I3/R0 finish any threat."
+      },
+      {
+        "round": 2,
+        "beat": 16,
+        "globalBeat": 32,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Moving to our pedestal to secure the flag—R1, score as soon as it's returned!"
+      },
+      {
+        "round": 2,
+        "beat": 17,
+        "globalBeat": 33,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Securing our flag at the pedestal now—R1, cap immediately!"
+      },
+      {
+        "round": 2,
+        "beat": 17,
+        "globalBeat": 33,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "I'm holding the pedestal—R0, step onto our flag and score immediately!"
+      },
+      {
+        "round": 2,
+        "beat": 17,
+        "globalBeat": 33,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "R1, recover our flag and score now; I’m holding the pedestal against R4."
+      },
+      {
+        "round": 2,
+        "beat": 17,
+        "globalBeat": 33,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Breaking R4's shield to protect the pedestal—R1, recover our flag and score now!"
+      },
+      {
+        "round": 2,
+        "beat": 18,
+        "globalBeat": 34,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "KO R4 now—flag carrier down! R1, recover our flag and score immediately!"
+      },
+      {
+        "round": 2,
+        "beat": 18,
+        "globalBeat": 34,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Tagging R4 now—carrier KO; R0/I3 secure our flag and cap immediately!"
+      },
+      {
+        "round": 2,
+        "beat": 18,
+        "globalBeat": 34,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "TAGGING R4 now—secure our flag and score immediately, R1!"
+      },
+      {
+        "round": 2,
+        "beat": 18,
+        "globalBeat": 34,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Bola on R4 now—finish the cracked carrier and recover our flag for the cap!"
+      },
+      {
+        "round": 2,
+        "beat": 19,
+        "globalBeat": 35,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Cracking I7's shield now—R1/I3 finish carrier, recover our flag and score immediately!"
+      },
+      {
+        "round": 2,
+        "beat": 19,
+        "globalBeat": 35,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Cracking I7's shield now—R0/I3, finish the carrier and recover our flag!"
+      },
+      {
+        "round": 2,
+        "beat": 19,
+        "globalBeat": 35,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "I7 carrying our flag at pedestal—I'm engaging now; finish the carrier and recover our flag!"
+      },
+      {
+        "round": 2,
+        "beat": 19,
+        "globalBeat": 35,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Bola on I7 carrier—R1 recover our flag and score immediately!"
+      },
+      {
+        "round": 3,
+        "beat": 0,
+        "globalBeat": 36,
+        "callsign": "R0",
+        "kit": "runner",
+        "isHuddle": true,
+        "text": "I’ll take north, secure the Beat-6 Overdrive relic, then push the enemy flag; cover center and south."
+      },
+      {
+        "round": 3,
+        "beat": 0,
+        "globalBeat": 36,
+        "callsign": "R1",
+        "kit": "runner",
+        "isHuddle": true,
+        "text": "I’ll take the south crossing and flank to the enemy flag while R0 contests the north relic."
+      },
+      {
+        "round": 3,
+        "beat": 0,
+        "globalBeat": 36,
+        "callsign": "E2",
+        "kit": "engineer",
+        "isHuddle": true,
+        "text": "R0 claim the north relic; runners split-push while I reinforce the center crossing and escort the carrier."
+      },
+      {
+        "round": 3,
+        "beat": 0,
+        "globalBeat": 36,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "isHuddle": true,
+        "text": "I’ll guard the center crossings and tag empty-handed intruders while our runners pressure both flanks."
+      },
+      {
+        "round": 3,
+        "beat": 0,
+        "globalBeat": 36,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Taking north crossing toward relic; teammates hold center and south."
+      },
+      {
+        "round": 3,
+        "beat": 0,
+        "globalBeat": 36,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Taking south route; moving east to the z=19 crossing."
+      },
+      {
+        "round": 3,
+        "beat": 0,
+        "globalBeat": 36,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "I’m advancing to reinforce the center crossing; runners push north and south."
+      },
+      {
+        "round": 3,
+        "beat": 0,
+        "globalBeat": 36,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "I’m advancing to the south center crossing; E2, reinforce center and escort our carrier."
+      },
+      {
+        "round": 3,
+        "beat": 1,
+        "globalBeat": 37,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Pushing north to the crossing; I’ll contest the relic as soon as it spawns."
+      },
+      {
+        "round": 3,
+        "beat": 1,
+        "globalBeat": 37,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "I’m pushing the south crossing at z=19; I3, cover my flank and help break shields."
+      },
+      {
+        "round": 3,
+        "beat": 1,
+        "globalBeat": 37,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "E2 pushing across center-N to reinforce; runners keep north and south lanes moving."
+      },
+      {
+        "round": 3,
+        "beat": 1,
+        "globalBeat": 37,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "I’m advancing Center-S to cover the z=12 crossing; E2 hold center and watch our half."
+      },
+      {
+        "round": 3,
+        "beat": 2,
+        "globalBeat": 38,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Crossing north now; R5 is just east—team, pressure their route while I contest relic."
+      },
+      {
+        "round": 3,
+        "beat": 2,
+        "globalBeat": 38,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Crossing south and angling past R4 toward their flag; I3, cover the crossing and break shields."
+      },
+      {
+        "round": 3,
+        "beat": 2,
+        "globalBeat": 38,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Crossing center-N now; E6 and I7 are east—cover me while I push."
+      },
+      {
+        "round": 3,
+        "beat": 2,
+        "globalBeat": 38,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Moving to Center-S; E6 at (25,12), R1 watch your flank at south crossing."
+      },
+      {
+        "round": 3,
+        "beat": 3,
+        "globalBeat": 39,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Sprinting east past R5 toward their flag; team, pressure north and cover my route."
+      },
+      {
+        "round": 3,
+        "beat": 3,
+        "globalBeat": 39,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Flanking east toward their flag; I3, keep pressure on the south crossing and watch our rear."
+      },
+      {
+        "round": 3,
+        "beat": 3,
+        "globalBeat": 39,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Smoking I7 at center—push through while tags and bolas are blocked!"
+      },
+      {
+        "round": 3,
+        "beat": 3,
+        "globalBeat": 39,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Tagging E6 to crack shield—E2, finish the follow-up; watch I7 at center."
+      },
+      {
+        "round": 3,
+        "beat": 4,
+        "globalBeat": 40,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Pushing east toward their pedestal; R1, contest flag and call enemy positions."
+      },
+      {
+        "round": 3,
+        "beat": 4,
+        "globalBeat": 40,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "R0, I’m closing on enemy flag from south—cover the route and prepare to escort the carrier!"
+      },
+      {
+        "round": 3,
+        "beat": 4,
+        "globalBeat": 40,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Crossing center east behind smoke; R0/R1 keep pressure, I3 follow up on E6."
+      },
+      {
+        "round": 3,
+        "beat": 4,
+        "globalBeat": 40,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Pushing through Center-S; E6 is shield-cracked—finish the KO and keep our crossing clear!"
+      },
+      {
+        "round": 3,
+        "beat": 5,
+        "globalBeat": 41,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Taking enemy flag route; R1 grab if first, then escort me home and call threats."
+      },
+      {
+        "round": 3,
+        "beat": 5,
+        "globalBeat": 41,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "R0, I'm taking the flag from NE—cover my return and call enemy positions."
+      },
+      {
+        "round": 3,
+        "beat": 5,
+        "globalBeat": 41,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Moving east to escort the flag push; runners, call enemy positions and smoke the carrier if threatened."
+      },
+      {
+        "round": 3,
+        "beat": 5,
+        "globalBeat": 41,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Pushing east through Center-S to support the flag run; E2, finish E6 and keep smoke cover."
+      },
+      {
+        "round": 3,
+        "beat": 6,
+        "globalBeat": 42,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Moving to grab enemy flag now; R1, cover my return and call threats!"
+      },
+      {
+        "round": 3,
+        "beat": 6,
+        "globalBeat": 42,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Going straight to enemy flag to grab; R0, cover my westbound return and call threats."
+      },
+      {
+        "round": 3,
+        "beat": 6,
+        "globalBeat": 42,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Advancing east to escort the flag push; R0/R1 call carrier and threats, I’ll smoke if needed."
+      },
+      {
+        "round": 3,
+        "beat": 6,
+        "globalBeat": 42,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Advancing east on south route to escort flag runners; call enemy positions and threats."
+      },
+      {
+        "round": 3,
+        "beat": 7,
+        "globalBeat": 43,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R1, I’m moving west ahead to escort—follow through me; call any threats."
+      },
+      {
+        "round": 3,
+        "beat": 7,
+        "globalBeat": 43,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Flag carrier sprinting west to score—R0 escort and call threats immediately!"
+      },
+      {
+        "round": 3,
+        "beat": 7,
+        "globalBeat": 43,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Pushing east to escort the flag runners; call carrier and enemy threats, I'll smoke if needed."
+      },
+      {
+        "round": 3,
+        "beat": 7,
+        "globalBeat": 43,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Advancing east on south lane to escort the flag grab; call enemy positions and carrier status."
+      },
+      {
+        "round": 3,
+        "beat": 8,
+        "globalBeat": 44,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "R1, taking south lane ahead to clear your westbound route; E2/I3 cover carrier and call threats!"
+      },
+      {
+        "round": 3,
+        "beat": 8,
+        "globalBeat": 44,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Relay flag to E2 now—take it west and score! R0, escort and call threats."
+      },
+      {
+        "round": 3,
+        "beat": 8,
+        "globalBeat": 44,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "R1, smoking your position for cover—run west to score; call any threats immediately!"
+      },
+      {
+        "round": 3,
+        "beat": 8,
+        "globalBeat": 44,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "R1 has the flag—I'm moving west to cover the return; call enemy positions ASAP."
+      },
+      {
+        "round": 3,
+        "beat": 9,
+        "globalBeat": 45,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "E2, carrying flag west—I'm clearing Center-S ahead; I3 cover your crossing, push home!"
+      },
+      {
+        "round": 3,
+        "beat": 9,
+        "globalBeat": 45,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Moving west to escort E2—carry flag straight home; call threats and smoke if pressured."
+      },
+      {
+        "round": 3,
+        "beat": 9,
+        "globalBeat": 45,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Sprinting west to score—R0 escort and call threats immediately!"
+      },
+      {
+        "round": 3,
+        "beat": 9,
+        "globalBeat": 45,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "R1, moving west via Center-N to escort; E6 and I7 spotted at (22,4)."
+      },
+      {
+        "round": 3,
+        "beat": 10,
+        "globalBeat": 46,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Tagging R4 now—carrier is shield-broken; finish the KO and recover our flag!"
+      },
+      {
+        "round": 3,
+        "beat": 10,
+        "globalBeat": 46,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Pushing west on Center-N to escort E2; call threats and protect the flag carrier!"
+      },
+      {
+        "round": 3,
+        "beat": 10,
+        "globalBeat": 46,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "I3, take the flag and sprint home now—R0 escort; score this round!"
+      },
+      {
+        "round": 3,
+        "beat": 10,
+        "globalBeat": 46,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Tagging R4 to crack shield—team, finish the flag carrier now!"
+      },
+      {
+        "round": 3,
+        "beat": 11,
+        "globalBeat": 47,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "I3, hold our flag side; I'm advancing Center-N to escort E2—call enemy threats."
+      },
+      {
+        "round": 3,
+        "beat": 11,
+        "globalBeat": 47,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "E2, pushing Center-N west to escort—R5 is on you; I’ll tag if it closes!"
+      },
+      {
+        "round": 3,
+        "beat": 11,
+        "globalBeat": 47,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "I3, flag is still at pedestal—I’m pushing Center-N to grab it; cover my westward run!"
+      },
+      {
+        "round": 3,
+        "beat": 11,
+        "globalBeat": 47,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Bola on E6 at our crossing—R0, finish the threat; E2 keep sprinting west to score!"
+      },
+      {
+        "round": 3,
+        "beat": 12,
+        "globalBeat": 48,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Closing on E6 to finish the threat—E2, keep sprinting west to score!"
+      },
+      {
+        "round": 3,
+        "beat": 12,
+        "globalBeat": 48,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "I’m grabbing the flag now—E2, cover R5 and escort me east!"
+      },
+      {
+        "round": 3,
+        "beat": 12,
+        "globalBeat": 48,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Grabbing enemy flag now at 23,11—R1/R0 escort west and protect the carrier!"
+      },
+      {
+        "round": 3,
+        "beat": 12,
+        "globalBeat": 48,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "E6 is slowed at the crossing; I’m falling west to cover E2’s run—keep escorting and call threats."
+      },
+      {
+        "round": 3,
+        "beat": 13,
+        "globalBeat": 49,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Plank down at Center-N—E2, sprint west across now; I3, finish slowed E6 and cover the run!"
+      },
+      {
+        "round": 3,
+        "beat": 13,
+        "globalBeat": 49,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Engaging R5 at the crossing—E2, keep sprinting west toward home!"
+      },
+      {
+        "round": 3,
+        "beat": 13,
+        "globalBeat": 49,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Sprinting straight to our pedestal to score—R1, body-block R5 and cover me!"
+      },
+      {
+        "round": 3,
+        "beat": 13,
+        "globalBeat": 49,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Moving to Center-N to pressure slowed E6 and cover E2's westward flag run."
+      },
+      {
+        "round": 3,
+        "beat": 14,
+        "globalBeat": 50,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "E2, push west to score—I'm falling back to cover the home approach; I3, finish E6!"
+      },
+      {
+        "round": 3,
+        "beat": 14,
+        "globalBeat": 50,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Pressing R5 at the crossing—E2, keep sprinting west; I’m screening your escape!"
+      },
+      {
+        "round": 3,
+        "beat": 14,
+        "globalBeat": 50,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Sprinting west to score now—R1, block R5 and keep the lane clear!"
+      },
+      {
+        "round": 3,
+        "beat": 14,
+        "globalBeat": 50,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "Tagged E6 out at Center-N; E2, keep sprinting west to score—R1 cover the carrier!"
+      },
+      {
+        "round": 3,
+        "beat": 15,
+        "globalBeat": 51,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "E2, keep sprinting to pedestal; I’m advancing west to screen your home approach."
+      },
+      {
+        "round": 3,
+        "beat": 15,
+        "globalBeat": 51,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "R5, I'm on you—E2, sprint west and score; R0/I3 cover the lane!"
+      },
+      {
+        "round": 3,
+        "beat": 15,
+        "globalBeat": 51,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Sprinting west to score—R1 screen R5, R0 and I3 cover the approach!"
+      },
+      {
+        "round": 3,
+        "beat": 15,
+        "globalBeat": 51,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "E2, keep sprinting west to score; R1 hold R5, I’m moving ahead to cover the home lane!"
+      },
+      {
+        "round": 3,
+        "beat": 16,
+        "globalBeat": 52,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "E2, I'm pushing straight to our pedestal to cover your score—R1 hold R5, I3 watch the lane!"
+      },
+      {
+        "round": 3,
+        "beat": 16,
+        "globalBeat": 52,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Engaging R5 at the crossing—E2, keep sprinting west; R0/I3 cover the scoring lane!"
+      },
+      {
+        "round": 3,
+        "beat": 16,
+        "globalBeat": 52,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Sprinting west to the pedestal—screen me and keep R5 off the lane!"
+      },
+      {
+        "round": 3,
+        "beat": 16,
+        "globalBeat": 52,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "E2, keep pushing west to score; I’m moving ahead to screen the route."
+      },
+      {
+        "round": 3,
+        "beat": 17,
+        "globalBeat": 53,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "E2, keep sprinting to score; I’m advancing east to screen the lane."
+      },
+      {
+        "round": 3,
+        "beat": 17,
+        "globalBeat": 53,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Pushing west to intercept R5 and shield E2—keep sprinting for the pedestal!"
+      },
+      {
+        "round": 3,
+        "beat": 17,
+        "globalBeat": 53,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Sprinting straight west to the pedestal—keep R5 off me; score incoming!"
+      },
+      {
+        "round": 3,
+        "beat": 17,
+        "globalBeat": 53,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "E2, sprint west to score; I’m taking point on the lane. R0 hold pedestal, R1 keep R5 off us!"
+      },
+      {
+        "round": 3,
+        "beat": 18,
+        "globalBeat": 54,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "E2, score now—I'm securing the pedestal; R1/I3 keep R5 off the lane!"
+      },
+      {
+        "round": 3,
+        "beat": 18,
+        "globalBeat": 54,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "E2, keep sprinting to pedestal; I'm closing behind you to screen the lane."
+      },
+      {
+        "round": 3,
+        "beat": 18,
+        "globalBeat": 54,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "R0, take the flag at 12,11 and score immediately—I'm relaying it to you!"
+      },
+      {
+        "round": 3,
+        "beat": 18,
+        "globalBeat": 54,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "E2, I’m securing the pedestal—push west and score now; R0/R1 cover threats!"
+      },
+      {
+        "round": 3,
+        "beat": 19,
+        "globalBeat": 55,
+        "callsign": "R0",
+        "kit": "runner",
+        "text": "Grabbing enemy flag now—cover me for the immediate return to our pedestal!"
+      },
+      {
+        "round": 3,
+        "beat": 19,
+        "globalBeat": 55,
+        "callsign": "R1",
+        "kit": "runner",
+        "text": "Flag is loose at 12,11; I'll grab and score west if E2 isn't carrying."
+      },
+      {
+        "round": 3,
+        "beat": 19,
+        "globalBeat": 55,
+        "callsign": "E2",
+        "kit": "engineer",
+        "text": "Grabbing Tide flag now—R0, hold our pedestal and be ready to secure the score!"
+      },
+      {
+        "round": 3,
+        "beat": 19,
+        "globalBeat": 55,
+        "callsign": "I3",
+        "kit": "interceptor",
+        "text": "I'll grab the enemy flag at 12,11 and bring it back to R0 at the pedestal—secure the score!"
+      }
+    ],
+    "tide": [
+      {
+        "round": 1,
+        "beat": 0,
+        "globalBeat": 0,
+        "callsign": "R4",
+        "kit": "runner",
+        "isHuddle": true,
+        "text": "R4 South lane: secure Relic at Beat 6, then sprint flag home via South crossing with plank support."
+      },
+      {
+        "round": 1,
+        "beat": 0,
+        "globalBeat": 0,
+        "callsign": "R5",
+        "kit": "runner",
+        "isHuddle": true,
+        "text": "R5 sprints north to secure Relic at Beat 6, then pivot to enemy flag with speed advantage."
+      },
+      {
+        "round": 1,
+        "beat": 0,
+        "globalBeat": 0,
+        "callsign": "E6",
+        "kit": "engineer",
+        "isHuddle": true,
+        "text": "E6 secures center crossing, plants demo at (24,11) gap, supports flag run with smoke cover."
+      },
+      {
+        "round": 1,
+        "beat": 0,
+        "globalBeat": 0,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "isHuddle": true,
+        "text": "I7 anchors center defense with vision dominance; E6 bridges Center-S gap while R5/R4 probe north/south for rel"
+      },
+      {
+        "round": 1,
+        "beat": 0,
+        "globalBeat": 0,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint toward North crossing (23,4) to secure Overdrive Relic at Beat 6. South lane clear; position for flag r"
+      },
+      {
+        "round": 1,
+        "beat": 0,
+        "globalBeat": 0,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Sprint North crossing z=4 to (29,4). Position for Relic spawn at (23,4) Beat 6. Speed advantage secures object"
+      },
+      {
+        "round": 1,
+        "beat": 0,
+        "globalBeat": 0,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Push center toward enemy pedestal (29,12). Secure crossing, plant demo at (24,11) gap per plan, support R5/R4 "
+      },
+      {
+        "round": 1,
+        "beat": 0,
+        "globalBeat": 0,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Push center-north toward enemy pedestal & Relic spawn (23,4). Vision 9 dominates river; intercept enemy probes"
+      },
+      {
+        "round": 1,
+        "beat": 1,
+        "globalBeat": 1,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint NW toward North crossing z=4 to secure Overdrive Relic spawn at (23,4) Beat 6. Speed advantage + plank "
+      },
+      {
+        "round": 1,
+        "beat": 1,
+        "globalBeat": 1,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Sprint West to (25,4) for North crossing. Position to intercept Overdrive Relic spawn at (23,4) Beat 6. Speed "
+      },
+      {
+        "round": 1,
+        "beat": 1,
+        "globalBeat": 1,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Push center toward (25,12) to secure North crossing at (24,11) gap. Plant demo there next turn to control flag"
+      },
+      {
+        "round": 1,
+        "beat": 1,
+        "globalBeat": 1,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Push center-north toward (23,4) Relic spawn. Vision 9 controls river gaps. Intercept enemy probes, secure Over"
+      },
+      {
+        "round": 1,
+        "beat": 2,
+        "globalBeat": 2,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint toward North crossing (23,4) to secure Overdrive Relic spawn at Beat 6. Speed 5 ensures arrival; plank "
+      },
+      {
+        "round": 1,
+        "beat": 2,
+        "globalBeat": 2,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "COMPLETE BRIDGE at (24,4)! Secures North crossing z=4 for Relic pickup at Beat 6. Speed advantage locks object"
+      },
+      {
+        "round": 1,
+        "beat": 2,
+        "globalBeat": 2,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Push North to (25,11) crossing. Secure Relic approach, support R4/R5 sprint to (23,4) Beat 6 spawn. Demo place"
+      },
+      {
+        "round": 1,
+        "beat": 2,
+        "globalBeat": 2,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Push (25,11) toward North crossing z=4 & Relic spawn (23,4). Vision 9 controls river gaps. Intercept enemy R0,"
+      },
+      {
+        "round": 1,
+        "beat": 3,
+        "globalBeat": 3,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint North to (26,7) toward Relic spawn (23,4) Beat 6. R5 bridges z=4, I7 vision covers. Grab Relic, pivot e"
+      },
+      {
+        "round": 1,
+        "beat": 3,
+        "globalBeat": 3,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Sprint to (23,4) to secure Overdrive Relic spawn at Beat 6. Position for interception & speed advantage lock."
+      },
+      {
+        "round": 1,
+        "beat": 3,
+        "globalBeat": 3,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "PLACE plank at (24,11) to bridge Center-N gap. Secures North crossing for Relic sprint. E2 nearby—demo next tu"
+      },
+      {
+        "round": 1,
+        "beat": 3,
+        "globalBeat": 3,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "COMPLETE BRIDGE at (24,11)! Secures North crossing z=4 for Relic spawn Beat 6. Vision 9 controls river gaps. I"
+      },
+      {
+        "round": 1,
+        "beat": 4,
+        "globalBeat": 4,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint to (24,4) for Overdrive Relic spawn Beat 6. Speed 5 secures pickup before E0. Pivot South z=19 with pla"
+      },
+      {
+        "round": 1,
+        "beat": 4,
+        "globalBeat": 4,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Sprint to (22,4) to secure Overdrive Relic spawn at Beat 6. Position for immediate grab & pivot South with pla"
+      },
+      {
+        "round": 1,
+        "beat": 4,
+        "globalBeat": 4,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Sprint North to (26,8) toward Overdrive Relic spawn (23,4) Beat 6. R4/R5 secure crossing z=4. Support Relic pi"
+      },
+      {
+        "round": 1,
+        "beat": 4,
+        "globalBeat": 4,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint (23,11) toward Relic spawn (23,4) Beat 6. Vision 9 controls river. Tag E2 if empty-handed, support R5 R"
+      },
+      {
+        "round": 1,
+        "beat": 5,
+        "globalBeat": 5,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint to (23,4) for Overdrive Relic spawn Beat 6. R5 covers z=4 bridge. Grab Relic, pivot South z=19 with pla"
+      },
+      {
+        "round": 1,
+        "beat": 5,
+        "globalBeat": 5,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Sprint to (23,4) for Overdrive Relic spawn Beat 6. Secure pickup before E0, pivot South with plank for dual-la"
+      },
+      {
+        "round": 1,
+        "beat": 5,
+        "globalBeat": 5,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Sprint North to (26,4) toward Relic spawn (23,4) Beat 6. R4/R5 secure z=4 crossing. Grab Relic, pivot South wi"
+      },
+      {
+        "round": 1,
+        "beat": 5,
+        "globalBeat": 5,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint (21,10) full North toward Relic spawn (23,4) Beat 6. Vision 9 controls river gaps. Support R5/R4 secure"
+      },
+      {
+        "round": 1,
+        "beat": 6,
+        "globalBeat": 6,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint to (22,4) to secure Overdrive Relic spawn with R5. Coordinate 2-runner pickup for dual-lane South pivot"
+      },
+      {
+        "round": 1,
+        "beat": 6,
+        "globalBeat": 6,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Sprint to (22,4) to secure Overdrive Relic spawn Beat 6. R4 covers (23,4), I pivot South with plank for dual-l"
+      },
+      {
+        "round": 1,
+        "beat": 6,
+        "globalBeat": 6,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Sprint to (24,4) to secure Overdrive Relic pickup at Beat 6. R4/R5 converging. Grab Relic, pivot South z=19 wi"
+      },
+      {
+        "round": 1,
+        "beat": 6,
+        "globalBeat": 6,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint North to (21,7) toward Relic spawn (23,4). Vision 9 controls river. Support R5/R4 secure pickup Beat 6."
+      },
+      {
+        "round": 1,
+        "beat": 7,
+        "globalBeat": 7,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint to (23,4) to secure Overdrive Relic spawn vs E0. R5 bridges z=4. After pickup, pivot South z=19 with pl"
+      },
+      {
+        "round": 1,
+        "beat": 7,
+        "globalBeat": 7,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Sprint to (23,4) for Overdrive Relic Beat 6. Secure pickup before E0, pivot South z=19 with plank dual-lane at"
+      },
+      {
+        "round": 1,
+        "beat": 7,
+        "globalBeat": 7,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Sprint to (23,4) for Overdrive Relic pickup at Beat 6. R4/R5 secure zone. Grab Relic, pivot South z=19 with pl"
+      },
+      {
+        "round": 1,
+        "beat": 7,
+        "globalBeat": 7,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint North to (21,4) securing Relic spawn (23,4) Beat 6. Vision 9 controls river gaps. Coordinate 2-runner p"
+      },
+      {
+        "round": 1,
+        "beat": 8,
+        "globalBeat": 8,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint to (22,4) to secure Overdrive Relic spawn at beat 6. R5 supports bridge. After pickup, pivot South z=19"
+      },
+      {
+        "round": 1,
+        "beat": 8,
+        "globalBeat": 8,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Sprint to (22,4) to race R0 for Overdrive Relic spawn at (23,4) Beat 6. Secure pickup, pivot South z=19 with p"
+      },
+      {
+        "round": 1,
+        "beat": 8,
+        "globalBeat": 8,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Sprint to (22,4) to secure Overdrive Relic spawn. R4/R5 converge for pickup at Beat 6. Relic enables speed-5 c"
+      },
+      {
+        "round": 1,
+        "beat": 8,
+        "globalBeat": 8,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint North to (23,4) Relic spawn Beat 6. Secure pickup with R4/R5 convergence. Vision 9 controls river. Exec"
+      },
+      {
+        "round": 1,
+        "beat": 9,
+        "globalBeat": 9,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint to (23,4) to contest Overdrive Relic vs E0. R5 bridges z=4. Secure pickup, pivot South z=19 with plank "
+      },
+      {
+        "round": 1,
+        "beat": 9,
+        "globalBeat": 9,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Sprint to (23,4) to secure Overdrive Relic pickup vs E0 runner. Speed-5 carry South lane with plank to enemy p"
+      },
+      {
+        "round": 1,
+        "beat": 9,
+        "globalBeat": 9,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Sprint to (23,4) to contest Overdrive Relic pickup vs R0. R4/R5 converge for 3v1 advantage. Secure grab, pivot"
+      },
+      {
+        "round": 1,
+        "beat": 9,
+        "globalBeat": 9,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Close on R0@(23,4) to secure Relic spawn. Tag empty-handed intruder, coordinate 2-runner convergence for picku"
+      },
+      {
+        "round": 1,
+        "beat": 10,
+        "globalBeat": 10,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Close on R0@(22,4) to secure Relic spawn. Tag empty-handed intruder, coordinate 3v1 convergence for pickup. Pi"
+      },
+      {
+        "round": 1,
+        "beat": 10,
+        "globalBeat": 10,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Close on R0@(22,4) to contest Overdrive Relic spawn. Tag empty-handed runner, secure pickup for speed-5 carry "
+      },
+      {
+        "round": 1,
+        "beat": 10,
+        "globalBeat": 10,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Close on R0@(22,4) to secure Relic pickup. 3v1 advantage with R4/R5 converge. Tag empty-handed intruder, execu"
+      },
+      {
+        "round": 1,
+        "beat": 10,
+        "globalBeat": 10,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Close on R0@(22,4) to tag empty-handed intruder. Secure Relic spawn coordination with R4/R5/E6 convergence. Ex"
+      },
+      {
+        "round": 1,
+        "beat": 11,
+        "globalBeat": 11,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Close on R0@(23,4) to secure Overdrive Relic. 4v1 advantage with team converging. Tag empty-handed runner, exe"
+      },
+      {
+        "round": 1,
+        "beat": 11,
+        "globalBeat": 11,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Engage R0@(23,4) to contest Overdrive Relic. Win tag, grab relic, execute speed-5 solo carry South z=19 with p"
+      },
+      {
+        "round": 1,
+        "beat": 11,
+        "globalBeat": 11,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Close on R0@(23,4) to secure Relic pickup. 3v1 convergence with R4/R5. Tag empty-handed intruder, execute Sout"
+      },
+      {
+        "round": 1,
+        "beat": 11,
+        "globalBeat": 11,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Close on R0@(23,4) to tag empty-handed intruder. Secure Relic spawn with R4/R5/E6 convergence for 3v1 advantag"
+      },
+      {
+        "round": 1,
+        "beat": 12,
+        "globalBeat": 12,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Close on R0@(22,4) to tag empty-handed runner. Secure Overdrive Relic pickup with 4v1 team convergence. Execut"
+      },
+      {
+        "round": 1,
+        "beat": 12,
+        "globalBeat": 12,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Close on R0@(22,4) to tag empty-handed runner. Win 1v1, secure Overdrive Relic spawn, execute speed-5 solo car"
+      },
+      {
+        "round": 1,
+        "beat": 12,
+        "globalBeat": 12,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Close on R0@(22,4) to secure Overdrive Relic. 4v1 advantage with R4/R5/I7 converging. Tag empty-handed runner,"
+      },
+      {
+        "round": 1,
+        "beat": 12,
+        "globalBeat": 12,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "TAG I3 shield-break. Secure own half, eliminate interceptor threat, enable safe Relic pickup for speed-5 carry"
+      },
+      {
+        "round": 1,
+        "beat": 13,
+        "globalBeat": 13,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Intercept R1 carrier@(20,11) moving South toward enemy pedestal. Close gap, tag+KO with team support. Secure f"
+      },
+      {
+        "round": 1,
+        "beat": 13,
+        "globalBeat": 13,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Intercept R1 carrier@(20,11) moving South toward enemy pedestal. Speed-5 close to tag and secure flag. Win 1v1"
+      },
+      {
+        "round": 1,
+        "beat": 13,
+        "globalBeat": 13,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Intercept R1 carrier@(20,11) moving toward enemy pedestal. Speed-4 close to (21,7) in 4t, coordinate shield-br"
+      },
+      {
+        "round": 1,
+        "beat": 13,
+        "globalBeat": 13,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "TAG I3 for KO (2nd hit). Secure own half threat elimination. Enable R4/R5 Relic pickup convergence at (23,4)."
+      },
+      {
+        "round": 1,
+        "beat": 14,
+        "globalBeat": 14,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Intercept R1 carrier@(16,11) moving South. Close gap to tag+KO with R5 support. Secure flag for solo plank cro"
+      },
+      {
+        "round": 1,
+        "beat": 14,
+        "globalBeat": 14,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Intercept R1 carrier@(20,11) moving South. Speed-5 close gap in 5t, tag+KO with team support. Secure flag for "
+      },
+      {
+        "round": 1,
+        "beat": 14,
+        "globalBeat": 14,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Intercept R1 carrier@(20,11) moving toward enemy pedestal. Close to (21,11) in 4t, coordinate 2-hit shield-bre"
+      },
+      {
+        "round": 1,
+        "beat": 14,
+        "globalBeat": 14,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Close on I3@(22,4) for 2nd hit KO. Shield already cracked Turn 13. Secure own half, enable R4/R5 Relic converg"
+      },
+      {
+        "round": 1,
+        "beat": 15,
+        "globalBeat": 15,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Intercept R1 carrier moving South toward enemy pedestal. Close gap to (20,11) in 2t, coordinate tag+KO with R5"
+      },
+      {
+        "round": 1,
+        "beat": 15,
+        "globalBeat": 15,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Move to (19,11) to intercept R1 carrier moving South. Close gap for tag+KO in 2t. Secure flag for solo plank c"
+      },
+      {
+        "round": 1,
+        "beat": 15,
+        "globalBeat": 15,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "BEACON@(20,11) on R1 carrier. Track flag movement real-time. Coordinate 2-hit shield-break with R4/R5 incoming"
+      },
+      {
+        "round": 1,
+        "beat": 15,
+        "globalBeat": 15,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Close on I3@(22,4) for 2nd hit KO. Shield cracked Turn 13. Secure own half threat, enable R4/R5 South push."
+      },
+      {
+        "round": 2,
+        "beat": 0,
+        "globalBeat": 16,
+        "callsign": "R4",
+        "kit": "runner",
+        "isHuddle": true,
+        "text": "R4 sprints north to secure early flag pressure; E6 holds center bridge; R5 + I7 cover south relic spawn at Bea"
+      },
+      {
+        "round": 2,
+        "beat": 0,
+        "globalBeat": 16,
+        "callsign": "R5",
+        "kit": "runner",
+        "isHuddle": true,
+        "text": "R5 sprints south to secure OVERDRIVE RELIC at Beat 6, then pivot to enemy flag with speed boost for quick capt"
+      },
+      {
+        "round": 2,
+        "beat": 0,
+        "globalBeat": 16,
+        "callsign": "E6",
+        "kit": "engineer",
+        "isHuddle": true,
+        "text": "E6 secures relic at beat 6, supports flag push through center with planks/demos; R5 south lane pressure."
+      },
+      {
+        "round": 2,
+        "beat": 0,
+        "globalBeat": 16,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "isHuddle": true,
+        "text": "Intercept Ember's flag carrier at center crossings; I7 shadows enemy half with vision 9, tags empty runners, E"
+      },
+      {
+        "round": 2,
+        "beat": 0,
+        "globalBeat": 16,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint north toward enemy flag at (37,12) via z=4 crossing. Early pressure secures flag before Ember organizes"
+      },
+      {
+        "round": 2,
+        "beat": 0,
+        "globalBeat": 16,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Sprint east to (18,19) toward Overdrive Relic spawn at (24,19). Secure relic at beat 6, gain speed boost for e"
+      },
+      {
+        "round": 2,
+        "beat": 0,
+        "globalBeat": 16,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Push center toward relic spawn (24,19) at beat 6. Secure Overdrive for flag push. I7 covers intercepts; R5 sou"
+      },
+      {
+        "round": 2,
+        "beat": 0,
+        "globalBeat": 16,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Push center-S crossing toward enemy pedestal. Vision 9 scouts flag carrier route; intercept at (24,12) before "
+      },
+      {
+        "round": 2,
+        "beat": 1,
+        "globalBeat": 17,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint north z=4 crossing toward enemy flag (37,12). Early pressure forces Ember response before relic spawn a"
+      },
+      {
+        "round": 2,
+        "beat": 1,
+        "globalBeat": 17,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Sprint east to (23,19) toward Overdrive Relic spawn. Secure relic at beat 6 for speed boost to enemy flag (37,"
+      },
+      {
+        "round": 2,
+        "beat": 1,
+        "globalBeat": 17,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Push center-E toward (22,11) en route to Overdrive spawn (24,19) at beat 6. Secure relic for flag push; I7 int"
+      },
+      {
+        "round": 2,
+        "beat": 1,
+        "globalBeat": 17,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Push Center-S crossing toward (24,12) to intercept Ember flag carrier. Vision 9 scouts route; coordinate with "
+      },
+      {
+        "round": 2,
+        "beat": 2,
+        "globalBeat": 18,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint full East toward enemy pedestal (37,12). Early pressure forces Ember response before relic spawn at bea"
+      },
+      {
+        "round": 2,
+        "beat": 2,
+        "globalBeat": 18,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Sprint to (24,19) to secure Overdrive Relic spawn at beat 6. Speed boost enables flag rush to (37,12). E6 supp"
+      },
+      {
+        "round": 2,
+        "beat": 2,
+        "globalBeat": 18,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Push East toward enemy pedestal (26,11). Secure Overdrive relic spawn at (24,19) beat 6. Support flag capture "
+      },
+      {
+        "round": 2,
+        "beat": 2,
+        "globalBeat": 18,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Push Center-S crossing to (22,12). Scout enemy flag carrier route with vision 9. Tag+bola ready for intercept "
+      },
+      {
+        "round": 2,
+        "beat": 3,
+        "globalBeat": 19,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint full East toward enemy pedestal (37,12). Early pressure forces Ember response before relic spawn beat 6"
+      },
+      {
+        "round": 2,
+        "beat": 3,
+        "globalBeat": 19,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Tag R0 at (23,19) to crack shield before relic spawn. Secure relic at beat 6 with speed boost for flag rush."
+      },
+      {
+        "round": 2,
+        "beat": 3,
+        "globalBeat": 19,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Push SW toward (25,12) Center-S crossing. Scout enemy flag carrier route, position for relic support at beat 6"
+      },
+      {
+        "round": 2,
+        "beat": 3,
+        "globalBeat": 19,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "TAG E2 shield-break. E2 is escort/potential carrier. Break shield now, coordinate 2nd hit with allies for KO b"
+      },
+      {
+        "round": 2,
+        "beat": 4,
+        "globalBeat": 20,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint East to grab enemy flag at (37,12). Early pressure forces Ember response before relic spawn. Coordinate"
+      },
+      {
+        "round": 2,
+        "beat": 4,
+        "globalBeat": 20,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Engage R0 at (24,19) to crack shield before Overdrive spawn beat 6. Secure relic for speed boost flag rush."
+      },
+      {
+        "round": 2,
+        "beat": 4,
+        "globalBeat": 20,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Sprint to (24,12) toward Overdrive Relic spawn at (24,19) beat 6. Speed boost enables flag rush. I7 tags E2 sh"
+      },
+      {
+        "round": 2,
+        "beat": 4,
+        "globalBeat": 20,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "BOLA E2 to slow escort. Shield already cracked by my tag T3. Slowing E2 (speed 2) blocks carrier path, buys ti"
+      },
+      {
+        "round": 2,
+        "beat": 5,
+        "globalBeat": 21,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint East to (37,10) grab enemy flag at pedestal. Coordinate with R5/I7 shield-break KO on E2. Secure relic "
+      },
+      {
+        "round": 2,
+        "beat": 5,
+        "globalBeat": 21,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Move to (25,19) toward R0. Tag runner to crack shield before Overdrive spawn beat 6. Secure relic for speed bo"
+      },
+      {
+        "round": 2,
+        "beat": 5,
+        "globalBeat": 21,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Sprint North to (24,11) toward Overdrive Relic spawn (24,19) beat 6. R5 secures relic for speed boost flag rus"
+      },
+      {
+        "round": 2,
+        "beat": 5,
+        "globalBeat": 21,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Chase E2 toward relic spawn (24,19). Slowed escort blocks carrier path. Secure relic beat 6 for speed boost fl"
+      },
+      {
+        "round": 2,
+        "beat": 6,
+        "globalBeat": 22,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "GRAB enemy flag at (37,12). Force Ember response, secure relic beat 6 with R5/I7 shield KO on E2. Early captur"
+      },
+      {
+        "round": 2,
+        "beat": 6,
+        "globalBeat": 22,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "CLAIM OVERDRIVE RELIC at (24,19)! Speed boost enables flag rush. R0 runner engaged—coordinate shield-break KO "
+      },
+      {
+        "round": 2,
+        "beat": 6,
+        "globalBeat": 22,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Sprint to (24,12) toward Overdrive Relic spawn (24,19). Engage E2, secure relic beat 6 for speed boost flag ru"
+      },
+      {
+        "round": 2,
+        "beat": 6,
+        "globalBeat": 22,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Chase E2@(24,12) toward relic spawn (24,19). Slowed escort (speed 2) blocks carrier path. Secure relic beat 6 "
+      },
+      {
+        "round": 2,
+        "beat": 7,
+        "globalBeat": 23,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "SPRINT HOME (34,13)! 4t direct to pedestal = WIN ROUND. R5/I7 shield-break KO on E2 secures relic. Flag carry "
+      },
+      {
+        "round": 2,
+        "beat": 7,
+        "globalBeat": 23,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Engage R0 at (25,19). Secure Overdrive Relic spawn beat 6 for speed boost. Coordinate shield-break KO with I7 "
+      },
+      {
+        "round": 2,
+        "beat": 7,
+        "globalBeat": 23,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Respawning (wait=1). R5 claimed Overdrive at (24,19)—speed boost active. I7 chasing E2. R4 grabbing enemy flag"
+      },
+      {
+        "round": 2,
+        "beat": 7,
+        "globalBeat": 23,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint to (26,13) toward Overdrive Relic spawn (24,19) beat 6. R5 engaging relic area—secure speed boost for f"
+      },
+      {
+        "round": 2,
+        "beat": 8,
+        "globalBeat": 24,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "SPRINT HOME (32,11)→pedestal WIN! 4t direct via center-N crossing. R5/I7 shield-break KO on E2 secures relic. "
+      },
+      {
+        "round": 2,
+        "beat": 8,
+        "globalBeat": 24,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "CLAIM Overdrive Relic at (24,19) beat 6! Speed boost enables flag rush. I7 slowing E2, R4 grabbing enemy flag."
+      },
+      {
+        "round": 2,
+        "beat": 8,
+        "globalBeat": 24,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Sprint to Overdrive Relic spawn (24,19). R5 has speed boost—secure relic beat 6, smoke enemy carrier escort, e"
+      },
+      {
+        "round": 2,
+        "beat": 8,
+        "globalBeat": 24,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint to Overdrive Relic spawn (24,19) beat 6. R5 engaging R0—secure speed boost for flag interception + carr"
+      },
+      {
+        "round": 2,
+        "beat": 9,
+        "globalBeat": 25,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "SPRINT HOME (28,11)→(10,11) = 4t WIN ROUND! Clear path, no enemies visible. R5 speed-boosted, I7 engaging E2. "
+      },
+      {
+        "round": 2,
+        "beat": 9,
+        "globalBeat": 25,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Sprint East toward enemy flag at (37,12). Speed boost active (5→10). R4 grabbing flag—coordinate flag rush hom"
+      },
+      {
+        "round": 2,
+        "beat": 9,
+        "globalBeat": 25,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Sprint E toward enemy pedestal (22,11). R4 flag carry 4t to win—smoke escort at (22,12) next turn to block tag"
+      },
+      {
+        "round": 2,
+        "beat": 9,
+        "globalBeat": 25,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint South to (26,19) to reach relic spawn & engage R0. Secure Overdrive for speed boost, coordinate shield-"
+      },
+      {
+        "round": 2,
+        "beat": 10,
+        "globalBeat": 26,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "RESPAWNING (18t wait). R4 flag carry secured at (32,11)→home 4t WIN. R5 speed-boosted, I7 engaging E2. Hold po"
+      },
+      {
+        "round": 2,
+        "beat": 10,
+        "globalBeat": 26,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Sprint NE toward enemy pedestal (37,12) to support R4's flag carry. Speed 10 active. Coordinate 4t direct home"
+      },
+      {
+        "round": 2,
+        "beat": 10,
+        "globalBeat": 26,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "SMOKE self@(22,11) block incoming tags. R4 flag carry 3t to win—smoke escort protects center-N crossing from E"
+      },
+      {
+        "round": 2,
+        "beat": 10,
+        "globalBeat": 26,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint to Overdrive Relic (24,19) beat 6. R5 engaging R0—secure speed boost for flag interception & shield-bre"
+      },
+      {
+        "round": 2,
+        "beat": 11,
+        "globalBeat": 27,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint E toward enemy pedestal (37,12). Support R5's flag carry & secure Overdrive Relic at (24,19). Coordinat"
+      },
+      {
+        "round": 2,
+        "beat": 11,
+        "globalBeat": 27,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Sprint E to grab enemy flag at (37,12). Speed 10 active. R4 has flag—I'll secure backup carry & escort home fo"
+      },
+      {
+        "round": 2,
+        "beat": 11,
+        "globalBeat": 27,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "SMOKE R1@(22,12) to blind carrier & block tags 3b. R4 flag sprint home 3t WIN—smoke escort protects center cro"
+      },
+      {
+        "round": 2,
+        "beat": 11,
+        "globalBeat": 27,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint E to (26,19) claim Overdrive Relic. R4 flag carry 3t to win—speed boost enables interception & shield-b"
+      },
+      {
+        "round": 2,
+        "beat": 12,
+        "globalBeat": 28,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint E toward enemy pedestal (23,4). Support R5's flag carry home, secure Overdrive Relic at (24,19) for spe"
+      },
+      {
+        "round": 2,
+        "beat": 12,
+        "globalBeat": 28,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Sprint E to (33,11) engage I3. R4 flag carry 3t to win—intercept & tag I3 to prevent interception. Speed 10 ac"
+      },
+      {
+        "round": 2,
+        "beat": 12,
+        "globalBeat": 28,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Sprint E toward (23,11) to escort R4's flag carry home via center-N z=11. Smoke@(22,11) blocks tags 3b. R4 win"
+      },
+      {
+        "round": 2,
+        "beat": 12,
+        "globalBeat": 28,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint E to (29,19) toward enemy pedestal. R4 flag carry 3t to win—speed boost enables interception of E6 smok"
+      },
+      {
+        "round": 2,
+        "beat": 13,
+        "globalBeat": 29,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint E toward enemy pedestal (37,12). R5 has flag at (32,11)—4t to home WIN. Grab Overdrive Relic at (24,19)"
+      },
+      {
+        "round": 2,
+        "beat": 13,
+        "globalBeat": 29,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Tag I3@(35,12) to clear interception threat. R4 flag carry 3t WIN via center-N smoke escort. Break I3's shield"
+      },
+      {
+        "round": 2,
+        "beat": 13,
+        "globalBeat": 29,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Sprint E to (27,11) intercept R1 carrier. Block escape route, coordinate shield-break with allies. R4 flag 3t "
+      },
+      {
+        "round": 2,
+        "beat": 13,
+        "globalBeat": 29,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint E toward enemy pedestal to intercept R0 runner at (37,15). Support flag carry home, coordinate 2-hit KO"
+      },
+      {
+        "round": 2,
+        "beat": 14,
+        "globalBeat": 30,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint E full speed toward enemy pedestal (37,12). R5 flag carry 4t to WIN. Secure Overdrive Relic at (24,19) "
+      },
+      {
+        "round": 2,
+        "beat": 14,
+        "globalBeat": 30,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "GRAB enemy flag at (37,12). R4 has 3t to win—I intercept & carry home via center-N smoke@(22,11). Tag I3 en ro"
+      },
+      {
+        "round": 2,
+        "beat": 14,
+        "globalBeat": 30,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Sprint E to (31,11) to intercept R1 carrier. Block escape, coordinate 2-hit KO with R5/I7. R4 flag 3t WIN via "
+      },
+      {
+        "round": 2,
+        "beat": 14,
+        "globalBeat": 30,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint E to intercept enemy flag at pedestal. R4 flag carry 3t to win—grab flag, coordinate 2-hit KO with R5 o"
+      },
+      {
+        "round": 2,
+        "beat": 15,
+        "globalBeat": 31,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint E toward enemy pedestal (37,12). R5 carrying flag 4t to WIN. Tag E2@(37,13) to break shield, clear inte"
+      },
+      {
+        "round": 2,
+        "beat": 15,
+        "globalBeat": 31,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "SPRINT CENTER-N (36,11)→(10,11) WIN! 2t to pedestal. I3@(35,12) tagged en route. E6 smoke@(22,11) covers cross"
+      },
+      {
+        "round": 2,
+        "beat": 15,
+        "globalBeat": 31,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Relay ahead of R5@(37,12) to (31,12). Block R1 escape, coordinate 2-hit shield-break. R4 flag 3t WIN via cente"
+      },
+      {
+        "round": 2,
+        "beat": 15,
+        "globalBeat": 31,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint E to (33,14) toward enemy pedestal. R4 flag carry 3t WIN. Intercept R0@(35,12), coordinate 2-hit KO wit"
+      },
+      {
+        "round": 2,
+        "beat": 16,
+        "globalBeat": 32,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint E to (37,10) grab enemy flag at (37,12). Center-N crossing via smoke at z=11. R5 carrier 4t WIN. Coordi"
+      },
+      {
+        "round": 2,
+        "beat": 16,
+        "globalBeat": 32,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Respawning (wait=1). Flag carry at (36,11) sprinting center-N via E6 smoke@(22,11). 2t to WIN. R4 backup 3t."
+      },
+      {
+        "round": 2,
+        "beat": 16,
+        "globalBeat": 32,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "BEACON@(31,11) to track R1 escape & relay R5 flag carry. Smoke@(22,11) next turn covers center-N sprint home. "
+      },
+      {
+        "round": 2,
+        "beat": 16,
+        "globalBeat": 32,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint E to (34,12) toward enemy flag. R4 3t WIN via center-N. Intercept I3@(35,12), coordinate 2-hit shield-b"
+      },
+      {
+        "round": 2,
+        "beat": 17,
+        "globalBeat": 33,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "GRAB flag@(37,12). Tag E2 shield-break, clear path for R5 center-N sprint. 3t WIN via smoke cover@(22,11)."
+      },
+      {
+        "round": 2,
+        "beat": 17,
+        "globalBeat": 33,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Sprint E toward enemy pedestal (37,12). Support R4 flag carry via center-N smoke route. Coordinate 2-hit shiel"
+      },
+      {
+        "round": 2,
+        "beat": 17,
+        "globalBeat": 33,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Sprint center-N to (28,11) to position smoke@(22,11) next turn. Cover R5 flag carry home via river crossing. R"
+      },
+      {
+        "round": 2,
+        "beat": 17,
+        "globalBeat": 33,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint E to enemy flag (37,12). R4 3t WIN via center-N. Grab flag, coordinate 2-hit shield-break with R5 tag I"
+      },
+      {
+        "round": 2,
+        "beat": 18,
+        "globalBeat": 34,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "SPRINT CENTER-N (34,11) to home via E6 smoke@(22,11). 4t WIN. R5 backup. Series 1-0 PUSH."
+      },
+      {
+        "round": 2,
+        "beat": 18,
+        "globalBeat": 34,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Sprint E via South z=19 crossing toward enemy flag (37,12). Support R4 flag carry home. Plank ready for river "
+      },
+      {
+        "round": 2,
+        "beat": 18,
+        "globalBeat": 34,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Sprint W to (24,11) center-N crossing. Deploy smoke@(22,11) next turn to cover R5 flag carry home. Beacon trac"
+      },
+      {
+        "round": 2,
+        "beat": 18,
+        "globalBeat": 34,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint N to (37,11) to support R4 flag carry. Break I3 shield with coordinated 2-hit. Clear path for R5 center"
+      },
+      {
+        "round": 2,
+        "beat": 19,
+        "globalBeat": 35,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "WAIT. Respawning (1t remain). R4 grabbed flag T18, sprinting center-N z=11 to home in 4t. E6 smoke@(22,11) cov"
+      },
+      {
+        "round": 2,
+        "beat": 19,
+        "globalBeat": 35,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Sprint S via z=19 crossing toward enemy pedestal (37,12). Support R4 flag carry home. Plank ready for river cr"
+      },
+      {
+        "round": 2,
+        "beat": 19,
+        "globalBeat": 35,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Sprint to (23,11) center-N crossing. Deploy smoke@(22,11) next turn to shield R4 flag carry home. Win in 4t."
+      },
+      {
+        "round": 2,
+        "beat": 19,
+        "globalBeat": 35,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "SPRINT CENTER-N to (34,11)! 3t WIN via E6 smoke@(22,11). R4 flag carry home. Clear path, coordinate with R5."
+      },
+      {
+        "round": 3,
+        "beat": 0,
+        "globalBeat": 36,
+        "callsign": "R4",
+        "kit": "runner",
+        "isHuddle": true,
+        "text": "R4 south lane to enemy flag; R5 north for Relic at Beat 6; E6/I7 center defense—aggressive flag pressure!"
+      },
+      {
+        "round": 3,
+        "beat": 0,
+        "globalBeat": 36,
+        "callsign": "R5",
+        "kit": "runner",
+        "isHuddle": true,
+        "text": "Rush north to Relic at Beat 6, grab +1 speed boost, then sprint enemy flag south via North crossing—E6 support"
+      },
+      {
+        "round": 3,
+        "beat": 0,
+        "globalBeat": 36,
+        "callsign": "E6",
+        "kit": "engineer",
+        "isHuddle": true,
+        "text": "E6 secures relic at beat 6, builds north crossing defense, supports runner flag push with smoke cover."
+      },
+      {
+        "round": 3,
+        "beat": 0,
+        "globalBeat": 36,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "isHuddle": true,
+        "text": "Intercept Ember's flag carrier at center crossings; I'll tag-lock with bola while runners flank via north brid"
+      },
+      {
+        "round": 3,
+        "beat": 0,
+        "globalBeat": 36,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "R4 south lane sprint to enemy flag at (10,11). Push aggressive flag pressure per team plan. Relic spawns Beat "
+      },
+      {
+        "round": 3,
+        "beat": 0,
+        "globalBeat": 36,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Rush north crossing z=4 to position for Relic spawn at (23,4) Beat 6. Speed 5 gets me there in time to grab +1"
+      },
+      {
+        "round": 3,
+        "beat": 0,
+        "globalBeat": 36,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Push toward enemy pedestal & north crossing (29,12). Secure relic path at beat 6, build defense line, support "
+      },
+      {
+        "round": 3,
+        "beat": 0,
+        "globalBeat": 36,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Rush North crossing (23,4) to intercept Ember's flag carrier at center. Position for bola tag-lock while runne"
+      },
+      {
+        "round": 3,
+        "beat": 1,
+        "globalBeat": 37,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "South lane sprint to enemy flag (10,11). Center-S crossing z=12 open. Push aggressive flag pressure—first capt"
+      },
+      {
+        "round": 3,
+        "beat": 1,
+        "globalBeat": 37,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Rush North crossing z=4 to (25,4). Position for Relic spawn Beat 6 at (23,4). Grab +1 speed, then sprint enemy"
+      },
+      {
+        "round": 3,
+        "beat": 1,
+        "globalBeat": 37,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Push toward enemy pedestal & north crossing (25,12). Secure relic spawn path at beat 6, establish defensive li"
+      },
+      {
+        "round": 3,
+        "beat": 1,
+        "globalBeat": 37,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Rush North crossing (23,4) to intercept enemy flag carrier. Bola ready for tag-lock. Coordinate relic grab at "
+      },
+      {
+        "round": 3,
+        "beat": 2,
+        "globalBeat": 38,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint West toward enemy pedestal (10,11). South lane open via z=19. Speed 5 gets me there fast—aggressive fla"
+      },
+      {
+        "round": 3,
+        "beat": 2,
+        "globalBeat": 38,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Rush toward R0 at (23,4). Intercept before Relic spawn Beat 6. Secure relic grab with speed advantage, then sp"
+      },
+      {
+        "round": 3,
+        "beat": 2,
+        "globalBeat": 38,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Push West toward enemy pedestal (21,12). Secure flag pressure, coordinate with R4 south lane. Relic spawns Bea"
+      },
+      {
+        "round": 3,
+        "beat": 2,
+        "globalBeat": 38,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Rush North crossing (23,4) to intercept enemy flag carrier & secure Relic spawn Beat 6. Bola ready for tag-loc"
+      },
+      {
+        "round": 3,
+        "beat": 3,
+        "globalBeat": 39,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Full sprint West to enemy pedestal (10,11). South z=19 lane open. Speed 5 gets flag fast. R5 secures Relic nor"
+      },
+      {
+        "round": 3,
+        "beat": 3,
+        "globalBeat": 39,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Intercept R0 at (24,4). Secure relic spawn positioning Beat 6. Tag-lock enemy before grab, then sprint enemy f"
+      },
+      {
+        "round": 3,
+        "beat": 3,
+        "globalBeat": 39,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Smoke I3 at (22,12) to blind interceptor & create safe passage West toward enemy pedestal. Coordinate with R4 "
+      },
+      {
+        "round": 3,
+        "beat": 3,
+        "globalBeat": 39,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Rush North to (26,10) toward z=4 crossing. Position for Relic spawn Beat 6 at (23,4). Intercept enemy flag car"
+      },
+      {
+        "round": 3,
+        "beat": 4,
+        "globalBeat": 40,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint West to grab enemy flag at (10,11). South z=19 lane clear. Speed 5 closes distance fast. R5 secures Rel"
+      },
+      {
+        "round": 3,
+        "beat": 4,
+        "globalBeat": 40,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Move to (23,4) to secure Relic spawn at Beat 6. Tag-lock R0, grab Overdrive for speed 6, then sprint enemy ped"
+      },
+      {
+        "round": 3,
+        "beat": 4,
+        "globalBeat": 40,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Rush North toward Relic spawn (23,4) Beat 6. Secure positioning for interception & relic grab with R5/I7. Over"
+      },
+      {
+        "round": 3,
+        "beat": 4,
+        "globalBeat": 40,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Rush North to (26,7) toward Relic spawn (23,4) Beat 6. Position for interception & tag-lock enemy flag carrier"
+      },
+      {
+        "round": 3,
+        "beat": 5,
+        "globalBeat": 41,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint to enemy flag at (10,11) via direct North route. Grab flag, pivot toward Relic spawn (23,4) Beat 6. R5 "
+      },
+      {
+        "round": 3,
+        "beat": 5,
+        "globalBeat": 41,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Move to (22,4) to intercept Relic spawn at (23,4) Beat 6. Tag-lock R0, grab Overdrive for speed 6 boost, then "
+      },
+      {
+        "round": 3,
+        "beat": 5,
+        "globalBeat": 41,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Rush North to (21,7) toward Relic spawn (23,4) Beat 6. Secure positioning with R5/I7 for interception & overdr"
+      },
+      {
+        "round": 3,
+        "beat": 5,
+        "globalBeat": 41,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Rush North to (26,4) for Relic spawn at Beat 6. Secure Overdrive boost, tag-lock R0, coordinate flag carry spr"
+      },
+      {
+        "round": 3,
+        "beat": 6,
+        "globalBeat": 42,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Grab enemy flag at (10,11). 2t to secure. R5 intercepts Relic (23,4) Beat 6. Sprint center-S z=12 crossing for"
+      },
+      {
+        "round": 3,
+        "beat": 6,
+        "globalBeat": 42,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "CLAIM OVERDRIVE RELIC @ (23,4)! Speed 6 boost unlocks sprint to enemy ped (10,11). E6 smokes I3, I7 covers nor"
+      },
+      {
+        "round": 3,
+        "beat": 6,
+        "globalBeat": 42,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Rush North to (22,4) toward Overdrive Relic spawn (23,4) Beat 6. Coordinate with R5/I7 for speed boost & flag "
+      },
+      {
+        "round": 3,
+        "beat": 6,
+        "globalBeat": 42,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Rush West to (24,4) toward Overdrive Relic spawn (23,4). Secure relic at Beat 6, grab speed 6 boost, tag-lock "
+      },
+      {
+        "round": 3,
+        "beat": 7,
+        "globalBeat": 43,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "SPRINT CENTER-N TO (13,10)! 4t direct to own pedestal (37,12) = WIN ROUND 3. River crossing z=11 clear. R5 Ove"
+      },
+      {
+        "round": 3,
+        "beat": 7,
+        "globalBeat": 43,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Move to (22,4) to secure Overdrive Relic spawn at beat 6. Speed 6 unlocks sprint to enemy flag (10,11). Coordi"
+      },
+      {
+        "round": 3,
+        "beat": 7,
+        "globalBeat": 43,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "RUSH Overdrive Relic @ (23,4) Beat 6! Speed 6 unlocks flag sprint. R5 ready adjacent. Coordinate 2-hit shield "
+      },
+      {
+        "round": 3,
+        "beat": 7,
+        "globalBeat": 43,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint to Overdrive Relic (23,4) Beat 6. R5 claims speed 6 boost. Coordinate tag-lock R0, execute shield KO ch"
+      },
+      {
+        "round": 3,
+        "beat": 8,
+        "globalBeat": 44,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "SPRINT CENTER-S TO (15,12)! 4t direct to pedestal (37,12) = WIN ROUND 3. River z=12 crossing clear. R5 Overdri"
+      },
+      {
+        "round": 3,
+        "beat": 8,
+        "globalBeat": 44,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Claim Overdrive Relic @ (23,4) Beat 6. Speed 6 unlocks sprint to enemy ped (10,11). Coordinate with E6/I7 for "
+      },
+      {
+        "round": 3,
+        "beat": 8,
+        "globalBeat": 44,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "RUSH Overdrive Relic @ (23,4) Beat 6! Speed 6 boost unlocks R5 sprint to enemy flag. Coordinate shield KO chai"
+      },
+      {
+        "round": 3,
+        "beat": 8,
+        "globalBeat": 44,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint to Overdrive Relic (23,4) Beat 6. R5 claims speed 6 boost for enemy flag sprint. E6 covers North. Bola "
+      },
+      {
+        "round": 3,
+        "beat": 9,
+        "globalBeat": 45,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "SPRINT CENTER-S TO (19,12)! 4t direct to pedestal (37,12) = WIN ROUND 3. I3@(25,12) can't intercept. Execute n"
+      },
+      {
+        "round": 3,
+        "beat": 9,
+        "globalBeat": 45,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "TAG E2 shield-break! Carrier at (30,11) with flag. Coordinate 2-hit KO chain with E6/I7. Force drop, secure fl"
+      },
+      {
+        "round": 3,
+        "beat": 9,
+        "globalBeat": 45,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "RUSH CENTER-N to (21,7)! Support R5 Overdrive sprint to enemy ped (10,11). E6 HP=1/2 vulnerable—smoke cover on"
+      },
+      {
+        "round": 3,
+        "beat": 9,
+        "globalBeat": 45,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint North to (24,4) for Overdrive Relic spawn Beat 6. R5 claims speed 6→enemy flag. E6 covers. Bola-lock re"
+      },
+      {
+        "round": 3,
+        "beat": 10,
+        "globalBeat": 46,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "SPRINT CENTER-S (23,12)→(37,12) WIN ROUND 3! 4t direct to pedestal. I3 blocked by river. Execute now."
+      },
+      {
+        "round": 3,
+        "beat": 10,
+        "globalBeat": 46,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "TAG E2 shield-break! Carrier vulnerable at (28,11). E6/I7 execute 2nd hit KO chain. Flag drops—R5 sprints sout"
+      },
+      {
+        "round": 3,
+        "beat": 10,
+        "globalBeat": 46,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "RELAY ahead of R4 toward enemy ped (21,11). R4 sprinting CENTER-S to (15,12)→(37,12) WIN in 4t. Clear path, I3"
+      },
+      {
+        "round": 3,
+        "beat": 10,
+        "globalBeat": 46,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "TAG E2 shield-break! Force flag drop at (28,11). R5 claims Overdrive Relic (23,4) for speed 6 sprint to enemy "
+      },
+      {
+        "round": 3,
+        "beat": 11,
+        "globalBeat": 47,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "RESPAWNING (11s remain). R5 executing Overdrive sprint to enemy ped. Hold position, await spawn to relay suppo"
+      },
+      {
+        "round": 3,
+        "beat": 11,
+        "globalBeat": 47,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "TAG E2 shield-break at (28,11)→(27,12). Force flag drop. E6/I7 execute 2nd hit KO chain. Sprint south z=12 to "
+      },
+      {
+        "round": 3,
+        "beat": 11,
+        "globalBeat": 47,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "SMOKE I3@(21,12) to blind interceptor. R4 sprinting CENTER-S to (37,12)=WIN in 4t. Smoke blocks tags/bolas 3b."
+      },
+      {
+        "round": 3,
+        "beat": 11,
+        "globalBeat": 47,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint North to (25,4) to claim Overdrive Relic spawn. R5 speed 6 sprint to enemy ped (10,11) = WIN R3. E6 cov"
+      },
+      {
+        "round": 3,
+        "beat": 12,
+        "globalBeat": 48,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint North to (29,19)→enemy ped via z=4 crossing. R5 has flag+Overdrive (speed 6) sprinting to (10,11). Supp"
+      },
+      {
+        "round": 3,
+        "beat": 12,
+        "globalBeat": 48,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Sprint CENTER-S (24,12) crossing z=12 toward enemy ped. Overdrive Relic claimed—speed 6 sprint to (10,11) flag"
+      },
+      {
+        "round": 3,
+        "beat": 12,
+        "globalBeat": 48,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "DEMO bridge@(22,11) to block I3 river interception. R4 CENTER-S sprint (19,12)→(37,12)=WIN in 4t. Smoke active"
+      },
+      {
+        "round": 3,
+        "beat": 12,
+        "globalBeat": 48,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint to (23,4) to claim Overdrive Relic spawn. R5 speed-6 sprint enemy ped WIN R3. Support flag return chain"
+      },
+      {
+        "round": 3,
+        "beat": 13,
+        "globalBeat": 49,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint North via z=4 crossing to reach enemy ped (10,11). R5 has flag+Overdrive (speed 6) en route to WIN. Sup"
+      },
+      {
+        "round": 3,
+        "beat": 13,
+        "globalBeat": 49,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Sprint CENTER-S z=12 crossing toward enemy ped (10,11). Overdrive claimed—speed 6 sprint to flag capture WIN R"
+      },
+      {
+        "round": 3,
+        "beat": 13,
+        "globalBeat": 49,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "BEACON@(20,11) to track R0 runner isolation. R4 CENTER-S sprint to enemy ped WIN in 4t. Smoke blocks intercept"
+      },
+      {
+        "round": 3,
+        "beat": 13,
+        "globalBeat": 49,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint North to (25,4) to secure Overdrive Relic spawn. R5 speed-6 sprint enemy ped WIN R3. Support flag escor"
+      },
+      {
+        "round": 3,
+        "beat": 14,
+        "globalBeat": 50,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "TAG E2 shield-break! E2 carrying flag at (24,11)—crack shield, force drop. R5 speed-6 sprint incoming; coordin"
+      },
+      {
+        "round": 3,
+        "beat": 14,
+        "globalBeat": 50,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "TAG E2 shield-break! Carrier at (24,11) HP=2/2. Break shield, force drop flag, secure for R4 sprint WIN."
+      },
+      {
+        "round": 3,
+        "beat": 14,
+        "globalBeat": 50,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "BEACON@(21,12) tracks R0 isolation. R5 speed-6 Overdrive sprinting flag WIN. R4 CENTER-S route secured. Block "
+      },
+      {
+        "round": 3,
+        "beat": 14,
+        "globalBeat": 50,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint to (23,4) to secure Overdrive Relic spawn. R5 speed-6 sprint enemy ped WIN R3. Support flag escort chai"
+      },
+      {
+        "round": 3,
+        "beat": 15,
+        "globalBeat": 51,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "GO (25,11) Center-N crossing z=11. TAG E2 shield-break at (24,11)—crack HP 2→1, force flag drop. R5 speed-6 se"
+      },
+      {
+        "round": 3,
+        "beat": 15,
+        "globalBeat": 51,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Intercept E2 carrier at (23,11). Shield already cracked by R4 tag—finish KO, secure flag drop, enable R4 CENTE"
+      },
+      {
+        "round": 3,
+        "beat": 15,
+        "globalBeat": 51,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "RESPAWNING (wait=2). R5 speed-6 Overdrive sprint flag WIN imminent. R4 CENTER-S route secured. Hold position, "
+      },
+      {
+        "round": 3,
+        "beat": 15,
+        "globalBeat": 51,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint North z=4 to (25,4)—secure Overdrive Relic spawn, support R5 speed-6 flag sprint WIN. Block I3 intercep"
+      },
+      {
+        "round": 3,
+        "beat": 16,
+        "globalBeat": 52,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "TAG E2 at (24,11)—crack shield HP 2→1, force flag drop. R5 speed-6 incoming to finish KO & secure flag relay W"
+      },
+      {
+        "round": 3,
+        "beat": 16,
+        "globalBeat": 52,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Intercept E2 carrier at (20,11). Shield cracked by R4—finish KO, secure flag drop. R4 sprints Center-S to enem"
+      },
+      {
+        "round": 3,
+        "beat": 16,
+        "globalBeat": 52,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Sprint toward enemy ped (10,11) to support R5 Overdrive flag sprint WIN. Block I3 intercept, secure relic corr"
+      },
+      {
+        "round": 3,
+        "beat": 16,
+        "globalBeat": 52,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint West to (23,4) to secure Overdrive Relic spawn. Support R5 speed-6 flag sprint to enemy ped for R3 WIN."
+      },
+      {
+        "round": 3,
+        "beat": 17,
+        "globalBeat": 53,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "GO (25,11) Center-N crossing z=11. Support R5 speed-6 Overdrive sprint. Tag E2 shield-crack, force flag drop, "
+      },
+      {
+        "round": 3,
+        "beat": 17,
+        "globalBeat": 53,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "Sprint East to Center-N crossing z=11 (22,11). Position for flag relay after R4 KOs E2 carrier—secure drop, en"
+      },
+      {
+        "round": 3,
+        "beat": 17,
+        "globalBeat": 53,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Sprint West toward enemy ped (10,11). Support R5 Overdrive flag sprint WIN. Block I3 intercept corridor."
+      },
+      {
+        "round": 3,
+        "beat": 17,
+        "globalBeat": 53,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint North to (25,4) secure Overdrive Relic spawn. Support R5 speed-6 flag sprint WIN. Block E3 intercept ro"
+      },
+      {
+        "round": 3,
+        "beat": 18,
+        "globalBeat": 54,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint W to (23,11)—tag E2 carrier again, confirm shield crack HP 2→1. R5 speed-6 Overdrive ready for KO finis"
+      },
+      {
+        "round": 3,
+        "beat": 18,
+        "globalBeat": 54,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "GO (25,11) Center-N crossing. Link with R4 at flag drop zone. Prepare relay after R4 KOs E2 carrier—secure fla"
+      },
+      {
+        "round": 3,
+        "beat": 18,
+        "globalBeat": 54,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Sprint W toward enemy ped (10,11). Support R5 Overdrive flag sprint. Block E3 intercept corridor. WIN imminent"
+      },
+      {
+        "round": 3,
+        "beat": 18,
+        "globalBeat": 54,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint West to (23,4) to secure Overdrive Relic spawn. Support R5 speed-6 flag sprint to enemy ped for R3 WIN."
+      },
+      {
+        "round": 3,
+        "beat": 19,
+        "globalBeat": 55,
+        "callsign": "R4",
+        "kit": "runner",
+        "text": "Sprint to (25,11) Center-N crossing. Link with R5 for flag relay. E2 carrier HP=1/2—R5 Overdrive KO ready. Pus"
+      },
+      {
+        "round": 3,
+        "beat": 19,
+        "globalBeat": 55,
+        "callsign": "R5",
+        "kit": "runner",
+        "text": "GO (24,12) Center-S crossing. Position for flag relay after R4 KOs E2 carrier. Secure drop zone, prepare sprin"
+      },
+      {
+        "round": 3,
+        "beat": 19,
+        "globalBeat": 55,
+        "callsign": "E6",
+        "kit": "engineer",
+        "text": "Sprint NE to (22,11) Center-N crossing. Link with R4/R5 at flag drop zone. Support Overdrive KO finish & relay"
+      },
+      {
+        "round": 3,
+        "beat": 19,
+        "globalBeat": 55,
+        "callsign": "I7",
+        "kit": "interceptor",
+        "text": "Sprint North to (25,4) secure Overdrive Relic spawn. Support R5 speed-6 flag sprint WIN. Block E3 intercept."
+      }
+    ]
+  },
+  "llmTotals": {
+    "totalCalls": 472,
+    "fallbacks": 0,
+    "wallClockMs": 153007,
+    "teams": [
+      {
+        "team": 0,
+        "teamName": "Ember",
+        "model": "gpt-6-luna",
+        "provider": "openai",
+        "totalCalls": 236,
+        "huddleCalls": 12,
+        "beatCalls": 224,
+        "retries": 0,
+        "fallbacks": 0,
+        "totalLatencyMs": 466035,
+        "avgLatencyMs": 1975,
+        "usage": {
+          "inputTokens": 257065,
+          "cachedInputTokens": 0,
+          "outputTokens": 54702,
+          "reasoningOutputTokens": 39210
+        }
+      },
+      {
+        "team": 1,
+        "teamName": "Tide",
+        "model": "claude-haiku-4-5",
+        "provider": "anthropic",
+        "totalCalls": 236,
+        "huddleCalls": 12,
+        "beatCalls": 224,
+        "retries": 0,
+        "fallbacks": 0,
+        "totalLatencyMs": 441349,
+        "avgLatencyMs": 1870,
+        "usage": {
+          "inputTokens": 305424,
+          "cachedInputTokens": 0,
+          "outputTokens": 36179,
+          "reasoningOutputTokens": 0
+        }
+      }
+    ]
+  }
+}

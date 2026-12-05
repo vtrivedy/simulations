@@ -1,0 +1,2392 @@
+{
+  "label": "Pure 4v4 CTF · Ember (gpt-6-luna) vs Tide (claude-haiku-4-5) · Broken River #404",
+  "seed": 404,
+  "family": "broken_river",
+  "format": "pure-4v4",
+  "pureRules": true,
+  "teamModels": [
+    "gpt-6-luna",
+    "claude-haiku-4-5"
+  ],
+  "beats": 30,
+  "finalScore": {
+    "ember": 0,
+    "tide": 0
+  },
+  "winner": "Draw",
+  "finalHash": "12512c32da87e485",
+  "invariantChecks": {
+    "beatsChecked": 30,
+    "violations": 0,
+    "zeroLeakChecksPassed": 240,
+    "deterministicReplayVerified": true
+  },
+  "goals": [],
+  "bridgeActions": [
+    {
+      "beat": 3,
+      "period": 1,
+      "type": "place",
+      "team": "Tide",
+      "callsign": "T6",
+      "x": 24,
+      "z": 11
+    },
+    {
+      "beat": 3,
+      "period": 1,
+      "type": "place",
+      "team": "Tide",
+      "callsign": "T5",
+      "x": 24,
+      "z": 4
+    },
+    {
+      "beat": 3,
+      "period": 1,
+      "type": "place",
+      "team": "Tide",
+      "callsign": "T4",
+      "x": 23,
+      "z": 19
+    },
+    {
+      "beat": 4,
+      "period": 1,
+      "type": "place",
+      "team": "Ember",
+      "callsign": "E2",
+      "x": 23,
+      "z": 12
+    }
+  ],
+  "verbs": {
+    "captures": [
+      0,
+      0
+    ],
+    "steals": [
+      3,
+      1
+    ],
+    "returns": [
+      0,
+      2
+    ],
+    "tagsLanded": [
+      4,
+      8
+    ],
+    "handoffs": [
+      0,
+      0
+    ],
+    "throwsLaunched": [
+      0,
+      0
+    ],
+    "throwsCaught": [
+      0,
+      0
+    ],
+    "throwsIntercepted": [
+      0,
+      0
+    ],
+    "planksPlaced": [
+      1,
+      3
+    ],
+    "planksDemoed": [
+      0,
+      0
+    ],
+    "radioSent": [
+      120,
+      120
+    ],
+    "faults": [
+      0,
+      0
+    ],
+    "illegalCommands": [
+      0,
+      0
+    ]
+  },
+  "huddles": [
+    {
+      "phase": "kickoff",
+      "beat": 0,
+      "team": 0,
+      "teamName": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 0,
+      "callsign": "E0",
+      "lane": "north",
+      "target": [
+        24,
+        4
+      ],
+      "announcement": "I'll lead north and secure the (24,4) crossing, then pressure their flag.",
+      "latencyMs": 2341,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 767,
+        "cachedInputTokens": 0,
+        "cacheCreationTokens": 0,
+        "outputTokens": 142,
+        "reasoningOutputTokens": 100
+      }
+    },
+    {
+      "phase": "kickoff",
+      "beat": 0,
+      "team": 0,
+      "teamName": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 1,
+      "callsign": "E1",
+      "lane": "south",
+      "target": [
+        23,
+        19
+      ],
+      "announcement": "I’ll take south crossing; repair the (23,19) gap and push toward Tide’s flag.",
+      "latencyMs": 1415,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 767,
+        "cachedInputTokens": 0,
+        "cacheCreationTokens": 0,
+        "outputTokens": 43,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "phase": "kickoff",
+      "beat": 0,
+      "team": 0,
+      "teamName": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 2,
+      "callsign": "E2",
+      "lane": "center",
+      "target": [
+        23,
+        12
+      ],
+      "announcement": "I’ll take center, secure the (23,12) crossing, then push toward Tide’s flag.",
+      "latencyMs": 1441,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 767,
+        "cachedInputTokens": 0,
+        "cacheCreationTokens": 0,
+        "outputTokens": 43,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "phase": "kickoff",
+      "beat": 0,
+      "team": 0,
+      "teamName": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 3,
+      "callsign": "E3",
+      "lane": "center",
+      "target": [
+        23,
+        12
+      ],
+      "announcement": "I’ll take center, cross at (23,12), and pressure the Tide flag; E2 cover center-N.",
+      "latencyMs": 1770,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 767,
+        "cachedInputTokens": 0,
+        "cacheCreationTokens": 0,
+        "outputTokens": 46,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "phase": "kickoff",
+      "beat": 0,
+      "team": 1,
+      "teamName": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 4,
+      "callsign": "T4",
+      "lane": "south",
+      "target": [
+        10,
+        11
+      ],
+      "announcement": "T4 south lane, pushing toward enemy flag. T5 north support, T6 center hold, T7 ready to rotate. Let's secure c",
+      "latencyMs": 1375,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 787,
+        "cachedInputTokens": 0,
+        "cacheCreationTokens": 0,
+        "outputTokens": 73,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "phase": "kickoff",
+      "beat": 0,
+      "team": 1,
+      "teamName": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 5,
+      "callsign": "T5",
+      "lane": "north",
+      "target": [
+        10,
+        4
+      ],
+      "announcement": "T5 north lane scout. Pushing toward enemy flag via north crossing. Will probe bridge gaps and report enemy pos",
+      "latencyMs": 1381,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 787,
+        "cachedInputTokens": 0,
+        "cacheCreationTokens": 0,
+        "outputTokens": 76,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "phase": "kickoff",
+      "beat": 0,
+      "team": 1,
+      "teamName": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 6,
+      "callsign": "T6",
+      "lane": "center",
+      "target": [
+        24,
+        12
+      ],
+      "announcement": "T6 center, pushing mid. T7 support left flank. T4/T5 secure bridges & defend pedestal. Let's move!",
+      "latencyMs": 1372,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 787,
+        "cachedInputTokens": 0,
+        "cacheCreationTokens": 0,
+        "outputTokens": 70,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "phase": "kickoff",
+      "beat": 0,
+      "team": 1,
+      "teamName": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 7,
+      "callsign": "T7",
+      "lane": "center",
+      "target": [
+        10,
+        11
+      ],
+      "announcement": "T7 center lane, pushing toward enemy flag at (10,11). T6 support right, T4/T5 secure bridges. Let's move!",
+      "latencyMs": 1373,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 787,
+        "cachedInputTokens": 0,
+        "cacheCreationTokens": 0,
+        "outputTokens": 72,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "phase": "halftime",
+      "beat": 15,
+      "team": 0,
+      "teamName": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 0,
+      "callsign": "E0",
+      "lane": "south",
+      "target": [
+        23,
+        19
+      ],
+      "announcement": "I'll lead south from (34,19), secure the (23,19) crossing, and pressure Ember's flag.",
+      "latencyMs": 1111,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 13457,
+        "cachedInputTokens": 0,
+        "cacheCreationTokens": 13454,
+        "outputTokens": 46,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "phase": "halftime",
+      "beat": 15,
+      "team": 0,
+      "teamName": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 1,
+      "callsign": "E1",
+      "lane": "north",
+      "target": [
+        24,
+        4
+      ],
+      "announcement": "I’ll take north lane and secure the (24,4) crossing before pushing for Tide’s flag.",
+      "latencyMs": 1057,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 13237,
+        "cachedInputTokens": 0,
+        "cacheCreationTokens": 13234,
+        "outputTokens": 43,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "phase": "halftime",
+      "beat": 15,
+      "team": 0,
+      "teamName": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 2,
+      "callsign": "E2",
+      "lane": "center",
+      "target": [
+        24,
+        11
+      ],
+      "announcement": "I’ll take center, hold our pedestal approach, and contest the Center-N crossing.",
+      "latencyMs": 1102,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 13713,
+        "cachedInputTokens": 0,
+        "cacheCreationTokens": 13710,
+        "outputTokens": 39,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "phase": "halftime",
+      "beat": 15,
+      "team": 0,
+      "teamName": "Ember",
+      "model": "gpt-6-luna",
+      "seatId": 3,
+      "callsign": "E3",
+      "lane": "defend",
+      "target": [
+        37,
+        12
+      ],
+      "announcement": "I’ll defend our pedestal and guard Center-N crossing against Tide’s return.",
+      "latencyMs": 1342,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 13261,
+        "cachedInputTokens": 0,
+        "cacheCreationTokens": 13258,
+        "outputTokens": 38,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "phase": "halftime",
+      "beat": 15,
+      "team": 1,
+      "teamName": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 4,
+      "callsign": "T4",
+      "lane": "north",
+      "target": [
+        37,
+        12
+      ],
+      "announcement": "T4 north lane, probing enemy defense. T5 south support, T6/T7 center hold. Secure bridges, push toward enemy f",
+      "latencyMs": 1243,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 15271,
+        "cachedInputTokens": 14073,
+        "cacheCreationTokens": 939,
+        "outputTokens": 52,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "phase": "halftime",
+      "beat": 15,
+      "team": 1,
+      "teamName": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 5,
+      "callsign": "T5",
+      "lane": "south",
+      "target": [
+        23,
+        19
+      ],
+      "announcement": "T5 south lane defense. Will hold south crossing at (23,19) and prevent enemy flag return. Ready to push counte",
+      "latencyMs": 858,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 15592,
+        "cachedInputTokens": 14300,
+        "cacheCreationTokens": 1038,
+        "outputTokens": 47,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "phase": "halftime",
+      "beat": 15,
+      "team": 1,
+      "teamName": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 6,
+      "callsign": "T6",
+      "lane": "defend",
+      "target": [
+        10,
+        11
+      ],
+      "announcement": "T6 center defense. T7 support left. T4/T5 secure north/south bridges. Hold pedestal at (10,11). Deny enemy fla",
+      "latencyMs": 955,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 15920,
+        "cachedInputTokens": 14710,
+        "cacheCreationTokens": 953,
+        "outputTokens": 56,
+        "reasoningOutputTokens": 0
+      }
+    },
+    {
+      "phase": "halftime",
+      "beat": 15,
+      "team": 1,
+      "teamName": "Tide",
+      "model": "claude-haiku-4-5",
+      "seatId": 7,
+      "callsign": "T7",
+      "lane": "defend",
+      "target": [
+        10,
+        11
+      ],
+      "announcement": "T7 center lane defense. Hold own pedestal at (10,11). T4/T5 secure north/south. Bridges intact — coordinate!",
+      "latencyMs": 1049,
+      "attempts": 1,
+      "fallback": false,
+      "usage": {
+        "inputTokens": 15840,
+        "cachedInputTokens": 14637,
+        "cacheCreationTokens": 946,
+        "outputTokens": 52,
+        "reasoningOutputTokens": 0
+      }
+    }
+  ],
+  "roundPlans": [
+    {
+      "beat": 0,
+      "round": 1,
+      "team": 0,
+      "arrows": [
+        {
+          "seatId": 0,
+          "kit": "runner",
+          "label": "E0 · NORTH",
+          "points": [
+            [
+              13,
+              4
+            ],
+            [
+              24,
+              4
+            ]
+          ]
+        },
+        {
+          "seatId": 1,
+          "kit": "runner",
+          "label": "E1 · SOUTH",
+          "points": [
+            [
+              13,
+              19
+            ],
+            [
+              23,
+              19
+            ]
+          ]
+        },
+        {
+          "seatId": 2,
+          "kit": "engineer",
+          "label": "E2 · CENTER",
+          "points": [
+            [
+              14,
+              11
+            ],
+            [
+              23,
+              12
+            ]
+          ]
+        },
+        {
+          "seatId": 3,
+          "kit": "interceptor",
+          "label": "E3 · CENTER",
+          "points": [
+            [
+              13,
+              12
+            ],
+            [
+              23,
+              12
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 0,
+      "round": 1,
+      "team": 1,
+      "arrows": [
+        {
+          "seatId": 4,
+          "kit": "runner",
+          "label": "T4 · SOUTH",
+          "points": [
+            [
+              34,
+              19
+            ],
+            [
+              23,
+              19
+            ],
+            [
+              10,
+              11
+            ]
+          ]
+        },
+        {
+          "seatId": 5,
+          "kit": "runner",
+          "label": "T5 · NORTH",
+          "points": [
+            [
+              34,
+              4
+            ],
+            [
+              24,
+              4
+            ],
+            [
+              10,
+              4
+            ]
+          ]
+        },
+        {
+          "seatId": 6,
+          "kit": "engineer",
+          "label": "T6 · CENTER",
+          "points": [
+            [
+              33,
+              12
+            ],
+            [
+              24,
+              12
+            ]
+          ]
+        },
+        {
+          "seatId": 7,
+          "kit": "interceptor",
+          "label": "T7 · CENTER",
+          "points": [
+            [
+              34,
+              11
+            ],
+            [
+              23,
+              12
+            ],
+            [
+              10,
+              11
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 15,
+      "round": 2,
+      "team": 0,
+      "arrows": [
+        {
+          "seatId": 0,
+          "kit": "runner",
+          "label": "E0 · SOUTH",
+          "points": [
+            [
+              34,
+              19
+            ],
+            [
+              23,
+              19
+            ]
+          ]
+        },
+        {
+          "seatId": 1,
+          "kit": "runner",
+          "label": "E1 · NORTH",
+          "points": [
+            [
+              34,
+              4
+            ],
+            [
+              24,
+              4
+            ]
+          ]
+        },
+        {
+          "seatId": 2,
+          "kit": "engineer",
+          "label": "E2 · CENTER",
+          "points": [
+            [
+              33,
+              12
+            ],
+            [
+              24,
+              11
+            ]
+          ]
+        },
+        {
+          "seatId": 3,
+          "kit": "interceptor",
+          "label": "E3 · DEFEND",
+          "points": [
+            [
+              34,
+              11
+            ],
+            [
+              37,
+              12
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 15,
+      "round": 2,
+      "team": 1,
+      "arrows": [
+        {
+          "seatId": 4,
+          "kit": "runner",
+          "label": "T4 · NORTH",
+          "points": [
+            [
+              13,
+              4
+            ],
+            [
+              24,
+              4
+            ],
+            [
+              37,
+              12
+            ]
+          ]
+        },
+        {
+          "seatId": 5,
+          "kit": "runner",
+          "label": "T5 · SOUTH",
+          "points": [
+            [
+              13,
+              19
+            ],
+            [
+              23,
+              19
+            ]
+          ]
+        },
+        {
+          "seatId": 6,
+          "kit": "engineer",
+          "label": "T6 · DEFEND",
+          "points": [
+            [
+              14,
+              11
+            ],
+            [
+              10,
+              11
+            ]
+          ]
+        },
+        {
+          "seatId": 7,
+          "kit": "interceptor",
+          "label": "T7 · DEFEND",
+          "points": [
+            [
+              13,
+              12
+            ],
+            [
+              10,
+              11
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "keyEvents": [
+    {
+      "beat": 3,
+      "period": 1,
+      "type": "place",
+      "team": "Tide",
+      "callsign": "T6",
+      "x": 24,
+      "z": 11
+    },
+    {
+      "beat": 3,
+      "period": 1,
+      "type": "place",
+      "team": "Tide",
+      "callsign": "T5",
+      "x": 24,
+      "z": 4
+    },
+    {
+      "beat": 3,
+      "period": 1,
+      "type": "place",
+      "team": "Tide",
+      "callsign": "T4",
+      "x": 23,
+      "z": 19
+    },
+    {
+      "beat": 4,
+      "period": 1,
+      "type": "place",
+      "team": "Ember",
+      "callsign": "E2",
+      "x": 23,
+      "z": 12
+    },
+    {
+      "beat": 5,
+      "period": 1,
+      "type": "tag",
+      "team": "Tide",
+      "callsign": "T6",
+      "x": 24,
+      "z": 11
+    },
+    {
+      "beat": 5,
+      "period": 1,
+      "type": "tag",
+      "team": "Ember",
+      "callsign": "E3",
+      "x": 23,
+      "z": 11
+    },
+    {
+      "beat": 7,
+      "period": 1,
+      "type": "tag",
+      "team": "Ember",
+      "callsign": "E3",
+      "x": 13,
+      "z": 11
+    },
+    {
+      "beat": 7,
+      "period": 1,
+      "type": "tag",
+      "team": "Tide",
+      "callsign": "T6",
+      "x": 30,
+      "z": 11
+    },
+    {
+      "beat": 9,
+      "period": 1,
+      "type": "tag",
+      "team": "Tide",
+      "callsign": "T6",
+      "x": 32,
+      "z": 12
+    },
+    {
+      "beat": 9,
+      "period": 1,
+      "type": "steal",
+      "team": "Tide",
+      "callsign": "T4",
+      "x": 10,
+      "z": 11
+    },
+    {
+      "beat": 9,
+      "period": 1,
+      "type": "steal",
+      "team": "Ember",
+      "callsign": "E0",
+      "x": 37,
+      "z": 12
+    },
+    {
+      "beat": 10,
+      "period": 1,
+      "type": "drop",
+      "team": "Tide",
+      "callsign": "T4",
+      "x": 10,
+      "z": 11
+    },
+    {
+      "beat": 10,
+      "period": 1,
+      "type": "tag",
+      "team": "Ember",
+      "callsign": "E2",
+      "x": 10,
+      "z": 11
+    },
+    {
+      "beat": 11,
+      "period": 1,
+      "type": "drop",
+      "team": "Ember",
+      "callsign": "E0",
+      "x": 35,
+      "z": 12
+    },
+    {
+      "beat": 11,
+      "period": 1,
+      "type": "tag",
+      "team": "Tide",
+      "callsign": "T7",
+      "x": 35,
+      "z": 12
+    },
+    {
+      "beat": 11,
+      "period": 1,
+      "type": "return",
+      "team": "Tide",
+      "callsign": "T7",
+      "x": 35,
+      "z": 12
+    },
+    {
+      "beat": 18,
+      "period": 2,
+      "type": "tag",
+      "team": "Tide",
+      "callsign": "T5",
+      "x": 22,
+      "z": 19
+    },
+    {
+      "beat": 20,
+      "period": 2,
+      "type": "steal",
+      "team": "Ember",
+      "callsign": "E2",
+      "x": 10,
+      "z": 11
+    },
+    {
+      "beat": 22,
+      "period": 2,
+      "type": "drop",
+      "team": "Ember",
+      "callsign": "E2",
+      "x": 11,
+      "z": 12
+    },
+    {
+      "beat": 22,
+      "period": 2,
+      "type": "tag",
+      "team": "Tide",
+      "callsign": "T7",
+      "x": 11,
+      "z": 12
+    },
+    {
+      "beat": 22,
+      "period": 2,
+      "type": "return",
+      "team": "Tide",
+      "callsign": "T7",
+      "x": 11,
+      "z": 12
+    },
+    {
+      "beat": 24,
+      "period": 2,
+      "type": "tag",
+      "team": "Ember",
+      "callsign": "E2",
+      "x": 32,
+      "z": 12
+    },
+    {
+      "beat": 24,
+      "period": 2,
+      "type": "tag",
+      "team": "Tide",
+      "callsign": "T5",
+      "x": 22,
+      "z": 12
+    },
+    {
+      "beat": 28,
+      "period": 2,
+      "type": "steal",
+      "team": "Ember",
+      "callsign": "E3",
+      "x": 10,
+      "z": 11
+    },
+    {
+      "beat": 29,
+      "period": 2,
+      "type": "drop",
+      "team": "Ember",
+      "callsign": "E3",
+      "x": 10,
+      "z": 11
+    },
+    {
+      "beat": 29,
+      "period": 2,
+      "type": "tag",
+      "team": "Tide",
+      "callsign": "T5",
+      "x": 10,
+      "z": 11
+    }
+  ],
+  "radioTranscript": {
+    "ember": [
+      {
+        "beat": 0,
+        "callsign": "E0",
+        "huddle": "kickoff",
+        "text": "I'll lead north and secure the (24,4) crossing, then pressure their flag."
+      },
+      {
+        "beat": 0,
+        "callsign": "E1",
+        "huddle": "kickoff",
+        "text": "I’ll take south crossing; repair the (23,19) gap and push toward Tide’s flag."
+      },
+      {
+        "beat": 0,
+        "callsign": "E2",
+        "huddle": "kickoff",
+        "text": "I’ll take center, secure the (23,12) crossing, then push toward Tide’s flag."
+      },
+      {
+        "beat": 0,
+        "callsign": "E3",
+        "huddle": "kickoff",
+        "text": "I’ll take center, cross at (23,12), and pressure the Tide flag; E2 cover center-N."
+      },
+      {
+        "beat": 0,
+        "callsign": "E0",
+        "text": "Advancing north toward (24,4); I'll secure the crossing."
+      },
+      {
+        "beat": 0,
+        "callsign": "E1",
+        "text": "South lane: moving to the (23,19) gap to bridge across."
+      },
+      {
+        "beat": 0,
+        "callsign": "E2",
+        "text": "Copy E3: I’ll cover Center-N at (24,11); E3 take Center-S."
+      },
+      {
+        "beat": 0,
+        "callsign": "E3",
+        "text": "I’ll take Center-N crossing at (24,11); E2, secure Center-S and push through."
+      },
+      {
+        "beat": 1,
+        "callsign": "E0",
+        "text": "At the north approach; I'll place a plank at the gap next turn."
+      },
+      {
+        "beat": 1,
+        "callsign": "E1",
+        "text": "Closing on south gap; I’ll place a plank next turn to open our crossing."
+      },
+      {
+        "beat": 1,
+        "callsign": "E2",
+        "text": "Copy, I’ll secure Center-S at (23,12); E3 take Center-N."
+      },
+      {
+        "beat": 1,
+        "callsign": "E3",
+        "text": "Copy. E2 take Center-N; I’m moving to approach Center-S crossing."
+      },
+      {
+        "beat": 2,
+        "callsign": "E0",
+        "text": "T5 is near the north gap; I'll reach the crossing and bridge it."
+      },
+      {
+        "beat": 2,
+        "callsign": "E1",
+        "text": "At the crossing approach; stepping to (22,19), then I’ll bridge the gap."
+      },
+      {
+        "beat": 2,
+        "callsign": "E2",
+        "text": "I’m at the Center-S approach; E3 please cover Center-N as planned."
+      },
+      {
+        "beat": 2,
+        "callsign": "E3",
+        "text": "Copy, I’ll take Center-N; E2 secure Center-S. Moving north to approach the gap."
+      },
+      {
+        "beat": 3,
+        "callsign": "E0",
+        "text": "Bridge complete; crossing north now. T5 is close—teammates, watch for a tag."
+      },
+      {
+        "beat": 3,
+        "callsign": "E1",
+        "text": "South bridge complete; I’ll cross next. T4 is contesting the far side at (24,19)."
+      },
+      {
+        "beat": 3,
+        "callsign": "E2",
+        "text": "Moving onto the Center-S bridge approach; I’ll place across the gap next turn."
+      },
+      {
+        "beat": 3,
+        "callsign": "E3",
+        "text": "Advancing to Center-N gap; E2 hold Center-S and bridge it."
+      },
+      {
+        "beat": 4,
+        "callsign": "E0",
+        "text": "Crossing north and pushing east; I'll avoid the enemy tag zone."
+      },
+      {
+        "beat": 4,
+        "callsign": "E1",
+        "text": "Crossing to (23,19) but holding on our half; T4 controls the far bank."
+      },
+      {
+        "beat": 4,
+        "callsign": "E2",
+        "text": "Bridging Center-S now; E3 has Center-N open. I’ll push through after placing."
+      },
+      {
+        "beat": 4,
+        "callsign": "E3",
+        "text": "Crossing Center-N now; two Tide players at (25,11), watch the bridge."
+      },
+      {
+        "beat": 5,
+        "callsign": "E0",
+        "text": "North lane is open; pushing east toward Tide's pedestal. Need backup to pressure flag."
+      },
+      {
+        "beat": 5,
+        "callsign": "E1",
+        "text": "South bridge is open; pushing east toward Tide’s flag. Watch for T4 on the far bank."
+      },
+      {
+        "beat": 5,
+        "callsign": "E2",
+        "text": "Tagging T6 at the Center crossing; E3, watch T7 on our side."
+      },
+      {
+        "beat": 5,
+        "callsign": "E3",
+        "text": "Tagging T6 on our half—center crossing contested; E2 push once bridge is secure."
+      },
+      {
+        "beat": 6,
+        "callsign": "E0",
+        "text": "Closing on Tide's flag from the north; teammates, prepare to escort my return."
+      },
+      {
+        "beat": 6,
+        "callsign": "E1",
+        "text": "South route crossed; moving east around the wall toward Tide’s flag."
+      },
+      {
+        "beat": 6,
+        "callsign": "E2",
+        "text": "Center bridge is open; pushing east to pressure Tide’s flag."
+      },
+      {
+        "beat": 6,
+        "callsign": "E3",
+        "text": "Respawning; center crossing needs cover. E2, push through once safe; watch T7."
+      },
+      {
+        "beat": 7,
+        "callsign": "E0",
+        "text": "Approaching flag from the north; E1 and E2 are closing too—coordinate a safe grab."
+      },
+      {
+        "beat": 7,
+        "callsign": "E1",
+        "text": "Advancing northeast toward Tide’s flag; E0 and E2 also closing in."
+      },
+      {
+        "beat": 7,
+        "callsign": "E2",
+        "text": "Advancing center toward Tide’s pedestal; E0/E1, coordinate flag pickup and return escort."
+      },
+      {
+        "beat": 7,
+        "callsign": "E3",
+        "text": "Tagging T7 on our half; then I’ll rejoin the center push."
+      },
+      {
+        "beat": 8,
+        "callsign": "E0",
+        "text": "Going straight for the flag; escort me back via the center crossing."
+      },
+      {
+        "beat": 8,
+        "callsign": "E1",
+        "text": "Pushing east to the flag; T6 is nearby, so coordinate a grab and escort."
+      },
+      {
+        "beat": 8,
+        "callsign": "E2",
+        "text": "KO’d and respawning; I’ll rejoin center once back in play."
+      },
+      {
+        "beat": 8,
+        "callsign": "E3",
+        "text": "T5 is near me; moving south to evade, then I’ll rejoin the center push."
+      },
+      {
+        "beat": 9,
+        "callsign": "E0",
+        "text": "Grabbing flag now; E1 escort me west toward the center crossing."
+      },
+      {
+        "beat": 9,
+        "callsign": "E1",
+        "text": "T6 is adjacent; retreat west toward Center-S and avoid their tag zone while E0 grabs."
+      },
+      {
+        "beat": 9,
+        "callsign": "E2",
+        "text": "Tagging T5 near our pedestal; center push can resume after we clear our half."
+      },
+      {
+        "beat": 9,
+        "callsign": "E3",
+        "text": "Rejoining the push from south; E0, call your flag route and I’ll help escort back."
+      },
+      {
+        "beat": 10,
+        "callsign": "E0",
+        "text": "Flag secured; retreating west along z=12 toward Center-S. Escort and clear the route!"
+      },
+      {
+        "beat": 10,
+        "callsign": "E1",
+        "text": "I’m respawning; E0, retreat west toward Center-S and call your position for escort."
+      },
+      {
+        "beat": 10,
+        "callsign": "E2",
+        "text": "Tagging T4, the Ember flag carrier at our pedestal—team, intercept T5 too."
+      },
+      {
+        "beat": 10,
+        "callsign": "E3",
+        "text": "Advancing on the open Center-N route to support E0’s flag return."
+      },
+      {
+        "beat": 11,
+        "callsign": "E0",
+        "text": "Retreating west toward Center-S; allies, intercept threats and escort the carrier."
+      },
+      {
+        "beat": 11,
+        "callsign": "E1",
+        "text": "Rejoining south approach to support E0’s flag return; report any enemies threatening the carrier."
+      },
+      {
+        "beat": 11,
+        "callsign": "E2",
+        "text": "T5 is adjacent; tag cooldown active, retreating west while E0 brings our flag back."
+      },
+      {
+        "beat": 11,
+        "callsign": "E3",
+        "text": "E0, I’m covering Center-S return route; E2, report T4’s position and protect our pedestal."
+      },
+      {
+        "beat": 12,
+        "callsign": "E0",
+        "text": "Respawning; E3 cover Center-S and keep the flag moving toward our pedestal."
+      },
+      {
+        "beat": 12,
+        "callsign": "E1",
+        "text": "Moving northeast to support the center return route; E3, keep escorting E0 through Center-S."
+      },
+      {
+        "beat": 12,
+        "callsign": "E2",
+        "text": "Returning toward our pedestal to help secure the flag and cover E0’s route."
+      },
+      {
+        "beat": 12,
+        "callsign": "E3",
+        "text": "Moving west to escort E0 through Center-S; call out any threat on the return route."
+      },
+      {
+        "beat": 13,
+        "callsign": "E0",
+        "text": "T5 is on our half near the pedestal; tagging to clear the threat."
+      },
+      {
+        "beat": 13,
+        "callsign": "E1",
+        "text": "Tagging T5 on our half to protect the flag and clear E0’s return route."
+      },
+      {
+        "beat": 13,
+        "callsign": "E2",
+        "text": "I’ll hold near our pedestal and defend the flag while E3 escorts the return."
+      },
+      {
+        "beat": 13,
+        "callsign": "E3",
+        "text": "Heading back to protect our pedestal; E2, confirm our flag is secure."
+      },
+      {
+        "beat": 14,
+        "callsign": "E0",
+        "text": "T5 cleared; resuming north push to pressure Tide's flag."
+      },
+      {
+        "beat": 14,
+        "callsign": "E1",
+        "text": "T5 escaped across the river; I’m falling back to help E2 and E3 defend our flag."
+      },
+      {
+        "beat": 14,
+        "callsign": "E2",
+        "text": "Our flag is at the pedestal and secure; I’m rejoining the center push."
+      },
+      {
+        "beat": 14,
+        "callsign": "E3",
+        "text": "Joining E2 at our pedestal to defend the flag; E0/E1, report carrier status."
+      },
+      {
+        "beat": 15,
+        "callsign": "E0",
+        "huddle": "halftime",
+        "text": "I'll lead south from (34,19), secure the (23,19) crossing, and pressure Ember's flag."
+      },
+      {
+        "beat": 15,
+        "callsign": "E1",
+        "huddle": "halftime",
+        "text": "I’ll take north lane and secure the (24,4) crossing before pushing for Tide’s flag."
+      },
+      {
+        "beat": 15,
+        "callsign": "E2",
+        "huddle": "halftime",
+        "text": "I’ll take center, hold our pedestal approach, and contest the Center-N crossing."
+      },
+      {
+        "beat": 15,
+        "callsign": "E3",
+        "huddle": "halftime",
+        "text": "I’ll defend our pedestal and guard Center-N crossing against Tide’s return."
+      },
+      {
+        "beat": 15,
+        "callsign": "E0",
+        "text": "Taking south lane toward the (23,19) crossing; I'll bridge and push west."
+      },
+      {
+        "beat": 15,
+        "callsign": "E1",
+        "text": "Advancing west along the north lane toward (24,4); E0 takes south while E2/E3 cover center."
+      },
+      {
+        "beat": 15,
+        "callsign": "E2",
+        "text": "I’ll move west to cover the center approach; E3 stay near our pedestal and guard Center-N."
+      },
+      {
+        "beat": 15,
+        "callsign": "E3",
+        "text": "Holding near our pedestal; E2 contest Center-N while I cover the flag approach."
+      },
+      {
+        "beat": 16,
+        "callsign": "E0",
+        "text": "South crossing is open; advancing to x26, then I'll push west toward the flag."
+      },
+      {
+        "beat": 16,
+        "callsign": "E1",
+        "text": "Continuing west across the open north bridge toward Tide’s side."
+      },
+      {
+        "beat": 16,
+        "callsign": "E2",
+        "text": "Center crossing is open; moving west to contest the approach and protect our half."
+      },
+      {
+        "beat": 16,
+        "callsign": "E3",
+        "text": "Moving west to support E2 at Center-N; our flag is secure at the pedestal."
+      },
+      {
+        "beat": 17,
+        "callsign": "E0",
+        "text": "T5 is ahead on their half; pushing across south bridge—cover my crossing and flag route."
+      },
+      {
+        "beat": 17,
+        "callsign": "E1",
+        "text": "Crossing north into Tide’s half and advancing west toward their flag; T4 is ahead."
+      },
+      {
+        "beat": 17,
+        "callsign": "E2",
+        "text": "Crossing Center-S to pressure Tide’s side; T4/T5 are still far from our half."
+      },
+      {
+        "beat": 17,
+        "callsign": "E3",
+        "text": "Pushing west along center behind E2; call if you spot Tide attackers near our crossing."
+      },
+      {
+        "beat": 18,
+        "callsign": "E0",
+        "text": "I'm across south and pushing west toward Ember's pedestal; teammates keep pressure on center."
+      },
+      {
+        "beat": 18,
+        "callsign": "E1",
+        "text": "North crossing secured; pushing west toward Tide’s flag along z=4."
+      },
+      {
+        "beat": 18,
+        "callsign": "E2",
+        "text": "Continuing west toward Tide’s flag; E3 follow center and watch for threats near our crossing."
+      },
+      {
+        "beat": 18,
+        "callsign": "E3",
+        "text": "Crossing Center-S to support E2; T4 is far north, not an immediate threat."
+      },
+      {
+        "beat": 19,
+        "callsign": "E0",
+        "text": "Respawning; south push was intercepted—hold the crossings and coordinate the next flag run."
+      },
+      {
+        "beat": 19,
+        "callsign": "E1",
+        "text": "Continuing west on the north route toward Tide’s flag; E0 and E2 push in parallel."
+      },
+      {
+        "beat": 19,
+        "callsign": "E2",
+        "text": "Going for the enemy flag; T6 is nearby, so teammates pressure and cover the return."
+      },
+      {
+        "beat": 19,
+        "callsign": "E3",
+        "text": "Pushing west through center toward Tide’s flag; E2, I’m following your route."
+      },
+      {
+        "beat": 20,
+        "callsign": "E0",
+        "text": "T5 is on our half by south crossing; tagging to defend our lane before pushing."
+      },
+      {
+        "beat": 20,
+        "callsign": "E1",
+        "text": "Closing on Tide’s flag from the north; E2/E3, coordinate the return route and cover the carrier."
+      },
+      {
+        "beat": 20,
+        "callsign": "E2",
+        "text": "Going straight to the flag; team, prepare to escort me east via Center-S."
+      },
+      {
+        "beat": 20,
+        "callsign": "E3",
+        "text": "Closing toward Tide’s flag behind E2; avoid T6 and call if you grab the flag."
+      },
+      {
+        "beat": 21,
+        "callsign": "E0",
+        "text": "T5 is two tiles away on our half; tagging to eliminate the threat near south."
+      },
+      {
+        "beat": 21,
+        "callsign": "E1",
+        "text": "Moving to stage ahead of E2; I’ll help clear and escort the flag back via Center-S."
+      },
+      {
+        "beat": 21,
+        "callsign": "E2",
+        "text": "Flag secured; sprinting toward our pedestal to score—E1, support the return!"
+      },
+      {
+        "beat": 21,
+        "callsign": "E3",
+        "text": "Moving ahead on the Center-S return lane; E2, follow east across the open crossing."
+      },
+      {
+        "beat": 22,
+        "callsign": "E0",
+        "text": "T5 is nearby on our half; tagging to clear the return lane for E2's flag run."
+      },
+      {
+        "beat": 22,
+        "callsign": "E1",
+        "text": "Moving east ahead of E2 toward Center-S; T7 is close behind the carrier—watch for a tag."
+      },
+      {
+        "beat": 22,
+        "callsign": "E2",
+        "text": "Continuing east with the flag; E1 and E3 escort ahead, watch for interceptors."
+      },
+      {
+        "beat": 22,
+        "callsign": "E3",
+        "text": "Moving to Center-S crossing to escort E2; T6 is near the route—stay alert."
+      },
+      {
+        "beat": 23,
+        "callsign": "E0",
+        "text": "Tagging T6 to protect E2 and clear the Center-S return route."
+      },
+      {
+        "beat": 23,
+        "callsign": "E1",
+        "text": "Advancing east along Center-S to escort E2 across; E3 is at the crossing."
+      },
+      {
+        "beat": 23,
+        "callsign": "E2",
+        "text": "KO’d; flag dropped near (11,12). E1/E3, recover it and continue east toward our pedestal!"
+      },
+      {
+        "beat": 23,
+        "callsign": "E3",
+        "text": "Tagging T6 to clear the carrier’s return lane; E2 keep moving east."
+      },
+      {
+        "beat": 24,
+        "callsign": "E0",
+        "text": "T5 is beside Center-S; tagging to clear the crossing while E1/E3 recover the dropped flag."
+      },
+      {
+        "beat": 24,
+        "callsign": "E1",
+        "text": "Tagging T5 on our half; E0/E3, recover E2’s dropped flag near (11,12)."
+      },
+      {
+        "beat": 24,
+        "callsign": "E2",
+        "text": "Tagging T6 near our center crossing; E0/E3, secure the lane and recover the dropped flag."
+      },
+      {
+        "beat": 24,
+        "callsign": "E3",
+        "text": "Tagging nearby T5 to clear our side; E1 recover E2’s dropped flag while I cover center."
+      },
+      {
+        "beat": 25,
+        "callsign": "E0",
+        "text": "Crossing west to support E1's recovery of the dropped flag; watch T5 near Center-S."
+      },
+      {
+        "beat": 25,
+        "callsign": "E1",
+        "text": "I’m KO’d and waiting to respawn; E0/E3, secure the dropped flag and escort it home."
+      },
+      {
+        "beat": 25,
+        "callsign": "E2",
+        "text": "Moving west to reinforce the Center-S crossing; E1 recover the flag while E0/E3 clear threats."
+      },
+      {
+        "beat": 25,
+        "callsign": "E3",
+        "text": "Advancing west to support E1’s flag recovery; keep Center-S crossing open."
+      },
+      {
+        "beat": 26,
+        "callsign": "E0",
+        "text": "E1 is respawning; pushing west to recover the dropped flag. E3, cover me and the crossing!"
+      },
+      {
+        "beat": 26,
+        "callsign": "E1",
+        "text": "Rejoining via Center-N to support the flag recovery; keep Center-S open and call the carrier’s position."
+      },
+      {
+        "beat": 26,
+        "callsign": "E2",
+        "text": "I’ll cross Center-S to support E0/E3 and help recover the dropped flag."
+      },
+      {
+        "beat": 26,
+        "callsign": "E3",
+        "text": "Pushing west toward the dropped flag; E0, clear T5 and recover it when safe."
+      },
+      {
+        "beat": 27,
+        "callsign": "E0",
+        "text": "Going for the flag now; E3, pressure nearby defenders and escort me back through Center-S."
+      },
+      {
+        "beat": 27,
+        "callsign": "E1",
+        "text": "Advancing through Center-N to support the recovery; E0/E3, secure the dropped flag and report."
+      },
+      {
+        "beat": 27,
+        "callsign": "E2",
+        "text": "Pushing west to back up E0/E3 and recover the dropped flag; keep Center-S open."
+      },
+      {
+        "beat": 27,
+        "callsign": "E3",
+        "text": "I’ll grab the dropped flag; E0 escort me east via Center-S, E1 secure Center-N."
+      },
+      {
+        "beat": 28,
+        "callsign": "E0",
+        "text": "E3 grab the flag; I'll move east to support your return toward Center-S."
+      },
+      {
+        "beat": 28,
+        "callsign": "E1",
+        "text": "Moving toward our pedestal to meet E3 and escort the flag carrier home."
+      },
+      {
+        "beat": 28,
+        "callsign": "E2",
+        "text": "E3 has the flag run; I’ll head east to support the Center-S escort and watch T6."
+      },
+      {
+        "beat": 28,
+        "callsign": "E3",
+        "text": "Going for the flag now; E0 escort east toward Center-S and call any threats."
+      },
+      {
+        "beat": 29,
+        "callsign": "E0",
+        "text": "Moving east to support the return; E3, take Center-S and watch T6."
+      },
+      {
+        "beat": 29,
+        "callsign": "E1",
+        "text": "Taking the pedestal tile to receive E3’s flag and score; escort, keep the route clear."
+      },
+      {
+        "beat": 29,
+        "callsign": "E2",
+        "text": "Crossing east to meet E3’s flag escort; T6 is adjacent, so beware a tag."
+      },
+      {
+        "beat": 29,
+        "callsign": "E3",
+        "text": "Flag secured; sprinting to our pedestal to score—cover me!"
+      }
+    ],
+    "tide": [
+      {
+        "beat": 0,
+        "callsign": "T4",
+        "huddle": "kickoff",
+        "text": "T4 south lane, pushing toward enemy flag. T5 north support, T6 center hold, T7 ready to rotate. Let's secure c"
+      },
+      {
+        "beat": 0,
+        "callsign": "T5",
+        "huddle": "kickoff",
+        "text": "T5 north lane scout. Pushing toward enemy flag via north crossing. Will probe bridge gaps and report enemy pos"
+      },
+      {
+        "beat": 0,
+        "callsign": "T6",
+        "huddle": "kickoff",
+        "text": "T6 center, pushing mid. T7 support left flank. T4/T5 secure bridges & defend pedestal. Let's move!"
+      },
+      {
+        "beat": 0,
+        "callsign": "T7",
+        "huddle": "kickoff",
+        "text": "T7 center lane, pushing toward enemy flag at (10,11). T6 support right, T4/T5 secure bridges. Let's move!"
+      },
+      {
+        "beat": 0,
+        "callsign": "T4",
+        "text": "T4 moving west toward south crossing at (23,19). Will probe bridge status and push toward enemy flag."
+      },
+      {
+        "beat": 0,
+        "callsign": "T5",
+        "text": "T5 moving west to probe north crossing gap at (24,4). Will assess bridge status and scout enemy positions."
+      },
+      {
+        "beat": 0,
+        "callsign": "T6",
+        "text": "T6 pushing center toward enemy flag. T7 follow support. Probing Center-N gap at (24,11) — need bridge intel fa"
+      },
+      {
+        "beat": 0,
+        "callsign": "T7",
+        "text": "T7 pushing west toward enemy flag. Center-N gap at (24,11) is key crossing. T6 follow support."
+      },
+      {
+        "beat": 1,
+        "callsign": "T4",
+        "text": "T4 continuing west to south crossing. Gap at (23,19) confirmed — will place plank to bridge and push through."
+      },
+      {
+        "beat": 1,
+        "callsign": "T5",
+        "text": "T5 continuing west to north gap (24,4). Gap confirmed — will place plank to build bridge for team crossing."
+      },
+      {
+        "beat": 1,
+        "callsign": "T6",
+        "text": "T6 continuing west to Center-N gap (24,11). T7 stay close. All gaps are open — need plank coordination ASAP."
+      },
+      {
+        "beat": 1,
+        "callsign": "T7",
+        "text": "T7 continuing west. Center-N gap (24,11) ahead — need plank to cross. T6 stay close for support."
+      },
+      {
+        "beat": 2,
+        "callsign": "T4",
+        "text": "T4 moving to (24,19) at south crossing gap. E1 spotted west at (21,19). Will place plank next turn to cross."
+      },
+      {
+        "beat": 2,
+        "callsign": "T5",
+        "text": "T5 moving to gap tile (25,4). Enemy E0 spotted west at (21,4) — will place plank next turn to secure north cro"
+      },
+      {
+        "beat": 2,
+        "callsign": "T6",
+        "text": "T6 moving north to Center-N gap (24,11). T7 follow. E0/E1/E2/E3 spotted on enemy half — stay alert for ambush."
+      },
+      {
+        "beat": 2,
+        "callsign": "T7",
+        "text": "T7 moving to gap (24,11). T6 follow. Need to place plank next turn to cross Center-N. Enemies spotted west."
+      },
+      {
+        "beat": 3,
+        "callsign": "T4",
+        "text": "T4 placing plank at (23,19) to complete south bridge. E1 at (22,19) nearby — will push through after crossing."
+      },
+      {
+        "beat": 3,
+        "callsign": "T5",
+        "text": "T5 placing plank at (24,4) to COMPLETE north bridge! E0 at (23,4) nearby — team push through after bridge read"
+      },
+      {
+        "beat": 3,
+        "callsign": "T6",
+        "text": "T6 placing plank at Center-N gap (24,11). T7 right here. T5 north, T4 south — all gaps bridging now. Push west"
+      },
+      {
+        "beat": 3,
+        "callsign": "T7",
+        "text": "T7 placing plank at (24,11) to complete Center-N bridge! T6 ready to cross. Push west toward enemy flag."
+      },
+      {
+        "beat": 4,
+        "callsign": "T4",
+        "text": "T4 pushing west across south bridge toward enemy flag. E1 at (22,19) — will engage and push deeper into enemy "
+      },
+      {
+        "beat": 4,
+        "callsign": "T5",
+        "text": "T5 pushing west across completed north bridge toward E0 at (23,4). Will chase and tag enemy on their half."
+      },
+      {
+        "beat": 4,
+        "callsign": "T6",
+        "text": "T6 crossing west on Center-N bridge toward enemy flag. T7 follow. T5/T4 push through north/south bridges. Coor"
+      },
+      {
+        "beat": 4,
+        "callsign": "T7",
+        "text": "T7 pushing west across Center-N bridge toward enemy flag. E3 at (21,10) — stay alert. T6 follow close."
+      },
+      {
+        "beat": 5,
+        "callsign": "T4",
+        "text": "T4 continuing west toward enemy flag at (10,11). No enemies visible — pushing hard. Team coordinate bridge hol"
+      },
+      {
+        "beat": 5,
+        "callsign": "T5",
+        "text": "T5 pushing full west toward enemy pedestal at (10,11). No enemies visible — will scout and probe enemy defense"
+      },
+      {
+        "beat": 5,
+        "callsign": "T6",
+        "text": "T6 tagging E3 on our half at (24,11)! E2 at (22,12) nearby — T7 watch flank. Push west after tag lands."
+      },
+      {
+        "beat": 5,
+        "callsign": "T7",
+        "text": "T7 continuing west toward enemy flag at (10,11). E2 at (22,12) — T6 engage if needed. Push hard!"
+      },
+      {
+        "beat": 6,
+        "callsign": "T4",
+        "text": "T4 pushing west to grab enemy flag at (10,11). Clear path visible — will secure flag and begin return to own p"
+      },
+      {
+        "beat": 6,
+        "callsign": "T5",
+        "text": "T5 moving southwest toward enemy flag at (10,11). Will grab flag and coordinate return with T4/T6/T7 for score"
+      },
+      {
+        "beat": 6,
+        "callsign": "T6",
+        "text": "T6 respawning (1 beat). T4/T5/T7 push west toward enemy flag. Hold bridges. Will rejoin attack next turn."
+      },
+      {
+        "beat": 6,
+        "callsign": "T7",
+        "text": "T7 grabbing enemy flag at (10,11)! Heading back east toward own pedestal. Team secure bridges & defend!"
+      },
+      {
+        "beat": 7,
+        "callsign": "T4",
+        "text": "T4 moving NW toward enemy pedestal at (10,11). T7 has flag — will support flag carrier and secure return route"
+      },
+      {
+        "beat": 7,
+        "callsign": "T5",
+        "text": "T5 pushing west toward enemy flag. T7 already grabbed it at (10,11)! Will support T7's return and defend flag "
+      },
+      {
+        "beat": 7,
+        "callsign": "T6",
+        "text": "T6 tagging E2 at (27,11) on our half! T7 has enemy flag — defend return route. T4/T5 support flag carrier east"
+      },
+      {
+        "beat": 7,
+        "callsign": "T7",
+        "text": "T7 grabbing enemy flag at (10,11)! E3 at (13,12) — evade south. Return east to own pedestal for score!"
+      },
+      {
+        "beat": 8,
+        "callsign": "T4",
+        "text": "T4 moving north to grab enemy flag at (10,11). E3 at (13,11) nearby — will secure flag and coordinate return e"
+      },
+      {
+        "beat": 8,
+        "callsign": "T5",
+        "text": "T5 moving SW to grab enemy flag at (10,11). T7 must have been tagged. Will secure flag and push east for score"
+      },
+      {
+        "beat": 8,
+        "callsign": "T6",
+        "text": "T6 moving east to defend own pedestal. E1 at (29,13) nearby — stay alert. T7 flag carrier push east for score!"
+      },
+      {
+        "beat": 8,
+        "callsign": "T7",
+        "text": "T7 respawning (1 beat). Team: T4/T5 support flag carrier. Defend bridges. Ready to rejoin defense next turn."
+      },
+      {
+        "beat": 9,
+        "callsign": "T4",
+        "text": "T4 grabbing enemy flag at (10,11)! E2 at (14,11) — will push east immediately. T5 support. Return to own ped"
+      },
+      {
+        "beat": 9,
+        "callsign": "T5",
+        "text": "T5 grabbing enemy flag at (10,11)! E2 at (14,11) nearby — will push east toward own pedestal. T4 support retur"
+      },
+      {
+        "beat": 9,
+        "callsign": "T6",
+        "text": "T6 tagging E1 at (32,12) on our half! E0 at (37,10) near pedestal — T7 defend. T4/T5 push flag east for score!"
+      },
+      {
+        "beat": 9,
+        "callsign": "T7",
+        "text": "T7 tagging E1 at (32,12) on our half! Defend pedestal. T4/T5 push flag east for score. Stay alert!"
+      },
+      {
+        "beat": 10,
+        "callsign": "T4",
+        "text": "T4 sprinting east with flag toward own pedestal at (37,12). E2 at (12,11) — push hard through Center-N crossin"
+      },
+      {
+        "beat": 10,
+        "callsign": "T5",
+        "text": "T5 moving east to (12,11) to stage relay ahead of T4 flag carrier. E2 at (12,11) — will engage and clear path"
+      },
+      {
+        "beat": 10,
+        "callsign": "T6",
+        "text": "T6 moving east to intercept E0 carrying our flag at (37,12). T7 stay close. T4/T5 push enemy flag east for sco"
+      },
+      {
+        "beat": 10,
+        "callsign": "T7",
+        "text": "T7 moving east to defend own pedestal at (37,12). E0 nearby — stay alert. T4/T5 push flag for score!"
+      },
+      {
+        "beat": 11,
+        "callsign": "T4",
+        "text": "T4 respawning (5 beats). Team: T5 push flag east. T6/T7 defend pedestal. Hold bridges. Regroup when T4 returns"
+      },
+      {
+        "beat": 11,
+        "callsign": "T5",
+        "text": "T5 pushing east toward Center-N crossing at (24,11). Will secure crossing and support T4 flag return to pedest"
+      },
+      {
+        "beat": 11,
+        "callsign": "T6",
+        "text": "T6 tagging E0 carrying our flag at (35,12)! Recover flag. T7 defend pedestal. T4/T5 push enemy flag for score!"
+      },
+      {
+        "beat": 11,
+        "callsign": "T7",
+        "text": "T7 tagging E0 carrying our flag at (35,12)! Recover flag. T6 support. T4/T5 push enemy flag for score!"
+      },
+      {
+        "beat": 12,
+        "callsign": "T4",
+        "text": "T4 respawned, moving west to support flag push. T5/T6/T7 coordinate: recover our flag, push enemy flag east fo"
+      },
+      {
+        "beat": 12,
+        "callsign": "T5",
+        "text": "T5 pushing east through Center-N crossing at (24,11). E3 at (18,12) — will continue toward own pedestal for sc"
+      },
+      {
+        "beat": 12,
+        "callsign": "T6",
+        "text": "T6 moving to own pedestal at (37,12) to secure flag. T7 stay close. T5 push enemy flag east. Hold defense line"
+      },
+      {
+        "beat": 12,
+        "callsign": "T7",
+        "text": "T7 moving to own pedestal at (37,12) to secure flag. T6 stay close. T5 push enemy flag east for score!"
+      },
+      {
+        "beat": 13,
+        "callsign": "T4",
+        "text": "T4 continuing west toward south crossing. T5 pushing flag east toward pedestal. Bridges holding. Push hard!"
+      },
+      {
+        "beat": 13,
+        "callsign": "T5",
+        "text": "T5 pushing east through Center-N crossing (24,11). Clear path to own pedestal at (37,12). Will continue sprint"
+      },
+      {
+        "beat": 13,
+        "callsign": "T6",
+        "text": "T6 moving west to support T5 flag push. T7 defend pedestal. T4 coordinate. Push enemy flag east for SCORE!"
+      },
+      {
+        "beat": 13,
+        "callsign": "T7",
+        "text": "T7 holding at own pedestal (37,12) with T6. Secure flag. T5 push enemy flag east for score. Stay alert!"
+      },
+      {
+        "beat": 14,
+        "callsign": "T4",
+        "text": "T4 pushing west across south bridge. E1 at (19,13) — will engage and support T5 flag return. Coordinate push!"
+      },
+      {
+        "beat": 14,
+        "callsign": "T5",
+        "text": "T5 sprinting east toward own pedestal at (37,12). No enemies visible — clear path. Will push for score!"
+      },
+      {
+        "beat": 14,
+        "callsign": "T6",
+        "text": "T6 moving east to pedestal. T5 flag carrier incoming — prepare to receive/support. T7 ready. Score imminent!"
+      },
+      {
+        "beat": 14,
+        "callsign": "T7",
+        "text": "T7 holding pedestal defense. T5 flag carrier pushing east. T6 support. T4 coordinate. Ready for enemy counter!"
+      },
+      {
+        "beat": 15,
+        "callsign": "T4",
+        "huddle": "halftime",
+        "text": "T4 north lane, probing enemy defense. T5 south support, T6/T7 center hold. Secure bridges, push toward enemy f"
+      },
+      {
+        "beat": 15,
+        "callsign": "T5",
+        "huddle": "halftime",
+        "text": "T5 south lane defense. Will hold south crossing at (23,19) and prevent enemy flag return. Ready to push counte"
+      },
+      {
+        "beat": 15,
+        "callsign": "T6",
+        "huddle": "halftime",
+        "text": "T6 center defense. T7 support left. T4/T5 secure north/south bridges. Hold pedestal at (10,11). Deny enemy fla"
+      },
+      {
+        "beat": 15,
+        "callsign": "T7",
+        "huddle": "halftime",
+        "text": "T7 center lane defense. Hold own pedestal at (10,11). T4/T5 secure north/south. Bridges intact — coordinate!"
+      },
+      {
+        "beat": 15,
+        "callsign": "T4",
+        "text": "T4 pushing east toward north crossing at (24,4). Will probe bridge status and scout enemy defense at (37,12)"
+      },
+      {
+        "beat": 15,
+        "callsign": "T5",
+        "text": "T5 moving east toward south crossing at (23,19). Will secure bridge and defend against enemy flag return push."
+      },
+      {
+        "beat": 15,
+        "callsign": "T6",
+        "text": "T6 moving west to defend own pedestal at (10,11). T7 stay close. T4/T5 secure bridges. Hold center line!"
+      },
+      {
+        "beat": 15,
+        "callsign": "T7",
+        "text": "T7 moving to own pedestal (10,11) to secure defense. T6 stay close center. T4/T5 hold bridges. Deny enemy!"
+      },
+      {
+        "beat": 16,
+        "callsign": "T4",
+        "text": "T4 continuing east toward north crossing gap at (24,4). Bridge open — will cross and push toward enemy pedesta"
+      },
+      {
+        "beat": 16,
+        "callsign": "T5",
+        "text": "T5 continuing east to south crossing (23,19). Will hold bridge and intercept any enemy flag carrier pushing so"
+      },
+      {
+        "beat": 16,
+        "callsign": "T6",
+        "text": "T6 moving to own pedestal (10,11) to secure flag. T7 right here. T4/T5 probe bridges. Hold defense. Stay alert"
+      },
+      {
+        "beat": 16,
+        "callsign": "T7",
+        "text": "T7 moving to own pedestal (10,11). T6 co-defend. T4/T5 hold bridges. Ready to intercept enemy flag push!"
+      },
+      {
+        "beat": 17,
+        "callsign": "T4",
+        "text": "T4 pushing east across north crossing. E1 at (26,4) — will engage and continue toward enemy pedestal at (37,12"
+      },
+      {
+        "beat": 17,
+        "callsign": "T5",
+        "text": "T5 moving to south crossing tile (23,19). E0 at (26,19) east — will hold bridge and defend against enemy push."
+      },
+      {
+        "beat": 17,
+        "callsign": "T6",
+        "text": "T6 pushing east toward Center-N crossing (24,11). T7 defend pedestal. T4/T5 probe enemy defense. Coordinate pu"
+      },
+      {
+        "beat": 17,
+        "callsign": "T7",
+        "text": "T7 holding pedestal (10,11) with T6. Secure flag. T4/T5 probe bridges & push toward enemy. Stay alert!"
+      },
+      {
+        "beat": 18,
+        "callsign": "T4",
+        "text": "T4 sprinting east toward enemy pedestal at (37,12). E3 at (29,12) — will push hard. Team hold bridges & defend"
+      },
+      {
+        "beat": 18,
+        "callsign": "T5",
+        "text": "T5 tagging E0 at (22,19) on our half! Will KO enemy and secure south crossing. Team push toward enemy pedestal"
+      },
+      {
+        "beat": 18,
+        "callsign": "T6",
+        "text": "T6 tagging E2 at (21,12) on our half! Deny enemy push. T7 defend pedestal. T4/T5 continue east toward enemy fl"
+      },
+      {
+        "beat": 18,
+        "callsign": "T7",
+        "text": "T7 holding pedestal (10,11). T6 pushing east. T4/T5 probe enemy defense. Ready to support flag push!"
+      },
+      {
+        "beat": 19,
+        "callsign": "T4",
+        "text": "T4 continuing east toward enemy pedestal at (37,12). Clear path — will reach pedestal and grab flag next turn!"
+      },
+      {
+        "beat": 19,
+        "callsign": "T5",
+        "text": "T5 pushing east toward enemy pedestal at (37,12). E3 at (25,12) — will continue sprint and support T4 flag pus"
+      },
+      {
+        "beat": 19,
+        "callsign": "T6",
+        "text": "T6 tagging E2 at (17,12) on our half! Block enemy push. T4 sprint east for enemy flag. T7 defend pedestal. Go!"
+      },
+      {
+        "beat": 19,
+        "callsign": "T7",
+        "text": "T7 pushing east toward Center-N crossing (24,11). T4/T5 engaging enemy. Support flag push toward enemy pedesta"
+      },
+      {
+        "beat": 20,
+        "callsign": "T4",
+        "text": "T4 sprinting east to grab enemy flag at (37,12)! Will secure flag and begin return west toward own pedestal!"
+      },
+      {
+        "beat": 20,
+        "callsign": "T5",
+        "text": "T5 pushing northeast toward enemy pedestal at (37,12). E0 at (34,19) — will engage and support T4 flag grab!"
+      },
+      {
+        "beat": 20,
+        "callsign": "T6",
+        "text": "T6 pushing southeast toward enemy pedestal (37,12). T4/T5 grab flag. T7 support. Coordinate return for SCORE!"
+      },
+      {
+        "beat": 20,
+        "callsign": "T7",
+        "text": "T7 tagging E2 at (13,12) on our half! Block enemy push. T4/T5 sprint east for enemy flag. Defend pedestal!"
+      },
+      {
+        "beat": 21,
+        "callsign": "T4",
+        "text": "T4 moving west from enemy pedestal. Will push toward north crossing at (24,4) and return flag to own pedestal!"
+      },
+      {
+        "beat": 21,
+        "callsign": "T5",
+        "text": "T5 pushing north toward enemy flag at (37,12). Will grab flag and coordinate return west with T4/T6/T7 for sco"
+      },
+      {
+        "beat": 21,
+        "callsign": "T6",
+        "text": "T6 pushing east toward enemy pedestal (37,12). T4 grab flag. All bridges open. Coordinate return west for SCOR"
+      },
+      {
+        "beat": 21,
+        "callsign": "T7",
+        "text": "T7 moving west to defend own pedestal (10,11). T4/T5 grab enemy flag. Prepare to support flag return!"
+      },
+      {
+        "beat": 22,
+        "callsign": "T4",
+        "text": "T4 continuing west toward north crossing at (24,4). Will cross and push toward own pedestal at (10,11) for sco"
+      },
+      {
+        "beat": 22,
+        "callsign": "T5",
+        "text": "T5 pushing northwest toward Center-N crossing (24,11). Will secure crossing and support flag return to own ped"
+      },
+      {
+        "beat": 22,
+        "callsign": "T6",
+        "text": "T6 pushing east to enemy pedestal (37,12). T5 nearby. T4 grab flag. Bridges secure. Coordinate return west!"
+      },
+      {
+        "beat": 22,
+        "callsign": "T7",
+        "text": "T7 tagging E2 carrying our flag at (11,12)! Recover flag. T4/T5 push enemy flag west. Coordinate score!"
+      },
+      {
+        "beat": 23,
+        "callsign": "T4",
+        "text": "T4 pushing west across north crossing at (24,4). Will continue toward own pedestal at (10,11). Team coordinate"
+      },
+      {
+        "beat": 23,
+        "callsign": "T5",
+        "text": "T5 tagging E3 at (23,12) on our half! Will KO enemy and secure Center-N crossing. Team push flag west for sco"
+      },
+      {
+        "beat": 23,
+        "callsign": "T6",
+        "text": "T6 sprinting east to grab enemy flag at (37,12)! T5 support. T4 return west. Coordinate flag push for SCORE!"
+      },
+      {
+        "beat": 23,
+        "callsign": "T7",
+        "text": "T7 moving to own pedestal (10,11) to secure flag. E1 at (16,12) — stay alert. T4/T5 push enemy flag west!"
+      },
+      {
+        "beat": 24,
+        "callsign": "T4",
+        "text": "T4 continuing west across north crossing. Will push toward own pedestal at (10,11). T6 grab enemy flag — coo"
+      },
+      {
+        "beat": 24,
+        "callsign": "T5",
+        "text": "T5 tagging E1 at (20,12) on our half! Will KO enemy and clear path. Team push flag west toward own pedestal!"
+      },
+      {
+        "beat": 24,
+        "callsign": "T6",
+        "text": "T6 sprinting east to grab enemy flag at (37,12)! E2 at (33,12) nearby. T4/T5 support return west. SCORE!"
+      },
+      {
+        "beat": 24,
+        "callsign": "T7",
+        "text": "T7 holding pedestal (10,11). T4/T5/T6 push enemy flag west. Ready to receive flag carrier for final score!"
+      },
+      {
+        "beat": 25,
+        "callsign": "T4",
+        "text": "T4 pushing west toward own pedestal at (10,11). T6 has enemy flag — will support return and coordinate score!"
+      },
+      {
+        "beat": 25,
+        "callsign": "T5",
+        "text": "T5 pushing northwest toward own pedestal at (10,11). Will support T6 flag carrier return and coordinate final "
+      },
+      {
+        "beat": 25,
+        "callsign": "T6",
+        "text": "T6 respawning (5 beats). T4/T5/T7 push enemy flag west toward own pedestal at (10,11). Hold bridges. Coordinat"
+      },
+      {
+        "beat": 25,
+        "callsign": "T7",
+        "text": "T7 holding pedestal (10,11). T6 grabbing enemy flag. T4/T5 support return. Ready for flag carrier arrival!"
+      },
+      {
+        "beat": 26,
+        "callsign": "T4",
+        "text": "T4 pushing west toward own pedestal at (10,11). T6 respawning — T5/T7 coordinate flag return. Almost there!"
+      },
+      {
+        "beat": 26,
+        "callsign": "T5",
+        "text": "T5 pushing west toward own pedestal at (10,11). T6 flag carrier incoming — will support final score push!"
+      },
+      {
+        "beat": 26,
+        "callsign": "T6",
+        "text": "T6 tagging E0/E3 at (21,12) on our half! Block enemy. T5 push flag west. T4/T7 coordinate. Defend pedestal!"
+      },
+      {
+        "beat": 26,
+        "callsign": "T7",
+        "text": "T7 holding pedestal (10,11). T4/T5 pushing flag west. T6 respawning. Ready to receive flag for SCORE!"
+      },
+      {
+        "beat": 27,
+        "callsign": "T4",
+        "text": "T4 pushing west to own pedestal at (10,11). T7 holding defense. T5/T6 push enemy flag. Final score incoming!"
+      },
+      {
+        "beat": 27,
+        "callsign": "T5",
+        "text": "T5 pushing west to own pedestal at (10,11). T7 ready to receive flag. Final score incoming — TIDE VICTORY!"
+      },
+      {
+        "beat": 27,
+        "callsign": "T6",
+        "text": "T6 tagging E0/E3 at (17,12) on our half! Clear path. T5 push flag west to pedestal. T4/T7 coordinate SCORE!"
+      },
+      {
+        "beat": 27,
+        "callsign": "T7",
+        "text": "T7 holding pedestal (10,11). T4/T5/T6 pushing flag west. Final push incoming. Ready for SCORE!"
+      },
+      {
+        "beat": 28,
+        "callsign": "T4",
+        "text": "T4 moving southwest toward own pedestal at (10,11). T5/T6 push enemy flag. Final score this turn or next!"
+      },
+      {
+        "beat": 28,
+        "callsign": "T5",
+        "text": "T5 holding at own pedestal (10,11) with T7. Waiting for T4/T6 flag carrier to arrive for final SCORE!"
+      },
+      {
+        "beat": 28,
+        "callsign": "T6",
+        "text": "T6 tagging E2 at (19,12) on our half! Clear final path. T5 push flag west to pedestal. T4/T7 SCORE incoming!"
+      },
+      {
+        "beat": 28,
+        "callsign": "T7",
+        "text": "T7 holding pedestal (10,11) with T5. Enemy flag incoming. Ready to SCORE on final turn!"
+      },
+      {
+        "beat": 29,
+        "callsign": "T4",
+        "text": "T4 tagging E3 carrying our flag at (10,11)! Will KO enemy and recover flag. T5/T7 ready to score!"
+      },
+      {
+        "beat": 29,
+        "callsign": "T5",
+        "text": "T5 tagging E3 carrying our flag at (10,11)! Will KO enemy and recover flag. TIDE SCORES on final turn!"
+      },
+      {
+        "beat": 29,
+        "callsign": "T6",
+        "text": "T6 moving west toward own pedestal (10,11). T5/T7 ready to receive flag. Final SCORE on Turn 30. Let's go!"
+      },
+      {
+        "beat": 29,
+        "callsign": "T7",
+        "text": "T7 tagging E3 carrying our flag at (10,11)! Recover flag. T4/T5/T6 push enemy flag for FINAL SCORE!"
+      }
+    ]
+  },
+  "llmTotals": {
+    "totalCalls": 256,
+    "fallbacks": 0,
+    "wallClockMs": 61696,
+    "teams": [
+      {
+        "team": 0,
+        "teamName": "Ember",
+        "model": "gpt-6-luna",
+        "provider": "openai",
+        "totalCalls": 128,
+        "huddleCalls": 8,
+        "beatCalls": 120,
+        "retries": 0,
+        "fallbacks": 0,
+        "totalLatencyMs": 181228,
+        "avgLatencyMs": 1416,
+        "usage": {
+          "inputTokens": 1719512,
+          "cachedInputTokens": 1556927,
+          "cacheCreationTokens": 159145,
+          "outputTokens": 14326,
+          "reasoningOutputTokens": 9478
+        },
+        "cacheHitRatePct": 90.5
+      },
+      {
+        "team": 1,
+        "teamName": "Tide",
+        "model": "claude-haiku-4-5",
+        "provider": "anthropic",
+        "totalCalls": 128,
+        "huddleCalls": 8,
+        "beatCalls": 120,
+        "retries": 0,
+        "fallbacks": 0,
+        "totalLatencyMs": 125818,
+        "avgLatencyMs": 983,
+        "usage": {
+          "inputTokens": 1993301,
+          "cachedInputTokens": 1718749,
+          "cacheCreationTokens": 117465,
+          "outputTokens": 6166,
+          "reasoningOutputTokens": 0
+        },
+        "cacheHitRatePct": 86.2
+      }
+    ]
+  }
+}

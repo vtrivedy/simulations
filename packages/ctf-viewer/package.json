@@ -1,0 +1,21 @@
+{
+  "name": "@simulations/ctf-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Esports-grade 3D Broadcast & Tactical Replay Viewer for Banner Run v2 (CTF)",
+  "scripts": {
+    "dev": "vite --port 5180",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4180",
+    "typecheck": "tsc --noEmit",
+    "gen-demo": "node scripts/gen-demo-replay.ts",
+    "verify": "node scripts/verify.mjs",
+    "record": "node scripts/record-video.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}

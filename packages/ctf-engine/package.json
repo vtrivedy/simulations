@@ -1,0 +1,15 @@
+{
+  "name": "@simulations/ctf-engine",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-dependency, bitwise-deterministic Banner Run v2 (CTF) simulation engine for Node 22 and Bun 1.2",
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types.ts"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "bench": "node src/cli.ts bench --matches 20",
+    "verify": "node src/cli.ts verify --seeds 128"
+  }
+}

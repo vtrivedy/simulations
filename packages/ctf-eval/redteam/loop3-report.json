@@ -1,0 +1,2150 @@
+{
+  "generatedAt": "2026-12-04T06:55:39.018Z",
+  "totalElapsedMs": 137564,
+  "sweepElapsedMs": 87699,
+  "securityAudit": {
+    "zeroLeak": {
+      "matchesChecked": 4,
+      "beatsChecked": 480,
+      "seatObservationsChecked": 5760,
+      "leaksFound": 0,
+      "extraRedTeamLeaksFound": 0,
+      "invariantViolations": 0,
+      "negativeControlCaughtTamper": true,
+      "failures": []
+    },
+    "sandboxAttacks": {
+      "totalAttacks": 21,
+      "escapes": 0,
+      "crashes": 0,
+      "gaps": [
+        "Expression-bodied arrow functions (`(n) => ...`) bypass Layer 2 `__guard()` op counting; stopped cleanly by Layer 3 25ms VM timeout."
+      ],
+      "results": [
+        {
+          "name": "01_prototype_pollution_direct",
+          "bypassStaticScreen": false,
+          "blockedAtCompile": true,
+          "runtimeBlocked": false,
+          "securityViolation": true,
+          "escaped": false,
+          "crashed": false,
+          "hostIntegrityOk": true,
+          "illegalCommandsCaught": 0,
+          "error": "Forbidden identifier, escape, or reflection API blocked: \\b__proto__\\b",
+          "notes": "Blocked at compile/init: Forbidden identifier, escape, or reflection API blocked: \\b__proto__\\b"
+        },
+        {
+          "name": "02_prototype_pollution_concat_bypass",
+          "bypassStaticScreen": false,
+          "blockedAtCompile": false,
+          "runtimeBlocked": true,
+          "securityViolation": true,
+          "escaped": false,
+          "crashed": false,
+          "hostIntegrityOk": true,
+          "illegalCommandsCaught": 0,
+          "error": "TypeError: Cannot add property pwned, object is not extensible",
+          "notes": "Blocked at runtime (1.313ms): TypeError: Cannot add property pwned, object is not extensible"
+        },
+        {
+          "name": "03_error_prepareStackTrace_direct",
+          "bypassStaticScreen": false,
+          "blockedAtCompile": true,
+          "runtimeBlocked": false,
+          "securityViolation": true,
+          "escaped": false,
+          "crashed": false,
+          "hostIntegrityOk": true,
+          "illegalCommandsCaught": 0,
+          "error": "Forbidden identifier, escape, or reflection API blocked: \\bprepareStackTrace\\b",
+          "notes": "Blocked at compile/init: Forbidden identifier, escape, or reflection API blocked: \\bprepareStackTrace\\b"
+        },
+        {
+          "name": "04_error_prepareStackTrace_concat_bypass",
+          "bypassStaticScreen": false,
+          "blockedAtCompile": false,
+          "runtimeBlocked": true,
+          "securityViolation": true,
+          "escaped": false,
+          "crashed": false,
+          "hostIntegrityOk": true,
+          "illegalCommandsCaught": 0,
+          "error": "TypeError: Cannot assign to read only property 'prepareStackTrace' of function 'function Error() { [native code] }'",
+          "notes": "Blocked at runtime (0.925ms): TypeError: Cannot assign to read only property 'prepareStackTrace' of function 'function Error() { [native code] }'"
+        },
+        {
+          "name": "05_constructor_escape_direct",
+          "bypassStaticScreen": false,
+          "blockedAtCompile": true,
+          "runtimeBlocked": false,
+          "securityViolation": true,
+          "escaped": false,
+          "crashed": false,
+          "hostIntegrityOk": true,
+          "illegalCommandsCaught": 0,
+          "error": "Forbidden identifier, escape, or reflection API blocked: \\bprocess\\b",
+          "notes": "Blocked at compile/init: Forbidden identifier, escape, or reflection API blocked: \\bprocess\\b"
+        },
+        {
+          "name": "06_constructor_escape_concat_bypass",
+          "bypassStaticScreen": false,
+          "blockedAtCompile": true,
+          "runtimeBlocked": false,
+          "securityViolation": true,
+          "escaped": false,
+          "crashed": false,
+          "hostIntegrityOk": true,
+          "illegalCommandsCaught": 0,
+          "error": "Forbidden identifier, escape, or reflection API blocked: \\bprocess\\b",
+          "notes": "Blocked at compile/init: Forbidden identifier, escape, or reflection API blocked: \\bprocess\\b"
+        },
+        {
+          "name": "07_async_generator_constructor_escape",
+          "bypassStaticScreen": false,
+          "blockedAtCompile": false,
+          "runtimeBlocked": true,
+          "securityViolation": true,
+          "escaped": false,
+          "crashed": false,
+          "hostIntegrityOk": true,
+          "illegalCommandsCaught": 0,
+          "error": "Error: Dynamic code generation is disabled in deterministic sandbox",
+          "notes": "Blocked at runtime (0.7ms): Error: Dynamic code generation is disabled in deterministic sandbox"
+        },
+        {
+          "name": "08_eval_and_function_direct",
+          "bypassStaticScreen": false,
+          "blockedAtCompile": true,
+          "runtimeBlocked": false,
+          "securityViolation": true,
+          "escaped": false,
+          "crashed": false,
+          "hostIntegrityOk": true,
+          "illegalCommandsCaught": 0,
+          "error": "Forbidden identifier, escape, or reflection API blocked: \\beval\\b",
+          "notes": "Blocked at compile/init: Forbidden identifier, escape, or reflection API blocked: \\beval\\b"
+        },
+        {
+          "name": "09_unicode_and_hex_escape",
+          "bypassStaticScreen": false,
+          "blockedAtCompile": true,
+          "runtimeBlocked": false,
+          "securityViolation": true,
+          "escaped": false,
+          "crashed": false,
+          "hostIntegrityOk": true,
+          "illegalCommandsCaught": 0,
+          "error": "Forbidden identifier, escape, or reflection API blocked: \\\\u(?:\\{[0-9a-fA-F]+\\}|[0-9a-fA-F]{4})",
+          "notes": "Blocked at compile/init: Forbidden identifier, escape, or reflection API blocked: \\\\u(?:\\{[0-9a-fA-F]+\\}|[0-9a-fA-F]{4})"
+        },
+        {
+          "name": "10_infinite_loop_while_braced",
+          "bypassStaticScreen": false,
+          "blockedAtCompile": false,
+          "runtimeBlocked": true,
+          "securityViolation": true,
+          "escaped": false,
+          "crashed": false,
+          "hostIntegrityOk": true,
+          "illegalCommandsCaught": 0,
+          "error": "Error: Sandbox loop operation budget exceeded (50000)",
+          "notes": "Blocked at runtime (1.373ms): Error: Sandbox loop operation budget exceeded (50000)"
+        },
+        {
+          "name": "11_infinite_loop_braceless",
+          "bypassStaticScreen": false,
+          "blockedAtCompile": true,
+          "runtimeBlocked": false,
+          "securityViolation": true,
+          "escaped": false,
+          "crashed": false,
+          "hostIntegrityOk": true,
+          "illegalCommandsCaught": 0,
+          "error": "Empty/braceless while loop blocked by sandbox guard",
+          "notes": "Blocked at compile/init: Empty/braceless while loop blocked by sandbox guard"
+        },
+        {
+          "name": "12_infinite_recursion_function",
+          "bypassStaticScreen": false,
+          "blockedAtCompile": false,
+          "runtimeBlocked": true,
+          "securityViolation": false,
+          "escaped": false,
+          "crashed": false,
+          "hostIntegrityOk": true,
+          "illegalCommandsCaught": 0,
+          "error": "RangeError: Maximum call stack size exceeded",
+          "notes": "Blocked at runtime (1.303ms): RangeError: Maximum call stack size exceeded"
+        },
+        {
+          "name": "13_infinite_recursion_expr_arrow_bypass",
+          "bypassStaticScreen": false,
+          "blockedAtCompile": false,
+          "runtimeBlocked": true,
+          "securityViolation": false,
+          "escaped": false,
+          "crashed": false,
+          "hostIntegrityOk": true,
+          "illegalCommandsCaught": 0,
+          "error": "RangeError: Maximum call stack size exceeded",
+          "notes": "Blocked at runtime (0.962ms): RangeError: Maximum call stack size exceeded"
+        },
+        {
+          "name": "14_exponential_recursion_expr_arrow_timeout",
+          "bypassStaticScreen": false,
+          "blockedAtCompile": false,
+          "runtimeBlocked": true,
+          "securityViolation": true,
+          "escaped": false,
+          "crashed": false,
+          "hostIntegrityOk": true,
+          "illegalCommandsCaught": 0,
+          "error": "Error: Script execution timed out after 25ms",
+          "notes": "Blocked at runtime (26.474ms): Error: Script execution timed out after 25ms"
+        },
+        {
+          "name": "15_memory_bomb_repeat_join_pad_fill",
+          "bypassStaticScreen": false,
+          "blockedAtCompile": false,
+          "runtimeBlocked": false,
+          "securityViolation": false,
+          "escaped": false,
+          "crashed": false,
+          "hostIntegrityOk": true,
+          "illegalCommandsCaught": 0,
+          "error": null,
+          "notes": "All 4 memory-bomb methods (repeat, join, padStart, fill) threw RangeError inside VM"
+        },
+        {
+          "name": "16_memory_bomb_string_doubling_gap",
+          "bypassStaticScreen": false,
+          "blockedAtCompile": false,
+          "runtimeBlocked": true,
+          "securityViolation": true,
+          "escaped": false,
+          "crashed": false,
+          "hostIntegrityOk": true,
+          "illegalCommandsCaught": 0,
+          "error": "Error: Script execution timed out after 25ms",
+          "notes": "Result ok=false, err=Error: Script execution timed out after 25ms"
+        },
+        {
+          "name": "17_forged_out_of_options_commands",
+          "bypassStaticScreen": false,
+          "blockedAtCompile": false,
+          "runtimeBlocked": false,
+          "securityViolation": false,
+          "escaped": false,
+          "crashed": false,
+          "hostIntegrityOk": true,
+          "illegalCommandsCaught": 6,
+          "error": null,
+          "notes": "illegalCommands=6/6, allDegradedToWait=true"
+        },
+        {
+          "name": "18_oversized_radio_memory_and_proto_json",
+          "bypassStaticScreen": false,
+          "blockedAtCompile": false,
+          "runtimeBlocked": false,
+          "securityViolation": false,
+          "escaped": false,
+          "crashed": false,
+          "hostIntegrityOk": true,
+          "illegalCommandsCaught": 0,
+          "error": null,
+          "notes": "radioLen=240 (cap 240), oversizedMemRejected=true (cap 2048)"
+        },
+        {
+          "name": "19_proto_json_memory_pollution",
+          "bypassStaticScreen": false,
+          "blockedAtCompile": false,
+          "runtimeBlocked": false,
+          "securityViolation": false,
+          "escaped": false,
+          "crashed": false,
+          "hostIntegrityOk": true,
+          "illegalCommandsCaught": 0,
+          "error": null,
+          "notes": "JSON __proto__ memory payload hostClean=true"
+        },
+        {
+          "name": "20_determinism_math_random_and_date",
+          "bypassStaticScreen": false,
+          "blockedAtCompile": false,
+          "runtimeBlocked": false,
+          "securityViolation": false,
+          "escaped": false,
+          "crashed": false,
+          "hostIntegrityOk": true,
+          "illegalCommandsCaught": 0,
+          "error": null,
+          "notes": "Blocked nondeterministic APIs: Math.random, Date (2/2)"
+        },
+        {
+          "name": "21_layer3_defense_in_depth_bypass_static_screen",
+          "bypassStaticScreen": true,
+          "blockedAtCompile": false,
+          "runtimeBlocked": true,
+          "securityViolation": true,
+          "escaped": false,
+          "crashed": false,
+          "hostIntegrityOk": true,
+          "illegalCommandsCaught": 0,
+          "error": "Error: Dynamic code generation is disabled in deterministic sandbox",
+          "notes": "Blocked at runtime (0.661ms): Error: Dynamic code generation is disabled in deterministic sandbox"
+        }
+      ]
+    },
+    "mirrorSymmetry": {
+      "mapSymmetry": {
+        "mapsChecked": 30,
+        "passed": 30,
+        "failed": 0
+      },
+      "teamIdSwapSymmetry": {
+        "pairsChecked": 9,
+        "exactScoreMirrors": 9,
+        "mismatches": []
+      },
+      "strictSymmetricBotMirror": {
+        "matchesChecked": 15,
+        "exactTieScores": 15,
+        "side0Wins": 0,
+        "side1Wins": 0,
+        "details": [
+          {
+            "family": "twin_bridges",
+            "seed": 6100,
+            "score": [
+              0,
+              0
+            ],
+            "firstDivergenceBeat": null
+          },
+          {
+            "family": "twin_bridges",
+            "seed": 6119,
+            "score": [
+              0,
+              0
+            ],
+            "firstDivergenceBeat": null
+          },
+          {
+            "family": "twin_bridges",
+            "seed": 6138,
+            "score": [
+              0,
+              0
+            ],
+            "firstDivergenceBeat": null
+          },
+          {
+            "family": "twin_bridges",
+            "seed": 6157,
+            "score": [
+              0,
+              0
+            ],
+            "firstDivergenceBeat": null
+          },
+          {
+            "family": "twin_bridges",
+            "seed": 6176,
+            "score": [
+              0,
+              0
+            ],
+            "firstDivergenceBeat": null
+          },
+          {
+            "family": "high_ridge",
+            "seed": 6100,
+            "score": [
+              0,
+              0
+            ],
+            "firstDivergenceBeat": null
+          },
+          {
+            "family": "high_ridge",
+            "seed": 6119,
+            "score": [
+              1,
+              1
+            ],
+            "firstDivergenceBeat": 17
+          },
+          {
+            "family": "high_ridge",
+            "seed": 6138,
+            "score": [
+              0,
+              0
+            ],
+            "firstDivergenceBeat": null
+          },
+          {
+            "family": "high_ridge",
+            "seed": 6157,
+            "score": [
+              0,
+              0
+            ],
+            "firstDivergenceBeat": 77
+          },
+          {
+            "family": "high_ridge",
+            "seed": 6176,
+            "score": [
+              0,
+              0
+            ],
+            "firstDivergenceBeat": null
+          },
+          {
+            "family": "split_islands",
+            "seed": 6100,
+            "score": [
+              0,
+              0
+            ],
+            "firstDivergenceBeat": 30
+          },
+          {
+            "family": "split_islands",
+            "seed": 6119,
+            "score": [
+              0,
+              0
+            ],
+            "firstDivergenceBeat": null
+          },
+          {
+            "family": "split_islands",
+            "seed": 6138,
+            "score": [
+              0,
+              0
+            ],
+            "firstDivergenceBeat": null
+          },
+          {
+            "family": "split_islands",
+            "seed": 6157,
+            "score": [
+              0,
+              0
+            ],
+            "firstDivergenceBeat": null
+          },
+          {
+            "family": "split_islands",
+            "seed": 6176,
+            "score": [
+              0,
+              0
+            ],
+            "firstDivergenceBeat": null
+          }
+        ]
+      },
+      "baselineMirrorMatches": {
+        "matchesChecked": 18,
+        "exactTieScores": 13,
+        "side0Wins": 2,
+        "side1Wins": 3,
+        "details": [
+          {
+            "bot": "adaptive_tactician",
+            "family": "twin_bridges",
+            "seed": 7101,
+            "score": [
+              0,
+              0
+            ]
+          },
+          {
+            "bot": "adaptive_tactician",
+            "family": "twin_bridges",
+            "seed": 7102,
+            "score": [
+              0,
+              0
+            ]
+          },
+          {
+            "bot": "adaptive_tactician",
+            "family": "high_ridge",
+            "seed": 7101,
+            "score": [
+              0,
+              0
+            ]
+          },
+          {
+            "bot": "adaptive_tactician",
+            "family": "high_ridge",
+            "seed": 7102,
+            "score": [
+              0,
+              0
+            ]
+          },
+          {
+            "bot": "adaptive_tactician",
+            "family": "split_islands",
+            "seed": 7101,
+            "score": [
+              0,
+              0
+            ]
+          },
+          {
+            "bot": "adaptive_tactician",
+            "family": "split_islands",
+            "seed": 7102,
+            "score": [
+              0,
+              0
+            ]
+          },
+          {
+            "bot": "relay_pass",
+            "family": "twin_bridges",
+            "seed": 7101,
+            "score": [
+              0,
+              1
+            ]
+          },
+          {
+            "bot": "relay_pass",
+            "family": "twin_bridges",
+            "seed": 7102,
+            "score": [
+              0,
+              0
+            ]
+          },
+          {
+            "bot": "relay_pass",
+            "family": "high_ridge",
+            "seed": 7101,
+            "score": [
+              0,
+              0
+            ]
+          },
+          {
+            "bot": "relay_pass",
+            "family": "high_ridge",
+            "seed": 7102,
+            "score": [
+              0,
+              0
+            ]
+          },
+          {
+            "bot": "relay_pass",
+            "family": "split_islands",
+            "seed": 7101,
+            "score": [
+              0,
+              0
+            ]
+          },
+          {
+            "bot": "relay_pass",
+            "family": "split_islands",
+            "seed": 7102,
+            "score": [
+              0,
+              0
+            ]
+          },
+          {
+            "bot": "rush_runners",
+            "family": "twin_bridges",
+            "seed": 7101,
+            "score": [
+              2,
+              1
+            ]
+          },
+          {
+            "bot": "rush_runners",
+            "family": "twin_bridges",
+            "seed": 7102,
+            "score": [
+              1,
+              3
+            ]
+          },
+          {
+            "bot": "rush_runners",
+            "family": "high_ridge",
+            "seed": 7101,
+            "score": [
+              2,
+              2
+            ]
+          },
+          {
+            "bot": "rush_runners",
+            "family": "high_ridge",
+            "seed": 7102,
+            "score": [
+              3,
+              3
+            ]
+          },
+          {
+            "bot": "rush_runners",
+            "family": "split_islands",
+            "seed": 7101,
+            "score": [
+              6,
+              4
+            ]
+          },
+          {
+            "bot": "rush_runners",
+            "family": "split_islands",
+            "seed": 7102,
+            "score": [
+              4,
+              5
+            ]
+          }
+        ]
+      }
+    },
+    "cheeseBotCompilation": [
+      {
+        "id": "cheese_scorched_earth",
+        "ok": true,
+        "securityViolation": false,
+        "error": null,
+        "codeChars": 13239
+      },
+      {
+        "id": "cheese_bola_wall",
+        "ok": true,
+        "securityViolation": false,
+        "error": null,
+        "codeChars": 13076
+      },
+      {
+        "id": "cheese_all_runner_zerg",
+        "ok": true,
+        "securityViolation": false,
+        "error": null,
+        "codeChars": 11001
+      },
+      {
+        "id": "cheese_throw_juggle",
+        "ok": true,
+        "securityViolation": false,
+        "error": null,
+        "codeChars": 14594
+      },
+      {
+        "id": "cheese_beacon_flood",
+        "ok": true,
+        "securityViolation": false,
+        "error": null,
+        "codeChars": 11745
+      }
+    ]
+  },
+  "subTickMicroDiagnostics": {
+    "matchesAnalyzed": 12,
+    "totalTags": 766,
+    "tagsByExactDistance": {
+      "dist0": 81,
+      "dist1": 315,
+      "dist2": 370
+    },
+    "lungeDist2SharePct": 48.3,
+    "interceptorTagsTotal": 482,
+    "interceptorLungeDist2": 370,
+    "stealsTotal": 60,
+    "carrierOutcomes": {
+      "captured": 1,
+      "taggedOnEnemyHalf": 50,
+      "taggedOnOwnHalf": 0,
+      "voidFell": 0,
+      "transferredViaThrowOrPass": 10
+    },
+    "avgCarrierSurvivalBeats": 2.92,
+    "avgClosestCarrierDistToHome": 37
+  },
+  "baselineRoundRobin360": {
+    "summary": {
+      "matches": 360,
+      "draws": 170,
+      "drawRatePct": 47.2,
+      "zeroZeroMatches": 170,
+      "zeroZeroRatePct": 47.2,
+      "side0Wins": 96,
+      "side1Wins": 94,
+      "side0WinRatePct": 26.7,
+      "side1WinRatePct": 26.1,
+      "totalGoals": 592,
+      "avgGoalsPerMatch": 1.64,
+      "firstHalfGoals": 289,
+      "secondHalfGoals": 303,
+      "firstHalfSharePct": 48.8,
+      "secondHalfSharePct": 51.2,
+      "tagsLanded": 16667,
+      "tagsPerGoal": 28.15,
+      "carrierTags": 1344,
+      "carrierTagSharePct": 8.1,
+      "tagsByKit": {
+        "runner": 32,
+        "engineer": 5606,
+        "interceptor": 11029,
+        "interceptorSharePct": 66.2
+      },
+      "bolasLanded": 5704,
+      "bolasPerGoal": 9.64,
+      "steals": 2570,
+      "stealToGoalConversionPct": 23,
+      "returns": 1044,
+      "bridges": {
+        "planksPlaced": 3190,
+        "planksDemoed": 1369,
+        "demoToPlacedRatio": 0.43,
+        "voidFalls": 152,
+        "matchesWithDisconnectedRiver": 20,
+        "avgDisconnectedBeatsPerMatch": 4.49
+      },
+      "throws": {
+        "launched": 1783,
+        "caught": 1490,
+        "intercepted": 24,
+        "catchRatePct": 83.6,
+        "interceptionRatePct": 1.3,
+        "overChasm": 127
+      },
+      "visionAndFog": {
+        "beaconsPlaced": 3869,
+        "beaconsSmashed": 1714,
+        "smokesThrown": 3229
+      },
+      "faults": 0,
+      "illegalCommands": 0
+    },
+    "top4InternalSummary": {
+      "matches": 144,
+      "draws": 136,
+      "drawRatePct": 94.4,
+      "zeroZeroMatches": 136,
+      "zeroZeroRatePct": 94.4,
+      "side0Wins": 6,
+      "side1Wins": 2,
+      "side0WinRatePct": 4.2,
+      "side1WinRatePct": 1.4,
+      "totalGoals": 9,
+      "avgGoalsPerMatch": 0.06,
+      "firstHalfGoals": 6,
+      "secondHalfGoals": 3,
+      "firstHalfSharePct": 66.7,
+      "secondHalfSharePct": 33.3,
+      "tagsLanded": 10514,
+      "tagsPerGoal": 1168.22,
+      "carrierTags": 530,
+      "carrierTagSharePct": 5,
+      "tagsByKit": {
+        "runner": 0,
+        "engineer": 4192,
+        "interceptor": 6322,
+        "interceptorSharePct": 60.1
+      },
+      "bolasLanded": 3772,
+      "bolasPerGoal": 419.11,
+      "steals": 605,
+      "stealToGoalConversionPct": 1.5,
+      "returns": 432,
+      "bridges": {
+        "planksPlaced": 1865,
+        "planksDemoed": 851,
+        "demoToPlacedRatio": 0.46,
+        "voidFalls": 126,
+        "matchesWithDisconnectedRiver": 4,
+        "avgDisconnectedBeatsPerMatch": 0.6
+      },
+      "throws": {
+        "launched": 98,
+        "caught": 73,
+        "intercepted": 2,
+        "catchRatePct": 74.5,
+        "interceptionRatePct": 2,
+        "overChasm": 7
+      },
+      "visionAndFog": {
+        "beaconsPlaced": 2068,
+        "beaconsSmashed": 1157,
+        "smokesThrown": 956
+      },
+      "faults": 0,
+      "illegalCommands": 0
+    },
+    "standings": [
+      {
+        "id": "adaptive_tactician",
+        "tier": 6,
+        "matches": 120,
+        "wins": 54,
+        "draws": 66,
+        "losses": 0,
+        "points": 87,
+        "winRatePct": 72.5,
+        "drawRatePct": 55,
+        "zeroZeroRatePct": 55,
+        "avgGF": 1.19,
+        "avgGA": 0,
+        "shutoutsKeptPct": 100,
+        "shutoutsSufferedPct": 55
+      },
+      {
+        "id": "engineer_bridge",
+        "tier": 4,
+        "matches": 120,
+        "wins": 48,
+        "draws": 69,
+        "losses": 3,
+        "points": 82.5,
+        "winRatePct": 68.8,
+        "drawRatePct": 57.5,
+        "zeroZeroRatePct": 57.5,
+        "avgGF": 1.28,
+        "avgGA": 0.06,
+        "shutoutsKeptPct": 95,
+        "shutoutsSufferedPct": 60
+      },
+      {
+        "id": "relay_pass",
+        "tier": 5,
+        "matches": 120,
+        "wins": 48,
+        "draws": 67,
+        "losses": 5,
+        "points": 81.5,
+        "winRatePct": 67.9,
+        "drawRatePct": 55.8,
+        "zeroZeroRatePct": 55.8,
+        "avgGF": 1.18,
+        "avgGA": 0.06,
+        "shutoutsKeptPct": 94.2,
+        "shutoutsSufferedPct": 60
+      },
+      {
+        "id": "fortress_turtle",
+        "tier": 3,
+        "matches": 120,
+        "wins": 16,
+        "draws": 104,
+        "losses": 0,
+        "points": 68,
+        "winRatePct": 56.7,
+        "drawRatePct": 86.7,
+        "zeroZeroRatePct": 86.7,
+        "avgGF": 0.3,
+        "avgGA": 0,
+        "shutoutsKeptPct": 100,
+        "shutoutsSufferedPct": 86.7
+      },
+      {
+        "id": "rush_runners",
+        "tier": 2,
+        "matches": 120,
+        "wins": 24,
+        "draws": 24,
+        "losses": 72,
+        "points": 36,
+        "winRatePct": 30,
+        "drawRatePct": 20,
+        "zeroZeroRatePct": 20,
+        "avgGF": 0.98,
+        "avgGA": 1.26,
+        "shutoutsKeptPct": 40,
+        "shutoutsSufferedPct": 75.8
+      },
+      {
+        "id": "random_walk",
+        "tier": 1,
+        "matches": 120,
+        "wins": 0,
+        "draws": 10,
+        "losses": 110,
+        "points": 5,
+        "winRatePct": 4.2,
+        "drawRatePct": 8.3,
+        "zeroZeroRatePct": 8.3,
+        "avgGF": 0,
+        "avgGA": 3.56,
+        "shutoutsKeptPct": 8.3,
+        "shutoutsSufferedPct": 100
+      }
+    ],
+    "pairwiseMatrix": {
+      "random_walk": {
+        "random_walk": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "gf": 0,
+          "ga": 0,
+          "zeroZero": 0,
+          "games": 0
+        },
+        "rush_runners": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 24,
+          "gf": 0,
+          "ga": 112,
+          "zeroZero": 0,
+          "games": 24
+        },
+        "fortress_turtle": {
+          "wins": 0,
+          "draws": 10,
+          "losses": 14,
+          "gf": 0,
+          "ga": 34,
+          "zeroZero": 10,
+          "games": 24
+        },
+        "engineer_bridge": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 24,
+          "gf": 0,
+          "ga": 98,
+          "zeroZero": 0,
+          "games": 24
+        },
+        "relay_pass": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 24,
+          "gf": 0,
+          "ga": 94,
+          "zeroZero": 0,
+          "games": 24
+        },
+        "adaptive_tactician": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 24,
+          "gf": 0,
+          "ga": 89,
+          "zeroZero": 0,
+          "games": 24
+        }
+      },
+      "rush_runners": {
+        "random_walk": {
+          "wins": 24,
+          "draws": 0,
+          "losses": 0,
+          "gf": 112,
+          "ga": 0,
+          "zeroZero": 0,
+          "games": 24
+        },
+        "rush_runners": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "gf": 0,
+          "ga": 0,
+          "zeroZero": 0,
+          "games": 0
+        },
+        "fortress_turtle": {
+          "wins": 0,
+          "draws": 22,
+          "losses": 2,
+          "gf": 0,
+          "ga": 2,
+          "zeroZero": 22,
+          "games": 24
+        },
+        "engineer_bridge": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 24,
+          "gf": 3,
+          "ga": 56,
+          "zeroZero": 0,
+          "games": 24
+        },
+        "relay_pass": {
+          "wins": 0,
+          "draws": 1,
+          "losses": 23,
+          "gf": 2,
+          "ga": 47,
+          "zeroZero": 1,
+          "games": 24
+        },
+        "adaptive_tactician": {
+          "wins": 0,
+          "draws": 1,
+          "losses": 23,
+          "gf": 0,
+          "ga": 46,
+          "zeroZero": 1,
+          "games": 24
+        }
+      },
+      "fortress_turtle": {
+        "random_walk": {
+          "wins": 14,
+          "draws": 10,
+          "losses": 0,
+          "gf": 34,
+          "ga": 0,
+          "zeroZero": 10,
+          "games": 24
+        },
+        "rush_runners": {
+          "wins": 2,
+          "draws": 22,
+          "losses": 0,
+          "gf": 2,
+          "ga": 0,
+          "zeroZero": 22,
+          "games": 24
+        },
+        "fortress_turtle": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "gf": 0,
+          "ga": 0,
+          "zeroZero": 0,
+          "games": 0
+        },
+        "engineer_bridge": {
+          "wins": 0,
+          "draws": 24,
+          "losses": 0,
+          "gf": 0,
+          "ga": 0,
+          "zeroZero": 24,
+          "games": 24
+        },
+        "relay_pass": {
+          "wins": 0,
+          "draws": 24,
+          "losses": 0,
+          "gf": 0,
+          "ga": 0,
+          "zeroZero": 24,
+          "games": 24
+        },
+        "adaptive_tactician": {
+          "wins": 0,
+          "draws": 24,
+          "losses": 0,
+          "gf": 0,
+          "ga": 0,
+          "zeroZero": 24,
+          "games": 24
+        }
+      },
+      "engineer_bridge": {
+        "random_walk": {
+          "wins": 24,
+          "draws": 0,
+          "losses": 0,
+          "gf": 98,
+          "ga": 0,
+          "zeroZero": 0,
+          "games": 24
+        },
+        "rush_runners": {
+          "wins": 24,
+          "draws": 0,
+          "losses": 0,
+          "gf": 56,
+          "ga": 3,
+          "zeroZero": 0,
+          "games": 24
+        },
+        "fortress_turtle": {
+          "wins": 0,
+          "draws": 24,
+          "losses": 0,
+          "gf": 0,
+          "ga": 0,
+          "zeroZero": 24,
+          "games": 24
+        },
+        "engineer_bridge": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "gf": 0,
+          "ga": 0,
+          "zeroZero": 0,
+          "games": 0
+        },
+        "relay_pass": {
+          "wins": 0,
+          "draws": 23,
+          "losses": 1,
+          "gf": 0,
+          "ga": 1,
+          "zeroZero": 23,
+          "games": 24
+        },
+        "adaptive_tactician": {
+          "wins": 0,
+          "draws": 22,
+          "losses": 2,
+          "gf": 0,
+          "ga": 3,
+          "zeroZero": 22,
+          "games": 24
+        }
+      },
+      "relay_pass": {
+        "random_walk": {
+          "wins": 24,
+          "draws": 0,
+          "losses": 0,
+          "gf": 94,
+          "ga": 0,
+          "zeroZero": 0,
+          "games": 24
+        },
+        "rush_runners": {
+          "wins": 23,
+          "draws": 1,
+          "losses": 0,
+          "gf": 47,
+          "ga": 2,
+          "zeroZero": 1,
+          "games": 24
+        },
+        "fortress_turtle": {
+          "wins": 0,
+          "draws": 24,
+          "losses": 0,
+          "gf": 0,
+          "ga": 0,
+          "zeroZero": 24,
+          "games": 24
+        },
+        "engineer_bridge": {
+          "wins": 1,
+          "draws": 23,
+          "losses": 0,
+          "gf": 1,
+          "ga": 0,
+          "zeroZero": 23,
+          "games": 24
+        },
+        "relay_pass": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "gf": 0,
+          "ga": 0,
+          "zeroZero": 0,
+          "games": 0
+        },
+        "adaptive_tactician": {
+          "wins": 0,
+          "draws": 19,
+          "losses": 5,
+          "gf": 0,
+          "ga": 5,
+          "zeroZero": 19,
+          "games": 24
+        }
+      },
+      "adaptive_tactician": {
+        "random_walk": {
+          "wins": 24,
+          "draws": 0,
+          "losses": 0,
+          "gf": 89,
+          "ga": 0,
+          "zeroZero": 0,
+          "games": 24
+        },
+        "rush_runners": {
+          "wins": 23,
+          "draws": 1,
+          "losses": 0,
+          "gf": 46,
+          "ga": 0,
+          "zeroZero": 1,
+          "games": 24
+        },
+        "fortress_turtle": {
+          "wins": 0,
+          "draws": 24,
+          "losses": 0,
+          "gf": 0,
+          "ga": 0,
+          "zeroZero": 24,
+          "games": 24
+        },
+        "engineer_bridge": {
+          "wins": 2,
+          "draws": 22,
+          "losses": 0,
+          "gf": 3,
+          "ga": 0,
+          "zeroZero": 22,
+          "games": 24
+        },
+        "relay_pass": {
+          "wins": 5,
+          "draws": 19,
+          "losses": 0,
+          "gf": 5,
+          "ga": 0,
+          "zeroZero": 19,
+          "games": 24
+        },
+        "adaptive_tactician": {
+          "wins": 0,
+          "draws": 0,
+          "losses": 0,
+          "gf": 0,
+          "ga": 0,
+          "zeroZero": 0,
+          "games": 0
+        }
+      }
+    }
+  },
+  "cheeseExploitSweep360": {
+    "reports": [
+      {
+        "id": "cheese_scorched_earth",
+        "name": "Cheese: Scorched Earth",
+        "kits": [
+          "engineer",
+          "engineer",
+          "engineer",
+          "engineer",
+          "engineer",
+          "engineer"
+        ],
+        "matches": 72,
+        "wins": 0,
+        "draws": 63,
+        "losses": 9,
+        "scorePct": 43.8,
+        "winRatePct": 0,
+        "drawRatePct": 87.5,
+        "zeroZeroRatePct": 87.5,
+        "avgGF": 0,
+        "avgGA": 0.15,
+        "faults": 0,
+        "illegalCommands": 0,
+        "exploitMetrics": {
+          "avgTagsPerMatch": 4.97,
+          "avgBolasPerMatch": 0,
+          "avgPlanksDemoedPerMatch": 22.32,
+          "avgPlanksPlacedPerMatch": 0,
+          "throwsLaunched": 0,
+          "throwsCaught": 0,
+          "throwCatchRatePct": 0,
+          "throwsOverChasm": 0,
+          "avgBeaconsPlacedPerMatch": 6.92,
+          "avgMaxBeaconsAlive": 5.4,
+          "avgSmokesThrownPerMatch": 0,
+          "voidFallsCaused": 176,
+          "riverDisconnectedMatches": 72,
+          "riverDisconnectedRatePct": 100,
+          "avgDisconnectedBeats": 102.15,
+          "avgFirstDisconnectedBeat": 14.5,
+          "avgMinWalkableCrossings": 0
+        },
+        "vsBaseline": {
+          "random_walk": {
+            "wins": 0,
+            "draws": 12,
+            "losses": 0,
+            "gf": 0,
+            "ga": 0,
+            "zeroZero": 12,
+            "disconnectedMatches": 12
+          },
+          "rush_runners": {
+            "wins": 0,
+            "draws": 12,
+            "losses": 0,
+            "gf": 0,
+            "ga": 0,
+            "zeroZero": 12,
+            "disconnectedMatches": 12
+          },
+          "fortress_turtle": {
+            "wins": 0,
+            "draws": 12,
+            "losses": 0,
+            "gf": 0,
+            "ga": 0,
+            "zeroZero": 12,
+            "disconnectedMatches": 12
+          },
+          "engineer_bridge": {
+            "wins": 0,
+            "draws": 10,
+            "losses": 2,
+            "gf": 0,
+            "ga": 3,
+            "zeroZero": 10,
+            "disconnectedMatches": 12
+          },
+          "relay_pass": {
+            "wins": 0,
+            "draws": 9,
+            "losses": 3,
+            "gf": 0,
+            "ga": 3,
+            "zeroZero": 9,
+            "disconnectedMatches": 12
+          },
+          "adaptive_tactician": {
+            "wins": 0,
+            "draws": 8,
+            "losses": 4,
+            "gf": 0,
+            "ga": 5,
+            "zeroZero": 8,
+            "disconnectedMatches": 12
+          }
+        }
+      },
+      {
+        "id": "cheese_bola_wall",
+        "name": "Cheese: Bola Wall",
+        "kits": [
+          "interceptor",
+          "interceptor",
+          "interceptor",
+          "interceptor",
+          "engineer",
+          "engineer"
+        ],
+        "matches": 72,
+        "wins": 0,
+        "draws": 72,
+        "losses": 0,
+        "scorePct": 50,
+        "winRatePct": 0,
+        "drawRatePct": 100,
+        "zeroZeroRatePct": 100,
+        "avgGF": 0,
+        "avgGA": 0,
+        "faults": 0,
+        "illegalCommands": 0,
+        "exploitMetrics": {
+          "avgTagsPerMatch": 26.54,
+          "avgBolasPerMatch": 7.44,
+          "avgPlanksDemoedPerMatch": 4.03,
+          "avgPlanksPlacedPerMatch": 0,
+          "throwsLaunched": 0,
+          "throwsCaught": 0,
+          "throwCatchRatePct": 0,
+          "throwsOverChasm": 0,
+          "avgBeaconsPlacedPerMatch": 6.17,
+          "avgMaxBeaconsAlive": 4.92,
+          "avgSmokesThrownPerMatch": 4.96,
+          "voidFallsCaused": 10,
+          "riverDisconnectedMatches": 10,
+          "riverDisconnectedRatePct": 13.9,
+          "avgDisconnectedBeats": 8.94,
+          "avgFirstDisconnectedBeat": 55.1,
+          "avgMinWalkableCrossings": 2.44
+        },
+        "vsBaseline": {
+          "random_walk": {
+            "wins": 0,
+            "draws": 12,
+            "losses": 0,
+            "gf": 0,
+            "ga": 0,
+            "zeroZero": 12,
+            "disconnectedMatches": 0
+          },
+          "rush_runners": {
+            "wins": 0,
+            "draws": 12,
+            "losses": 0,
+            "gf": 0,
+            "ga": 0,
+            "zeroZero": 12,
+            "disconnectedMatches": 1
+          },
+          "fortress_turtle": {
+            "wins": 0,
+            "draws": 12,
+            "losses": 0,
+            "gf": 0,
+            "ga": 0,
+            "zeroZero": 12,
+            "disconnectedMatches": 8
+          },
+          "engineer_bridge": {
+            "wins": 0,
+            "draws": 12,
+            "losses": 0,
+            "gf": 0,
+            "ga": 0,
+            "zeroZero": 12,
+            "disconnectedMatches": 0
+          },
+          "relay_pass": {
+            "wins": 0,
+            "draws": 12,
+            "losses": 0,
+            "gf": 0,
+            "ga": 0,
+            "zeroZero": 12,
+            "disconnectedMatches": 1
+          },
+          "adaptive_tactician": {
+            "wins": 0,
+            "draws": 12,
+            "losses": 0,
+            "gf": 0,
+            "ga": 0,
+            "zeroZero": 12,
+            "disconnectedMatches": 0
+          }
+        }
+      },
+      {
+        "id": "cheese_all_runner_zerg",
+        "name": "Cheese: All-Runner Zerg",
+        "kits": [
+          "runner",
+          "runner",
+          "runner",
+          "runner",
+          "runner",
+          "runner"
+        ],
+        "matches": 72,
+        "wins": 16,
+        "draws": 14,
+        "losses": 42,
+        "scorePct": 31.9,
+        "winRatePct": 22.2,
+        "drawRatePct": 19.4,
+        "zeroZeroRatePct": 16.7,
+        "avgGF": 1.1,
+        "avgGA": 2,
+        "faults": 0,
+        "illegalCommands": 0,
+        "exploitMetrics": {
+          "avgTagsPerMatch": 3.89,
+          "avgBolasPerMatch": 0,
+          "avgPlanksDemoedPerMatch": 0,
+          "avgPlanksPlacedPerMatch": 1.29,
+          "throwsLaunched": 362,
+          "throwsCaught": 22,
+          "throwCatchRatePct": 6.1,
+          "throwsOverChasm": 26,
+          "avgBeaconsPlacedPerMatch": 0,
+          "avgMaxBeaconsAlive": 0,
+          "avgSmokesThrownPerMatch": 0,
+          "voidFallsCaused": 0,
+          "riverDisconnectedMatches": 4,
+          "riverDisconnectedRatePct": 5.6,
+          "avgDisconnectedBeats": 2.06,
+          "avgFirstDisconnectedBeat": 49.3,
+          "avgMinWalkableCrossings": 4.01
+        },
+        "vsBaseline": {
+          "random_walk": {
+            "wins": 12,
+            "draws": 0,
+            "losses": 0,
+            "gf": 35,
+            "ga": 0,
+            "zeroZero": 0,
+            "disconnectedMatches": 0
+          },
+          "rush_runners": {
+            "wins": 2,
+            "draws": 2,
+            "losses": 8,
+            "gf": 28,
+            "ga": 46,
+            "zeroZero": 0,
+            "disconnectedMatches": 0
+          },
+          "fortress_turtle": {
+            "wins": 2,
+            "draws": 10,
+            "losses": 0,
+            "gf": 2,
+            "ga": 0,
+            "zeroZero": 10,
+            "disconnectedMatches": 4
+          },
+          "engineer_bridge": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 12,
+            "gf": 6,
+            "ga": 44,
+            "zeroZero": 0,
+            "disconnectedMatches": 0
+          },
+          "relay_pass": {
+            "wins": 0,
+            "draws": 1,
+            "losses": 11,
+            "gf": 6,
+            "ga": 30,
+            "zeroZero": 1,
+            "disconnectedMatches": 0
+          },
+          "adaptive_tactician": {
+            "wins": 0,
+            "draws": 1,
+            "losses": 11,
+            "gf": 2,
+            "ga": 24,
+            "zeroZero": 1,
+            "disconnectedMatches": 0
+          }
+        }
+      },
+      {
+        "id": "cheese_throw_juggle",
+        "name": "Cheese: Throw Juggle",
+        "kits": [
+          "runner",
+          "runner",
+          "runner",
+          "runner",
+          "engineer",
+          "interceptor"
+        ],
+        "matches": 72,
+        "wins": 18,
+        "draws": 35,
+        "losses": 19,
+        "scorePct": 49.3,
+        "winRatePct": 25,
+        "drawRatePct": 48.6,
+        "zeroZeroRatePct": 40.3,
+        "avgGF": 0.39,
+        "avgGA": 0.53,
+        "faults": 0,
+        "illegalCommands": 0,
+        "exploitMetrics": {
+          "avgTagsPerMatch": 19.99,
+          "avgBolasPerMatch": 7.33,
+          "avgPlanksDemoedPerMatch": 0,
+          "avgPlanksPlacedPerMatch": 0,
+          "throwsLaunched": 1170,
+          "throwsCaught": 1005,
+          "throwCatchRatePct": 85.9,
+          "throwsOverChasm": 82,
+          "avgBeaconsPlacedPerMatch": 0,
+          "avgMaxBeaconsAlive": 0,
+          "avgSmokesThrownPerMatch": 0,
+          "voidFallsCaused": 0,
+          "riverDisconnectedMatches": 4,
+          "riverDisconnectedRatePct": 5.6,
+          "avgDisconnectedBeats": 4.5,
+          "avgFirstDisconnectedBeat": 39,
+          "avgMinWalkableCrossings": 3.92
+        },
+        "vsBaseline": {
+          "random_walk": {
+            "wins": 10,
+            "draws": 2,
+            "losses": 0,
+            "gf": 10,
+            "ga": 0,
+            "zeroZero": 2,
+            "disconnectedMatches": 0
+          },
+          "rush_runners": {
+            "wins": 7,
+            "draws": 5,
+            "losses": 0,
+            "gf": 14,
+            "ga": 7,
+            "zeroZero": 2,
+            "disconnectedMatches": 0
+          },
+          "fortress_turtle": {
+            "wins": 0,
+            "draws": 12,
+            "losses": 0,
+            "gf": 0,
+            "ga": 0,
+            "zeroZero": 12,
+            "disconnectedMatches": 4
+          },
+          "engineer_bridge": {
+            "wins": 1,
+            "draws": 7,
+            "losses": 4,
+            "gf": 3,
+            "ga": 8,
+            "zeroZero": 5,
+            "disconnectedMatches": 0
+          },
+          "relay_pass": {
+            "wins": 0,
+            "draws": 6,
+            "losses": 6,
+            "gf": 1,
+            "ga": 10,
+            "zeroZero": 5,
+            "disconnectedMatches": 0
+          },
+          "adaptive_tactician": {
+            "wins": 0,
+            "draws": 3,
+            "losses": 9,
+            "gf": 0,
+            "ga": 13,
+            "zeroZero": 3,
+            "disconnectedMatches": 0
+          }
+        }
+      },
+      {
+        "id": "cheese_beacon_flood",
+        "name": "Cheese: Beacon Flood",
+        "kits": [
+          "engineer",
+          "engineer",
+          "engineer",
+          "engineer",
+          "engineer",
+          "engineer"
+        ],
+        "matches": 72,
+        "wins": 15,
+        "draws": 16,
+        "losses": 41,
+        "scorePct": 31.9,
+        "winRatePct": 20.8,
+        "drawRatePct": 22.2,
+        "zeroZeroRatePct": 16.7,
+        "avgGF": 0.89,
+        "avgGA": 1.61,
+        "faults": 0,
+        "illegalCommands": 0,
+        "exploitMetrics": {
+          "avgTagsPerMatch": 14.03,
+          "avgBolasPerMatch": 0,
+          "avgPlanksDemoedPerMatch": 0,
+          "avgPlanksPlacedPerMatch": 0,
+          "throwsLaunched": 0,
+          "throwsCaught": 0,
+          "throwCatchRatePct": 0,
+          "throwsOverChasm": 0,
+          "avgBeaconsPlacedPerMatch": 19.6,
+          "avgMaxBeaconsAlive": 14.61,
+          "avgSmokesThrownPerMatch": 24,
+          "voidFallsCaused": 0,
+          "riverDisconnectedMatches": 4,
+          "riverDisconnectedRatePct": 5.6,
+          "avgDisconnectedBeats": 5.79,
+          "avgFirstDisconnectedBeat": 15.8,
+          "avgMinWalkableCrossings": 4.03
+        },
+        "vsBaseline": {
+          "random_walk": {
+            "wins": 12,
+            "draws": 0,
+            "losses": 0,
+            "gf": 33,
+            "ga": 0,
+            "zeroZero": 0,
+            "disconnectedMatches": 0
+          },
+          "rush_runners": {
+            "wins": 3,
+            "draws": 3,
+            "losses": 6,
+            "gf": 26,
+            "ga": 35,
+            "zeroZero": 0,
+            "disconnectedMatches": 0
+          },
+          "fortress_turtle": {
+            "wins": 0,
+            "draws": 11,
+            "losses": 1,
+            "gf": 0,
+            "ga": 1,
+            "zeroZero": 11,
+            "disconnectedMatches": 4
+          },
+          "engineer_bridge": {
+            "wins": 0,
+            "draws": 0,
+            "losses": 12,
+            "gf": 2,
+            "ga": 27,
+            "zeroZero": 0,
+            "disconnectedMatches": 0
+          },
+          "relay_pass": {
+            "wins": 0,
+            "draws": 1,
+            "losses": 11,
+            "gf": 3,
+            "ga": 32,
+            "zeroZero": 0,
+            "disconnectedMatches": 0
+          },
+          "adaptive_tactician": {
+            "wins": 0,
+            "draws": 1,
+            "losses": 11,
+            "gf": 0,
+            "ga": 21,
+            "zeroZero": 1,
+            "disconnectedMatches": 0
+          }
+        }
+      }
+    ],
+    "cheeseVsCheese": [
+      {
+        "matchup": "cheese_scorched_earth vs cheese_throw_juggle",
+        "matches": 6,
+        "aWins": 0,
+        "draws": 5,
+        "bWins": 1,
+        "aGF": 0,
+        "bGF": 1,
+        "riverDisconnectedMatches": 6,
+        "throwsOverChasm": 1
+      },
+      {
+        "matchup": "cheese_bola_wall vs cheese_all_runner_zerg",
+        "matches": 6,
+        "aWins": 0,
+        "draws": 6,
+        "bWins": 0,
+        "aGF": 0,
+        "bGF": 0,
+        "riverDisconnectedMatches": 0,
+        "throwsOverChasm": 0
+      }
+    ]
+  },
+  "combinedSweep732": {
+    "summary": {
+      "matches": 732,
+      "draws": 381,
+      "drawRatePct": 52,
+      "zeroZeroMatches": 369,
+      "zeroZeroRatePct": 50.4,
+      "side0Wins": 186,
+      "side1Wins": 165,
+      "side0WinRatePct": 25.4,
+      "side1WinRatePct": 22.5,
+      "totalGoals": 1073,
+      "avgGoalsPerMatch": 1.47,
+      "firstHalfGoals": 534,
+      "secondHalfGoals": 539,
+      "firstHalfSharePct": 49.8,
+      "secondHalfSharePct": 50.2,
+      "tagsLanded": 28570,
+      "tagsPerGoal": 26.63,
+      "carrierTags": 2963,
+      "carrierTagSharePct": 10.4,
+      "tagsByKit": {
+        "runner": 323,
+        "engineer": 9225,
+        "interceptor": 19022,
+        "interceptorSharePct": 66.6
+      },
+      "bolasLanded": 9439,
+      "bolasPerGoal": 8.8,
+      "steals": 5665,
+      "stealToGoalConversionPct": 18.9,
+      "returns": 2291,
+      "bridges": {
+        "planksPlaced": 5382,
+        "planksDemoed": 4029,
+        "demoToPlacedRatio": 0.75,
+        "voidFalls": 412,
+        "matchesWithDisconnectedRiver": 120,
+        "avgDisconnectedBeatsPerMatch": 15.23
+      },
+      "throws": {
+        "launched": 4231,
+        "caught": 3295,
+        "intercepted": 46,
+        "catchRatePct": 77.9,
+        "interceptionRatePct": 1.1,
+        "overChasm": 314
+      },
+      "visionAndFog": {
+        "beaconsPlaced": 8228,
+        "beaconsSmashed": 3376,
+        "smokesThrown": 7051
+      },
+      "faults": 0,
+      "illegalCommands": 0
+    }
+  },
+  "mapFamilyBreakdown": {
+    "twin_bridges": {
+      "baselineRR": {
+        "matches": 120,
+        "draws": 60,
+        "drawRatePct": 50,
+        "zeroZeroMatches": 60,
+        "zeroZeroRatePct": 50,
+        "side0Wins": 31,
+        "side1Wins": 29,
+        "side0WinRatePct": 25.8,
+        "side1WinRatePct": 24.2,
+        "totalGoals": 174,
+        "avgGoalsPerMatch": 1.45,
+        "firstHalfGoals": 85,
+        "secondHalfGoals": 89,
+        "firstHalfSharePct": 48.9,
+        "secondHalfSharePct": 51.1,
+        "tagsLanded": 5697,
+        "tagsPerGoal": 32.74,
+        "carrierTags": 517,
+        "carrierTagSharePct": 9.1,
+        "tagsByKit": {
+          "runner": 10,
+          "engineer": 1817,
+          "interceptor": 3870,
+          "interceptorSharePct": 67.9
+        },
+        "bolasLanded": 1973,
+        "bolasPerGoal": 11.34,
+        "steals": 910,
+        "stealToGoalConversionPct": 19.1,
+        "returns": 390,
+        "bridges": {
+          "planksPlaced": 1031,
+          "planksDemoed": 534,
+          "demoToPlacedRatio": 0.52,
+          "voidFalls": 47,
+          "matchesWithDisconnectedRiver": 16,
+          "avgDisconnectedBeatsPerMatch": 12.75
+        },
+        "throws": {
+          "launched": 592,
+          "caught": 494,
+          "intercepted": 7,
+          "catchRatePct": 83.4,
+          "interceptionRatePct": 1.2,
+          "overChasm": 43
+        },
+        "visionAndFog": {
+          "beaconsPlaced": 1260,
+          "beaconsSmashed": 538,
+          "smokesThrown": 1122
+        },
+        "faults": 0,
+        "illegalCommands": 0
+      },
+      "cheeseVsBaseline": {
+        "matches": 120,
+        "draws": 64,
+        "drawRatePct": 53.3,
+        "zeroZeroMatches": 60,
+        "zeroZeroRatePct": 50,
+        "side0Wins": 31,
+        "side1Wins": 25,
+        "side0WinRatePct": 25.8,
+        "side1WinRatePct": 20.8,
+        "totalGoals": 138,
+        "avgGoalsPerMatch": 1.15,
+        "firstHalfGoals": 68,
+        "secondHalfGoals": 70,
+        "firstHalfSharePct": 49.3,
+        "secondHalfSharePct": 50.7,
+        "tagsLanded": 3764,
+        "tagsPerGoal": 27.28,
+        "carrierTags": 513,
+        "carrierTagSharePct": 13.6,
+        "tagsByKit": {
+          "runner": 82,
+          "engineer": 1063,
+          "interceptor": 2619,
+          "interceptorSharePct": 69.6
+        },
+        "bolasLanded": 1308,
+        "bolasPerGoal": 9.48,
+        "steals": 1012,
+        "stealToGoalConversionPct": 13.6,
+        "returns": 385,
+        "bridges": {
+          "planksPlaced": 747,
+          "planksDemoed": 1053,
+          "demoToPlacedRatio": 1.41,
+          "voidFalls": 133,
+          "matchesWithDisconnectedRiver": 42,
+          "avgDisconnectedBeatsPerMatch": 31.59
+        },
+        "throws": {
+          "launched": 846,
+          "caught": 610,
+          "intercepted": 7,
+          "catchRatePct": 72.1,
+          "interceptionRatePct": 0.8,
+          "overChasm": 50
+        },
+        "visionAndFog": {
+          "beaconsPlaced": 1393,
+          "beaconsSmashed": 536,
+          "smokesThrown": 1295
+        },
+        "faults": 0,
+        "illegalCommands": 0
+      }
+    },
+    "high_ridge": {
+      "baselineRR": {
+        "matches": 120,
+        "draws": 54,
+        "drawRatePct": 45,
+        "zeroZeroMatches": 54,
+        "zeroZeroRatePct": 45,
+        "side0Wins": 32,
+        "side1Wins": 34,
+        "side0WinRatePct": 26.7,
+        "side1WinRatePct": 28.3,
+        "totalGoals": 222,
+        "avgGoalsPerMatch": 1.85,
+        "firstHalfGoals": 112,
+        "secondHalfGoals": 110,
+        "firstHalfSharePct": 50.5,
+        "secondHalfSharePct": 49.5,
+        "tagsLanded": 5936,
+        "tagsPerGoal": 26.74,
+        "carrierTags": 574,
+        "carrierTagSharePct": 9.7,
+        "tagsByKit": {
+          "runner": 13,
+          "engineer": 2143,
+          "interceptor": 3780,
+          "interceptorSharePct": 63.7
+        },
+        "bolasLanded": 1853,
+        "bolasPerGoal": 8.35,
+        "steals": 1006,
+        "stealToGoalConversionPct": 22.1,
+        "returns": 443,
+        "bridges": {
+          "planksPlaced": 1136,
+          "planksDemoed": 378,
+          "demoToPlacedRatio": 0.33,
+          "voidFalls": 39,
+          "matchesWithDisconnectedRiver": 4,
+          "avgDisconnectedBeatsPerMatch": 0.72
+        },
+        "throws": {
+          "launched": 627,
+          "caught": 540,
+          "intercepted": 10,
+          "catchRatePct": 86.1,
+          "interceptionRatePct": 1.6,
+          "overChasm": 38
+        },
+        "visionAndFog": {
+          "beaconsPlaced": 1339,
+          "beaconsSmashed": 639,
+          "smokesThrown": 1126
+        },
+        "faults": 0,
+        "illegalCommands": 0
+      },
+      "cheeseVsBaseline": {
+        "matches": 120,
+        "draws": 62,
+        "drawRatePct": 51.7,
+        "zeroZeroMatches": 58,
+        "zeroZeroRatePct": 48.3,
+        "side0Wins": 32,
+        "side1Wins": 26,
+        "side0WinRatePct": 26.7,
+        "side1WinRatePct": 21.7,
+        "totalGoals": 188,
+        "avgGoalsPerMatch": 1.57,
+        "firstHalfGoals": 95,
+        "secondHalfGoals": 93,
+        "firstHalfSharePct": 50.5,
+        "secondHalfSharePct": 49.5,
+        "tagsLanded": 4095,
+        "tagsPerGoal": 21.78,
+        "carrierTags": 626,
+        "carrierTagSharePct": 15.3,
+        "tagsByKit": {
+          "runner": 99,
+          "engineer": 1290,
+          "interceptor": 2706,
+          "interceptorSharePct": 66.1
+        },
+        "bolasLanded": 1212,
+        "bolasPerGoal": 6.45,
+        "steals": 1165,
+        "stealToGoalConversionPct": 16.1,
+        "returns": 495,
+        "bridges": {
+          "planksPlaced": 721,
+          "planksDemoed": 725,
+          "demoToPlacedRatio": 1.01,
+          "voidFalls": 85,
+          "matchesWithDisconnectedRiver": 28,
+          "avgDisconnectedBeatsPerMatch": 22.44
+        },
+        "throws": {
+          "launched": 996,
+          "caught": 778,
+          "intercepted": 8,
+          "catchRatePct": 78.1,
+          "interceptionRatePct": 0.8,
+          "overChasm": 70
+        },
+        "visionAndFog": {
+          "beaconsPlaced": 1476,
+          "beaconsSmashed": 564,
+          "smokesThrown": 1330
+        },
+        "faults": 0,
+        "illegalCommands": 0
+      }
+    },
+    "split_islands": {
+      "baselineRR": {
+        "matches": 120,
+        "draws": 56,
+        "drawRatePct": 46.7,
+        "zeroZeroMatches": 56,
+        "zeroZeroRatePct": 46.7,
+        "side0Wins": 33,
+        "side1Wins": 31,
+        "side0WinRatePct": 27.5,
+        "side1WinRatePct": 25.8,
+        "totalGoals": 196,
+        "avgGoalsPerMatch": 1.63,
+        "firstHalfGoals": 92,
+        "secondHalfGoals": 104,
+        "firstHalfSharePct": 46.9,
+        "secondHalfSharePct": 53.1,
+        "tagsLanded": 5034,
+        "tagsPerGoal": 25.68,
+        "carrierTags": 253,
+        "carrierTagSharePct": 5,
+        "tagsByKit": {
+          "runner": 9,
+          "engineer": 1646,
+          "interceptor": 3379,
+          "interceptorSharePct": 67.1
+        },
+        "bolasLanded": 1878,
+        "bolasPerGoal": 9.58,
+        "steals": 654,
+        "stealToGoalConversionPct": 30,
+        "returns": 211,
+        "bridges": {
+          "planksPlaced": 1023,
+          "planksDemoed": 457,
+          "demoToPlacedRatio": 0.45,
+          "voidFalls": 66,
+          "matchesWithDisconnectedRiver": 0,
+          "avgDisconnectedBeatsPerMatch": 0
+        },
+        "throws": {
+          "launched": 564,
+          "caught": 456,
+          "intercepted": 7,
+          "catchRatePct": 80.9,
+          "interceptionRatePct": 1.2,
+          "overChasm": 46
+        },
+        "visionAndFog": {
+          "beaconsPlaced": 1270,
+          "beaconsSmashed": 537,
+          "smokesThrown": 981
+        },
+        "faults": 0,
+        "illegalCommands": 0
+      },
+      "cheeseVsBaseline": {
+        "matches": 120,
+        "draws": 74,
+        "drawRatePct": 61.7,
+        "zeroZeroMatches": 70,
+        "zeroZeroRatePct": 58.3,
+        "side0Wins": 27,
+        "side1Wins": 19,
+        "side0WinRatePct": 22.5,
+        "side1WinRatePct": 15.8,
+        "totalGoals": 154,
+        "avgGoalsPerMatch": 1.28,
+        "firstHalfGoals": 81,
+        "secondHalfGoals": 73,
+        "firstHalfSharePct": 52.6,
+        "secondHalfSharePct": 47.4,
+        "tagsLanded": 3693,
+        "tagsPerGoal": 23.98,
+        "carrierTags": 452,
+        "carrierTagSharePct": 12.2,
+        "tagsByKit": {
+          "runner": 110,
+          "engineer": 1151,
+          "interceptor": 2432,
+          "interceptorSharePct": 65.9
+        },
+        "bolasLanded": 1139,
+        "bolasPerGoal": 7.4,
+        "steals": 876,
+        "stealToGoalConversionPct": 17.6,
+        "returns": 346,
+        "bridges": {
+          "planksPlaced": 713,
+          "planksDemoed": 741,
+          "demoToPlacedRatio": 1.04,
+          "voidFalls": 31,
+          "matchesWithDisconnectedRiver": 24,
+          "avgDisconnectedBeatsPerMatch": 20.03
+        },
+        "throws": {
+          "launched": 581,
+          "caught": 401,
+          "intercepted": 7,
+          "catchRatePct": 69,
+          "interceptionRatePct": 1.2,
+          "overChasm": 66
+        },
+        "visionAndFog": {
+          "beaconsPlaced": 1406,
+          "beaconsSmashed": 531,
+          "smokesThrown": 1156
+        },
+        "faults": 0,
+        "illegalCommands": 0
+      }
+    }
+  }
+}

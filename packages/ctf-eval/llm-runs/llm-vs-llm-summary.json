@@ -1,0 +1,1039 @@
+{
+  "label": "Dual-LLM Mode B · Ember vs Tide (gpt-6-luna) · twin bridges #911",
+  "seed": 911,
+  "family": "twin_bridges",
+  "finalScore": {
+    "ember": 0,
+    "tide": 1
+  },
+  "winner": "Tide",
+  "finalHash": "8169569f4103dc78",
+  "invariantChecks": {
+    "beatsChecked": 120,
+    "violations": 0,
+    "leakChecksPassed": 9
+  },
+  "goals": [
+    {
+      "beat": 45,
+      "tick": 906,
+      "period": 1,
+      "team": "Tide",
+      "actor": 10,
+      "scoreAfter": [
+        0,
+        1
+      ]
+    }
+  ],
+  "verbs": {
+    "captures": [
+      0,
+      1
+    ],
+    "steals": [
+      8,
+      13
+    ],
+    "returns": [
+      6,
+      6
+    ],
+    "tagsLanded": [
+      12,
+      22
+    ],
+    "handoffs": [
+      0,
+      0
+    ],
+    "throwsLaunched": [
+      3,
+      4
+    ],
+    "throwsCaught": [
+      0,
+      0
+    ],
+    "throwsIntercepted": [
+      0,
+      1
+    ],
+    "beaconsPlaced": [
+      2,
+      6
+    ],
+    "beaconsSmashed": [
+      2,
+      1
+    ],
+    "smokesThrown": [
+      4,
+      6
+    ],
+    "bolasLanded": [
+      16,
+      8
+    ],
+    "planksPlaced": [
+      2,
+      0
+    ],
+    "planksDemoed": [
+      3,
+      0
+    ],
+    "dirtDug": [
+      1,
+      3
+    ],
+    "radioSent": [
+      386,
+      416
+    ],
+    "faults": [
+      0,
+      0
+    ],
+    "illegalCommands": [
+      0,
+      0
+    ]
+  },
+  "coachSummary": {
+    "coachedTeam": 0,
+    "coachId": "dual_gpt_6_luna",
+    "mode": "dual_llm",
+    "interventions": 9,
+    "patchesApplied": 9,
+    "rollbacks": 0,
+    "kitSwaps": 2,
+    "teams": [
+      {
+        "team": 0,
+        "teamName": "Ember",
+        "coachId": "ember_gpt_6_luna",
+        "interventions": 5,
+        "llmCalls": 5,
+        "repairRetries": 0,
+        "patchesApplied": 5,
+        "rollbacks": 0,
+        "kitSwaps": 1,
+        "openingKits": [
+          "runner",
+          "runner",
+          "engineer",
+          "engineer",
+          "interceptor",
+          "interceptor"
+        ],
+        "halftimeKits": [
+          "runner",
+          "runner",
+          "runner",
+          "interceptor",
+          "interceptor",
+          "interceptor"
+        ],
+        "usage": {
+          "inputTokens": 100527,
+          "cachedInputTokens": 23552,
+          "outputTokens": 13350,
+          "reasoningOutputTokens": 0
+        },
+        "totalLatencyMs": 257152
+      },
+      {
+        "team": 1,
+        "teamName": "Tide",
+        "coachId": "tide_gpt_6_luna",
+        "interventions": 4,
+        "llmCalls": 5,
+        "repairRetries": 1,
+        "patchesApplied": 4,
+        "rollbacks": 0,
+        "kitSwaps": 1,
+        "openingKits": [
+          "runner",
+          "runner",
+          "engineer",
+          "engineer",
+          "interceptor",
+          "interceptor"
+        ],
+        "halftimeKits": [
+          "runner",
+          "runner",
+          "engineer",
+          "interceptor",
+          "interceptor",
+          "interceptor"
+        ],
+        "usage": {
+          "inputTokens": 98724,
+          "cachedInputTokens": 35328,
+          "outputTokens": 14989,
+          "reasoningOutputTokens": 0
+        },
+        "totalLatencyMs": 284093
+      }
+    ]
+  },
+  "coachEvents": [
+    {
+      "index": 1,
+      "team": 0,
+      "beat": 0,
+      "tick": 0,
+      "period": 1,
+      "trigger": "kickoff",
+      "coachId": "ember_gpt_6_luna",
+      "directive": "Open a two-lane raid: runners retrieve and relay the banner, engineers open center and smoke the pedestal, interceptors guard home and punish carriers.",
+      "rationale": "Twin bridges favor fast relay pressure with a center shortcut. Keep both interceptors home-side for carrier tags and bolas while engineers build vision and remove pursuit routes.",
+      "kitsBefore": [
+        "runner",
+        "runner",
+        "engineer",
+        "engineer",
+        "interceptor",
+        "interceptor"
+      ],
+      "kitsAfter": [
+        "runner",
+        "runner",
+        "engineer",
+        "engineer",
+        "interceptor",
+        "interceptor"
+      ],
+      "kitsChanged": false,
+      "patchAttempted": true,
+      "patchApplied": true,
+      "rolledBack": false,
+      "rollbackReason": null,
+      "codeHashBefore": "a38f00f0cd2390f4",
+      "codeHashAfter": "4f8b156a07158247",
+      "codeDiff": "--- before (208 lines, 6561 chars)\n+++ after  (247 lines, 11802 chars)\n- // Clean Starter Controller for Banner Run v2\n- // Provides solid low-level chasm/wall/dirt movement primitives ONLY.\n- // Coach: customize roles, gadgets, relays, smoke, defense, and English radio callouts!\n-   return {\n-     p: period,\n-     br: [],\n-     badBr: [],\n-     gaps: [],\n-     pd: [999, 999, 999, 999, 999, 999],\n-     st: [0, 0, 0, 0, 0, 0],\n-     dz: [0, 0, 0, 0, 0, 0],\n-     du: [0, 0, 0, 0, 0, 0]\n+   return { p: period, br: [], badBr: [], gaps: [], pd: [999,999,999,999,999,999], st: [0,0,0,0,0,0], dz: [0,0,0,0,0,0], \n+   for (var i = 0; i < arr.length; i++) { if (arr[i] === v) { return true; } }\n+   for (var i = 0; i < arr.length; i++) { if (arr[i] !== v) { out.push(arr[i]); } }\n+     var planks = 0, voids = 0, vx = -1;\n+       var found = false;\n+       for (var g = 0; g < mem.gaps.length; g++) { if (mem.gaps[g][0] === vx && mem.gaps[g][1] === z) { found = true; bre\n+       if (!found && mem.gaps.length < 6) { mem.gaps.push([vx, z]); }\n+   if (d >= mem.pd[slot] - 1 && d > 2) { mem.st[slot]++; } else { mem.st[slot] = 0; }\n+     if (Math.abs(sz - dz) <= 1) { mem.du[slot] = 0; } else { return [sx, dz]; }\n+     var list = mem.br && mem.br.length > 0 ? mem.br : [4,5,8,9,15,18,19];\n+     var bestZ = list[0], bestC = 1e9;\n+       var c = Math.abs(sz-cz)*1.1 + Math.abs(tz-cz)*0.7 + Math.abs(cz-prefZ)*0.5;\n... (75 removed lines, 116 added lines total)"
+    },
+    {
+      "index": 2,
+      "team": 1,
+      "beat": 0,
+      "tick": 0,
+      "period": 1,
+      "trigger": "kickoff",
+      "coachId": "tide_gpt_6_luna",
+      "directive": "Split the raid across north and south: runners sprint for the enemy flag, engineers open the center gap and seed vision, while interceptors guard home and punish carriers.",
+      "rationale": "We have no enemy sightings or bridge rows yet. Twin-bridge routes offer safe crossings, but the one-plank center shortcut is a fast option if an engineer can repair it; keep interceptors ready to return our loose flag or stop a carrier.",
+      "kitsBefore": [
+        "runner",
+        "runner",
+        "engineer",
+        "engineer",
+        "interceptor",
+        "interceptor"
+      ],
+      "kitsAfter": [
+        "runner",
+        "runner",
+        "engineer",
+        "engineer",
+        "interceptor",
+        "interceptor"
+      ],
+      "kitsChanged": false,
+      "patchAttempted": true,
+      "patchApplied": true,
+      "rolledBack": false,
+      "rollbackReason": null,
+      "codeHashBefore": "a38f00f0cd2390f4",
+      "codeHashAfter": "e2304aa2ef76c640",
+      "codeDiff": "--- before (208 lines, 6561 chars)\n+++ after  (21 lines, 7887 chars)\n- // Clean Starter Controller for Banner Run v2\n- // Provides solid low-level chasm/wall/dirt movement primitives ONLY.\n- // Coach: customize roles, gadgets, relays, smoke, defense, and English radio callouts!\n- function mdist(ax, az, bx, bz) {\n-   return Math.abs(ax - bx) + Math.abs(az - bz);\n- }\n- function ownHalf(side, x) {\n-   return side === 0 ? x < 24 : x >= 24;\n- }\n- function buildTileMap(tiles) {\n-   var map = Object.create(null);\n-   for (var i = 0; i < tiles.length; i++) {\n+ function mdist(ax, az, bx, bz) { return Math.abs(ax - bx) + Math.abs(az - bz); }\n+ function ownHalf(side, x) { return side === 0 ? x < 24 : x >= 24; }\n+ function buildTileMap(tiles) { var map = Object.create(null); for (var i = 0; i < tiles.length; i++) { var t = tiles[i];\n+ function makeBaseMem(period) { return { p: period, br: [], badBr: [], gaps: [], pd: [999,999,999,999,999,999], st: [0,0,\n+ function hasVal(a,v) { for (var i=0;i<a.length;i++) { if (a[i]===v) { return true; } } return false; }\n+ function removeVal(a,v) { var b=[]; for (var i=0;i<a.length;i++) { if (a[i]!==v) { b.push(a[i]); } } return b; }\n+ function scanCrossings(obs,mem) { if (!mem.br) { mem.br=[]; } if (!mem.badBr) { mem.badBr=[]; } if (!mem.gaps) { mem.gap\n+ function updateStall(slot,sx,sz,gx,gz,mem,beat) { var d=mdist(sx,sz,gx,gz); if (d>=mem.pd[slot]-1&&d>2) { mem.st[slot]++\n+ function routeAcrossChasm(sx,sz,tx,tz,mem,prefZ,slot,beat) { if (mem.du&&beat<mem.du[slot]) { var q=mem.dz[slot]; if (Ma\n+ function findDig(seat,tx,tz,tm) { var sx=seat.self.x,sz=seat.self.z,wx=tx>sx?1:(tx<sx?-1:0),wz=tz>sz?1:(tz<sz?-1:0); for\n+ function bestGo(seat,tx,tz,tm,enemies,avoid) { var sx=seat.self.x,sz=seat.self.z,cd=mdist(sx,sz,tx,tz),best=null,bs=-1e9\n+ function option(seat,op) { for (var i=0;i<seat.options.length;i++) { if (seat.options[i].op===op) { return seat.options[\n... (196 removed lines, 21 added lines total)"
+    },
+    {
+      "index": 3,
+      "team": 0,
+      "beat": 30,
+      "tick": 600,
+      "period": 1,
+      "trigger": "timeout",
+      "coachId": "ember_gpt_6_luna",
+      "directive": "Keep the center raid moving: send runners for the loose enemy banner, relay only to a nearby teammate, and put both interceptors on the south and home approaches to stop the carrier.",
+      "rationale": "We have stolen twice but made no relay throws or captures. Tide has a runner last seen carrying near our home and an engineer carrying at our pedestal; prioritize live carrier tags and return our loose flag. The center shortcut gaps remain open opportunities for an engineer.",
+      "kitsBefore": [
+        "runner",
+        "runner",
+        "engineer",
+        "engineer",
+        "interceptor",
+        "interceptor"
+      ],
+      "kitsAfter": [
+        "runner",
+        "runner",
+        "engineer",
+        "engineer",
+        "interceptor",
+        "interceptor"
+      ],
+      "kitsChanged": false,
+      "patchAttempted": true,
+      "patchApplied": true,
+      "rolledBack": false,
+      "rollbackReason": null,
+      "codeHashBefore": "4f8b156a07158247",
+      "codeHashAfter": "fa49e2adaf751f38",
+      "codeDiff": "--- before (247 lines, 11802 chars)\n+++ after  (135 lines, 6782 chars)\n- function mdist(ax, az, bx, bz) {\n-   return Math.abs(ax - bx) + Math.abs(az - bz);\n- function ownHalf(side, x) {\n-   return side === 0 ? x < 24 : x >= 24;\n- function buildTileMap(tiles) {\n-   var map = Object.create(null);\n-   for (var i = 0; i < tiles.length; i++) {\n-     var t = tiles[i];\n-     map[t.z * 48 + t.x] = t;\n-   return map;\n- function makeBaseMem(period) {\n-   return { p: period, br: [], badBr: [], gaps: [], pd: [999,999,999,999,999,999], st: [0,0,0,0,0,0], dz: [0,0,0,0,0,0], \n+   function dist(ax, az, bx, bz) {\n+     return Math.abs(ax - bx) + Math.abs(az - bz);\n+   function getOpt(seat, op, target) {\n+     for (var q = 0; q < seat.options.length; q++) {\n+       var a = seat.options[q];\n+       if (a.op === op && (target === undefined || a.target === target)) { return a; }\n+     return null;\n+   function go(seat, x, z) {\n+     var best = null, score = 1e9;\n+     for (var q = 0; q < seat.options.length; q++) {\n+       var a = seat.options[q];\n+       if (a.op !== 'go') { continue; }\n... (186 removed lines, 94 added lines total)"
+    },
+    {
+      "index": 4,
+      "team": 1,
+      "beat": 30,
+      "tick": 600,
+      "period": 1,
+      "trigger": "timeout",
+      "coachId": "tide_gpt_6_luna",
+      "directive": "Patch now: intercept the runner carrying Tide’s flag near home, while both runners raid the loose Ember flag and engineers smoke and open a center crossing.",
+      "rationale": "Enemy runner 1 was last seen carrying our flag at (42,11), so prioritize a bola or tag near home. Enemy runner 0 carries our stolen flag near (8,7), making the enemy banner a likely loose target. Existing play has five steals but no captures or relay throws; this patch adds safe relay checks and targets the actual flags while preserving the movement and bridge helpers.",
+      "kitsBefore": [
+        "runner",
+        "runner",
+        "engineer",
+        "engineer",
+        "interceptor",
+        "interceptor"
+      ],
+      "kitsAfter": [
+        "runner",
+        "runner",
+        "engineer",
+        "engineer",
+        "interceptor",
+        "interceptor"
+      ],
+      "kitsChanged": false,
+      "patchAttempted": true,
+      "patchApplied": true,
+      "rolledBack": false,
+      "rollbackReason": null,
+      "codeHashBefore": "e2304aa2ef76c640",
+      "codeHashAfter": "13f5819737a1a4ca",
+      "codeDiff": "--- before (21 lines, 7887 chars)\n+++ after  (22 lines, 7160 chars)\n- function mdist(ax, az, bx, bz) { return Math.abs(ax - bx) + Math.abs(az - bz); }\n- function ownHalf(side, x) { return side === 0 ? x < 24 : x >= 24; }\n- function buildTileMap(tiles) { var map = Object.create(null); for (var i = 0; i < tiles.length; i++) { var t = tiles[i];\n- function makeBaseMem(period) { return { p: period, br: [], badBr: [], gaps: [], pd: [999,999,999,999,999,999], st: [0,0,\n- function hasVal(a,v) { for (var i=0;i<a.length;i++) { if (a[i]===v) { return true; } } return false; }\n- function removeVal(a,v) { var b=[]; for (var i=0;i<a.length;i++) { if (a[i]!==v) { b.push(a[i]); } } return b; }\n- function scanCrossings(obs,mem) { if (!mem.br) { mem.br=[]; } if (!mem.badBr) { mem.badBr=[]; } if (!mem.gaps) { mem.gap\n- function updateStall(slot,sx,sz,gx,gz,mem,beat) { var d=mdist(sx,sz,gx,gz); if (d>=mem.pd[slot]-1&&d>2) { mem.st[slot]++\n- function routeAcrossChasm(sx,sz,tx,tz,mem,prefZ,slot,beat) { if (mem.du&&beat<mem.du[slot]) { var q=mem.dz[slot]; if (Ma\n- function findDig(seat,tx,tz,tm) { var sx=seat.self.x,sz=seat.self.z,wx=tx>sx?1:(tx<sx?-1:0),wz=tz>sz?1:(tz<sz?-1:0); for\n- function bestGo(seat,tx,tz,tm,enemies,avoid) { var sx=seat.self.x,sz=seat.self.z,cd=mdist(sx,sz,tx,tz),best=null,bs=-1e9\n- function option(seat,op) { for (var i=0;i<seat.options.length;i++) { if (seat.options[i].op===op) { return seat.options[\n+ function mdist(ax,az,bx,bz){return Math.abs(ax-bx)+Math.abs(az-bz);}\n+ function ownHalf(side,x){return side===0?x<24:x>=24;}\n+ function buildTileMap(tiles){var map=Object.create(null);for(var i=0;i<tiles.length;i++){var t=tiles[i];map[t.z*48+t.x]=\n+ function makeBaseMem(period){return {p:period,br:[],badBr:[],gaps:[],pd:[999,999,999,999,999,999],st:[0,0,0,0,0,0],dz:[0\n+ function hasVal(a,v){for(var i=0;i<a.length;i++){if(a[i]===v){return true;}}return false;}\n+ function removeVal(a,v){var b=[];for(var i=0;i<a.length;i++){if(a[i]!==v){b.push(a[i]);}}return b;}\n+ function scanCrossings(obs,mem){if(!mem.br){mem.br=[];}if(!mem.badBr){mem.badBr=[];}if(!mem.gaps){mem.gaps=[];}var tm=bu\n+ function updateStall(slot,sx,sz,gx,gz,mem,beat){var d=mdist(sx,sz,gx,gz);if(d>=mem.pd[slot]-1&&d>2){mem.st[slot]++;}else\n+ function routeAcrossChasm(sx,sz,tx,tz,mem,prefZ,slot,beat){if(mem.du&&beat<mem.du[slot]){var q=mem.dz[slot];if(Math.abs(\n+ function findDig(seat,tx,tz,tm){var sx=seat.self.x,sz=seat.self.z,wx=tx>sx?1:(tx<sx?-1:0),wz=tz>sz?1:(tz<sz?-1:0);for(va\n+ function bestGo(seat,tx,tz,tm,enemies,avoid){var sx=seat.self.x,sz=seat.self.z,cd=mdist(sx,sz,tx,tz),best=null,bs=-1e9,m\n+ function option(seat,op){for(var i=0;i<seat.options.length;i++){if(seat.options[i].op===op){return seat.options[i];}}ret\n... (21 removed lines, 22 added lines total)"
+    },
+    {
+      "index": 5,
+      "team": 0,
+      "beat": 46,
+      "tick": 920,
+      "period": 1,
+      "trigger": "post_goal",
+      "coachId": "ember_gpt_6_luna",
+      "directive": "Patch defense: assign one interceptor to return our dropped flag, keep the second on the enemy-carrier lane, and stop sending every seat toward the loose enemy banner.",
+      "rationale": "Tide’s runner was last seen carrying near our home at (6,7), while an engineer also carried at our pedestal. The recent radio shows four seats converging on the enemy banner as Tide scored; redirect defenders to threats and recover our flag first.",
+      "kitsBefore": [
+        "runner",
+        "runner",
+        "engineer",
+        "engineer",
+        "interceptor",
+        "interceptor"
+      ],
+      "kitsAfter": [
+        "runner",
+        "runner",
+        "engineer",
+        "engineer",
+        "interceptor",
+        "interceptor"
+      ],
+      "kitsChanged": false,
+      "patchAttempted": true,
+      "patchApplied": true,
+      "rolledBack": false,
+      "rollbackReason": null,
+      "codeHashBefore": "fa49e2adaf751f38",
+      "codeHashAfter": "f1b1a43f5b51123c",
+      "codeDiff": "--- before (135 lines, 6782 chars)\n+++ after  (136 lines, 6096 chars)\n-   function dist(ax, az, bx, bz) {\n-     return Math.abs(ax - bx) + Math.abs(az - bz);\n-   function getOpt(seat, op, target) {\n-       if (a.op !== 'go') { continue; }\n-       var d = dist(a.x, a.z, x, z);\n-       if (d < score) { score = d; best = a; }\n-     var carry = m.carrying !== null;\n-     var enemyCarrier = null, nearest = 999;\n-     for (var e = 0; e < obs.visiblePlayers.length; e++) {\n-       var p = obs.visiblePlayers[e];\n-       if (p.team !== obs.team && p.carrying !== null) {\n-         var d = dist(m.x,m.z,p.x,p.z);\n+   function dist(ax, az, bx, bz) { return Math.abs(ax - bx) + Math.abs(az - bz); }\n+   function opt(seat, op, target) {\n+       if (a.op === 'go') {\n+         var d = dist(a.x, a.z, x, z);\n+         if (d < score) { score = d; best = a; }\n+   if (!mem.call) { mem.call = [0,0,0,0,0,0]; }\n+   var foes = [], carrier = null;\n+   for (var e = 0; e < obs.visiblePlayers.length; e++) {\n+     var p = obs.visiblePlayers[e];\n+     if (p.team !== obs.team) {\n+       foes.push(p);\n+       if (p.carrying !== null) { carrier = p; }\n... (74 removed lines, 77 added lines total)"
+    },
+    {
+      "index": 6,
+      "team": 1,
+      "beat": 46,
+      "tick": 920,
+      "period": 1,
+      "trigger": "post_goal",
+      "coachId": "tide_gpt_6_luna",
+      "directive": "Keep the two enemy flag carriers under pressure, recover Tide’s loose banner, and drive the next raid through the north and south bridges with runners paired to interceptors.",
+      "rationale": "The capture came from a runner carrying Tide’s flag reaching x=33,z=9, while the other runner had the Ember flag deep at x=5,z=4. Central pressure dominated sightings; your 7 tags and 2 bolas helped, but zero catches on 2 throws and no plank placements show relays and center access did not contribute. Prioritize intercepting the return route and recovering your flag while preserving split-lane pressure.",
+      "kitsBefore": [
+        "runner",
+        "runner",
+        "engineer",
+        "engineer",
+        "interceptor",
+        "interceptor"
+      ],
+      "kitsAfter": [
+        "runner",
+        "runner",
+        "engineer",
+        "engineer",
+        "interceptor",
+        "interceptor"
+      ],
+      "kitsChanged": false,
+      "patchAttempted": true,
+      "patchApplied": true,
+      "rolledBack": false,
+      "rollbackReason": null,
+      "codeHashBefore": "13f5819737a1a4ca",
+      "codeHashAfter": "1f8f1b90670bda54",
+      "codeDiff": "--- before (22 lines, 7160 chars)\n+++ after  (22 lines, 7156 chars)\n- function routeAcrossChasm(sx,sz,tx,tz,mem,prefZ,slot,beat){if(mem.du&&beat<mem.du[slot]){var q=mem.dz[slot];if(Math.abs(\n+ function routeAcrossChasm(sx,sz,tx,tz,mem,prefZ,slot,beat){if(mem.du&&beat<mem.du[slot]){var q=mem.dz[slot];if(Math.abs("
+    },
+    {
+      "index": 7,
+      "team": 0,
+      "beat": 60,
+      "tick": 1200,
+      "period": 2,
+      "trigger": "halftime",
+      "coachId": "ember_gpt_6_luna",
+      "directive": "Re-draft for defense: field 3 interceptors and 3 runners; use one runner to retrieve and relay, keep two interceptors on our side to stop carriers, and send the third to contest the center.",
+      "rationale": "Tide’s two runners and two engineers repeatedly carried together through the center and scored once. The center shortcut gaps are repairable, but at 0–1 the urgent need is reliable carrier tags while keeping enough speed to retrieve their flag.",
+      "kitsBefore": [
+        "runner",
+        "runner",
+        "engineer",
+        "engineer",
+        "interceptor",
+        "interceptor"
+      ],
+      "kitsAfter": [
+        "runner",
+        "runner",
+        "runner",
+        "interceptor",
+        "interceptor",
+        "interceptor"
+      ],
+      "kitsChanged": true,
+      "patchAttempted": true,
+      "patchApplied": true,
+      "rolledBack": false,
+      "rollbackReason": null,
+      "codeHashBefore": "f1b1a43f5b51123c",
+      "codeHashAfter": "66f97348f59737a1",
+      "codeDiff": "--- before (136 lines, 6096 chars)\n+++ after  (126 lines, 5548 chars)\n-     if (!cmd && m.kit === 'engineer' && m.smokes > 0 && (carrying || (ef && ef.carrier === null && dist(m.x,m.z,obs.enem\n-       cmd = opt(s,'smoke');\n-       if (cmd) { msg = carrying ? 'Smoke screen for the banner run!' : 'Smoking their pedestal for the grab!'; }\n-     if (!cmd && m.kit === 'engineer' && m.planks > 0) {\n-       for (var b = 0; b < s.options.length; b++) {\n-         var pl = s.options[b];\n-         if (pl.op === 'place' && Math.abs(pl.x - 24) <= 1 && (pl.z === 11 || pl.z === 12)) {\n-           cmd = pl; msg = 'Bridging the center shortcut!'; break;\n-     if (!cmd && m.kit === 'engineer' && m.demos > 0 && threat) {\n-       for (var d = 0; d < s.options.length; d++) {\n-         var dm = s.options[d];\n-         if (dm.op === 'demo' && dist(dm.x,dm.z,threat.x,threat.z) <= 2) {\n+     if (!cmd && m.kit === 'interceptor' && !threat && ownLoose && i % 2 === 0) {\n+       cmd = go(s,of.x,of.z);\n+       msg = 'Returning our loose banner!';\n+     if (!cmd && m.kit === 'interceptor' && !carrying) {\n+       var gx = obs.home[0] + (obs.side === 0 ? 5 : -5);\n+       var gz = i % 2 === 0 ? 8 : 16;\n+       if (threat) { gx = threat.x; gz = threat.z; msg = 'Closing on their carrier to defend home!'; }\n+       else { msg = 'Holding the home approach for a carrier lunge!'; }\n+     if (!cmd && !carrying && ef && ef.carrier === null && m.kit === 'runner') {\n+       cmd = go(s,ef.x,ef.z);\n+       msg = 'Enemy banner loose; moving to retrieve!';\n+     if (!cmd && !carrying && ef && ef.carrier !== null && m.kit === 'runner') {\n... (29 removed lines, 23 added lines total)"
+    },
+    {
+      "index": 8,
+      "team": 1,
+      "beat": 60,
+      "tick": 1200,
+      "period": 2,
+      "trigger": "halftime",
+      "coachId": "tide_gpt_6_luna",
+      "directive": "Keep a two-runner raid, but add a third interceptor for the center; recover loose Tide flags first, then relay enemy flags home through the intact z=11/12 bridges.",
+      "rationale": "Midfield was the hottest lane, where both enemy runners were repeatedly seen carrying; their interceptors clustered near the chasm. We scored with throws but caught none, so require a nearby receiver and use interceptors to disrupt carriers while runners pressure the flag.",
+      "kitsBefore": [
+        "runner",
+        "runner",
+        "engineer",
+        "engineer",
+        "interceptor",
+        "interceptor"
+      ],
+      "kitsAfter": [
+        "runner",
+        "runner",
+        "engineer",
+        "interceptor",
+        "interceptor",
+        "interceptor"
+      ],
+      "kitsChanged": true,
+      "patchAttempted": true,
+      "patchApplied": true,
+      "rolledBack": false,
+      "rollbackReason": null,
+      "codeHashBefore": "1f8f1b90670bda54",
+      "codeHashAfter": "b2ad0651a8cf941e",
+      "codeDiff": "--- before (22 lines, 7156 chars)\n+++ after  (22 lines, 7160 chars)\n- if(m.kit==='interceptor'&&carrier){var bd=mdist(m.x,m.z,carrier.x,carrier.z);if(bd<=2){cmd=option(s,'tag');if(cmd){msg='\n+ if(m.kit==='interceptor'&&carrier){var bd=mdist(m.x,m.z,carrier.x,carrier.z);if(bd<=2){cmd=option(s,'tag');if(cmd){msg='"
+    },
+    {
+      "index": 9,
+      "team": 0,
+      "beat": 90,
+      "tick": 1800,
+      "period": 2,
+      "trigger": "timeout",
+      "coachId": "ember_gpt_6_luna",
+      "directive": "Hot-patch to split the defense: interceptors contest the two enemy carriers and intruders, while runners retrieve the loose enemy banner or support a carrier; avoid bunching on one target.",
+      "rationale": "The score is 0–1 and Tide has two runner carriers near our home, with heavy mid-lane sightings. The current controller sends every seat toward the nearest carrier, leaving no dedicated flag recovery or offensive pressure. This patch prioritizes immediate tags and bolas, assigns interceptor coverage, and keeps runners on the scoring route.",
+      "kitsBefore": [
+        "runner",
+        "runner",
+        "runner",
+        "interceptor",
+        "interceptor",
+        "interceptor"
+      ],
+      "kitsAfter": [
+        "runner",
+        "runner",
+        "runner",
+        "interceptor",
+        "interceptor",
+        "interceptor"
+      ],
+      "kitsChanged": false,
+      "patchAttempted": true,
+      "patchApplied": true,
+      "rolledBack": false,
+      "rollbackReason": null,
+      "codeHashBefore": "66f97348f59737a1",
+      "codeHashAfter": "27ff8eb4c7df117e",
+      "codeDiff": "--- before (126 lines, 5548 chars)\n+++ after  (134 lines, 6160 chars)\n-   function opt(seat, op, target) {\n-   var ef = null, of = null;\n-     if (obs.visibleFlags[f].team === obs.team) { of = obs.visibleFlags[f]; }\n-     else { ef = obs.visibleFlags[f]; }\n-   var foes = [], carrier = null;\n-     if (p.team !== obs.team) {\n-       foes.push(p);\n-       if (p.carrying !== null) { carrier = p; }\n-   var ownLoose = of && of.carrier === null && (of.x !== of.home[0] || of.z !== of.home[1]);\n-     for (var j = 0; j < foes.length; j++) {\n-       if (foes[j].carrying !== null) {\n-         var td = dist(m.x,m.z,foes[j].x,foes[j].z);\n+   function find(seat, op, target) {\n+   var enemyFlag = null, ownFlag = null;\n+     if (obs.visibleFlags[f].team === obs.team) { ownFlag = obs.visibleFlags[f]; }\n+     else { enemyFlag = obs.visibleFlags[f]; }\n+   var foes = [], carriers = [], friendlyFlagCarrier = null;\n+     if (p.team !== obs.team && p.carrying !== null) { foes.push(p); carriers.push(p); }\n+     if (p.team === obs.team && enemyFlag && p.carrying === 1 - obs.team) { friendlyFlagCarrier = p; }\n+   var ownLoose = ownFlag && ownFlag.carrier === null && (ownFlag.x !== ownFlag.home[0] || ownFlag.z !== ownFlag.home[1])\n+   carriers.sort(function(a, b) {\n+     var da = dist(a.x, a.z, obs.home[0], obs.home[1]);\n+     var db = dist(b.x, b.z, obs.home[0], obs.home[1]);\n+     return da - db;\n... (50 removed lines, 57 added lines total)"
+    }
+  ],
+  "llmTotals": {
+    "model": "gpt-6-luna",
+    "reasoningEffort": "low",
+    "totalCalls": 10,
+    "repairCalls": 1,
+    "failedCalls": 0,
+    "totalLatencyMs": 541245,
+    "wallClockMs": 351307,
+    "usage": {
+      "inputTokens": 199251,
+      "cachedInputTokens": 58880,
+      "outputTokens": 28339,
+      "reasoningOutputTokens": 0
+    }
+  },
+  "llmReceipts": [
+    {
+      "callIndex": 1,
+      "team": 1,
+      "teamName": "Tide",
+      "coachId": "tide_gpt_6_luna",
+      "beat": 0,
+      "tick": 0,
+      "period": 1,
+      "trigger": "kickoff",
+      "isRepairRetry": false,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "latencyMs": 60896,
+      "attempts": 1,
+      "ok": true,
+      "error": null,
+      "usage": {
+        "inputTokens": 19497,
+        "cachedInputTokens": 11776,
+        "outputTokens": 3221,
+        "reasoningOutputTokens": 0
+      },
+      "directive": "Split the raid across north and south: runners sprint for the enemy flag, engineers open the center gap and seed vision, while interceptors guard home and punish carriers.",
+      "rationale": "We have no enemy sightings or bridge rows yet. Twin-bridge routes offer safe crossings, but the one-plank center shortcut is a fast option if an engineer can repair it; keep interceptors ready to return our loose flag or stop a carrier.",
+      "requestedKits": [
+        "runner",
+        "runner",
+        "engineer",
+        "engineer",
+        "interceptor",
+        "interceptor"
+      ],
+      "patchAttempted": true,
+      "patchValid": true,
+      "validationError": null
+    },
+    {
+      "callIndex": 2,
+      "team": 0,
+      "teamName": "Ember",
+      "coachId": "ember_gpt_6_luna",
+      "beat": 0,
+      "tick": 0,
+      "period": 1,
+      "trigger": "kickoff",
+      "isRepairRetry": false,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "latencyMs": 83780,
+      "attempts": 1,
+      "ok": true,
+      "error": null,
+      "usage": {
+        "inputTokens": 19500,
+        "cachedInputTokens": 0,
+        "outputTokens": 4440,
+        "reasoningOutputTokens": 0
+      },
+      "directive": "Open a two-lane raid: runners retrieve and relay the banner, engineers open center and smoke the pedestal, interceptors guard home and punish carriers.",
+      "rationale": "Twin bridges favor fast relay pressure with a center shortcut. Keep both interceptors home-side for carrier tags and bolas while engineers build vision and remove pursuit routes.",
+      "requestedKits": [
+        "runner",
+        "runner",
+        "engineer",
+        "engineer",
+        "interceptor",
+        "interceptor"
+      ],
+      "patchAttempted": true,
+      "patchValid": true,
+      "validationError": null
+    },
+    {
+      "callIndex": 3,
+      "team": 0,
+      "teamName": "Ember",
+      "coachId": "ember_gpt_6_luna",
+      "beat": 30,
+      "tick": 600,
+      "period": 1,
+      "trigger": "timeout",
+      "isRepairRetry": false,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "latencyMs": 46955,
+      "attempts": 1,
+      "ok": true,
+      "error": null,
+      "usage": {
+        "inputTokens": 21738,
+        "cachedInputTokens": 11776,
+        "outputTokens": 2445,
+        "reasoningOutputTokens": 0
+      },
+      "directive": "Keep the center raid moving: send runners for the loose enemy banner, relay only to a nearby teammate, and put both interceptors on the south and home approaches to stop the carrier.",
+      "rationale": "We have stolen twice but made no relay throws or captures. Tide has a runner last seen carrying near our home and an engineer carrying at our pedestal; prioritize live carrier tags and return our loose flag. The center shortcut gaps remain open opportunities for an engineer.",
+      "requestedKits": null,
+      "patchAttempted": true,
+      "patchValid": true,
+      "validationError": null
+    },
+    {
+      "callIndex": 4,
+      "team": 1,
+      "teamName": "Tide",
+      "coachId": "tide_gpt_6_luna",
+      "beat": 30,
+      "tick": 600,
+      "period": 1,
+      "trigger": "timeout",
+      "isRepairRetry": false,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "latencyMs": 56092,
+      "attempts": 1,
+      "ok": true,
+      "error": null,
+      "usage": {
+        "inputTokens": 20750,
+        "cachedInputTokens": 0,
+        "outputTokens": 2964,
+        "reasoningOutputTokens": 0
+      },
+      "directive": "Patch now: intercept the runner carrying Tide’s flag near home, while both runners raid the loose Ember flag and engineers smoke and open a center crossing.",
+      "rationale": "Enemy runner 1 was last seen carrying our flag at (42,11), so prioritize a bola or tag near home. Enemy runner 0 carries our stolen flag near (8,7), making the enemy banner a likely loose target. Existing play has five steals but no captures or relay throws; this patch adds safe relay checks and targets the actual flags while preserving the movement and bridge helpers.",
+      "requestedKits": null,
+      "patchAttempted": true,
+      "patchValid": true,
+      "validationError": null
+    },
+    {
+      "callIndex": 5,
+      "team": 0,
+      "teamName": "Ember",
+      "coachId": "ember_gpt_6_luna",
+      "beat": 46,
+      "tick": 920,
+      "period": 1,
+      "trigger": "post_goal",
+      "isRepairRetry": false,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "latencyMs": 42950,
+      "attempts": 1,
+      "ok": true,
+      "error": null,
+      "usage": {
+        "inputTokens": 19928,
+        "cachedInputTokens": 0,
+        "outputTokens": 2221,
+        "reasoningOutputTokens": 0
+      },
+      "directive": "Patch defense: assign one interceptor to return our dropped flag, keep the second on the enemy-carrier lane, and stop sending every seat toward the loose enemy banner.",
+      "rationale": "Tide’s runner was last seen carrying near our home at (6,7), while an engineer also carried at our pedestal. The recent radio shows four seats converging on the enemy banner as Tide scored; redirect defenders to threats and recover our flag first.",
+      "requestedKits": null,
+      "patchAttempted": true,
+      "patchValid": true,
+      "validationError": null
+    },
+    {
+      "callIndex": 6,
+      "team": 1,
+      "teamName": "Tide",
+      "coachId": "tide_gpt_6_luna",
+      "beat": 46,
+      "tick": 920,
+      "period": 1,
+      "trigger": "post_goal",
+      "isRepairRetry": false,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "latencyMs": 56327,
+      "attempts": 1,
+      "ok": true,
+      "error": null,
+      "usage": {
+        "inputTokens": 20531,
+        "cachedInputTokens": 11776,
+        "outputTokens": 2972,
+        "reasoningOutputTokens": 0
+      },
+      "directive": "Keep the two enemy flag carriers under pressure, recover Tide’s loose banner, and drive the next raid through the north and south bridges with runners paired to interceptors.",
+      "rationale": "The capture came from a runner carrying Tide’s flag reaching x=33,z=9, while the other runner had the Ember flag deep at x=5,z=4. Central pressure dominated sightings; your 7 tags and 2 bolas helped, but zero catches on 2 throws and no plank placements show relays and center access did not contribute. Prioritize intercepting the return route and recovering your flag while preserving split-lane pressure.",
+      "requestedKits": null,
+      "patchAttempted": true,
+      "patchValid": false,
+      "validationError": "Compile failed: SyntaxError: Unexpected token '{'"
+    },
+    {
+      "callIndex": 7,
+      "team": 1,
+      "teamName": "Tide",
+      "coachId": "tide_gpt_6_luna",
+      "beat": 46,
+      "tick": 920,
+      "period": 1,
+      "trigger": "post_goal",
+      "isRepairRetry": true,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "latencyMs": 54461,
+      "attempts": 1,
+      "ok": true,
+      "error": null,
+      "usage": {
+        "inputTokens": 17353,
+        "cachedInputTokens": 0,
+        "outputTokens": 2878,
+        "reasoningOutputTokens": 0
+      },
+      "directive": "Fixed the missing closing parenthesis in findDig’s dirt and adjacency condition, which caused the syntax error. The code keeps the strategy and radio callouts intact.",
+      "rationale": "Automatic compiler-feedback repair retry",
+      "requestedKits": null,
+      "patchAttempted": true,
+      "patchValid": true,
+      "validationError": null
+    },
+    {
+      "callIndex": 8,
+      "team": 0,
+      "teamName": "Ember",
+      "coachId": "ember_gpt_6_luna",
+      "beat": 60,
+      "tick": 1200,
+      "period": 2,
+      "trigger": "halftime",
+      "isRepairRetry": false,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "latencyMs": 40683,
+      "attempts": 1,
+      "ok": true,
+      "error": null,
+      "usage": {
+        "inputTokens": 19746,
+        "cachedInputTokens": 11776,
+        "outputTokens": 2046,
+        "reasoningOutputTokens": 0
+      },
+      "directive": "Re-draft for defense: field 3 interceptors and 3 runners; use one runner to retrieve and relay, keep two interceptors on our side to stop carriers, and send the third to contest the center.",
+      "rationale": "Tide’s two runners and two engineers repeatedly carried together through the center and scored once. The center shortcut gaps are repairable, but at 0–1 the urgent need is reliable carrier tags while keeping enough speed to retrieve their flag.",
+      "requestedKits": [
+        "runner",
+        "runner",
+        "runner",
+        "interceptor",
+        "interceptor",
+        "interceptor"
+      ],
+      "patchAttempted": true,
+      "patchValid": true,
+      "validationError": null
+    },
+    {
+      "callIndex": 9,
+      "team": 1,
+      "teamName": "Tide",
+      "coachId": "tide_gpt_6_luna",
+      "beat": 60,
+      "tick": 1200,
+      "period": 2,
+      "trigger": "halftime",
+      "isRepairRetry": false,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "latencyMs": 56317,
+      "attempts": 1,
+      "ok": true,
+      "error": null,
+      "usage": {
+        "inputTokens": 20593,
+        "cachedInputTokens": 11776,
+        "outputTokens": 2954,
+        "reasoningOutputTokens": 0
+      },
+      "directive": "Keep a two-runner raid, but add a third interceptor for the center; recover loose Tide flags first, then relay enemy flags home through the intact z=11/12 bridges.",
+      "rationale": "Midfield was the hottest lane, where both enemy runners were repeatedly seen carrying; their interceptors clustered near the chasm. We scored with throws but caught none, so require a nearby receiver and use interceptors to disrupt carriers while runners pressure the flag.",
+      "requestedKits": [
+        "runner",
+        "runner",
+        "engineer",
+        "interceptor",
+        "interceptor",
+        "interceptor"
+      ],
+      "patchAttempted": true,
+      "patchValid": true,
+      "validationError": null
+    },
+    {
+      "callIndex": 10,
+      "team": 0,
+      "teamName": "Ember",
+      "coachId": "ember_gpt_6_luna",
+      "beat": 90,
+      "tick": 1800,
+      "period": 2,
+      "trigger": "timeout",
+      "isRepairRetry": false,
+      "model": "gpt-6-luna",
+      "reasoningEffort": "low",
+      "latencyMs": 42784,
+      "attempts": 1,
+      "ok": true,
+      "error": null,
+      "usage": {
+        "inputTokens": 19615,
+        "cachedInputTokens": 0,
+        "outputTokens": 2198,
+        "reasoningOutputTokens": 0
+      },
+      "directive": "Hot-patch to split the defense: interceptors contest the two enemy carriers and intruders, while runners retrieve the loose enemy banner or support a carrier; avoid bunching on one target.",
+      "rationale": "The score is 0–1 and Tide has two runner carriers near our home, with heavy mid-lane sightings. The current controller sends every seat toward the nearest carrier, leaving no dedicated flag recovery or offensive pressure. This patch prioritizes immediate tags and bolas, assigns interceptor coverage, and keeps runners on the scoring route.",
+      "requestedKits": null,
+      "patchAttempted": true,
+      "patchValid": true,
+      "validationError": null
+    }
+  ],
+  "sampleRadioComms": {
+    "ember": [
+      {
+        "beat": 6,
+        "from": 0,
+        "text": "Runner advancing on the enemy banner!"
+      },
+      {
+        "beat": 6,
+        "from": 2,
+        "text": "Taking the ridge to support the raid!"
+      },
+      {
+        "beat": 6,
+        "from": 3,
+        "text": "Breaking the crossing under their pursuers!"
+      },
+      {
+        "beat": 6,
+        "from": 4,
+        "text": "Holding home side and watching the crossing!"
+      },
+      {
+        "beat": 10,
+        "from": 1,
+        "text": "Banner secured; driving it home!"
+      },
+      {
+        "beat": 11,
+        "from": 5,
+        "text": "Bola on the enemy carrier!"
+      },
+      {
+        "beat": 13,
+        "from": 2,
+        "text": "Smoke screen up; push through the cloud!"
+      },
+      {
+        "beat": 20,
+        "from": 2,
+        "text": "Tag on the banner carrier!"
+      },
+      {
+        "beat": 30,
+        "from": 4,
+        "text": "Covering home and watching the approach!"
+      },
+      {
+        "beat": 38,
+        "from": 0,
+        "text": "Enemy banner loose; moving to retrieve!"
+      },
+      {
+        "beat": 39,
+        "from": 2,
+        "text": "Bridging the center shortcut!"
+      },
+      {
+        "beat": 40,
+        "from": 0,
+        "text": "Closing on our carried banner for support!"
+      },
+      {
+        "beat": 44,
+        "from": 1,
+        "text": "Relaying the banner to a teammate ahead!"
+      },
+      {
+        "beat": 45,
+        "from": 4,
+        "text": "Lunge-tag on the intruder at home!"
+      },
+      {
+        "beat": 47,
+        "from": 3,
+        "text": "Smoke screen for the banner run!"
+      },
+      {
+        "beat": 54,
+        "from": 0,
+        "text": "Closing on their carrier to defend home!"
+      },
+      {
+        "beat": 56,
+        "from": 4,
+        "text": "Returning our loose banner!"
+      },
+      {
+        "beat": 60,
+        "from": 3,
+        "text": "Holding the home approach for a carrier lunge!"
+      },
+      {
+        "beat": 61,
+        "from": 2,
+        "text": "Runner advancing toward the enemy pedestal!"
+      },
+      {
+        "beat": 73,
+        "from": 3,
+        "text": "Bola on the enemy carrier near our line!"
+      },
+      {
+        "beat": 74,
+        "from": 3,
+        "text": "Tag on their banner carrier!"
+      },
+      {
+        "beat": 93,
+        "from": 3,
+        "text": "Covering separate approach to our home banner!"
+      },
+      {
+        "beat": 94,
+        "from": 3,
+        "text": "Bola on Tide carrier closing on our banner!"
+      },
+      {
+        "beat": 95,
+        "from": 0,
+        "text": "Runner advancing toward their pedestal!"
+      },
+      {
+        "beat": 97,
+        "from": 4,
+        "text": "Tag their banner carrier at our line!"
+      }
+    ],
+    "tide": [
+      {
+        "beat": 0,
+        "from": 6,
+        "text": "Runner raiding the north-south lane!"
+      },
+      {
+        "beat": 2,
+        "from": 8,
+        "text": "Setting up a safe crossing!"
+      },
+      {
+        "beat": 4,
+        "from": 8,
+        "text": "Beacon up watching the bridge!"
+      },
+      {
+        "beat": 4,
+        "from": 10,
+        "text": "Holding home, ready to intercept!"
+      },
+      {
+        "beat": 8,
+        "from": 10,
+        "text": "Lunge tagging the banner carrier!"
+      },
+      {
+        "beat": 10,
+        "from": 7,
+        "text": "Banner moving home!"
+      },
+      {
+        "beat": 10,
+        "from": 10,
+        "text": "Bola on enemy runner at river!"
+      },
+      {
+        "beat": 17,
+        "from": 9,
+        "text": "Smoke breach at their pedestal!"
+      },
+      {
+        "beat": 30,
+        "from": 6,
+        "text": "Runner raiding the flag lane!"
+      },
+      {
+        "beat": 30,
+        "from": 11,
+        "text": "Tagging the flag carrier!"
+      },
+      {
+        "beat": 37,
+        "from": 7,
+        "text": "Relaying banner to a waiting teammate!"
+      },
+      {
+        "beat": 41,
+        "from": 10,
+        "text": "Bola on enemy runner near home!"
+      },
+      {
+        "beat": 70,
+        "from": 10,
+        "text": "Bola on enemy runner at midfield!"
+      },
+      {
+        "beat": 101,
+        "from": 9,
+        "text": "Lunge tagging their banner carrier!"
+      }
+    ]
+  },
+  "finalControllers": {
+    "emberLines": 134,
+    "tideLines": 22
+  }
+}
