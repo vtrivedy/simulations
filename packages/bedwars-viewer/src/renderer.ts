@@ -627,6 +627,9 @@ export class BedwarsRenderer {
     // Island team nameplates floating cleanly just outside each corner island
     this.drawIslandCornerTags(ctx, curFrame, params.replay.teamModels, m);
 
+    // On-Map Landmark Labels (Center Emerald Citadel + 4 Diamond Mini-Islands)
+    this.drawLandmarkLabelsIso(ctx, m);
+
     // 2. Comms arcs (behind/around players)
     if (params.overlays.comms) {
       this.drawCommsVfxIso(ctx, curFrame, m, params.timeSec);
@@ -1302,6 +1305,66 @@ export class BedwarsRenderer {
     }
   }
 
+  private drawLandmarkLabelsIso(ctx: CanvasRenderingContext2D, m: IsoMetrics): void {
+    // 1. Center Emerald Citadel landmark pill positioned neatly below the obsidian island
+    const centerPos = this.isoProject(24.9, 24.9, -0.35, m);
+    this.drawLandmarkPill(
+      ctx,
+      centerPos.sx,
+      centerPos.sy + 14,
+      '◆ EMERALD CITADEL · TOP GEAR & PEARLS',
+      'rgba(6, 36, 26, 0.88)',
+      '#34D399',
+      '#ECFDF5',
+    );
+
+    // 2. Four Diamond Mini-Islands — compact cyan pills placed just outside each pad so bridges stay 100% clear!
+    const diaAnchors: ReadonlyArray<{ x: number; z: number; dx: number; dy: number }> = [
+      { x: 21, z: 4.1, dx: 0, dy: -8 }, // North
+      { x: 36.9, z: 21, dx: 18, dy: 4 }, // East
+      { x: 20, z: 36.9, dx: 0, dy: 14 }, // South
+      { x: 4.1, z: 20, dx: -18, dy: 4 }, // West
+    ];
+    for (const a of diaAnchors) {
+      const p = this.isoProject(a.x, a.z, 0.1, m);
+      this.drawLandmarkPill(
+        ctx,
+        p.sx + a.dx,
+        p.sy + a.dy,
+        '♦ UPGRADES',
+        'rgba(8, 36, 52, 0.86)',
+        '#38BDF8',
+        '#E0F2FE',
+      );
+    }
+  }
+
+  private drawLandmarkPill(
+    ctx: CanvasRenderingContext2D,
+    cx: number,
+    cy: number,
+    text: string,
+    bg: string,
+    border: string,
+    fg: string,
+  ): void {
+    ctx.save();
+    ctx.font = '800 9.5px "JetBrains Mono", monospace';
+    const w = ctx.measureText(text).width + 14;
+    const h = 18;
+    ctx.fillStyle = bg;
+    this.roundRect(ctx, cx - w / 2, cy - h / 2, w, h, 6);
+    ctx.fill();
+    ctx.strokeStyle = border;
+    ctx.lineWidth = 1.3;
+    ctx.stroke();
+    ctx.fillStyle = fg;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, cx, cy + 0.5);
+    ctx.restore();
+  }
+
   private drawIsoPlayer(
     ctx: CanvasRenderingContext2D,
     p: ReplayPlayerSnapshot,
@@ -1588,30 +1651,123 @@ export class BedwarsRenderer {
     m: IsoMetrics,
     timeSec: number,
   ): void {
-    const animT = frac > 0.02 ? frac : 0.42;
+    const animT = frac > 0.02 ? frac : 0.45;
+    const seatPos = (sid?: SeatId): { x: number; z: number } | null => {
+      if (sid === undefined) return null;
+      const cur = curFrame.players[sid];
+      const prev = prevFrame.players[sid];
+      if (cur && cur.status === 'alive') return { x: cur.x, z: cur.z };
+      if (prev) return { x: prev.x, z: prev.z };
+      return cur ? { x: cur.x, z: cur.z } : null;
+    };
+
+    const drawArrowLine = (
+      ax: number,
+      ay: number,
+      bx: number,
+      by: number,
+      color: string,
+      width: number,
+      dashed = false,
+    ) => {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineCap = 'round';
+      if (dashed) {
+        ctx.setLineDash([7, 4]);
+        ctx.lineDashOffset = -timeSec * 32;
+      }
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(bx, by);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Crisp arrowhead near destination
+      const ang = Math.atan2(by - ay, bx - ax);
+      const headLen = 9;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(bx, by);
+      ctx.lineTo(bx - headLen * Math.cos(ang - 0.45), by - headLen * Math.sin(ang - 0.45));
+      ctx.lineTo(bx - headLen * Math.cos(ang + 0.45), by - headLen * Math.sin(ang + 0.45));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    };
+
+    // Track TNT seats so bed_damage caused by TNT doesn't draw a duplicate melee bed beam
+    const tntSeats = new Set<SeatId>();
+    for (const ev of curFrame.events) {
+      if (ev.type === 'tnt' && ev.seatId !== undefined) tntSeats.add(ev.seatId);
+    }
 
     for (const ev of curFrame.events) {
-      if (ev.type === 'tnt' && ev.x !== undefined && ev.z !== undefined) {
+      // 1. Gem pickup popups (+1 ♦ cyan / +1 ◆ green drifting upward above player)
+      if (ev.type === 'gen_collect' && ev.seatId !== undefined) {
+        const match = ev.detail.match(/\+?(\d+)\s+(diamond|emerald)/i);
+        if (match) {
+          const amt = Number(match[1]);
+          const kind = match[2]!.toLowerCase();
+          const sp = seatPos(ev.seatId);
+          if (sp) {
+            const p = this.isoProject(sp.x, sp.z, 1.9 + animT * 0.7, m);
+            const isDia = kind === 'diamond';
+            this.drawCalloutBadge(
+              ctx,
+              p.sx,
+              p.sy - 12,
+              isDia ? `+${amt} ♦` : `+${amt} ◆`,
+              isDia ? '#0891B2' : '#047857',
+              isDia ? '#ECFEFF' : '#ECFDF5',
+            );
+          }
+        }
+      } else if (ev.type === 'tnt' && ev.x !== undefined && ev.z !== undefined) {
+        // 2. TNT throw arc from thrower -> detonation tile + dashed 3-tile blast radius + fiery blast ring
         const pos = this.isoProject(ev.x, ev.z, 0.5, m);
         const expand = easeOutCubic(animT);
-        const r = m.tw * (1.2 + expand * 3.1);
+        const blastRx = m.tw * 3.1;
+        const blastRy = m.th * 3.1;
+        const r = m.tw * (1.2 + expand * 2.4);
+
+        const thrower = seatPos(ev.seatId);
+        if (thrower && (thrower.x !== ev.x || thrower.z !== ev.z)) {
+          const from = this.isoProject(thrower.x, thrower.z, 1.1, m);
+          const midX = (from.sx + pos.sx) * 0.5;
+          const midY = Math.min(from.sy, pos.sy) - 38;
+          ctx.save();
+          ctx.strokeStyle = 'rgba(251, 146, 60, 0.95)';
+          ctx.lineWidth = 2.8;
+          ctx.setLineDash([6, 4]);
+          ctx.lineDashOffset = -timeSec * 36;
+          ctx.beginPath();
+          ctx.moveTo(from.sx, from.sy);
+          ctx.quadraticCurveTo(midX, midY, pos.sx, pos.sy);
+          ctx.stroke();
+          ctx.restore();
+        }
 
         ctx.save();
-        // Fiery shockwave outer ring
+        // Dashed 3-tile TNT blast radius indicator
+        ctx.strokeStyle = 'rgba(251, 146, 60, 0.85)';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([7, 5]);
+        ctx.beginPath();
+        ctx.ellipse(pos.sx, pos.sy, blastRx, blastRy, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Fiery shockwave fill
         const grad = ctx.createRadialGradient(pos.sx, pos.sy, r * 0.1, pos.sx, pos.sy, r);
-        grad.addColorStop(0, `rgba(255, 245, 160, ${0.85 * (1 - expand * 0.5)})`);
-        grad.addColorStop(0.5, `rgba(251, 146, 60, ${0.65 * (1 - expand * 0.5)})`);
+        grad.addColorStop(0, `rgba(255, 245, 160, ${0.85 * (1 - expand * 0.45)})`);
+        grad.addColorStop(0.5, `rgba(251, 146, 60, ${0.65 * (1 - expand * 0.45)})`);
         grad.addColorStop(1, 'rgba(239, 68, 68, 0)');
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.ellipse(pos.sx, pos.sy, r, r * 0.58, 0, 0, Math.PI * 2);
         ctx.fill();
-
-        ctx.strokeStyle = `rgba(254, 215, 102, ${1 - expand * 0.65})`;
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.ellipse(pos.sx, pos.sy, r, r * 0.58, 0, 0, Math.PI * 2);
-        ctx.stroke();
 
         this.drawCalloutBadge(ctx, pos.sx, pos.sy - m.bh * 2.2, '💥 TNT!', '#EA580C', '#FEF08A');
         ctx.restore();
@@ -1635,7 +1791,6 @@ export class BedwarsRenderer {
         ctx.stroke();
         ctx.setLineDash([]);
 
-        // Glowing ender orb along arc
         const u = clamp(animT, 0.15, 0.92);
         const orbX = (1 - u) * (1 - u) * from.sx + 2 * (1 - u) * u * midX + u * u * to.sx;
         const orbY = (1 - u) * (1 - u) * from.sy + 2 * (1 - u) * u * midY + u * u * to.sy;
@@ -1649,29 +1804,132 @@ export class BedwarsRenderer {
 
         this.drawCalloutBadge(ctx, midX, midY - 10, '🟣 PEARL!', '#7E22CE', '#F3E8FF');
         ctx.restore();
-      } else if (isBedBrokenEvent(ev)) {
+      } else if (ev.type === 'break_block' && ev.x !== undefined && ev.z !== undefined) {
+        // 3. Bridge-Break Void Trap: pulsing magenta/red crack box + shattered X + dashed beam from breaker -> tile!
+        const tileP = this.isoProject(ev.x, ev.z, 0, m);
+        const pulse = 0.85 + 0.15 * Math.sin(timeSec * 9);
+
+        ctx.save();
+        // Highlight exact broken wool diamond on the void
+        ctx.beginPath();
+        ctx.moveTo(tileP.sx, tileP.sy - m.th * 1.12 * pulse);
+        ctx.lineTo(tileP.sx + m.tw * 1.12 * pulse, tileP.sy);
+        ctx.lineTo(tileP.sx, tileP.sy + m.th * 1.12 * pulse);
+        ctx.lineTo(tileP.sx - m.tw * 1.12 * pulse, tileP.sy);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(232, 121, 249, 0.34)';
+        ctx.fill();
+        ctx.strokeStyle = '#F43F5E';
+        ctx.lineWidth = 2.4;
+        ctx.stroke();
+
+        // Shattered crack X inside tile
+        ctx.strokeStyle = '#FDF4FF';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(tileP.sx - m.tw * 0.48, tileP.sy - m.th * 0.45);
+        ctx.lineTo(tileP.sx + m.tw * 0.48, tileP.sy + m.th * 0.45);
+        ctx.moveTo(tileP.sx + m.tw * 0.48, tileP.sy - m.th * 0.45);
+        ctx.lineTo(tileP.sx - m.tw * 0.48, tileP.sy + m.th * 0.45);
+        ctx.stroke();
+
+        // Dashed magenta beam from breaker -> broken wool tile!
+        const breaker = seatPos(ev.seatId);
+        if (breaker) {
+          const from = this.isoProject(breaker.x, breaker.z, 1.0, m);
+          drawArrowLine(from.sx, from.sy, tileP.sx, tileP.sy, '#E879F9', 2.8, true);
+        }
+
+        const breakerTag =
+          ev.seatId !== undefined ? curFrame.players[ev.seatId]?.tag ?? '' : '';
+        this.drawMiniPill(
+          ctx,
+          tileP.sx,
+          tileP.sy + m.th + 11,
+          breakerTag ? `⛏ ${breakerTag} BROKE` : '⛏ BROKEN',
+          '#A21CAF',
+          '#FDF4FF',
+        );
+        ctx.restore();
+      } else if (ev.type === 'give' || ev.type === 'withdraw') {
+        // 4. Resource Handoffs (Player -> Teammate OR Player <-> Team Chest)
+        const actor = seatPos(ev.seatId);
+        if (!actor || ev.seatId === undefined) continue;
+        const team = curFrame.players[ev.seatId]?.team;
+        const chest = team !== undefined ? curFrame.chests[team] : undefined;
+
+        let fromWorld: { x: number; z: number } | null = null;
+        let toWorld: { x: number; z: number } | null = null;
+        if (ev.type === 'withdraw' && chest) {
+          fromWorld = { x: chest.x, z: chest.z };
+          toWorld = actor;
+        } else if (ev.targetSeatId !== undefined) {
+          fromWorld = actor;
+          toWorld = seatPos(ev.targetSeatId);
+        } else if (chest) {
+          fromWorld = actor;
+          toWorld = { x: chest.x, z: chest.z };
+        }
+
+        if (fromWorld && toWorld) {
+          const from = this.isoProject(fromWorld.x, fromWorld.z, 1.0, m);
+          const to = this.isoProject(toWorld.x, toWorld.z, 1.0, m);
+          const midX = (from.sx + to.sx) * 0.5;
+          const midY = Math.min(from.sy, to.sy) - 26;
+
+          ctx.save();
+          ctx.strokeStyle = '#2DD4BF';
+          ctx.lineWidth = 2.6;
+          ctx.setLineDash([5, 4]);
+          ctx.lineDashOffset = -timeSec * 30;
+          ctx.beginPath();
+          ctx.moveTo(from.sx, from.sy);
+          ctx.quadraticCurveTo(midX, midY, to.sx, to.sy);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          const act = curFrame.actions[ev.seatId];
+          let lbl = 'SHARE LOOT';
+          const amt = act?.amount;
+          const item = act?.item?.toLowerCase() ?? '';
+          if (amt && item === 'diamond') lbl = `+${amt} ♦`;
+          else if (amt && item === 'emerald') lbl = `+${amt} ◆`;
+          else if (amt && item) lbl = `+${amt} ${item.toUpperCase()}`;
+          this.drawMiniPill(ctx, midX, midY - 6, lbl, '#0F766E', '#CCFBF1');
+          ctx.restore();
+        }
+      } else if (isBedBrokenEvent(ev) || ev.type === 'bed_damage') {
+        // 5. Bed Strike beam from attacker -> enemy Bed + shatter shockwave on break
         const bx = ev.x ?? (ev.targetTeam !== undefined ? curFrame.beds[ev.targetTeam]?.x : undefined);
         const bz = ev.z ?? (ev.targetTeam !== undefined ? curFrame.beds[ev.targetTeam]?.z : undefined);
         if (bx === undefined || bz === undefined) continue;
         const pos = this.isoProject(bx, bz, 0.5, m);
-        const expand = easeOutCubic(animT);
-        const r = m.tw * (1.5 + expand * 3.6);
 
-        ctx.save();
-        ctx.strokeStyle = `rgba(239, 68, 68, ${1 - expand * 0.55})`;
-        ctx.lineWidth = 3.5;
-        ctx.beginPath();
-        ctx.ellipse(pos.sx, pos.sy, r, r * 0.55, 0, 0, Math.PI * 2);
-        ctx.stroke();
+        const att = seatPos(ev.seatId);
+        if (att && (ev.seatId === undefined || !tntSeats.has(ev.seatId))) {
+          const from = this.isoProject(att.x, att.z, 1.0, m);
+          drawArrowLine(from.sx, from.sy, pos.sx, pos.sy, '#F87171', 2.8, false);
+        }
 
-        ctx.strokeStyle = `rgba(253, 224, 71, ${0.9 - expand * 0.55})`;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.ellipse(pos.sx, pos.sy, r * 0.65, r * 0.36, 0, 0, Math.PI * 2);
-        ctx.stroke();
+        if (isBedBrokenEvent(ev)) {
+          const expand = easeOutCubic(animT);
+          const r = m.tw * (1.5 + expand * 3.6);
+          ctx.save();
+          ctx.strokeStyle = `rgba(239, 68, 68, ${1 - expand * 0.55})`;
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.ellipse(pos.sx, pos.sy, r, r * 0.55, 0, 0, Math.PI * 2);
+          ctx.stroke();
 
-        this.drawCalloutBadge(ctx, pos.sx, pos.sy - m.bh * 2.8, '🛏 BED DESTROYED!', '#DC2626', '#FFFFFF');
-        ctx.restore();
+          ctx.strokeStyle = `rgba(253, 224, 71, ${0.9 - expand * 0.55})`;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(pos.sx, pos.sy, r * 0.65, r * 0.36, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          this.drawCalloutBadge(ctx, pos.sx, pos.sy - m.bh * 2.8, '🛏 BED DESTROYED!', '#DC2626', '#FFFFFF');
+          ctx.restore();
+        }
       } else if (ev.type === 'kill' || ev.type === 'void_kill' || ev.type === 'final_kill') {
         const vic =
           ev.targetSeatId !== undefined
@@ -1684,35 +1942,65 @@ export class BedwarsRenderer {
 
         ctx.save();
         const burstR = m.tw * (0.9 + easeOutCubic(animT) * 1.4);
-        ctx.strokeStyle = isFinal ? '#FACC15' : isVoid ? '#38BDF8' : '#FB7185';
+        ctx.strokeStyle = isFinal ? '#FACC15' : isVoid ? '#E879F9' : '#FB7185';
         ctx.lineWidth = 2.6;
         ctx.beginPath();
         ctx.arc(pos.sx, pos.sy, burstR, 0, Math.PI * 2);
         ctx.stroke();
 
-        const label = isFinal ? '💀 FINAL KILL!' : isVoid ? '🌊 VOID KO!' : '⚔ KO!';
-        const bg = isFinal ? '#B91C1C' : isVoid ? '#0369A1' : '#334155';
-        this.drawCalloutBadge(ctx, pos.sx, pos.sy - m.bh * 2.2, label, bg, '#FEF08A');
+        const label = isVoid
+          ? isFinal
+            ? '🕳️ VOID FINAL!'
+            : '🕳️ VOID KO!'
+          : isFinal
+            ? '💀 FINAL KILL!'
+            : '⚔ KO!';
+        const bg = isVoid ? '#7E22CE' : isFinal ? '#B91C1C' : '#334155';
+        this.drawCalloutBadge(ctx, pos.sx, pos.sy - m.bh * 2.3, label, bg, '#FEF08A');
         ctx.restore();
       } else if (ev.type === 'attack' && ev.seatId !== undefined && ev.targetSeatId !== undefined) {
-        const att = curFrame.players[ev.seatId];
-        const vic = curFrame.players[ev.targetSeatId];
-        if (!att || !vic || att.status !== 'alive' || vic.status !== 'alive') continue;
-        const a = this.isoProject(att.x, att.z, 0.85, m);
-        const b = this.isoProject(vic.x, vic.z, 0.85, m);
+        // 6. Melee Combat: glowing strike line + arrowhead + bold floating red damage popup (-N HP)!
+        const att = seatPos(ev.seatId);
+        const vic = seatPos(ev.targetSeatId);
+        if (!att || !vic) continue;
+        const a = this.isoProject(att.x, att.z, 0.95, m);
+        const b = this.isoProject(vic.x, vic.z, 0.95, m);
+
         ctx.save();
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.82)';
-        ctx.lineWidth = 2;
+        // Outer glow stroke
+        ctx.strokeStyle = 'rgba(248, 113, 113, 0.45)';
+        ctx.lineWidth = 6;
+        ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(a.sx, a.sy);
         ctx.lineTo(b.sx, b.sy);
         ctx.stroke();
+        drawArrowLine(a.sx, a.sy, b.sx, b.sy, '#FEF08A', 2.4, false);
+
+        // Impact spark star at victim
+        ctx.fillStyle = '#EF4444';
+        ctx.beginPath();
+        ctx.arc(b.sx, b.sy, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        const dmgMatch = ev.detail.match(/for\s+(\d+)\s+dmg/i);
+        if (dmgMatch) {
+          const dmg = Number(dmgMatch[1]);
+          this.drawCalloutBadge(
+            ctx,
+            b.sx + 18,
+            b.sy - 26 - animT * 8,
+            `-${dmg} HP`,
+            '#DC2626',
+            '#FFFFFF',
+          );
+        }
         ctx.restore();
       } else if (ev.type === 'heal' && ev.seatId !== undefined) {
         const p = curFrame.players[ev.seatId];
         if (!p || p.status !== 'alive') continue;
         const pos = this.isoProject(p.x, p.z, 1.4, m);
-        this.drawMiniPill(ctx, pos.sx, pos.sy - 14, '+HP 🍎', '#B45309', '#FEF08A');
+        this.drawMiniPill(ctx, pos.sx, pos.sy - 14, '+8 HP 🍎', '#4D7C0F', '#ECFCCB');
       }
     }
   }
@@ -1977,17 +2265,64 @@ export class BedwarsRenderer {
       this.playerHitboxes.push({ seatId: p.seatId, sx: px, sy: py, r: Math.max(14, r + 4) });
     }
 
-    // 2D VFX for TNT & Pearl
+    // 2D On-Map Landmark Labels (Center Emerald Citadel + 4 Diamond Pads)
+    this.drawLandmarkPill(
+      ctx,
+      g.ox + 21 * g.cell,
+      g.oy + 26.1 * g.cell,
+      '◆ EMERALD CITADEL',
+      'rgba(6, 36, 26, 0.88)',
+      '#34D399',
+      '#ECFDF5',
+    );
+    const dia2d: readonly [number, number][] = [
+      [21.5, 4.4],
+      [37.2, 21.5],
+      [20.5, 37.6],
+      [4.5, 20.5],
+    ];
+    for (const [dx, dz] of dia2d) {
+      this.drawLandmarkPill(
+        ctx,
+        g.ox + dx * g.cell,
+        g.oy + dz * g.cell,
+        '♦ UPGRADES',
+        'rgba(8, 36, 52, 0.86)',
+        '#38BDF8',
+        '#E0F2FE',
+      );
+    }
+
+    // 2D VFX for TNT, Pearl, Break-Block Void Traps, Melee Strikes & Resource Handoffs
+    const seat2D = (sid?: SeatId) => {
+      if (sid === undefined) return null;
+      const cur = curFrame.players[sid];
+      const prev = prevFrame.players[sid];
+      const pt = cur && cur.status === 'alive' ? cur : prev ?? cur;
+      return pt ? { x: g.ox + (pt.x + 0.5) * g.cell, y: g.oy + (pt.z + 0.5) * g.cell } : null;
+    };
+
     for (const ev of curFrame.events) {
       if (ev.type === 'tnt' && ev.x !== undefined && ev.z !== undefined) {
         const tx = g.ox + (ev.x + 0.5) * g.cell;
         const ty = g.oy + (ev.z + 0.5) * g.cell;
+        ctx.save();
         ctx.strokeStyle = '#FB923C';
-        ctx.lineWidth = 3;
+        ctx.lineWidth = 2.6;
+        ctx.setLineDash([6, 4]);
         ctx.beginPath();
-        ctx.arc(tx, ty, g.cell * 2.8, 0, Math.PI * 2);
+        ctx.arc(tx, ty, g.cell * 3.0, 0, Math.PI * 2);
         ctx.stroke();
+        ctx.setLineDash([]);
+        const from = seat2D(ev.seatId);
+        if (from) {
+          ctx.beginPath();
+          ctx.moveTo(from.x, from.y);
+          ctx.lineTo(tx, ty);
+          ctx.stroke();
+        }
         this.drawCalloutBadge(ctx, tx, ty - g.cell * 1.6, '💥 TNT!', '#EA580C', '#FEF08A');
+        ctx.restore();
       } else if (ev.type === 'pearl' && ev.seatId !== undefined && ev.x !== undefined && ev.z !== undefined) {
         const prevP = prevFrame.players[ev.seatId];
         if (!prevP) continue;
@@ -2003,6 +2338,43 @@ export class BedwarsRenderer {
         ctx.lineTo(tx, ty);
         ctx.stroke();
         ctx.setLineDash([]);
+      } else if (ev.type === 'break_block' && ev.x !== undefined && ev.z !== undefined) {
+        const tx = g.ox + (ev.x + 0.5) * g.cell;
+        const ty = g.oy + (ev.z + 0.5) * g.cell;
+        ctx.save();
+        ctx.fillStyle = 'rgba(232, 121, 249, 0.35)';
+        ctx.fillRect(g.ox + ev.x * g.cell, g.oy + ev.z * g.cell, g.cell, g.cell);
+        ctx.strokeStyle = '#F43F5E';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(g.ox + ev.x * g.cell, g.oy + ev.z * g.cell, g.cell, g.cell);
+        const from = seat2D(ev.seatId);
+        if (from) {
+          ctx.strokeStyle = '#E879F9';
+          ctx.setLineDash([5, 3]);
+          ctx.beginPath();
+          ctx.moveTo(from.x, from.y);
+          ctx.lineTo(tx, ty);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        ctx.restore();
+      } else if (ev.type === 'attack' && ev.seatId !== undefined && ev.targetSeatId !== undefined) {
+        const a = seat2D(ev.seatId);
+        const b = seat2D(ev.targetSeatId);
+        if (a && b) {
+          ctx.save();
+          ctx.strokeStyle = '#FDE047';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+          const dmgMatch = ev.detail.match(/for\s+(\d+)\s+dmg/i);
+          if (dmgMatch) {
+            this.drawMiniPill(ctx, b.x + 16, b.y - 12, `-${dmgMatch[1]} HP`, '#DC2626', '#FFFFFF');
+          }
+          ctx.restore();
+        }
       }
     }
   }
@@ -2354,9 +2726,11 @@ export class BedwarsRenderer {
 
       ctx.font = '700 12px "JetBrains Mono", monospace';
       ctx.fillStyle = '#FFFFFF';
-      const maxModelLen = 22;
-      const cleanModel = model.length > maxModelLen ? `${model.slice(0, maxModelLen - 1)}…` : model;
-      ctx.fillText(`2× ${cleanModel}`, px + 24 + prefixW, py + pillH * 0.5 + 0.5);
+      const maxModelLen = 24;
+      const prefixed = model.startsWith('2×') || model.startsWith('2x') ? model : `2× ${model}`;
+      const cleanModel =
+        prefixed.length > maxModelLen ? `${prefixed.slice(0, maxModelLen - 1)}…` : prefixed;
+      ctx.fillText(cleanModel, px + 24 + prefixW, py + pillH * 0.5 + 0.5);
     }
 
     ctx.restore();
@@ -2375,7 +2749,8 @@ export class BedwarsRenderer {
     const matchEnd = frame.events.find((e) => e.type === 'match_end');
     const suddenDeath = frame.events.find((e) => e.type === 'sudden_death');
     const bedBreak = frame.events.find((e) => isBedBrokenEvent(e));
-    const voidKill = frame.events.find((e) => e.type === 'void_kill');
+    const voidKills = frame.events.filter((e) => e.type === 'void_kill');
+    const voidKill = voidKills[0];
     const finalKill = frame.events.find((e) => isFinalKillEvent(e, frame));
     const tntEv = frame.events.find((e) => e.type === 'tnt');
     const upgradeEv = frame.events.find((e) => e.type === 'upgrade');
@@ -2415,15 +2790,28 @@ export class BedwarsRenderer {
         glow: 'rgba(239, 68, 68, 0.55)',
       };
     } else if (voidKill) {
-      const actor = seatTag(voidKill.seatId);
-      const victim = seatTag(voidKill.targetSeatId);
-      const suffix = isFinalKillEvent(voidKill, frame) ? ' (FINAL!)' : '';
-      headline = {
-        text: `🕳️ VOID TRAP! ${actor} DROPPED ${victim}!${suffix}`,
-        bg: 'rgba(88, 28, 135, 0.94)',
-        border: '#E879F9',
-        glow: 'rgba(192, 132, 252, 0.5)',
-      };
+      if (voidKills.length >= 2) {
+        const countWord = voidKills.length >= 3 ? 'TRIPLE' : 'DOUBLE';
+        const actors = Array.from(new Set(voidKills.map((e) => seatTag(e.seatId)))).join(' & ');
+        const victims = voidKills.map((e) => seatTag(e.targetSeatId)).join(', ');
+        const anyFinal = voidKills.some((e) => isFinalKillEvent(e, frame));
+        headline = {
+          text: `🕳️ ${countWord} VOID TRAP! ${actors} DROPPED ${victims}!${anyFinal ? ' (FINAL!)' : ''}`,
+          bg: 'rgba(88, 28, 135, 0.95)',
+          border: '#E879F9',
+          glow: 'rgba(192, 132, 252, 0.55)',
+        };
+      } else {
+        const actor = seatTag(voidKill.seatId);
+        const victim = seatTag(voidKill.targetSeatId);
+        const suffix = isFinalKillEvent(voidKill, frame) ? ' (FINAL!)' : '';
+        headline = {
+          text: `🕳️ VOID TRAP! ${actor} DROPPED ${victim}!${suffix}`,
+          bg: 'rgba(88, 28, 135, 0.94)',
+          border: '#E879F9',
+          glow: 'rgba(192, 132, 252, 0.5)',
+        };
+      }
     } else if (finalKill) {
       const victim = seatTag(finalKill.targetSeatId);
       headline = {

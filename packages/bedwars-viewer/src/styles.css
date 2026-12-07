@@ -368,37 +368,78 @@ body,
   background: rgba(255, 255, 255, 0.18);
 }
 
-/* === Bottom-Left Dual Diplomacy [ALL] + Private Team Comms Ticker === */
-.comms-ticker {
+/* === Split Bottom-Left Public Diplomacy vs Bottom-Right Private Team Comms Panels === */
+.comms-panel {
   position: fixed;
-  left: 12px;
-  bottom: 92px;
+  bottom: 88px;
   z-index: 15;
-  width: 340px;
-  max-width: calc(44vw - 16px);
+  width: 390px;
+  max-width: calc(46vw - 18px);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 7px 9px 8px;
+  border-radius: 11px;
+  background: rgba(13, 21, 38, 0.86);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(6, 12, 28, 0.42);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.comms-public {
+  left: 12px;
+  border: 1.5px solid rgba(250, 204, 21, 0.68);
+}
+
+.comms-private {
+  right: 12px;
+  border: 1.5px solid rgba(99, 102, 241, 0.72);
+}
+
+.comms-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.comms-public .comms-header {
+  color: #fde047;
+}
+
+.comms-private .comms-header {
+  color: #93c5fd;
+}
+
+.comms-list {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  pointer-events: none;
 }
 
 .comms-row {
   display: flex;
   align-items: baseline;
   gap: 6px;
-  padding: 5px 8px;
-  border-radius: 8px;
-  background: rgba(15, 23, 42, 0.82);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 11px;
-  line-height: 1.3;
-  box-shadow: 0 4px 14px rgba(6, 12, 28, 0.34);
+  padding: 4px 6px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 12px;
+  line-height: 1.32;
 }
 
-.comms-row.is-global {
-  border-color: rgba(253, 224, 71, 0.65);
-  background: rgba(24, 24, 48, 0.88);
+.comms-public .comms-row {
+  background: rgba(250, 204, 21, 0.07);
+}
+
+.comms-private .comms-row {
+  background: rgba(99, 102, 241, 0.09);
 }
 
 .comms-scope {
@@ -414,20 +455,20 @@ body,
   background: linear-gradient(90deg, #facc15, #fef08a);
   color: #1c1917;
 }
-.scope-team-0 { background: rgba(239, 68, 68, 0.25); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.6); }
-.scope-team-1 { background: rgba(59, 130, 246, 0.25); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.6); }
-.scope-team-2 { background: rgba(34, 197, 94, 0.25); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.6); }
-.scope-team-3 { background: rgba(245, 184, 24, 0.25); color: #fde047; border: 1px solid rgba(245, 184, 24, 0.6); }
+.scope-team-0 { background: rgba(239, 68, 68, 0.28); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.65); }
+.scope-team-1 { background: rgba(59, 130, 246, 0.28); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.65); }
+.scope-team-2 { background: rgba(34, 197, 94, 0.28); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.65); }
+.scope-team-3 { background: rgba(245, 184, 24, 0.28); color: #fde047; border: 1px solid rgba(245, 184, 24, 0.65); }
 
 .comms-sender {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   flex-shrink: 0;
 }
 
 .comms-text {
-  color: #f1f5f9;
+  color: #f8fafc;
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
@@ -438,7 +479,7 @@ body,
 .comms-beat {
   margin-left: auto;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 9.5px;
   color: var(--ink-muted);
   flex-shrink: 0;
 }

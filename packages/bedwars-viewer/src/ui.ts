@@ -47,7 +47,8 @@ export class BedwarsUi {
   private readonly headlineDotEl = document.getElementById('headline-dot')!;
   private readonly timelineTicksEl = document.getElementById('timeline-ticks')!;
   private readonly scrubberEl = document.getElementById('scrubber') as HTMLInputElement;
-  private readonly commsTickerEl = document.getElementById('comms-ticker')!;
+  private readonly commsPublicEl = document.getElementById('comms-public')!;
+  private readonly commsPrivateEl = document.getElementById('comms-private')!;
   private readonly drawerEl = document.getElementById('inspector-drawer')!;
   private readonly drawerBodyEl = document.getElementById('drawer-body')!;
   private readonly callbacks: UiCallbacks;
@@ -112,7 +113,7 @@ export class BedwarsUi {
 
       this.renderScoreboard(replay, frame);
       this.renderHeadline(frame);
-      this.renderCommsTicker(replay, idx, commsEnabled);
+      this.renderCommsPanels(replay, idx, commsEnabled, drawerOpen);
       if (drawerOpen) {
         this.renderDrawer(replay, idx, drawerTab, selectedSeat);
       }
@@ -201,46 +202,94 @@ export class BedwarsUi {
     }
   }
 
-  private renderCommsTicker(replay: LoadedReplay, frameIdx: number, enabled: boolean): void {
+  private renderCommsPanels(
+    replay: LoadedReplay,
+    frameIdx: number,
+    enabled: boolean,
+    drawerOpen: boolean,
+  ): void {
     if (!enabled) {
-      this.commsTickerEl.hidden = true;
+      this.commsPublicEl.hidden = true;
+      this.commsPrivateEl.hidden = true;
       return;
     }
 
-    // Gather most recent [ALL] Diplomacy + Private Team Radio messages up to current beat (last 10 beats window)
-    const recent: ChatMessage[] = [];
-    const startIdx = Math.max(0, frameIdx - 12);
-    for (let i = startIdx; i <= frameIdx; i++) {
+    // Gather recent Public Diplomacy [ALL] messages (wider window so truces/bluffs stay readable)
+    const publicMsgs: ChatMessage[] = [];
+    const pubStart = Math.max(0, frameIdx - 24);
+    for (let i = pubStart; i <= frameIdx; i++) {
       const f = replay.record.frames[i]!;
-      for (const gm of f.globalChat) recent.push(gm);
+      for (const gm of f.globalChat) publicMsgs.push(gm);
+    }
+    const pubSlice = publicMsgs.slice(-3);
+
+    if (pubSlice.length === 0) {
+      this.commsPublicEl.hidden = true;
+    } else {
+      this.commsPublicEl.hidden = false;
+      this.commsPublicEl.innerHTML = `
+        <div class="comms-header">
+          <span>📢 PUBLIC DIPLOMACY (ALL)</span>
+          <span class="mono" style="opacity:0.75">VISIBLE TO EVERYONE</span>
+        </div>
+        <div class="comms-list">
+          ${pubSlice
+            .map(
+              (msg) => `
+            <div class="comms-row">
+              <span class="comms-scope scope-team-${msg.team}">[${TEAM_NAMES[msg.team].toUpperCase()}]</span>
+              <span class="comms-sender" style="color:${TEAM_HEX[msg.team]}">${escapeHtml(msg.tag)}</span>
+              <span class="comms-text">${escapeHtml(msg.text)}</span>
+              <span class="comms-beat">B${msg.beat}</span>
+            </div>
+          `,
+            )
+            .join('')}
+        </div>
+      `;
+    }
+
+    // Gather recent Private Team Comms messages (auto-hide if Right Inspector Drawer is open!)
+    if (drawerOpen) {
+      this.commsPrivateEl.hidden = true;
+      return;
+    }
+
+    const privateMsgs: ChatMessage[] = [];
+    const privStart = Math.max(0, frameIdx - 14);
+    for (let i = privStart; i <= frameIdx; i++) {
+      const f = replay.record.frames[i]!;
       for (const teamMsgs of f.teamChat) {
-        for (const tm of teamMsgs) recent.push(tm);
+        for (const tm of teamMsgs) privateMsgs.push(tm);
       }
     }
+    const privSlice = privateMsgs.slice(-3);
 
-    // Keep latest 5 messages so islands stay completely clear!
-    const slice = recent.slice(-5);
-    if (slice.length === 0) {
-      this.commsTickerEl.hidden = true;
-      return;
+    if (privSlice.length === 0) {
+      this.commsPrivateEl.hidden = true;
+    } else {
+      this.commsPrivateEl.hidden = false;
+      this.commsPrivateEl.innerHTML = `
+        <div class="comms-header">
+          <span>🔒 PRIVATE TEAM COMMS</span>
+          <span class="mono" style="opacity:0.75">SECRET RADIO</span>
+        </div>
+        <div class="comms-list">
+          ${privSlice
+            .map(
+              (msg) => `
+            <div class="comms-row">
+              <span class="comms-scope scope-team-${msg.team}">[${TEAM_NAMES[msg.team].toUpperCase()}]</span>
+              <span class="comms-sender" style="color:${TEAM_HEX[msg.team]}">${escapeHtml(msg.tag)}</span>
+              <span class="comms-text">${escapeHtml(msg.text)}</span>
+              <span class="comms-beat">B${msg.beat}</span>
+            </div>
+          `,
+            )
+            .join('')}
+        </div>
+      `;
     }
-
-    this.commsTickerEl.hidden = false;
-    this.commsTickerEl.innerHTML = slice
-      .map((msg) => {
-        const isGlobal = msg.scope === 'all';
-        const scopeLabel = isGlobal ? 'ALL' : TEAM_NAMES[msg.team].toUpperCase();
-        const scopeCls = isGlobal ? 'scope-all' : `scope-team-${msg.team}`;
-        return `
-          <div class="comms-row ${isGlobal ? 'is-global' : ''}">
-            <span class="comms-scope ${scopeCls}">[${scopeLabel}]</span>
-            <span class="comms-sender" style="color:${TEAM_HEX[msg.team]}">${escapeHtml(msg.tag)}</span>
-            <span class="comms-text">${escapeHtml(msg.text)}</span>
-            <span class="comms-beat">B${msg.beat}</span>
-          </div>
-        `;
-      })
-      .join('');
   }
 
   private renderDrawer(

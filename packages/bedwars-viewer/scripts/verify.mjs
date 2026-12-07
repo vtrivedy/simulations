@@ -10,6 +10,10 @@ const distDir = path.resolve(pkgRoot, 'dist');
 const outDir = path.resolve(pkgRoot, 'screenshots');
 const proofPath =
   '/Users/vivektrivedy/.gemini/antigravity/brain/f58ac5e2-e271-4228-a025-c0deb8a849e0/bedwars-viewer-check.png';
+const match2Beat07Path =
+  '/Users/vivektrivedy/.gemini/antigravity/brain/f58ac5e2-e271-4228-a025-c0deb8a849e0/bedwars-clarity-beat07.png';
+const match2Beat58Path =
+  '/Users/vivektrivedy/.gemini/antigravity/brain/f58ac5e2-e271-4228-a025-c0deb8a849e0/bedwars-clarity-beat58.png';
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -190,12 +194,14 @@ async function main() {
 
     const hudCheck = await page.evaluate(() => {
       const cards = document.querySelectorAll('#scoreboard .team-card').length;
-      const commsVisible = document.getElementById('comms-ticker')?.hidden === false;
-      const commsRows = document.querySelectorAll('#comms-ticker .comms-row').length;
+      const publicVisible = document.getElementById('comms-public')?.hidden === false;
+      const privateVisible = document.getElementById('comms-private')?.hidden === false;
+      const publicRows = document.querySelectorAll('#comms-public .comms-row').length;
+      const privateRows = document.querySelectorAll('#comms-private .comms-row').length;
       const drawerHidden = document.getElementById('inspector-drawer')?.hidden === true;
-      return { cards, commsVisible, commsRows, drawerHidden };
+      return { cards, publicVisible, privateVisible, publicRows, privateRows, drawerHidden };
     });
-    if (hudCheck.cards !== 4 || !hudCheck.drawerHidden) {
+    if (hudCheck.cards !== 4 || !hudCheck.drawerHidden || !hudCheck.publicVisible || !hudCheck.privateVisible) {
       throw new Error(`HUD check failed: ${JSON.stringify(hudCheck)}`);
     }
 
@@ -241,6 +247,29 @@ async function main() {
     const shot3 = path.join(outDir, '03-3d-player-inspector.png');
     await page.screenshot({ path: shot3 });
 
+    // 5. Match 2 (bedwars-8agents-codex-vs-claude) clarity proof screenshots at Beat 7 & Beat 58
+    await page.evaluate(async () => {
+      await window.__bedwarsViewer.loadBuiltin('bedwars-8agents-codex-vs-claude');
+      window.__bedwarsViewer.setPlaying(false);
+      window.__bedwarsViewer.setCameraMode('broadcast3d');
+      window.__bedwarsViewer.setAutoCam(false);
+      window.__bedwarsViewer.resetCamera();
+      window.__bedwarsViewer.setPerspective('all');
+      window.__bedwarsViewer.setOverlay('comms', true);
+      window.__bedwarsViewer.setDrawer(false);
+      window.__bedwarsViewer.setBeat(7);
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    });
+    await page.waitForTimeout(220);
+    await page.screenshot({ path: match2Beat07Path });
+
+    await page.evaluate(async () => {
+      window.__bedwarsViewer.setBeat(58);
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    });
+    await page.waitForTimeout(220);
+    await page.screenshot({ path: match2Beat58Path });
+
     if (consoleErrors.length > 0 || pageErrors.length > 0) {
       throw new Error(`Console/Page errors: ${JSON.stringify({ consoleErrors, pageErrors })}`);
     }
@@ -258,6 +287,7 @@ async function main() {
           consoleErrors: 0,
           pageErrors: 0,
           proofScreenshot: proofPath,
+          match2Proofs: [match2Beat07Path, match2Beat58Path],
           slowMoBeatsCount: s1.slowMoFocusBeats.length,
           screenshots: [shot0, shot1, shot2, shot3],
         },
