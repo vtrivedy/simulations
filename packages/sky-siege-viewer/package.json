@@ -1,0 +1,21 @@
+{
+  "name": "@simulations/sky-siege-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Minecraft-style 3D Isometric Voxel Broadcast Viewer for 4-Team Sky Siege (skysiege.v1)",
+  "scripts": {
+    "dev": "vite --port 5188",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4188",
+    "typecheck": "tsc --noEmit",
+    "gen-demo": "node scripts/gen-demo-replay.ts",
+    "verify": "node scripts/verify.mjs",
+    "record": "node scripts/record-video.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}

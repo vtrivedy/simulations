@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SKY SIEGE — 3D Isometric Voxel Broadcast Viewer</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231D5CA8'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23FACC15' stroke='%23FEF08A' stroke-width='2'/%3E%3Ctext x='16' y='20' font-size='12' font-weight='800' text-anchor='middle' fill='%23713F12'%3EG%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Full-bleed Minecraft 3D Sky Siege Arena Canvas -->
+      <canvas id="skysiege-canvas" aria-label="Sky Siege 4-Team 3D Isometric Voxel Arena"></canvas>
+
+      <!-- Drag-and-drop replay overlay -->
+      <div id="drop-overlay" class="drop-overlay" hidden>
+        <div class="drop-card">
+          <div class="drop-title">Drop Sky Siege Replay (.json / .json.gz)</div>
+          <div class="drop-sub">Supports <code>skysiege.v1</code> match records</div>
+        </div>
+      </div>
+
+      <!-- Compact Floating Top 4-Team Esports Broadcast Bar -->
+      <header id="hud-bar" class="hud-bar" role="banner">
+        <div class="hud-left">
+          <div class="hud-brand" title="Sky Siege 4-Team Voxel Broadcast">
+            <span class="brand-cube" aria-hidden="true"></span>
+            <span class="brand-name">SKY SIEGE</span>
+            <span id="live-badge" class="live-badge" hidden>● LIVE</span>
+          </div>
+
+          <div class="clock-cluster mono">
+            <span id="hud-clock" class="clock-beat">B000/55</span>
+            <span id="hud-sudden-death" class="sd-badge" hidden>🔥 SUDDEN DEATH</span>
+          </div>
+        </div>
+
+        <!-- 4-Team Scoreboard Cards (Red, Blue, Green, Yellow) -->
+        <div id="scoreboard" class="scoreboard" aria-label="4-Team Scoreboard"></div>
+
+        <!-- Camera, Fog-of-War, Inspector & Replay Controls -->
+        <div class="hud-controls">
+          <div class="seg-group" role="group" aria-label="Camera Mode">
+            <button id="btn-cam-3d" class="seg-btn is-active" type="button" title="3D Isometric Voxel View (1)">3D</button>
+            <button id="btn-cam-2d" class="seg-btn" type="button" title="Tactical Top-Down 2D Grid (2)">2D</button>
+          </div>
+
+          <button id="btn-autocam" class="pill-btn is-active" type="button" title="Smart Broadcast Auto-Cam (C)">
+            Auto-Cam
+          </button>
+
+          <div class="seg-group fog-group" role="group" aria-label="Fog of War Perspective">
+            <button id="btn-fog-all" class="seg-btn is-active" type="button" title="Omniscient Broadcast">All</button>
+            <button id="btn-fog-red" class="seg-btn seg-red" type="button" title="Red Team Fog (13 tiles)">R</button>
+            <button id="btn-fog-blue" class="seg-btn seg-blue" type="button" title="Blue Team Fog (13 tiles)">B</button>
+            <button id="btn-fog-green" class="seg-btn seg-green" type="button" title="Green Team Fog (13 tiles)">G</button>
+            <button id="btn-fog-yellow" class="seg-btn seg-yellow" type="button" title="Yellow Team Fog (13 tiles)">Y</button>
+            <button id="btn-fog-seat" class="seg-btn seg-seat" type="button" title="Selected Seat Fog (click player)">Seat</button>
+          </div>
+
+          <button id="btn-ov-comms" class="pill-btn is-active" type="button" title="Toggle Comms Feed &amp; Radio Arcs">
+            Comms
+          </button>
+          <button id="btn-ov-grid" class="pill-btn" type="button" title="Toggle Coordinate Guides">
+            Grid
+          </button>
+          <button id="btn-drawer" class="pill-btn drawer-btn" type="button" title="Toggle Inspector Drawer (D)" aria-expanded="false">
+            Inspector <kbd>D</kbd>
+          </button>
+
+          <div class="replay-loader">
+            <select id="replay-select" class="replay-select" aria-label="Select Replay"></select>
+            <label class="icon-btn" for="replay-file-input" title="Upload .json or .json.gz replay">
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 10.5V2.5M4.8 5.5 8 2.3l3.2 3.2" />
+                <path d="M2.5 11.2v1.3a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-1.3" />
+              </svg>
+            </label>
+            <input id="replay-file-input" type="file" accept=".json,.gz,.json.gz" hidden />
+          </div>
+        </div>
+      </header>
+
+      <!-- Bottom-Left Public Diplomacy [ALL] Panel -->
+      <aside id="comms-public" class="comms-panel comms-public" hidden aria-label="Public Diplomacy Chat (ALL)"></aside>
+
+      <!-- Bottom-Right Private Team Comms Panel (auto-hides when Inspector Drawer opens) -->
+      <aside id="comms-private" class="comms-panel comms-private" hidden aria-label="Private Team Comms"></aside>
+
+      <!-- Compact Bottom Floating Playback Timeline Scrubber Dock -->
+      <footer id="playback-dock" class="playback-dock" role="region" aria-label="Playback Timeline">
+        <div class="dock-top">
+          <div class="dock-controls">
+            <button id="btn-prev" class="icon-btn" type="button" title="Previous Beat (←)" aria-label="Previous Beat">
+              <svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor">
+                <rect x="2.5" y="3" width="2" height="10" rx="0.6" />
+                <path d="M13 3.2a.5.5 0 0 0-.77-.42L5.5 7.58a.5.5 0 0 0 0 .84l6.73 4.8a.5.5 0 0 0 .77-.42V3.2Z" />
+              </svg>
+            </button>
+            <button id="btn-play" class="icon-btn play-btn" type="button" title="Play / Pause (Space)" aria-label="Play or Pause">
+              <svg id="icon-play" viewBox="0 0 16 16" width="11" height="11" fill="currentColor" style="display: none">
+                <path d="M4.2 2.6a.6.6 0 0 1 .9-.52l8.1 4.9a.6.6 0 0 1 0 1.04l-8.1 4.9a.6.6 0 0 1-.9-.52V2.6Z" />
+              </svg>
+              <svg id="icon-pause" viewBox="0 0 16 16" width="11" height="11" fill="currentColor">
+                <rect x="3.5" y="2.5" width="3.2" height="11" rx="1" />
+                <rect x="9.3" y="2.5" width="3.2" height="11" rx="1" />
+              </svg>
+            </button>
+            <button id="btn-next" class="icon-btn" type="button" title="Next Beat (→)" aria-label="Next Beat">
+              <svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor">
+                <rect x="11.5" y="3" width="2" height="10" rx="0.6" />
+                <path d="M3 3.2a.5.5 0 0 1 .77-.42l6.73 4.8a.5.5 0 0 1 0 .84l-6.73 4.8A.5.5 0 0 1 3 12.8V3.2Z" />
+              </svg>
+            </button>
+            <button id="btn-speed" class="speed-btn mono" type="button" title="Playback Speed (0.5× – 4×)">1×</button>
+            <button id="btn-reset-cam" class="icon-btn" type="button" title="Reset Camera (R)" aria-label="Reset Camera">
+              <svg viewBox="0 0 16 16" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" />
+              </svg>
+            </button>
+            <span id="beat-readout" class="beat-readout mono">B001/55</span>
+          </div>
+
+          <button id="headline-pill" class="headline-pill" type="button" title="Open Inspector Event Feed (D)">
+            <span id="headline-dot" class="headline-dot" aria-hidden="true"></span>
+            <span id="headline-text" class="headline-text">Loading Sky Siege replay…</span>
+          </button>
+
+          <div class="tl-legend" aria-hidden="true">
+            <span><i class="lg-dot lg-bed"></i>Bed</span>
+            <span><i class="lg-dot lg-bomb"></i>Bomb</span>
+            <span><i class="lg-dot lg-void"></i>Void KO</span>
+            <span><i class="lg-dot lg-fk"></i>Final KO</span>
+            <span><i class="lg-dot lg-sd"></i>Sudden Death</span>
+          </div>
+        </div>
+
+        <div class="scrubber-wrap">
+          <div id="timeline-ticks" class="timeline-ticks"></div>
+          <input
+            id="scrubber"
+            class="scrubber"
+            type="range"
+            min="0"
+            max="54"
+            step="1"
+            value="0"
+            aria-label="Match Beat Scrubber"
+          />
+        </div>
+      </footer>
+
+      <!-- Collapsible Right Inspector Drawer (Hidden by Default) -->
+      <aside id="inspector-drawer" class="inspector-drawer" hidden aria-label="Sky Siege Match Inspector">
+        <div class="drawer-head">
+          <div class="drawer-tabs" role="tablist">
+            <button id="tab-feed" class="drawer-tab is-active" type="button" role="tab" aria-selected="true">Feed</button>
+            <button id="tab-stats" class="drawer-tab" type="button" role="tab" aria-selected="false">4-Team Stats</button>
+            <button id="tab-player" class="drawer-tab" type="button" role="tab" aria-selected="false">Player Gear</button>
+          </div>
+          <button id="btn-close-drawer" class="icon-btn" type="button" title="Close Inspector (D / Esc)" aria-label="Close Inspector">
+            ✕
+          </button>
+        </div>
+        <div id="drawer-body" class="drawer-body"></div>
+      </aside>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
