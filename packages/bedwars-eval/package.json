@@ -1,0 +1,14 @@
+{
+  "name": "@simulations/bedwars-eval",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-dependency 4-Team Minecraft BedWars 8-seat autonomous MCP server, live Codex vs Claude runner, and Harbor 1.4 task harness",
+  "exports": {
+    ".": "./src/bedwars-mcp-server.ts",
+    "./mcp-server": "./src/bedwars-mcp-server.ts"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "live-8agents": "node src/run-bedwars-8agents.ts"
+  }
+}
