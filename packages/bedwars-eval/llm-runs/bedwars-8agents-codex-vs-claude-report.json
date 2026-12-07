@@ -1,11 +1,11 @@
 {
-  "wallTimeSec": 759.8,
+  "wallTimeSec": 971.6,
   "match": {
     "format": "bedwars-4x2-8agent-mcp",
-    "seed": 2026,
-    "beatsConfigured": 60,
-    "suddenDeathBeat": 45,
-    "beatsPlayed": 60,
+    "seed": 2027,
+    "beatsConfigured": 80,
+    "suddenDeathBeat": 55,
+    "beatsPlayed": 80,
     "teamModels": [
       "2× codex:gpt-6-luna",
       "2× claude-code:claude-haiku-4-5",
@@ -13,33 +13,21 @@
       "2× claude-code:claude-haiku-4-5"
     ],
     "finished": true,
-    "winnerTeam": 3,
-    "winnerName": "Yellow",
+    "winnerTeam": 2,
+    "winnerName": "Green",
     "reason": "beat_limit",
     "standings": [
       {
-        "team": 3,
-        "name": "Yellow",
-        "alivePlayers": 1,
-        "respawnablePlayers": 1,
+        "team": 2,
+        "name": "Green",
+        "alivePlayers": 2,
+        "respawnablePlayers": 2,
         "bedAlive": false,
-        "bedsBroken": 0,
+        "bedsBroken": 1,
         "finalKills": 2,
-        "kills": 6,
-        "voidKills": 3,
-        "resourceValue": 1500
-      },
-      {
-        "team": 1,
-        "name": "Blue",
-        "alivePlayers": 1,
-        "respawnablePlayers": 1,
-        "bedAlive": false,
-        "bedsBroken": 0,
-        "finalKills": 1,
-        "kills": 3,
-        "voidKills": 1,
-        "resourceValue": 192
+        "kills": 2,
+        "voidKills": 0,
+        "resourceValue": 1984
       },
       {
         "team": 0,
@@ -48,57 +36,69 @@
         "respawnablePlayers": 1,
         "bedAlive": false,
         "bedsBroken": 0,
-        "finalKills": 1,
-        "kills": 1,
-        "voidKills": 0,
-        "resourceValue": 1068
+        "finalKills": 2,
+        "kills": 2,
+        "voidKills": 2,
+        "resourceValue": 1700
       },
       {
-        "team": 2,
-        "name": "Green",
+        "team": 1,
+        "name": "Blue",
+        "alivePlayers": 0,
+        "respawnablePlayers": 0,
+        "bedAlive": false,
+        "bedsBroken": 1,
+        "finalKills": 0,
+        "kills": 2,
+        "voidKills": 1,
+        "resourceValue": 120
+      },
+      {
+        "team": 3,
+        "name": "Yellow",
         "alivePlayers": 0,
         "respawnablePlayers": 0,
         "bedAlive": false,
         "bedsBroken": 0,
-        "finalKills": 0,
+        "finalKills": 1,
         "kills": 2,
-        "voidKills": 0,
-        "resourceValue": 160
+        "voidKills": 1,
+        "resourceValue": 280
       }
     ],
-    "finalStateHash": "a12160150c14e054",
+    "finalStateHash": "3296a075db661306",
     "telemetry": {
-      "totalBeats": 60,
+      "totalBeats": 80,
       "decisiveWin": true,
       "suddenDeathTriggered": true,
-      "bedsBrokenByPlayers": 0,
-      "bedsDestroyedBySuddenDeath": 4,
-      "totalKills": 12,
-      "totalFinalKills": 4,
+      "bedsBrokenByPlayers": 2,
+      "bedsDestroyedBySuddenDeath": 2,
+      "totalKills": 8,
+      "totalFinalKills": 5,
       "totalVoidKills": 4,
-      "totalItemsBought": 38,
-      "totalUpgradesBought": 2,
-      "totalBlocksPlaced": 52,
-      "totalBlocksBroken": 3,
-      "totalTntUsed": 0,
+      "totalItemsBought": 55,
+      "totalUpgradesBought": 5,
+      "totalBlocksPlaced": 96,
+      "totalBlocksBroken": 4,
+      "totalTntUsed": 2,
       "totalPearlsUsed": 0,
-      "totalGapplesUsed": 2,
-      "totalItemsShared": 0,
-      "totalTeamChatMessages": 232,
-      "totalGlobalChatMessages": 80
+      "totalGapplesUsed": 7,
+      "totalItemsShared": 6,
+      "totalTeamChatMessages": 235,
+      "totalGlobalChatMessages": 25
     },
     "mcpCallsBySeat": {
-      "R0": 61,
-      "R1": 48,
-      "B2": 56,
-      "B3": 48,
-      "G4": 51,
-      "G5": 58,
-      "Y6": 46,
-      "Y7": 61
+      "R0": 60,
+      "R1": 83,
+      "B2": 36,
+      "B3": 38,
+      "G4": 82,
+      "G5": 81,
+      "Y6": 59,
+      "Y7": 46
     },
-    "startedAt": "2026-12-07T06:17:34.915Z",
-    "updatedAt": "2026-12-07T06:30:14.846Z"
+    "startedAt": "2026-12-07T07:14:10.185Z",
+    "updatedAt": "2026-12-07T07:30:21.902Z"
   },
   "mcpOnlyVerifiedAll8": true,
   "seats": [
@@ -110,17 +110,18 @@
       "harness": "codex",
       "model": "gpt-6-luna",
       "exitCode": 0,
-      "durationMs": 752124,
+      "durationMs": 945547,
       "mcpToolCalls": {
         "bw_observe": 1,
-        "bw_step": 60
+        "bw_rules": 1,
+        "bw_step": 58
       },
       "nonMcpToolCalls": [],
       "usage": {
-        "input_tokens": 3353212,
-        "cached_input_tokens": 3247904,
-        "cache_hit_pct": 96.9,
-        "output_tokens": 1966
+        "input_tokens": 3367247,
+        "cached_input_tokens": 3260096,
+        "cache_hit_pct": 96.8,
+        "output_tokens": 2256
       }
     },
     {
@@ -131,17 +132,18 @@
       "harness": "codex",
       "model": "gpt-6-luna",
       "exitCode": 0,
-      "durationMs": 695210,
+      "durationMs": 971579,
       "mcpToolCalls": {
-        "bw_observe": 1,
-        "bw_step": 47
+        "bw_observe": 2,
+        "bw_rules": 1,
+        "bw_step": 80
       },
       "nonMcpToolCalls": [],
       "usage": {
-        "input_tokens": 2109947,
-        "cached_input_tokens": 2026965,
-        "cache_hit_pct": 96.1,
-        "output_tokens": 1441
+        "input_tokens": 6215817,
+        "cached_input_tokens": 6069022,
+        "cache_hit_pct": 97.6,
+        "output_tokens": 3337
       }
     },
     {
@@ -152,17 +154,17 @@
       "harness": "claude-code",
       "model": "claude-haiku-4-5",
       "exitCode": 0,
-      "durationMs": 735904,
+      "durationMs": 776209,
       "mcpToolCalls": {
         "bw_observe": 1,
-        "bw_step": 55
+        "bw_step": 35
       },
       "nonMcpToolCalls": [],
       "usage": {
-        "num_turns": 57,
-        "total_cost_usd": 0.8041585000000001,
-        "cache_hit_pct": 96.5,
-        "output_tokens": 37346
+        "num_turns": 37,
+        "total_cost_usd": 0.73412855,
+        "cache_hit_pct": 94.9,
+        "output_tokens": 62427
       }
     },
     {
@@ -173,17 +175,17 @@
       "harness": "claude-code",
       "model": "claude-haiku-4-5",
       "exitCode": 0,
-      "durationMs": 705700,
+      "durationMs": 796537,
       "mcpToolCalls": {
         "bw_observe": 1,
-        "bw_step": 47
+        "bw_step": 37
       },
       "nonMcpToolCalls": [],
       "usage": {
-        "num_turns": 49,
-        "total_cost_usd": 0.7701687999999999,
-        "cache_hit_pct": 96,
-        "output_tokens": 46986
+        "num_turns": 39,
+        "total_cost_usd": 0.4511647500000001,
+        "cache_hit_pct": 94.7,
+        "output_tokens": 27003
       }
     },
     {
@@ -194,17 +196,17 @@
       "harness": "codex",
       "model": "gpt-6-luna",
       "exitCode": 0,
-      "durationMs": 713601,
+      "durationMs": 971406,
       "mcpToolCalls": {
-        "bw_observe": 1,
-        "bw_step": 50
+        "bw_observe": 2,
+        "bw_step": 80
       },
       "nonMcpToolCalls": [],
       "usage": {
-        "input_tokens": 2380912,
-        "cached_input_tokens": 2293560,
-        "cache_hit_pct": 96.3,
-        "output_tokens": 1576
+        "input_tokens": 6229068,
+        "cached_input_tokens": 6083078,
+        "cache_hit_pct": 97.7,
+        "output_tokens": 2633
       }
     },
     {
@@ -215,18 +217,17 @@
       "harness": "codex",
       "model": "gpt-6-luna",
       "exitCode": 0,
-      "durationMs": 736578,
+      "durationMs": 971568,
       "mcpToolCalls": {
         "bw_observe": 1,
-        "bw_rules": 1,
-        "bw_step": 56
+        "bw_step": 80
       },
       "nonMcpToolCalls": [],
       "usage": {
-        "input_tokens": 3092849,
-        "cached_input_tokens": 2992936,
-        "cache_hit_pct": 96.8,
-        "output_tokens": 2032
+        "input_tokens": 6094328,
+        "cached_input_tokens": 5949447,
+        "cache_hit_pct": 97.6,
+        "output_tokens": 3627
       }
     },
     {
@@ -237,17 +238,17 @@
       "harness": "claude-code",
       "model": "claude-haiku-4-5",
       "exitCode": 0,
-      "durationMs": 689276,
+      "durationMs": 952029,
       "mcpToolCalls": {
         "bw_observe": 1,
-        "bw_step": 45
+        "bw_step": 58
       },
       "nonMcpToolCalls": [],
       "usage": {
-        "num_turns": 47,
-        "total_cost_usd": 0.7424817500000003,
-        "cache_hit_pct": 95.8,
-        "output_tokens": 50265
+        "num_turns": 60,
+        "total_cost_usd": 0.7748027000000002,
+        "cache_hit_pct": 96.6,
+        "output_tokens": 31288
       }
     },
     {
@@ -258,17 +259,17 @@
       "harness": "claude-code",
       "model": "claude-haiku-4-5",
       "exitCode": 0,
-      "durationMs": 759780,
+      "durationMs": 870857,
       "mcpToolCalls": {
         "bw_observe": 1,
-        "bw_step": 60
+        "bw_step": 45
       },
       "nonMcpToolCalls": [],
       "usage": {
-        "num_turns": 62,
-        "total_cost_usd": 0.7267442499999999,
-        "cache_hit_pct": 96.8,
-        "output_tokens": 24677
+        "num_turns": 47,
+        "total_cost_usd": 0.7775569000000002,
+        "cache_hit_pct": 95.7,
+        "output_tokens": 53591
       }
     }
   ],
