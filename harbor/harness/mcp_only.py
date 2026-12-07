@@ -1,8 +1,8 @@
-"""Strict MCP-only Harbor 0.28+ harness adapters for Banner Run CTF.
+"""Strict MCP-only Harbor 0.28+ harness adapters for multi-agent simulation tasks.
 
-Locks Codex and Claude Code exclusively to the `ctf` Streamable HTTP MCP server
-(zero shell, zero file access, zero code execution, zero web search), following
-the `vtrivedy/puzzle-bench` MCP-only pattern.
+Locks Codex and Claude Code exclusively to the single Streamable HTTP MCP server
+declared in `task.toml` (e.g. `ctf`, `bw`, or `ss`) — zero shell, zero file access,
+zero code execution, zero web search — following the `vtrivedy/puzzle-bench` MCP-only pattern.
 """
 
 from __future__ import annotations
@@ -38,14 +38,24 @@ CODEX_NON_MCP_FEATURES = (
     "code_mode_interrupt",
 )
 
-TOOLS_NOTE = (
-    "For this task your ONLY tools are the Banner Run CTF MCP tools provided by the `ctf` "
-    "MCP server. Solve and play the match using those MCP tools alone. You have no shell, "
-    "no filesystem access, no code execution, and no web access."
-)
+def tools_note(server_name: str) -> str:
+    return (
+        f"For this task your ONLY tools are the MCP tools provided by the `{server_name}` "
+        "MCP server. Solve and play the match using those MCP tools alone. You have no shell, "
+        "no filesystem access, no code execution, and no web access."
+    )
+
+
+def _single_http_server(servers):
+    if len(servers) != 1 or servers[0].transport != "streamable-http" or not servers[0].name:
+        raise ValueError(
+            "MCP-only mode requires exactly one Streamable HTTP MCP server declared in task.toml."
+        )
+    return servers[0]
+
 
 CODEX_CATALOG = Path(__file__).with_name("codex-models.json")
-_REMOTE_CODEX_CATALOG = "/tmp/ctf-codex-model-catalog.json"
+_REMOTE_CODEX_CATALOG = "/tmp/mcp-only-codex-model-catalog.json"
 CLAUDE_MCP_OUTPUT_TOKENS = "1000000"
 
 
@@ -65,10 +75,13 @@ def codex_direct_catalog(model: str) -> dict:
     return catalog
 
 
-def codex_mcp_only_flags(catalog_path: str = _REMOTE_CODEX_CATALOG) -> list[str]:
+def codex_mcp_only_flags(
+    server_name: str = "ctf",
+    catalog_path: str = _REMOTE_CODEX_CATALOG,
+) -> list[str]:
     flags = [
         "-c", "web_search=disabled",
-        "-c", 'features.code_mode.direct_only_tool_namespaces=["mcp__ctf"]',
+        "-c", f'features.code_mode.direct_only_tool_namespaces=["mcp__{server_name}"]',
         "-c", "agents.enabled=false",
         "-c", "tools.experimental_request_user_input.enabled=false",
         "-c", f'model_catalog_json="{catalog_path}"',
@@ -77,7 +90,7 @@ def codex_mcp_only_flags(catalog_path: str = _REMOTE_CODEX_CATALOG) -> list[str]
         "-c", "include_permissions_instructions=false",
         "-c", "include_environment_context=false",
         "-c", "include_collaboration_mode_instructions=false",
-        "-c", f"developer_instructions={json.dumps(TOOLS_NOTE)}",
+        "-c", f"developer_instructions={json.dumps(tools_note(server_name))}",
     ]
     for feature in CODEX_NON_MCP_FEATURES:
         flags += ["--disable", feature]
@@ -85,7 +98,7 @@ def codex_mcp_only_flags(catalog_path: str = _REMOTE_CODEX_CATALOG) -> list[str]
 
 
 class CodexMcpOnly(HarborCodex):
-    """Harbor Codex adapter restricted strictly to `mcp__ctf` tools."""
+    """Harbor Codex adapter restricted strictly to the task's single Streamable HTTP MCP server."""
 
     async def run(self, instruction, environment, context):
         active_model = self._base_config.get("model") or self.model_name.split("/")[-1]
@@ -97,30 +110,31 @@ class CodexMcpOnly(HarborCodex):
 
     async def exec_as_agent(self, environment, command, env=None, cwd=None, timeout_sec=None):
         if "codex exec " in command:
+            server = _single_http_server(self.mcp_servers)
+            flags = codex_mcp_only_flags(server_name=server.name)
             enable = "--json --enable unified_exec "
             if enable in command:
-                command = command.replace(enable, "--json " + shlex.join(codex_mcp_only_flags()) + " ", 1)
+                command = command.replace(enable, "--json " + shlex.join(flags) + " ", 1)
             elif "--json " in command:
-                command = command.replace("--json ", "--json " + shlex.join(codex_mcp_only_flags()) + " ", 1)
+                command = command.replace("--json ", "--json " + shlex.join(flags) + " ", 1)
         return await super().exec_as_agent(environment, command, env=env, cwd=cwd, timeout_sec=timeout_sec)
 
 
 def claude_mcp_only_flags(servers, *, allow_oauth: bool = False) -> list[str]:
-    if len(servers) != 1 or servers[0].name != "ctf" or servers[0].transport != "streamable-http":
-        raise ValueError("MCP-only mode requires exactly one `ctf` Streamable HTTP MCP server.")
-    config = {"mcpServers": {"ctf": {"type": "http", "url": servers[0].url}}}
+    server = _single_http_server(servers)
+    config = {"mcpServers": {server.name: {"type": "http", "url": server.url}}}
     isolation = ["--setting-sources", "", "--disable-slash-commands"] if allow_oauth else ["--bare"]
     return [
         *isolation,
         "--tools", "",
         "--strict-mcp-config",
         "--mcp-config", json.dumps(config),
-        "--append-system-prompt", TOOLS_NOTE,
+        "--append-system-prompt", tools_note(server.name),
     ]
 
 
 class ClaudeCodeMcpOnly(HarborClaudeCode):
-    """Harbor Claude Code adapter restricted strictly to `mcp__ctf` tools."""
+    """Harbor Claude Code adapter restricted strictly to the task's single Streamable HTTP MCP server."""
 
     async def exec_as_agent(self, environment, command, env=None, cwd=None, timeout_sec=None):
         marker = "claude --verbose --output-format=stream-json "

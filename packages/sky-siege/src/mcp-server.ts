@@ -22,14 +22,25 @@
  *   - Atomically writes `skysiege-replay.json`, `skysiege-summary.json`, and `events.jsonl` on every beat
  */
 
-import { appendFileSync, mkdirSync, renameSync, writeFileSync } from 'node:fs';
+import { randomBytes, timingSafeEqual } from 'node:crypto';
+import {
+  appendFileSync,
+  chmodSync,
+  mkdirSync,
+  readFileSync,
+  renameSync,
+  writeFileSync,
+} from 'node:fs';
 import {
   createServer,
+  request as httpRequest,
   type IncomingMessage,
   type Server,
   type ServerResponse,
 } from 'node:http';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createBaselinePolicy } from './baselines.ts';
 import {
   assertStateInvariants,
   computeStandings,
@@ -42,17 +53,22 @@ import { assertZeroLeakObservation, observeSeat, renderSeatHudText } from './fog
 import { CENTER_GOLD_PADS, TEAM_ISLANDS } from './map-gen.ts';
 import { computeMatchTelemetry, createReplayRecorder, type ReplayRecorder } from './replay.ts';
 import {
+  BASELINE_ARCHETYPES,
+  DEFAULT_CONFIG,
   SEAT_COUNT,
   SEAT_TAGS,
   SHOP_COSTS,
+  TEAM_COUNT,
   TEAM_NAMES,
   teamOfSeat,
   teammateOfSeat,
   type ActionOp,
+  type BaselineArchetype,
   type MatchEvent,
   type MatchState,
   type SeatAction,
   type SeatId,
+  type SeatPolicy,
   type ShopItemId,
   type SkySiegeConfig,
   type TeamId,
@@ -654,7 +670,7 @@ async function handleJsonRpc(
   callTool: (
     name: string,
     args: Record<string, unknown>,
-  ) => Promise<{ text: string; isError: boolean }>,
+  ) => Promise<{ text: string; isError: boolean }> | { text: string; isError: boolean },
   serverName: string,
   msg: Record<string, unknown>,
 ): Promise<Record<string, unknown> | null> {
@@ -722,7 +738,7 @@ async function handleMcpHttpPost(
   callTool: (
     name: string,
     args: Record<string, unknown>,
-  ) => Promise<{ text: string; isError: boolean }>,
+  ) => Promise<{ text: string; isError: boolean }> | { text: string; isError: boolean },
   serverName: string,
 ): Promise<void> {
   try {
@@ -829,4 +845,536 @@ export function startSkySiegeMcpServer(
       resolveStart({ server, coordinator, port: boundPort });
     });
   });
+}
+
+// ============================================================================
+// Harbor 1.4 Single-Seat Episode Mode (`serve` / `finalize`)
+// ============================================================================
+
+export interface SkySiegeHarborEpisodeConfig {
+  host: string;
+  port: number;
+  outputDir: string;
+  seed: number;
+  maxBeats: number;
+  suddenDeathBeat: number;
+  controlledSeat: SeatId;
+  mateArchetype: BaselineArchetype;
+  rivalArchetypes: readonly [BaselineArchetype, BaselineArchetype, BaselineArchetype];
+  quiet?: boolean;
+}
+
+export class SkySiegeHarborEpisode {
+  readonly cfg: SkySiegeHarborEpisodeConfig;
+  readonly state: MatchState;
+  readonly recorder: ReplayRecorder;
+  readonly actionTrace: Array<{ beat: number; action: SeatAction }> = [];
+  readonly seatPolicies: Record<string, string> = {};
+  private readonly botPolicies = new Map<SeatId, SeatPolicy>();
+  private lastBeatEvents: MatchEvent[] = [];
+  private eventSeq = 0;
+  private callCounts: Record<string, number> = {};
+  private readonly startedAt = new Date().toISOString();
+  private finalized = false;
+
+  constructor(cfg: SkySiegeHarborEpisodeConfig) {
+    this.cfg = cfg;
+    mkdirSync(join(cfg.outputDir, 'workspace'), { recursive: true });
+    writeFileSync(join(cfg.outputDir, 'events.jsonl'), '', 'utf8');
+
+    this.state = createMatchState(cfg.seed, {
+      maxBeats: cfg.maxBeats,
+      suddenDeathBeat: cfg.suddenDeathBeat,
+    });
+
+    const controlledTeam = teamOfSeat(cfg.controlledSeat);
+    const rivalArchByTeam = new Map<TeamId, BaselineArchetype>();
+    let rivalIdx = 0;
+    for (let t = 0; t < TEAM_COUNT; t++) {
+      const tid = t as TeamId;
+      if (tid === controlledTeam) continue;
+      rivalArchByTeam.set(tid, cfg.rivalArchetypes[rivalIdx++]!);
+    }
+
+    const teamModelsArr: [string, string, string, string] = ['', '', '', ''];
+    for (let t = 0; t < TEAM_COUNT; t++) {
+      const tid = t as TeamId;
+      teamModelsArr[tid] =
+        tid === controlledTeam ? `agent+${cfg.mateArchetype}` : rivalArchByTeam.get(tid)!;
+    }
+
+    for (let s = 0; s < SEAT_COUNT; s++) {
+      const sid = s as SeatId;
+      const tag = SEAT_TAGS[sid]!;
+      if (sid === cfg.controlledSeat) {
+        this.seatPolicies[tag] = 'agent';
+      } else {
+        const tid = teamOfSeat(sid);
+        const arch = tid === controlledTeam ? cfg.mateArchetype : rivalArchByTeam.get(tid)!;
+        this.seatPolicies[tag] = arch;
+        this.botPolicies.set(sid, createBaselinePolicy(arch, cfg.seed, sid));
+      }
+    }
+
+    this.recorder = createReplayRecorder(this.state, teamModelsArr);
+    this.persistArtifacts();
+  }
+
+  getTools(): unknown[] {
+    return buildSkySiegeToolSchemas(this.cfg.controlledSeat);
+  }
+
+  private logEvent(tool: string, detail: Record<string, unknown>): void {
+    this.eventSeq += 1;
+    const sid = this.cfg.controlledSeat;
+    const team = teamOfSeat(sid);
+    appendJsonl(join(this.cfg.outputDir, 'events.jsonl'), {
+      event_id: this.eventSeq,
+      ts: new Date().toISOString(),
+      seatId: sid,
+      callsign: SEAT_TAGS[sid],
+      team,
+      teamName: TEAM_NAMES[team],
+      beat: this.state.beat,
+      tool,
+      ...detail,
+    });
+  }
+
+  private formatFinalBanner(): string | undefined {
+    if (!this.state.finished || !this.state.finalResult) return undefined;
+    const r = this.state.finalResult;
+    const table = r.standings
+      .map(
+        (st) =>
+          `#${st.rank} ${st.teamName}: active=${st.activePlayers} bed=${st.bedAlive ? 'ALIVE' : 'BROKEN'} bedsBroken=${st.bedsBroken} finalKills=${st.finalKills} kills=${st.kills} gold=${st.gold}`,
+      )
+      .join('\n');
+    return `=== MATCH OVER! WINNER: ${r.winnerName} (${r.reason}) @ Beat ${r.beatsPlayed} ===\n${table}`;
+  }
+
+  private renderObservation(warnings: readonly string[] = []): string {
+    const sid = this.cfg.controlledSeat;
+    const obs = observeSeat(this.state, sid);
+    assertZeroLeakObservation(this.state, sid, obs);
+    const eliminated = isSeatPermanentlyEliminated(this.state, sid);
+    const done = this.state.finished || eliminated;
+    return renderSeatHudText(obs, this.lastBeatEvents, {
+      done,
+      eliminatedNotice: eliminated && !this.state.finished,
+      warnings,
+      finalBanner: this.formatFinalBanner(),
+    });
+  }
+
+  private advanceOneBeat(controlledAction: SeatAction): void {
+    const actions: SeatAction[] = [];
+    for (let s = 0; s < SEAT_COUNT; s++) {
+      const sid = s as SeatId;
+      if (sid === this.cfg.controlledSeat) {
+        actions.push(controlledAction);
+      } else if (this.state.players[sid]!.status === 'alive') {
+        const obs = observeSeat(this.state, sid);
+        assertZeroLeakObservation(this.state, sid, obs);
+        actions.push(this.botPolicies.get(sid)!(obs, sid));
+      } else {
+        actions.push({ op: 'wait' });
+      }
+    }
+
+    const beatBefore = this.state.beat;
+    const step = stepBeat(this.state, actions);
+    assertStateInvariants(this.state);
+
+    this.actionTrace.push({ beat: beatBefore, action: controlledAction });
+    this.recorder.recordFrame(this.state, actions, step);
+    this.lastBeatEvents = step.events.slice();
+
+    this.eventSeq += 1;
+    appendJsonl(join(this.cfg.outputDir, 'events.jsonl'), {
+      event_id: this.eventSeq,
+      ts: new Date().toISOString(),
+      type: 'beat_resolved',
+      beat: step.beat,
+      stateHash: step.stateHash,
+      bedsAlive: this.state.beds.map((b) => b.alive),
+      eventsCount: step.events.length,
+      globalChat: step.globalChat.map((c) => ({ tag: c.tag, text: c.text })),
+    });
+
+    if (!this.cfg.quiet) {
+      const bedsStr = this.state.beds
+        .map((b) => `${TEAM_NAMES[b.team][0]}:${b.alive ? (b.shield ? 'SH' : 'OK') : 'XX'}`)
+        .join(' ');
+      const highlights = step.events
+        .filter((e) =>
+          [
+            'bed_destroyed',
+            'bed_shield_broken',
+            'kill',
+            'void_kill',
+            'bomb_blast',
+            'sudden_death',
+            'match_end',
+          ].includes(e.kind),
+        )
+        .map((e) => e.detail)
+        .slice(0, 4);
+      console.log(
+        `[Beat ${String(this.state.beat).padStart(2, '0')}/${this.state.config.maxBeats}] Beds[${bedsStr}]` +
+          (highlights.length ? ` | ${highlights.join(' ; ')}` : ''),
+      );
+    }
+  }
+
+  callTool(name: string, args: Record<string, unknown>): { text: string; isError: boolean } {
+    this.callCounts[name] = (this.callCounts[name] ?? 0) + 1;
+    const sid = this.cfg.controlledSeat;
+
+    if (name === 'ss_rules') {
+      this.logEvent(name, {});
+      return { text: buildSkySiegeRulesText(this.state, sid), isError: false };
+    }
+
+    if (name === 'ss_observe') {
+      this.logEvent(name, {});
+      return { text: this.renderObservation(), isError: false };
+    }
+
+    if (name === 'ss_step') {
+      if (this.state.finished) {
+        this.logEvent(name, { alreadyFinished: true });
+        return { text: this.renderObservation(), isError: false };
+      }
+
+      const { action, warnings } = parseSkySiegeStepArgs(args);
+      this.logEvent(name, { action, warnings });
+
+      this.advanceOneBeat(action);
+
+      // If controlled seat was permanently eliminated while match continues, auto-resolve remaining beats cleanly
+      while (!this.state.finished && isSeatPermanentlyEliminated(this.state, sid)) {
+        this.advanceOneBeat({ op: 'wait' });
+      }
+
+      this.persistArtifacts();
+      return { text: this.renderObservation(warnings), isError: false };
+    }
+
+    return {
+      text: `Unknown tool: ${name}. Available tools: ss_rules, ss_observe, ss_step`,
+      isError: true,
+    };
+  }
+
+  finalize(): Record<string, unknown> {
+    this.finalized = true;
+    this.persistArtifacts();
+    return this.getEpisodeSummary();
+  }
+
+  getEpisodeSummary(): Record<string, unknown> {
+    const standings = this.state.finalResult?.standings ?? computeStandings(this.state);
+    const winnerTeam = this.state.finalResult?.winnerTeam ?? null;
+    return {
+      kind: 'sky-siege-live',
+      benchmark: 'skysiege.v1',
+      task: 'sky-siege/live',
+      seed: this.cfg.seed,
+      maxBeats: this.cfg.maxBeats,
+      suddenDeathBeat: this.cfg.suddenDeathBeat,
+      controlledSeat: this.cfg.controlledSeat,
+      seatPolicies: this.seatPolicies,
+      mateArchetype: this.cfg.mateArchetype,
+      rivalArchetypes: this.cfg.rivalArchetypes,
+      beatsPlayed: this.state.beat,
+      finished: this.state.finished,
+      winnerTeam,
+      winnerName: winnerTeam !== null ? TEAM_NAMES[winnerTeam as TeamId] : null,
+      standings,
+      reportedFinalHash: computeStateHash(this.state),
+      finalResult: this.state.finalResult,
+      telemetry: computeMatchTelemetry(this.state),
+      toolCalls: this.callCounts,
+      finalized: this.finalized,
+      startedAt: this.startedAt,
+      updatedAt: new Date().toISOString(),
+    };
+  }
+
+  persistArtifacts(): void {
+    const replay = this.recorder.snapshot(this.state, 'sky-siege-harbor-single-seat');
+    const reportedFinalHash = computeStateHash(this.state);
+    const submission = {
+      kind: 'sky-siege-live',
+      benchmark: 'skysiege.v1',
+      task: 'sky-siege/live',
+      seed: this.cfg.seed,
+      maxBeats: this.cfg.maxBeats,
+      suddenDeathBeat: this.cfg.suddenDeathBeat,
+      controlledSeat: this.cfg.controlledSeat,
+      seatPolicies: this.seatPolicies,
+      beatsPlayed: this.state.beat,
+      finished: this.state.finished,
+      actionTrace: this.actionTrace,
+      reportedFinalHash,
+      finalResult: this.state.finalResult,
+    };
+
+    atomicWriteJson(join(this.cfg.outputDir, 'workspace', 'submission.json'), submission);
+    atomicWriteJson(join(this.cfg.outputDir, 'workspace', 'skysiege-replay.json'), replay);
+    atomicWriteJson(join(this.cfg.outputDir, 'episode.json'), this.getEpisodeSummary());
+  }
+}
+
+export function startSkySiegeHarborEpisodeServer(
+  cfg: SkySiegeHarborEpisodeConfig,
+): Promise<{ server: Server; episode: SkySiegeHarborEpisode; port: number; url: string }> {
+  const episode = new SkySiegeHarborEpisode(cfg);
+  const collectorToken = randomBytes(24).toString('hex');
+  const tokenPath = join(cfg.outputDir, '.collector-token');
+  writeFileSync(tokenPath, `${collectorToken}\n`, { encoding: 'utf8', mode: 0o600 });
+  try {
+    chmodSync(tokenPath, 0o600);
+  } catch {
+    // ignore on platforms that don't support chmod
+  }
+
+  const verifyToken = (authHeader: string | undefined): boolean => {
+    if (!authHeader || !authHeader.startsWith('Bearer ')) return false;
+    const provided = Buffer.from(authHeader.slice('Bearer '.length).trim(), 'utf8');
+    const expected = Buffer.from(collectorToken, 'utf8');
+    return provided.length === expected.length && timingSafeEqual(provided, expected);
+  };
+
+  const server = createServer(async (req: IncomingMessage, res: ServerResponse) => {
+    const urlPath = (req.url ?? '/').split('?')[0] ?? '/';
+
+    if (urlPath === '/health' && req.method === 'GET') {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ ok: true, ...episode.getEpisodeSummary() }));
+      return;
+    }
+
+    if (urlPath === '/finalize' && req.method === 'POST') {
+      if (!verifyToken(req.headers.authorization)) {
+        res.writeHead(403, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ ok: false, error: 'Unauthorized collector token' }));
+        return;
+      }
+      const summary = episode.finalize();
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ ok: true, summary }));
+      return;
+    }
+
+    if (urlPath !== '/mcp' && urlPath !== `/mcp/seat/${cfg.controlledSeat}`) {
+      res.writeHead(404, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Use POST /mcp' }));
+      return;
+    }
+
+    if (req.method === 'GET') {
+      res.writeHead(405, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Stateless Streamable HTTP: use POST' }));
+      return;
+    }
+    if (req.method === 'DELETE') {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ ok: true }));
+      return;
+    }
+    if (req.method !== 'POST') {
+      res.writeHead(405, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ error: 'Method not allowed' }));
+      return;
+    }
+
+    await handleMcpHttpPost(
+      req,
+      res,
+      () => episode.getTools(),
+      (name, args) => episode.callTool(name, args),
+      'skysiege-harbor-episode',
+    );
+  });
+
+  server.requestTimeout = 0;
+  server.headersTimeout = 0;
+
+  return new Promise((resolveStart, rejectStart) => {
+    server.on('error', rejectStart);
+    server.listen(cfg.port, cfg.host, () => {
+      const addr = server.address();
+      const boundPort = typeof addr === 'object' && addr ? addr.port : cfg.port;
+      resolveStart({
+        server,
+        episode,
+        port: boundPort,
+        url: `http://${cfg.host}:${boundPort}/mcp`,
+      });
+    });
+  });
+}
+
+// ============================================================================
+// Collector `finalize` Client Helper (for Harbor `[[verifier.collect]]`)
+// ============================================================================
+
+export async function runSkySiegeFinalizeClient(opts: {
+  outputDir: string;
+  port: number;
+  host?: string;
+}): Promise<{ status: number; body: string }> {
+  const tokenPath = resolve(opts.outputDir, '.collector-token');
+  const token = readFileSync(tokenPath, 'utf8').trim();
+  const payload = '{}';
+
+  return new Promise((resolveReq, rejectReq) => {
+    const req = httpRequest(
+      {
+        hostname: opts.host ?? '127.0.0.1',
+        port: opts.port,
+        path: '/finalize',
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+          'Content-Length': String(Buffer.byteLength(payload, 'utf8')),
+        },
+        timeout: 30_000,
+      },
+      (res) => {
+        const chunks: Buffer[] = [];
+        res.on('data', (c: Buffer) => chunks.push(c));
+        res.on('end', () => {
+          resolveReq({
+            status: res.statusCode ?? 0,
+            body: Buffer.concat(chunks).toString('utf8'),
+          });
+        });
+      },
+    );
+    req.on('error', rejectReq);
+    req.write(payload);
+    req.end();
+  });
+}
+
+// ============================================================================
+// CLI Entrypoint (`serve` | `finalize`)
+// ============================================================================
+
+function parseArchetype(raw: string | undefined, fallback: BaselineArchetype): BaselineArchetype {
+  if (raw && (BASELINE_ARCHETYPES as readonly string[]).includes(raw)) {
+    return raw as BaselineArchetype;
+  }
+  return fallback;
+}
+
+const isMain =
+  typeof process !== 'undefined' &&
+  typeof process.argv[1] === 'string' &&
+  resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
+
+if (isMain) {
+  const argv = process.argv.slice(2);
+  const sub = argv[0];
+  const flags: Record<string, string> = {};
+  for (let i = sub === 'serve' || sub === 'finalize' ? 1 : 0; i < argv.length; i++) {
+    const a = argv[i]!;
+    if (a.startsWith('--')) {
+      const eq = a.indexOf('=');
+      if (eq >= 0) {
+        flags[a.slice(2, eq)] = a.slice(eq + 1);
+      } else if (i + 1 < argv.length && !argv[i + 1]!.startsWith('--')) {
+        flags[a.slice(2)] = argv[++i]!;
+      } else {
+        flags[a.slice(2)] = 'true';
+      }
+    }
+  }
+
+  if (sub === 'finalize') {
+    const outputDir = resolve(flags.output ?? '/episode');
+    const port = parseInt(flags.port ?? '8765', 10);
+    const host = flags.host && flags.host !== '0.0.0.0' ? flags.host : '127.0.0.1';
+    runSkySiegeFinalizeClient({ outputDir, port, host })
+      .then((res) => {
+        process.stdout.write(`${res.body}\n`);
+        process.exit(res.status >= 200 && res.status < 300 ? 0 : 1);
+      })
+      .catch((err) => {
+        process.stderr.write(`finalize failed: ${(err as Error).message}\n`);
+        process.exit(1);
+      });
+  } else if (sub === 'serve') {
+    const host = flags.host ?? '0.0.0.0';
+    const port = parseInt(flags.port ?? '8765', 10);
+    const outputDir = resolve(flags.output ?? '/episode');
+    const seed = parseInt(flags.seed ?? '3030', 10);
+    const maxBeats = parseInt(
+      flags.beats ?? flags['max-beats'] ?? String(DEFAULT_CONFIG.maxBeats),
+      10,
+    );
+    const suddenDeathBeat = parseInt(
+      flags['sudden-death'] ?? String(DEFAULT_CONFIG.suddenDeathBeat),
+      10,
+    );
+    const seatRaw = parseInt(flags.seat ?? '0', 10);
+    const controlledSeat = (
+      Number.isInteger(seatRaw) && seatRaw >= 0 && seatRaw < SEAT_COUNT ? seatRaw : 0
+    ) as SeatId;
+    const mateArchetype = parseArchetype(flags.mate, 'mid_king');
+    const rivalArchetypes: [BaselineArchetype, BaselineArchetype, BaselineArchetype] = [
+      parseArchetype(flags.blue, 'bed_rusher'),
+      parseArchetype(flags.green, 'void_trapper'),
+      parseArchetype(flags.yellow, 'bomb_duo'),
+    ];
+
+    startSkySiegeHarborEpisodeServer({
+      host,
+      port,
+      outputDir,
+      seed,
+      maxBeats,
+      suddenDeathBeat,
+      controlledSeat,
+      mateArchetype,
+      rivalArchetypes,
+    })
+      .then(({ server, url }) => {
+        const shutdown = () => {
+          server.close(() => process.exit(0));
+        };
+        process.on('SIGINT', shutdown);
+        process.on('SIGTERM', shutdown);
+        process.stderr.write(`sky-siege-harbor MCP server listening on ${url} (output=${outputDir})\n`);
+      })
+      .catch((err) => {
+        process.stderr.write(`serve failed: ${(err as Error).message}\n`);
+        process.exit(1);
+      });
+  } else {
+    const port = parseInt(flags.port ?? '18782', 10);
+    const seed = parseInt(flags.seed ?? '3030', 10);
+    const maxBeats = parseInt(flags.beats ?? String(DEFAULT_CONFIG.maxBeats), 10);
+    const suddenDeathBeat = parseInt(
+      flags['sudden-death'] ?? String(DEFAULT_CONFIG.suddenDeathBeat),
+      10,
+    );
+    startSkySiegeMcpServer({
+      host: flags.host ?? '127.0.0.1',
+      port,
+      outputDir: resolve(flags.output ?? './skysiege-8agent-out'),
+      seed,
+      configOverrides: { maxBeats, suddenDeathBeat },
+      teamModels: ['team-0', 'team-1', 'team-2', 'team-3'],
+      barrierTimeoutMs: 180_000,
+    }).then(({ port: boundPort }) => {
+      console.log(
+        `8-Seat Autonomous Sky Siege MCP Server listening on http://127.0.0.1:${boundPort}/mcp/seat/0..7`,
+      );
+    });
+  }
 }

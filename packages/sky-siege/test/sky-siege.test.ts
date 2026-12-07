@@ -15,6 +15,7 @@ import {
   buildArena,
   computeMatchTelemetry,
   createArchetypePolicies,
+  createBaselinePolicy,
   createMatchState,
   createReplayRecorder,
   observeSeat,
@@ -29,7 +30,11 @@ import {
   type SeatId,
   type SkySiegeReplayRecord,
 } from '../src/index.ts';
-import { startSkySiegeMcpServer } from '../src/mcp-server.ts';
+import {
+  runSkySiegeFinalizeClient,
+  startSkySiegeHarborEpisodeServer,
+  startSkySiegeMcpServer,
+} from '../src/mcp-server.ts';
 
 function waitActions(): SeatAction[] {
   return Array.from({ length: SEAT_COUNT }, () => ({ op: 'wait' as const }));
@@ -521,6 +526,108 @@ describe('Sky Siege — 8-Seat Streamable HTTP MCP Server Integration Test', () 
       assert.ok(eventsLines.length >= 16);
     } finally {
       coordinator.shutdown();
+      server.close();
+      rmSync(outDir, { recursive: true, force: true });
+    }
+  });
+});
+
+describe('Sky Siege — Harbor Single-Seat Episode Mode (serve / finalize)', () => {
+  it('runs a full seed=3030 single-seat MCP match, authenticates /finalize, and wins with deterministic replay', async () => {
+    const outDir = mkdtempSync(join(tmpdir(), 'skysiege-harbor-test-'));
+    const { server, episode, port, url } = await startSkySiegeHarborEpisodeServer({
+      host: '127.0.0.1',
+      port: 0,
+      outputDir: outDir,
+      seed: 3030,
+      maxBeats: 55,
+      suddenDeathBeat: 35,
+      controlledSeat: 0,
+      mateArchetype: 'mid_king',
+      rivalArchetypes: ['bed_rusher', 'void_trapper', 'bomb_duo'],
+      quiet: true,
+    });
+
+    try {
+      // 1. Health & strict 3-tool MCP schema with anthropic/maxResultSizeChars meta
+      const healthRes = await fetch(`http://127.0.0.1:${port}/health`);
+      assert.equal(healthRes.status, 200);
+      const listReply = await postJsonRpc(url, {
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'tools/list',
+        params: {},
+      });
+      const tools = (
+        listReply.json?.result as { tools: Array<{ name: string; _meta?: Record<string, unknown> }> }
+      ).tools;
+      assert.deepEqual(
+        tools.map((t) => t.name),
+        ['ss_rules', 'ss_observe', 'ss_step'],
+      );
+      for (const t of tools) {
+        assert.equal(t._meta?.['anthropic/maxResultSizeChars'], 500_000);
+      }
+
+      // 2. Unauthorized /finalize must be rejected with 403
+      const badFin = await fetch(`http://127.0.0.1:${port}/finalize`, {
+        method: 'POST',
+        headers: { Authorization: 'Bearer wrong-token' },
+      });
+      assert.equal(badFin.status, 403);
+
+      // 3. Drive Seat 0 via bed_rusher policy over POST /mcp until done: true
+      const policy = createBaselinePolicy('bed_rusher', 3030, 0);
+      let reqId = 10;
+      let done = false;
+      let steps = 0;
+      while (!done && steps < 60) {
+        const obs = observeSeat(episode.state, 0);
+        const act = episode.state.players[0]!.status === 'alive' ? policy(obs, 0) : { op: 'wait' as const };
+        const reply = await postJsonRpc(url, {
+          jsonrpc: '2.0',
+          id: ++reqId,
+          method: 'tools/call',
+          params: { name: 'ss_step', arguments: act as unknown as Record<string, unknown> },
+        });
+        assert.equal(reply.status, 200);
+        const text = (reply.json?.result as { content: Array<{ text: string }> }).content[0]!.text;
+        steps += 1;
+        if (text.includes('done: true')) done = true;
+      }
+
+      assert.equal(done, true);
+      assert.equal(episode.state.finished, true);
+      assert.equal(episode.state.finalResult?.winnerTeam, 0);
+
+      // 4. Authenticated /finalize via collector client succeeds
+      const fin = await runSkySiegeFinalizeClient({ outputDir: outDir, port, host: '127.0.0.1' });
+      assert.equal(fin.status, 200);
+
+      // 5. Verify all 4 required artifacts
+      const sub = JSON.parse(
+        readFileSync(join(outDir, 'workspace', 'submission.json'), 'utf8'),
+      ) as Record<string, unknown>;
+      assert.equal(sub.kind, 'sky-siege-live');
+      assert.equal(sub.seed, 3030);
+      assert.equal(sub.controlledSeat, 0);
+      assert.ok(Array.isArray(sub.actionTrace) && (sub.actionTrace as unknown[]).length === episode.state.beat);
+      assert.equal(typeof sub.reportedFinalHash, 'string');
+      assert.ok(sub.finalResult && typeof sub.finalResult === 'object');
+      assert.ok(sub.seatPolicies && typeof sub.seatPolicies === 'object');
+
+      const replay = JSON.parse(
+        readFileSync(join(outDir, 'workspace', 'skysiege-replay.json'), 'utf8'),
+      ) as SkySiegeReplayRecord;
+      verifyReplayDeterminism(replay);
+
+      const ep = JSON.parse(readFileSync(join(outDir, 'episode.json'), 'utf8')) as Record<string, unknown>;
+      assert.equal(ep.finalized, true);
+      assert.equal(ep.winnerTeam, 0);
+
+      const evLines = readFileSync(join(outDir, 'events.jsonl'), 'utf8').trim().split('\n');
+      assert.ok(evLines.length >= 20);
+    } finally {
       server.close();
       rmSync(outDir, { recursive: true, force: true });
     }

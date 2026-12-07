@@ -102,3 +102,37 @@ Every Harbor trial writes structured outputs under `jobs/<job-name>/<trial-id>/`
 - `artifacts/episode/events.jsonl` & `artifacts/episode/episode.json` — full MCP tool call trace and episode summary.
 
 Load any saved `.json` replay directly into `packages/ctf-viewer` (drag-and-drop or open via the viewer's file picker) to scrub beat-by-beat through fog-of-war, bridge builds/demos, tags, and relay throws!
+
+---
+
+## 5. Sky Siege (`sky-siege-live`) — Harbor `0.28.0` (`schema_version = "1.4"`)
+
+4-team (2v2v2v2) voxel survival task (`30x30` sky arena, 1 currency `Gold`, 3 Hearts, 3 buys: `sword 5g`, `bomb 4g`, `shield 2g`). Seat `R0` is played interactively via Streamable HTTP MCP (`http://episode:8765/mcp`) against scripted archetypes (`R1=mid_king`, `Blue=bed_rusher`, `Green=void_trapper`, `Yellow=bomb_duo`), then replayed offline with `network_mode = "no-network"` for bitwise hash and zero-leak verification.
+
+### Sync & Lint
+
+```bash
+node harbor/build-sky-siege-task.mjs
+harbor lint harbor/tasks/sky-siege-live
+```
+
+### Oracle & Strict MCP-Only Runs (Docker & Modal)
+
+```bash
+# Oracle verification (Docker)
+harbor run -p harbor/tasks/sky-siege-live -a oracle --env docker
+
+# Strict MCP-only Codex (gpt-6-luna) / Claude Code (claude-haiku-4-5) on Docker
+export OPENAI_API_KEY=...
+harbor run -c harbor/configs/sky-siege-codex-docker.json
+
+export ANTHROPIC_API_KEY=...
+harbor run -c harbor/configs/sky-siege-claude-code-docker.json
+
+# Strict MCP-only on Modal
+export MODAL_IMAGE_BUILDER_VERSION=2025.06
+harbor run -c harbor/configs/sky-siege-codex-modal.json
+harbor run -c harbor/configs/sky-siege-claude-code-modal.json
+```
+
+Tip: append `--disable-verification` to collect trajectories and replays without running the offline verifier container. Load `artifacts/skysiege-replay.json` or `verifier/verified-replay.json` directly into `packages/sky-siege-viewer`.
