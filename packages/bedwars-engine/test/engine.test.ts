@@ -163,7 +163,7 @@ describe('Bridging, Void Kills, Bed Defense, TNT, Combat & Sudden Death', () => 
 
     assert.equal(state.tiles[tileIndex(13, 7)], 'void');
     assert.equal(b2.status, 'respawning');
-    assert.equal(b2.respawnTimer, 3);
+    assert.equal(b2.respawnTimer, state.config.respawnBeats);
     assert.equal(r0.stats.voidKills, 1);
     assert.equal(r0.inv.gold, 5); // looted B2's gold!
     assertStateInvariants(state);
@@ -198,10 +198,10 @@ describe('Bridging, Void Kills, Bed Defense, TNT, Combat & Sudden Death', () => 
     assert.equal(b2.hasPickaxe, true); // permanent kept!
     assert.equal(r0.stats.voidKills, 1);
 
-    // 3 beats later -> B2 respawns at home with full HP
-    stepBeat(state, waitAll());
-    stepBeat(state, waitAll());
-    stepBeat(state, waitAll());
+    // respawnBeats beats later -> B2 respawns at home with full HP
+    for (let i = 0; i < state.config.respawnBeats; i++) {
+      stepBeat(state, waitAll());
+    }
     assert.equal(b2.status, 'alive');
     assert.equal(b2.hp, 20);
     assert.equal(b2.x, b2.spawnX);
@@ -289,16 +289,17 @@ describe('Bridging, Void Kills, Bed Defense, TNT, Combat & Sudden Death', () => 
     assertStateInvariants(state);
   });
 
-  it('triggers Sudden Death Bed Destruction at Beat 45', () => {
+  it('triggers Sudden Death Bed Destruction at configured suddenDeathBeat (55)', () => {
     const state = createMatchState(15);
-    for (let i = 0; i < 44; i++) {
+    const sd = state.config.suddenDeathBeat;
+    for (let i = 0; i < sd - 1; i++) {
       stepBeat(state, waitAll());
     }
     assert.equal(state.suddenDeathTriggered, false);
     assert.ok(state.beds.every((b) => b.alive));
 
     stepBeat(state, waitAll());
-    assert.equal(state.beat, 45);
+    assert.equal(state.beat, sd);
     assert.equal(state.suddenDeathTriggered, true);
     assert.ok(state.beds.every((b) => !b.alive));
     assertStateInvariants(state);

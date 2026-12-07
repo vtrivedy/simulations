@@ -205,12 +205,12 @@ export interface DefenseMaterialSpec {
 }
 
 export const DEFENSE_SPECS: Readonly<Record<DefenseMaterial, DefenseMaterialSpec>> = {
-  wool: { kind: 'wool', itemCost: 8, maxHp: 2 },
-  endstone: { kind: 'endstone', itemCost: 4, maxHp: 4 },
-  obsidian: { kind: 'obsidian', itemCost: 4, maxHp: 8 },
+  wool: { kind: 'wool', itemCost: 8, maxHp: 1 },
+  endstone: { kind: 'endstone', itemCost: 4, maxHp: 3 },
+  obsidian: { kind: 'obsidian', itemCost: 4, maxHp: 6 },
 } as const;
 
-export const MAX_DEFENSE_LAYERS = 3 as const;
+export const MAX_DEFENSE_LAYERS = 2 as const;
 
 export interface DefenseLayer {
   kind: DefenseMaterial;
@@ -404,9 +404,9 @@ export interface BedwarsConfig {
 }
 
 export const DEFAULT_CONFIG: BedwarsConfig = {
-  maxBeats: 60,
-  suddenDeathBeat: 45,
-  respawnBeats: 3,
+  maxBeats: 80,
+  suddenDeathBeat: 55,
+  respawnBeats: 4,
   maxHp: 20,
   visionRadius: 16,
   moveRange: 4,
