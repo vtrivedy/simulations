@@ -28,6 +28,12 @@ export const BUILTIN_REPLAYS: readonly BuiltinReplayEntry[] = [
     livePoll: true,
   },
   {
+    id: 'bedwars-8agents-codex-vs-claude',
+    label: '8-Agent MCP: 4× Codex (Luna) vs 4× Claude (Haiku)',
+    url: './replays/bedwars-8agents-codex-vs-claude.json',
+    livePoll: false,
+  },
+  {
     id: 'demo-bedwars',
     label: 'Demo · 4-Team Sky Brawl',
     url: './replays/demo-bedwars.json',

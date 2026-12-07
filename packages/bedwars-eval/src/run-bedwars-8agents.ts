@@ -427,7 +427,7 @@ async function main() {
         '--append-system-prompt',
         TOOLS_NOTE,
         '--max-turns',
-        String(maxBeats + 25),
+        String(maxBeats + 45),
         '--model',
         claudeModel,
         '-p',

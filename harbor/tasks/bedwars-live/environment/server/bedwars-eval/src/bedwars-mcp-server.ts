@@ -198,10 +198,12 @@ function isSeatPermanentlyEliminated(state: MatchState, seatId: SeatId): boolean
 
 function sanitizeChatMessage(raw: unknown): string | undefined {
   if (typeof raw !== 'string') return undefined;
-  // Strip any stray `antml:` trailer and control newlines, cap at 140 chars
+  // Strip any stray `antml:` trailer, unmatched trailing quote, and control newlines
   const cleaned = raw
     .split(/["']?\s*antml:/i)[0]!
     .replace(/[\r\n]+/g, ' ')
+    .trim()
+    .replace(/^"+|"+$/g, '')
     .trim()
     .slice(0, MAX_CHAT_CHARS);
   return cleaned.length > 0 ? cleaned : undefined;
@@ -715,8 +717,8 @@ export function buildSeatObservationText(
     lines.push('done: true — YOU HAVE BEEN ELIMINATED — match continues without you, you may stop now!');
   } else {
     const sdTag = obs.suddenDeathTriggered
-      ? 'SUDDEN DEATH ACTIVE!'
-      : `Sudden Death @ Beat ${obs.suddenDeathBeat}`;
+      ? `SUDDEN DEATH ACTIVE (ALL BEDS BROKEN — PERMADEATH! Keep fighting until 1 team remains or Beat ${obs.maxBeats})`
+      : `Sudden Death @ Beat ${obs.suddenDeathBeat} (breaks all beds; match continues to Beat ${obs.maxBeats})`;
     lines.push(
       `=== BEDWARS BEAT ${obs.beat}/${obs.maxBeats} (${sdTag}) | YOU ARE ${self.tag} (Seat ${self.seatId}, ${self.teamName}) ===`,
     );
@@ -746,6 +748,46 @@ export function buildSeatObservationText(
   lines.push(
     `HOME: Gen@(${obs.ownHomeGen.x},${obs.ownHomeGen.z}) [iron:${obs.ownHomeGen.iron} gold:${obs.ownHomeGen.gold}] | Chest@(${obs.ownChest.x},${obs.ownChest.z}) [${formatInvCompact(obs.ownChest.inv)}] | Upgrades=[${upList}]`,
   );
+
+  // Crisp tactical cues to eliminate wasted `cannot afford` / out-of-range bed turns
+  if (self.status === 'alive' && self.onHomeIsland) {
+    const canBuy: string[] = [];
+    for (const [itemId, spec] of Object.entries(SHOP_CATALOG)) {
+      if (self.inv[spec.currency] < spec.cost) continue;
+      if (itemId === 'pickaxe' && self.hasPickaxe) continue;
+      if (itemId === 'stone_sword' && self.swordTier >= 1) continue;
+      if (itemId === 'iron_sword' && self.swordTier >= 2) continue;
+      if (itemId === 'diamond_sword' && self.swordTier >= 3) continue;
+      if (itemId === 'chain_armor' && self.armorTier >= 1) continue;
+      if (itemId === 'iron_armor' && self.armorTier >= 2) continue;
+      if (itemId === 'diamond_armor' && self.armorTier >= 3) continue;
+      canBuy.push(`${itemId}(${spec.cost}${spec.currency[0]})`);
+    }
+    const canUpgrade: string[] = [];
+    for (const [upId, spec] of Object.entries(TEAM_UPGRADES)) {
+      if (!obs.ownUpgrades[upId as keyof typeof obs.ownUpgrades] && self.inv.diamond >= spec.costDiamonds) {
+        canUpgrade.push(`${upId}(${spec.costDiamonds}d)`);
+      }
+    }
+    if (canBuy.length > 0 || canUpgrade.length > 0) {
+      lines.push(
+        `AFFORDABLE NOW: ${canBuy.length > 0 ? `buy=[${canBuy.join(', ')}]` : ''}${canBuy.length > 0 && canUpgrade.length > 0 ? ' | ' : ''}${canUpgrade.length > 0 ? `upgrade=[${canUpgrade.join(', ')}]` : ''}`,
+      );
+    }
+  }
+  if (self.status === 'alive') {
+    const nearEnemyBeds = obs.beds
+      .filter((b) => b.team !== self.team && b.alive)
+      .map((b) => ({ b, d: manhattan(self.x, self.z, b.x, b.z) }))
+      .filter((x) => x.d <= 10)
+      .sort((a, b) => a.d - b.d);
+    if (nearEnemyBeds.length > 0) {
+      const cue = nearEnemyBeds
+        .map(({ b, d }) => `${b.name} Bed@(${b.x},${b.z}) d=${d}${d <= 4 ? ' -> CALL break_bed OR tnt NOW!' : ''}`)
+        .join(' ; ');
+      lines.push(`NEARBY ENEMY BED: ${cue}`);
+    }
+  }
 
   // All 4 Team Bed Statuses
   const bedLines = obs.beds.map((b) => {

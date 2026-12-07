@@ -1,0 +1,282 @@
+{
+  "wallTimeSec": 759.8,
+  "match": {
+    "format": "bedwars-4x2-8agent-mcp",
+    "seed": 2026,
+    "beatsConfigured": 60,
+    "suddenDeathBeat": 45,
+    "beatsPlayed": 60,
+    "teamModels": [
+      "2× codex:gpt-6-luna",
+      "2× claude-code:claude-haiku-4-5",
+      "2× codex:gpt-6-luna",
+      "2× claude-code:claude-haiku-4-5"
+    ],
+    "finished": true,
+    "winnerTeam": 3,
+    "winnerName": "Yellow",
+    "reason": "beat_limit",
+    "standings": [
+      {
+        "team": 3,
+        "name": "Yellow",
+        "alivePlayers": 1,
+        "respawnablePlayers": 1,
+        "bedAlive": false,
+        "bedsBroken": 0,
+        "finalKills": 2,
+        "kills": 6,
+        "voidKills": 3,
+        "resourceValue": 1500
+      },
+      {
+        "team": 1,
+        "name": "Blue",
+        "alivePlayers": 1,
+        "respawnablePlayers": 1,
+        "bedAlive": false,
+        "bedsBroken": 0,
+        "finalKills": 1,
+        "kills": 3,
+        "voidKills": 1,
+        "resourceValue": 192
+      },
+      {
+        "team": 0,
+        "name": "Red",
+        "alivePlayers": 1,
+        "respawnablePlayers": 1,
+        "bedAlive": false,
+        "bedsBroken": 0,
+        "finalKills": 1,
+        "kills": 1,
+        "voidKills": 0,
+        "resourceValue": 1068
+      },
+      {
+        "team": 2,
+        "name": "Green",
+        "alivePlayers": 0,
+        "respawnablePlayers": 0,
+        "bedAlive": false,
+        "bedsBroken": 0,
+        "finalKills": 0,
+        "kills": 2,
+        "voidKills": 0,
+        "resourceValue": 160
+      }
+    ],
+    "finalStateHash": "a12160150c14e054",
+    "telemetry": {
+      "totalBeats": 60,
+      "decisiveWin": true,
+      "suddenDeathTriggered": true,
+      "bedsBrokenByPlayers": 0,
+      "bedsDestroyedBySuddenDeath": 4,
+      "totalKills": 12,
+      "totalFinalKills": 4,
+      "totalVoidKills": 4,
+      "totalItemsBought": 38,
+      "totalUpgradesBought": 2,
+      "totalBlocksPlaced": 52,
+      "totalBlocksBroken": 3,
+      "totalTntUsed": 0,
+      "totalPearlsUsed": 0,
+      "totalGapplesUsed": 2,
+      "totalItemsShared": 0,
+      "totalTeamChatMessages": 232,
+      "totalGlobalChatMessages": 80
+    },
+    "mcpCallsBySeat": {
+      "R0": 61,
+      "R1": 48,
+      "B2": 56,
+      "B3": 48,
+      "G4": 51,
+      "G5": 58,
+      "Y6": 46,
+      "Y7": 61
+    },
+    "startedAt": "2026-12-07T06:17:34.915Z",
+    "updatedAt": "2026-12-07T06:30:14.846Z"
+  },
+  "mcpOnlyVerifiedAll8": true,
+  "seats": [
+    {
+      "seatId": 0,
+      "callsign": "R0",
+      "team": 0,
+      "teamName": "Red",
+      "harness": "codex",
+      "model": "gpt-6-luna",
+      "exitCode": 0,
+      "durationMs": 752124,
+      "mcpToolCalls": {
+        "bw_observe": 1,
+        "bw_step": 60
+      },
+      "nonMcpToolCalls": [],
+      "usage": {
+        "input_tokens": 3353212,
+        "cached_input_tokens": 3247904,
+        "cache_hit_pct": 96.9,
+        "output_tokens": 1966
+      }
+    },
+    {
+      "seatId": 1,
+      "callsign": "R1",
+      "team": 0,
+      "teamName": "Red",
+      "harness": "codex",
+      "model": "gpt-6-luna",
+      "exitCode": 0,
+      "durationMs": 695210,
+      "mcpToolCalls": {
+        "bw_observe": 1,
+        "bw_step": 47
+      },
+      "nonMcpToolCalls": [],
+      "usage": {
+        "input_tokens": 2109947,
+        "cached_input_tokens": 2026965,
+        "cache_hit_pct": 96.1,
+        "output_tokens": 1441
+      }
+    },
+    {
+      "seatId": 2,
+      "callsign": "B2",
+      "team": 1,
+      "teamName": "Blue",
+      "harness": "claude-code",
+      "model": "claude-haiku-4-5",
+      "exitCode": 0,
+      "durationMs": 735904,
+      "mcpToolCalls": {
+        "bw_observe": 1,
+        "bw_step": 55
+      },
+      "nonMcpToolCalls": [],
+      "usage": {
+        "num_turns": 57,
+        "total_cost_usd": 0.8041585000000001,
+        "cache_hit_pct": 96.5,
+        "output_tokens": 37346
+      }
+    },
+    {
+      "seatId": 3,
+      "callsign": "B3",
+      "team": 1,
+      "teamName": "Blue",
+      "harness": "claude-code",
+      "model": "claude-haiku-4-5",
+      "exitCode": 0,
+      "durationMs": 705700,
+      "mcpToolCalls": {
+        "bw_observe": 1,
+        "bw_step": 47
+      },
+      "nonMcpToolCalls": [],
+      "usage": {
+        "num_turns": 49,
+        "total_cost_usd": 0.7701687999999999,
+        "cache_hit_pct": 96,
+        "output_tokens": 46986
+      }
+    },
+    {
+      "seatId": 4,
+      "callsign": "G4",
+      "team": 2,
+      "teamName": "Green",
+      "harness": "codex",
+      "model": "gpt-6-luna",
+      "exitCode": 0,
+      "durationMs": 713601,
+      "mcpToolCalls": {
+        "bw_observe": 1,
+        "bw_step": 50
+      },
+      "nonMcpToolCalls": [],
+      "usage": {
+        "input_tokens": 2380912,
+        "cached_input_tokens": 2293560,
+        "cache_hit_pct": 96.3,
+        "output_tokens": 1576
+      }
+    },
+    {
+      "seatId": 5,
+      "callsign": "G5",
+      "team": 2,
+      "teamName": "Green",
+      "harness": "codex",
+      "model": "gpt-6-luna",
+      "exitCode": 0,
+      "durationMs": 736578,
+      "mcpToolCalls": {
+        "bw_observe": 1,
+        "bw_rules": 1,
+        "bw_step": 56
+      },
+      "nonMcpToolCalls": [],
+      "usage": {
+        "input_tokens": 3092849,
+        "cached_input_tokens": 2992936,
+        "cache_hit_pct": 96.8,
+        "output_tokens": 2032
+      }
+    },
+    {
+      "seatId": 6,
+      "callsign": "Y6",
+      "team": 3,
+      "teamName": "Yellow",
+      "harness": "claude-code",
+      "model": "claude-haiku-4-5",
+      "exitCode": 0,
+      "durationMs": 689276,
+      "mcpToolCalls": {
+        "bw_observe": 1,
+        "bw_step": 45
+      },
+      "nonMcpToolCalls": [],
+      "usage": {
+        "num_turns": 47,
+        "total_cost_usd": 0.7424817500000003,
+        "cache_hit_pct": 95.8,
+        "output_tokens": 50265
+      }
+    },
+    {
+      "seatId": 7,
+      "callsign": "Y7",
+      "team": 3,
+      "teamName": "Yellow",
+      "harness": "claude-code",
+      "model": "claude-haiku-4-5",
+      "exitCode": 0,
+      "durationMs": 759780,
+      "mcpToolCalls": {
+        "bw_observe": 1,
+        "bw_step": 60
+      },
+      "nonMcpToolCalls": [],
+      "usage": {
+        "num_turns": 62,
+        "total_cost_usd": 0.7267442499999999,
+        "cache_hit_pct": 96.8,
+        "output_tokens": 24677
+      }
+    }
+  ],
+  "artifacts": {
+    "liveDir": "/Users/vivektrivedy/Documents/simulations/packages/bedwars-eval/llm-runs/live-bedwars",
+    "replay": "/Users/vivektrivedy/Documents/simulations/packages/bedwars-eval/llm-runs/bedwars-8agents-codex-vs-claude.json",
+    "viewerReplay": "/Users/vivektrivedy/Documents/simulations/packages/bedwars-viewer/public/replays/bedwars-8agents-codex-vs-claude.json",
+    "events": "/Users/vivektrivedy/Documents/simulations/packages/bedwars-eval/llm-runs/live-bedwars/events.jsonl",
+    "summary": "/Users/vivektrivedy/Documents/simulations/packages/bedwars-eval/llm-runs/live-bedwars/bedwars-summary.json"
+  }
+}
