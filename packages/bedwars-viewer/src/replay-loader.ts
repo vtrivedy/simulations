@@ -3,15 +3,145 @@
  */
 
 import {
+  INVENTORY_ITEMS,
   MAP_SIZE,
+  SEAT_TAGS,
   TEAM_NAMES,
   type BedwarsReplayRecord,
+  type Inventory,
   type LoadedReplay,
   type MatchEvent,
+  type ReplayBedSnapshot,
+  type ReplayChestSnapshot,
   type ReplayFrame,
+  type ReplayGeneratorSnapshot,
+  type ReplayPlayerSnapshot,
+  type SeatId,
+  type TeamId,
   type TileKind,
   type TimelineMarker,
 } from './types';
+
+function emptyInv(): Inventory {
+  const inv = {} as Inventory;
+  for (const k of INVENTORY_ITEMS) inv[k] = 0;
+  return inv;
+}
+
+const CANONICAL_SPAWNS: readonly [number, number][] = [
+  [7, 7],
+  [9, 8],
+  [34, 7],
+  [33, 9],
+  [34, 34],
+  [32, 33],
+  [7, 34],
+  [8, 32],
+];
+
+const CANONICAL_BEDS: readonly [number, number][] = [
+  [6, 6],
+  [35, 6],
+  [35, 35],
+  [6, 35],
+];
+
+const CANONICAL_CHESTS: readonly [number, number][] = [
+  [7, 9],
+  [32, 7],
+  [34, 32],
+  [9, 34],
+];
+
+function buildSyntheticBeatZeroFrame(record: BedwarsReplayRecord): ReplayFrame {
+  const f1 = record.frames[0];
+  const players: ReplayPlayerSnapshot[] = [];
+  for (let s = 0; s < 8; s++) {
+    const seatId = s as SeatId;
+    const team = Math.floor(s / 2) as TeamId;
+    const spawn = CANONICAL_SPAWNS[s]!;
+    players.push({
+      seatId,
+      tag: f1?.players[s]?.tag ?? SEAT_TAGS[s]!,
+      team,
+      x: spawn[0],
+      z: spawn[1],
+      hp: record.config.maxHp || 20,
+      status: 'alive',
+      respawnTimer: 0,
+      swordTier: 0,
+      armorTier: 0,
+      hasPickaxe: false,
+      inv: emptyInv(),
+      stats: {
+        kills: 0,
+        finalKills: 0,
+        voidKills: 0,
+        deaths: 0,
+        bedsBroken: 0,
+        damageDealt: 0,
+        blocksPlaced: 0,
+        blocksBroken: 0,
+        itemsBought: 0,
+        upgradesBought: 0,
+        tntUsed: 0,
+        pearlsUsed: 0,
+        gapplesUsed: 0,
+        itemsShared: 0,
+      },
+    });
+  }
+
+  const beds: ReplayBedSnapshot[] = [0, 1, 2, 3].map((t) => {
+    const team = t as TeamId;
+    const b1 = f1?.beds[team];
+    const pos = CANONICAL_BEDS[t]!;
+    return {
+      team,
+      x: b1?.x ?? pos[0],
+      z: b1?.z ?? pos[1],
+      alive: true,
+      defenseLayers: [],
+      brokenAtBeat: null,
+      brokenBySeat: null,
+    };
+  });
+
+  const generators: ReplayGeneratorSnapshot[] = (f1?.generators ?? []).map((g) => ({
+    ...g,
+    iron: 0,
+    gold: 0,
+    diamond: 0,
+    emerald: 0,
+  }));
+
+  const chests: ReplayChestSnapshot[] = [0, 1, 2, 3].map((t) => {
+    const team = t as TeamId;
+    const c1 = f1?.chests[team];
+    const pos = CANONICAL_CHESTS[t]!;
+    return {
+      team,
+      x: c1?.x ?? pos[0],
+      z: c1?.z ?? pos[1],
+      inv: emptyInv(),
+    };
+  });
+
+  return {
+    beat: 0,
+    actions: Array.from({ length: 8 }, () => ({ type: 'wait' })),
+    tileDiffs: [],
+    players,
+    beds,
+    generators,
+    chests,
+    upgrades: [0, 1, 2, 3].map(() => ({ sharpness: false, protection: false, forge: false })),
+    events: [],
+    teamChat: [[], [], [], []],
+    globalChat: [],
+    stateHash: 'beat-0',
+  };
+}
 
 export interface BuiltinReplayEntry {
   readonly id: string;
@@ -91,16 +221,25 @@ export function prepareLoadedReplay(
   id: string,
   label: string,
 ): LoadedReplay {
+  // Ensure a clean Beat-0 opening frame exists for the intro title card & smooth Beat 0 -> 1 fade
+  const needsBeatZero = record.frames.length > 0 && record.frames[0]!.beat > 0;
+  const normalizedFrames: ReplayFrame[] = needsBeatZero
+    ? [buildSyntheticBeatZeroFrame(record), ...record.frames]
+    : record.frames.slice();
+  const normalizedRecord: BedwarsReplayRecord = needsBeatZero
+    ? { ...record, frames: normalizedFrames }
+    : record;
+
   const tilesByFrame: TileKind[][] = [];
-  const curTiles = record.initialTiles.slice() as TileKind[];
+  const curTiles = normalizedRecord.initialTiles.slice() as TileKind[];
 
   const markers: TimelineMarker[] = [];
   const slowMoSet = new Set<number>();
-  let bestActionBeat = Math.min(Math.max(0, record.frames.length - 1), 12);
+  let bestActionBeat = Math.min(Math.max(0, normalizedFrames.length - 1), 12);
   let bestScore = -1;
 
-  for (let i = 0; i < record.frames.length; i++) {
-    const frame = record.frames[i]!;
+  for (let i = 0; i < normalizedFrames.length; i++) {
+    const frame = normalizedFrames[i]!;
     if (Array.isArray(frame.tileDiffs)) {
       for (const diff of frame.tileDiffs) {
         if (diff.idx >= 0 && diff.idx < curTiles.length) {
@@ -109,6 +248,8 @@ export function prepareLoadedReplay(
       }
     }
     tilesByFrame.push(curTiles.slice());
+
+    if (frame.beat === 0) continue;
 
     let excitement = 0;
     let woolPlaced = 0;
@@ -156,6 +297,16 @@ export function prepareLoadedReplay(
           team: ev.team,
         });
         excitement += 6;
+      } else if (ev.type === 'void_kill') {
+        markers.push({
+          frameIdx: i,
+          beat: frame.beat,
+          kind: 'final_kill',
+          label: ev.detail,
+          team: ev.team,
+        });
+        slowMoSet.add(i);
+        excitement += isFinalKillEvent(ev, frame) ? 9 : 7;
       } else if (isFinalKillEvent(ev, frame)) {
         markers.push({
           frameIdx: i,
@@ -166,7 +317,7 @@ export function prepareLoadedReplay(
         });
         slowMoSet.add(i);
         excitement += 8;
-      } else if (ev.type === 'kill' || ev.type === 'void_kill') {
+      } else if (ev.type === 'kill') {
         excitement += 5;
       } else if (ev.type === 'bed_damage') {
         excitement += 4;
@@ -179,7 +330,7 @@ export function prepareLoadedReplay(
     const chatCount =
       frame.globalChat.length + frame.teamChat.reduce((acc, arr) => acc + arr.length, 0);
     excitement += Math.min(4, chatCount * 1.5);
-    if (i >= 4 && i <= record.frames.length - 3) {
+    if (i >= 4 && i <= normalizedFrames.length - 3) {
       excitement += 2;
     }
 
@@ -189,13 +340,13 @@ export function prepareLoadedReplay(
     }
   }
 
-  const lastFrame = record.frames[record.frames.length - 1];
+  const lastFrame = normalizedFrames[normalizedFrames.length - 1];
   const hasMatchEndEvent = Boolean(lastFrame?.events.some((e) => e.type === 'match_end'));
   const isLive = Boolean(
-    record.meta?.live === true || (!record.finalResult && !hasMatchEndEvent),
+    normalizedRecord.meta?.live === true || (!normalizedRecord.finalResult && !hasMatchEndEvent),
   );
 
-  const rawModels = record.meta?.teamModels;
+  const rawModels = normalizedRecord.meta?.teamModels;
   const teamModels: [string, string, string, string] = [
     rawModels?.[0] || TEAM_NAMES[0],
     rawModels?.[1] || TEAM_NAMES[1],
@@ -206,7 +357,7 @@ export function prepareLoadedReplay(
   return {
     id,
     label,
-    record,
+    record: normalizedRecord,
     tilesByFrame,
     markers,
     slowMoFocusBeats: Array.from(slowMoSet).sort((a, b) => a - b),

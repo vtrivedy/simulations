@@ -149,10 +149,27 @@ async function main() {
       throw new Error(`Playback did not advance: ${JSON.stringify({ s0, s1 })}`);
     }
 
-    // 2. Capture Main Proof Screenshot (3D Broadcast Isometric Voxel View at best action beat!)
+    // 1b. Capture Beat-0 Intro Title Card screenshot
+    await page.evaluate(async () => {
+      window.__bedwarsViewer.setPlaying(false);
+      window.__bedwarsViewer.setCameraMode('broadcast3d');
+      window.__bedwarsViewer.setAutoCam(false);
+      window.__bedwarsViewer.resetCamera();
+      window.__bedwarsViewer.setPerspective('all');
+      window.__bedwarsViewer.setDrawer(false);
+      window.__bedwarsViewer.setBeat(0);
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    });
+    await page.waitForTimeout(160);
+    const shot0 = path.join(outDir, '00-intro-beat0.png');
+    await page.screenshot({ path: shot0 });
+
+    // 2. Capture Main Proof Screenshot (Mid-game action beat with Action Pills, Carried Loot, and Big Broadcast Banner!)
     const actionBeat = await page.evaluate(async () => {
       const st = window.__bedwarsViewer.getState();
-      const target = st.bestActionBeat || Math.min(14, st.frameCount - 1);
+      // Prefer a mid-game bed break or void kill beat over match_end so action pills + loot badges shine
+      const midSlowMo = (st.slowMoFocusBeats || []).find((b) => b >= 10 && b < st.frameCount - 2);
+      const target = midSlowMo ?? st.bestActionBeat ?? Math.min(17, st.frameCount - 1);
       window.__bedwarsViewer.setPlaying(false);
       window.__bedwarsViewer.setCameraMode('broadcast3d');
       window.__bedwarsViewer.setAutoCam(false);
@@ -241,7 +258,8 @@ async function main() {
           consoleErrors: 0,
           pageErrors: 0,
           proofScreenshot: proofPath,
-          screenshots: [shot1, shot2, shot3],
+          slowMoBeatsCount: s1.slowMoFocusBeats.length,
+          screenshots: [shot0, shot1, shot2, shot3],
         },
         null,
         2,

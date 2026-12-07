@@ -217,19 +217,20 @@ async function main() {
     const endB = Math.min(st.frameCount - 1, opts.endBeat ?? st.frameCount - 1);
     const slowMoFocus = opts.slowMo ? st.slowMoFocusBeats || [] : [];
 
-    // Smooth beat schedule with brief 0.45x slow-mo emphasis around Bed Breaks, TNT, Pearls & Final Kills
+    // Smooth beat schedule with brief 0.45x slow-mo emphasis around Bed Breaks, Void Traps, TNT, Final Kills & Sudden Death
     const dt = 1 / opts.fps;
     const beatTimeline = [startB];
     let curB = startB;
     while (curB < endB - 1e-4) {
-      const inSlowMo = slowMoFocus.some((evB) => curB >= evB - 0.2 && curB <= evB + 0.9);
+      const inSlowMo = slowMoFocus.some((evB) => curB >= evB - 0.25 && curB <= evB + 0.95);
       const rate = inSlowMo ? opts.beatsPerSec * 0.45 : opts.beatsPerSec;
       curB = Math.min(endB, curB + rate * dt);
       beatTimeline.push(curB);
     }
 
-    const holdStartFrames = Math.round(opts.fps * 0.7);
-    const holdEndFrames = Math.round(opts.fps * 1.4);
+    // Hold Beat 0 intro title card for 2.0s and final victory frame for 2.0s
+    const holdStartFrames = Math.round(opts.fps * 2.0);
+    const holdEndFrames = Math.round(opts.fps * 2.0);
 
     const captureAt = async (beatVal) => {
       await page.evaluate(async (b) => {

@@ -256,8 +256,13 @@ export class BedwarsRenderer {
       );
     }
 
-    // Dramatic top-center broadcast alert banner for Bed Breaks / Sudden Death / Match Victory
+    // Dramatic top-center broadcast alert banner for Bed Breaks / Void Traps / Kills / TNT / Upgrades / Victory
     this.drawBroadcastBanners(ctx, params, curFrame, frac);
+
+    // Beat-0 Intro Title Card Overlay (fades out cleanly once beat >= 1)
+    if (frames[0]!.beat === 0 && clampedFloat < 0.98) {
+      this.drawBeatZeroIntroCard(ctx, params, clampedFloat);
+    }
 
     ctx.restore();
   }
@@ -1494,12 +1499,27 @@ export class BedwarsRenderer {
     ctx.fillStyle = hpRatio > 0.6 ? '#22C55E' : hpRatio > 0.3 ? '#F59E0B' : '#EF4444';
     ctx.fillRect(sx - hpW / 2, hpY, hpW * hpRatio, hpH);
 
-    // Callsign badge (`R0`, `B2`, etc.)
+    // Callsign badge (`R0`, `B2`, etc.) + Carried Diamond/Emerald Loot Indicators
     const hasSpoken =
       frame.globalChat.some((c) => c.seatId === p.seatId) ||
       (frame.teamChat[p.team]?.some((c) => c.seatId === p.seatId) ?? false);
     const tagLabel = hasSpoken ? `${p.tag} 💬` : p.tag;
-    this.drawMiniPill(ctx, sx, hpY - 8.5 * scale, tagLabel, tDark, '#FFFFFF');
+    const tagY = hpY - 8.5 * scale;
+    this.drawPlayerTagAndLoot(ctx, sx, tagY, tagLabel, tDark, p.inv.diamond, p.inv.emerald);
+
+    // Per-Player Live Action Pill above callsign (skip boring move/wait!)
+    const actionPill = this.resolvePlayerActionPill(p, frame);
+    if (actionPill) {
+      this.drawActionPill(
+        ctx,
+        sx,
+        tagY - 15.5 * Math.max(0.85, scale),
+        actionPill.text,
+        actionPill.bg,
+        actionPill.fg,
+        actionPill.border,
+      );
+    }
 
     ctx.restore();
 
@@ -1933,6 +1953,25 @@ export class BedwarsRenderer {
         ctx.textBaseline = 'middle';
         ctx.fillText(p.tag, px, py + 0.5);
         ctx.restore();
+
+        // Carried Diamond/Emerald loot indicators & live action pill in 2D mode
+        if (p.status === 'alive') {
+          if (p.inv.diamond > 0 || p.inv.emerald > 0) {
+            this.drawPlayerLootOnly(ctx, px, py + r + 8, p.inv.diamond, p.inv.emerald);
+          }
+          const actionPill = this.resolvePlayerActionPill(p, curFrame);
+          if (actionPill) {
+            this.drawActionPill(
+              ctx,
+              px,
+              py - r - 9,
+              actionPill.text,
+              actionPill.bg,
+              actionPill.fg,
+              actionPill.border,
+            );
+          }
+        }
       }
 
       this.playerHitboxes.push({ seatId: p.seatId, sx: px, sy: py, r: Math.max(14, r + 4) });
@@ -1968,65 +2007,482 @@ export class BedwarsRenderer {
     }
   }
 
+  private resolvePlayerActionPill(
+    p: ReplayPlayerSnapshot,
+    frame: ReplayFrame,
+  ): { text: string; bg: string; fg: string; border: string } | null {
+    if (frame.beat <= 0 || p.status !== 'alive') return null;
+    const act = frame.actions[p.seatId];
+    const seatEvents = frame.events.filter((e) => e.seatId === p.seatId);
+
+    // Check high-priority executed events first (truthful to engine outcome!)
+    if (seatEvents.some((e) => e.type === 'tnt')) {
+      return { text: 'TNT!', bg: '#EA580C', fg: '#FEF08A', border: '#FDBA74' };
+    }
+    if (seatEvents.some((e) => e.type === 'pearl')) {
+      return { text: 'PEARL!', bg: '#7E22CE', fg: '#F3E8FF', border: '#D8B4FE' };
+    }
+    if (seatEvents.some((e) => isBedBrokenEvent(e) || e.type === 'bed_damage')) {
+      return { text: 'BREAK BED!', bg: '#EF4444', fg: '#FEF08A', border: '#FFFFFF' };
+    }
+    const upgEv = seatEvents.find((e) => e.type === 'upgrade');
+    if (upgEv) {
+      const u = (act?.upgrade ?? upgEv.detail).toLowerCase();
+      const label = u.includes('forge')
+        ? 'UPGRADE FORGE!'
+        : u.includes('sharp')
+          ? 'SHARPNESS!'
+          : u.includes('prot')
+            ? 'PROTECTION!'
+            : 'UPGRADE!';
+      return { text: label, bg: '#0E7490', fg: '#ECFEFF', border: '#67E8F9' };
+    }
+    if (seatEvents.some((e) => e.type === 'fortify')) {
+      return { text: 'FORTIFY BED', bg: '#D97706', fg: '#FFFBEB', border: '#FDE68A' };
+    }
+    if (seatEvents.some((e) => e.type === 'heal')) {
+      return { text: '+8 HP', bg: '#4D7C0F', fg: '#ECFCCB', border: '#A3E635' };
+    }
+    if (seatEvents.some((e) => e.type === 'break_block')) {
+      return { text: 'VOID TRAP!', bg: '#C026D3', fg: '#FAE8FF', border: '#F0ABFC' };
+    }
+    if (seatEvents.some((e) => e.type === 'attack' || e.type === 'kill' || e.type === 'void_kill')) {
+      return { text: 'FIGHT!', bg: '#DC2626', fg: '#FFFFFF', border: '#FCA5A5' };
+    }
+    const buyEv = seatEvents.find((e) => e.type === 'buy');
+    if (buyEv) {
+      const itemStr = (act?.item ?? buyEv.detail).toLowerCase();
+      let label = 'BUY ITEM';
+      if (itemStr.includes('sword')) label = 'BUY SWORD';
+      else if (itemStr.includes('armor')) label = 'BUY ARMOR';
+      else if (itemStr.includes('tnt')) label = 'BUY TNT';
+      else if (itemStr.includes('pearl')) label = 'BUY PEARL';
+      else if (itemStr.includes('wool')) label = 'BUY WOOL';
+      else if (itemStr.includes('pick')) label = 'BUY PICK';
+      else if (itemStr.includes('gapple')) label = 'BUY GAPPLE';
+      else if (itemStr.includes('endstone') || itemStr.includes('obsidian')) label = 'BUY BLOCKS';
+      return { text: label, bg: '#B45309', fg: '#FEF08A', border: '#FACC15' };
+    }
+    if (seatEvents.some((e) => e.type === 'give' || e.type === 'withdraw')) {
+      return { text: 'SHARE LOOT', bg: '#0F766E', fg: '#CCFBF1', border: '#5EEAD4' };
+    }
+    if (seatEvents.some((e) => e.type === 'bridge')) {
+      return { text: 'BRIDGING', bg: TEAM_HEX[p.team], fg: '#FFFFFF', border: '#FFFFFF' };
+    }
+
+    // Fallback to action intent if it didn't fail (skip boring move/wait!)
+    if (!act || seatEvents.some((e) => e.type === 'action_failed')) return null;
+    if (act.type === 'wait' || act.type === 'move') return null;
+
+    switch (act.type) {
+      case 'bridge':
+        return { text: 'BRIDGING', bg: TEAM_HEX[p.team], fg: '#FFFFFF', border: '#FFFFFF' };
+      case 'attack':
+        return act.target === 'bed'
+          ? { text: 'BREAK BED!', bg: '#EF4444', fg: '#FEF08A', border: '#FFFFFF' }
+          : { text: 'FIGHT!', bg: '#DC2626', fg: '#FFFFFF', border: '#FCA5A5' };
+      case 'break_bed':
+        return { text: 'BREAK BED!', bg: '#EF4444', fg: '#FEF08A', border: '#FFFFFF' };
+      case 'break':
+        return { text: 'VOID TRAP!', bg: '#C026D3', fg: '#FAE8FF', border: '#F0ABFC' };
+      case 'tnt':
+        return { text: 'TNT!', bg: '#EA580C', fg: '#FEF08A', border: '#FDBA74' };
+      case 'pearl':
+        return { text: 'PEARL!', bg: '#7E22CE', fg: '#F3E8FF', border: '#D8B4FE' };
+      case 'fortify':
+        return { text: 'FORTIFY BED', bg: '#D97706', fg: '#FFFBEB', border: '#FDE68A' };
+      case 'heal':
+        return { text: '+8 HP', bg: '#4D7C0F', fg: '#ECFCCB', border: '#A3E635' };
+      case 'give':
+      case 'withdraw':
+        return { text: 'SHARE LOOT', bg: '#0F766E', fg: '#CCFBF1', border: '#5EEAD4' };
+      default:
+        return null;
+    }
+  }
+
+  private drawPlayerTagAndLoot(
+    ctx: CanvasRenderingContext2D,
+    cx: number,
+    cy: number,
+    tagLabel: string,
+    tagBg: string,
+    diamonds: number,
+    emeralds: number,
+  ): void {
+    ctx.save();
+    ctx.font = '700 9.5px "JetBrains Mono", monospace';
+    const h = 14;
+    const gap = 3;
+
+    const tagW = ctx.measureText(tagLabel).width + 8;
+    const diaTxt = diamonds > 0 ? `♦${diamonds}` : '';
+    const emeTxt = emeralds > 0 ? `◆${emeralds}` : '';
+    const diaW = diaTxt ? ctx.measureText(diaTxt).width + 8 : 0;
+    const emeW = emeTxt ? ctx.measureText(emeTxt).width + 8 : 0;
+
+    let totalW = tagW;
+    if (diaW > 0) totalW += gap + diaW;
+    if (emeW > 0) totalW += gap + emeW;
+
+    let cursorX = cx - totalW / 2;
+
+    // Callsign pill
+    ctx.fillStyle = tagBg;
+    this.roundRect(ctx, cursorX, cy - h / 2, tagW, h, 4);
+    ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(tagLabel, cursorX + tagW / 2, cy + 0.5);
+    cursorX += tagW;
+
+    // Glowing Cyan Diamond loot indicator
+    if (diaW > 0) {
+      cursorX += gap;
+      ctx.fillStyle = '#0891B2';
+      this.roundRect(ctx, cursorX, cy - h / 2, diaW, h, 4);
+      ctx.fill();
+      ctx.strokeStyle = '#67E8F9';
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+      ctx.fillStyle = '#ECFEFF';
+      ctx.fillText(diaTxt, cursorX + diaW / 2, cy + 0.5);
+      cursorX += diaW;
+    }
+
+    // Glowing Green Emerald loot indicator
+    if (emeW > 0) {
+      cursorX += gap;
+      ctx.fillStyle = '#047857';
+      this.roundRect(ctx, cursorX, cy - h / 2, emeW, h, 4);
+      ctx.fill();
+      ctx.strokeStyle = '#4ADE80';
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+      ctx.fillStyle = '#ECFDF5';
+      ctx.fillText(emeTxt, cursorX + emeW / 2, cy + 0.5);
+    }
+
+    ctx.restore();
+  }
+
+  private drawPlayerLootOnly(
+    ctx: CanvasRenderingContext2D,
+    cx: number,
+    cy: number,
+    diamonds: number,
+    emeralds: number,
+  ): void {
+    ctx.save();
+    ctx.font = '700 9px "JetBrains Mono", monospace';
+    const h = 13;
+    const gap = 3;
+    const diaTxt = diamonds > 0 ? `♦${diamonds}` : '';
+    const emeTxt = emeralds > 0 ? `◆${emeralds}` : '';
+    const diaW = diaTxt ? ctx.measureText(diaTxt).width + 7 : 0;
+    const emeW = emeTxt ? ctx.measureText(emeTxt).width + 7 : 0;
+    const totalW = diaW + emeW + (diaW > 0 && emeW > 0 ? gap : 0);
+    let cursorX = cx - totalW / 2;
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    if (diaW > 0) {
+      ctx.fillStyle = '#0891B2';
+      this.roundRect(ctx, cursorX, cy - h / 2, diaW, h, 4);
+      ctx.fill();
+      ctx.strokeStyle = '#67E8F9';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.fillStyle = '#ECFEFF';
+      ctx.fillText(diaTxt, cursorX + diaW / 2, cy + 0.5);
+      cursorX += diaW + gap;
+    }
+    if (emeW > 0) {
+      ctx.fillStyle = '#047857';
+      this.roundRect(ctx, cursorX, cy - h / 2, emeW, h, 4);
+      ctx.fill();
+      ctx.strokeStyle = '#4ADE80';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.fillStyle = '#ECFDF5';
+      ctx.fillText(emeTxt, cursorX + emeW / 2, cy + 0.5);
+    }
+    ctx.restore();
+  }
+
+  private drawActionPill(
+    ctx: CanvasRenderingContext2D,
+    cx: number,
+    cy: number,
+    text: string,
+    bg: string,
+    fg: string,
+    border: string,
+  ): void {
+    ctx.save();
+    ctx.font = '800 8.5px "Plus Jakarta Sans", sans-serif';
+    const w = ctx.measureText(text).width + 10;
+    const h = 14;
+    ctx.fillStyle = bg;
+    this.roundRect(ctx, cx - w / 2, cy - h / 2, w, h, 4);
+    ctx.fill();
+    ctx.strokeStyle = border;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.fillStyle = fg;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(text, cx, cy + 0.5);
+    ctx.restore();
+  }
+
+  private drawBeatZeroIntroCard(
+    ctx: CanvasRenderingContext2D,
+    params: RenderParams,
+    frameFloat: number,
+  ): void {
+    // Full opacity at Beat 0, smooth fade-out before Beat 1
+    const alpha = frameFloat <= 0.15 ? 1 : clamp(1 - (frameFloat - 0.15) / 0.8, 0, 1);
+    if (alpha <= 0.01) return;
+
+    const cardW = Math.min(this.cssW - 48, 724);
+    const cardH = 228;
+    const x = (this.cssW - cardW) * 0.5;
+    const y = Math.max(72, (this.cssH - cardH) * 0.48);
+    const respawnBeats = params.replay.record.config.respawnBeats || 4;
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+
+    // Soft outer halo shadow
+    ctx.shadowColor = 'rgba(6, 12, 28, 0.58)';
+    ctx.shadowBlur = 28;
+    ctx.shadowOffsetY = 10;
+    ctx.fillStyle = 'rgba(11, 19, 38, 0.90)';
+    this.roundRect(ctx, x, y, cardW, cardH, 16);
+    ctx.fill();
+
+    // Crisp sky-cyan border
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.72)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Title
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '800 24px "Plus Jakarta Sans", sans-serif';
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fillText('4-TEAM MINECRAFT BEDWARS', this.cssW * 0.5, y + 34);
+
+    // One-line objective
+    ctx.font = '800 12px "JetBrains Mono", monospace';
+    ctx.fillStyle = '#FDE047';
+    ctx.fillText(
+      'PROTECT YOUR BED · BREAK ENEMY BEDS · LAST TEAM STANDING',
+      this.cssW * 0.5,
+      y + 62,
+    );
+
+    // Subtle divider
+    ctx.strokeStyle = 'rgba(148, 197, 255, 0.22)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(x + 26, y + 81);
+    ctx.lineTo(x + cardW - 26, y + 81);
+    ctx.stroke();
+
+    // 3 quick visual rule pills
+    const rules = [
+      { text: `🛏 Bed Alive = Respawn (${respawnBeats}t)`, border: 'rgba(74, 222, 128, 0.55)' },
+      { text: '💀 Bed Broken = Permadeath', border: 'rgba(248, 113, 113, 0.6)' },
+      { text: '💎 Mid = Upgrades & Emeralds', border: 'rgba(56, 189, 248, 0.6)' },
+    ];
+    const ruleGap = 10;
+    const ruleW = (cardW - 52 - ruleGap * 2) / 3;
+    const ruleY = y + 94;
+    const ruleH = 30;
+
+    ctx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+    for (let i = 0; i < rules.length; i++) {
+      const rx = x + 26 + i * (ruleW + ruleGap);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.07)';
+      this.roundRect(ctx, rx, ruleY, ruleW, ruleH, 8);
+      ctx.fill();
+      ctx.strokeStyle = rules[i]!.border;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.fillStyle = '#F8FAFC';
+      ctx.fillText(rules[i]!.text, rx + ruleW * 0.5, ruleY + ruleH * 0.5 + 0.5);
+    }
+
+    // 4 Team Color Legend pills (2x2 grid reading meta.teamModels)
+    const gridGapX = 12;
+    const gridGapY = 8;
+    const pillW = (cardW - 52 - gridGapX) / 2;
+    const pillH = 32;
+    const gridY = y + 138;
+
+    for (let t = 0; t < 4; t++) {
+      const col = t % 2;
+      const row = Math.floor(t / 2);
+      const px = x + 26 + col * (pillW + gridGapX);
+      const py = gridY + row * (pillH + gridGapY);
+      const teamName = TEAM_NAMES[t]!.toUpperCase();
+      const model = params.replay.teamModels[t as TeamId];
+
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+      this.roundRect(ctx, px, py, pillW, pillH, 8);
+      ctx.fill();
+      ctx.strokeStyle = TEAM_HEX[t as TeamId];
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      // Color swatch bar on left
+      ctx.fillStyle = TEAM_HEX[t as TeamId];
+      this.roundRect(ctx, px + 8, py + 7, 8, pillH - 14, 3);
+      ctx.fill();
+
+      ctx.textAlign = 'left';
+      ctx.font = '800 12px "Plus Jakarta Sans", sans-serif';
+      ctx.fillStyle = TEAM_LIGHT_HEX[t as TeamId];
+      const prefix = `${teamName}: `;
+      ctx.fillText(prefix, px + 24, py + pillH * 0.5 + 0.5);
+      const prefixW = ctx.measureText(prefix).width;
+
+      ctx.font = '700 12px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#FFFFFF';
+      const maxModelLen = 22;
+      const cleanModel = model.length > maxModelLen ? `${model.slice(0, maxModelLen - 1)}…` : model;
+      ctx.fillText(`2× ${cleanModel}`, px + 24 + prefixW, py + pillH * 0.5 + 0.5);
+    }
+
+    ctx.restore();
+  }
+
   private drawBroadcastBanners(
     ctx: CanvasRenderingContext2D,
     params: RenderParams,
     frame: ReplayFrame,
     _frac: number,
   ): void {
-    let headline: { text: string; bg: string; border: string } | null = null;
+    if (frame.beat <= 0) return;
+
+    let headline: { text: string; bg: string; border: string; glow: string } | null = null;
 
     const matchEnd = frame.events.find((e) => e.type === 'match_end');
     const suddenDeath = frame.events.find((e) => e.type === 'sudden_death');
     const bedBreak = frame.events.find((e) => isBedBrokenEvent(e));
+    const voidKill = frame.events.find((e) => e.type === 'void_kill');
     const finalKill = frame.events.find((e) => isFinalKillEvent(e, frame));
+    const tntEv = frame.events.find((e) => e.type === 'tnt');
+    const upgradeEv = frame.events.find((e) => e.type === 'upgrade');
+
+    const seatTag = (sid?: SeatId) =>
+      sid !== undefined ? frame.players[sid]?.tag ?? `S${sid}` : 'PLAYER';
 
     if (matchEnd) {
       const winner = params.replay.record.finalResult?.winnerTeam;
       const winText =
         winner !== null && winner !== undefined
-          ? `🏆 ${TEAM_NAMES[winner].toUpperCase()} (${params.replay.teamModels[winner]}) WINS!`
-          : '🏆 MATCH COMPLETE';
+          ? `🏆 ${TEAM_NAMES[winner].toUpperCase()} WINS BEDWARS! (${params.replay.teamModels[winner]})`
+          : '🏆 MATCH COMPLETE!';
       headline = {
         text: winText,
-        bg: 'rgba(15, 23, 42, 0.92)',
+        bg: 'rgba(13, 21, 42, 0.95)',
         border: winner !== null && winner !== undefined ? TEAM_HEX[winner] : '#FACC15',
+        glow: 'rgba(250, 204, 21, 0.45)',
       };
     } else if (suddenDeath) {
       headline = {
         text: '🔥 SUDDEN DEATH — ALL BEDS SHATTERED!',
-        bg: 'rgba(127, 29, 29, 0.94)',
+        bg: 'rgba(127, 29, 29, 0.95)',
         border: '#FB923C',
+        glow: 'rgba(239, 68, 68, 0.5)',
       };
     } else if (bedBreak) {
+      const actor = seatTag(bedBreak.seatId);
+      const targetTeam =
+        bedBreak.targetTeam !== undefined
+          ? TEAM_NAMES[bedBreak.targetTeam].toUpperCase()
+          : 'ENEMY';
       headline = {
-        text: `🛏 ${bedBreak.detail.toUpperCase()}`,
-        bg: 'rgba(153, 27, 27, 0.92)',
+        text: `🛏️ ${actor} DESTROYED ${targetTeam}'S BED! (PERMADEATH!)`,
+        bg: 'rgba(153, 27, 27, 0.95)',
         border: '#FCA5A5',
+        glow: 'rgba(239, 68, 68, 0.55)',
+      };
+    } else if (voidKill) {
+      const actor = seatTag(voidKill.seatId);
+      const victim = seatTag(voidKill.targetSeatId);
+      const suffix = isFinalKillEvent(voidKill, frame) ? ' (FINAL!)' : '';
+      headline = {
+        text: `🕳️ VOID TRAP! ${actor} DROPPED ${victim}!${suffix}`,
+        bg: 'rgba(88, 28, 135, 0.94)',
+        border: '#E879F9',
+        glow: 'rgba(192, 132, 252, 0.5)',
       };
     } else if (finalKill) {
+      const victim = seatTag(finalKill.targetSeatId);
       headline = {
-        text: `💀 ${finalKill.detail.toUpperCase()}`,
-        bg: 'rgba(30, 27, 75, 0.9)',
+        text: `💀 FINAL KILL! ${victim} ELIMINATED!`,
+        bg: 'rgba(30, 27, 75, 0.94)',
         border: '#FACC15',
+        glow: 'rgba(250, 204, 21, 0.45)',
+      };
+    } else if (tntEv) {
+      const actor = seatTag(tntEv.seatId);
+      headline = {
+        text: `💣 TNT BLAST BY ${actor}!`,
+        bg: 'rgba(154, 52, 18, 0.94)',
+        border: '#FDE047',
+        glow: 'rgba(251, 146, 60, 0.5)',
+      };
+    } else if (upgradeEv) {
+      const teamName =
+        upgradeEv.team !== undefined ? TEAM_NAMES[upgradeEv.team].toUpperCase() : 'TEAM';
+      const rawUpg =
+        (upgradeEv.seatId !== undefined ? frame.actions[upgradeEv.seatId]?.upgrade : undefined) ??
+        upgradeEv.detail;
+      const upgLower = rawUpg.toLowerCase();
+      const upgName = upgLower.includes('forge')
+        ? 'FORGE'
+        : upgLower.includes('sharp')
+          ? 'SHARPNESS'
+          : upgLower.includes('prot')
+            ? 'PROTECTION'
+            : 'TEAM UPGRADE';
+      headline = {
+        text: `💎 ${teamName} UNLOCKED ${upgName}!`,
+        bg: 'rgba(14, 116, 144, 0.94)',
+        border: '#67E8F9',
+        glow: 'rgba(56, 189, 248, 0.45)',
       };
     }
 
     if (!headline) return;
 
     ctx.save();
-    ctx.font = '800 13px "Plus Jakarta Sans", sans-serif';
-    const padX = 18;
-    const w = ctx.measureText(headline.text).width + padX * 2;
-    const h = 30;
+    ctx.font = '800 15px "Plus Jakarta Sans", sans-serif';
+    const padX = 22;
+    const w = Math.min(this.cssW - 36, ctx.measureText(headline.text).width + padX * 2);
+    const h = 38;
     const x = (this.cssW - w) * 0.5;
-    const y = 66;
+    const y = 62;
 
+    ctx.shadowColor = headline.glow;
+    ctx.shadowBlur = 18;
+    ctx.shadowOffsetY = 4;
     ctx.fillStyle = headline.bg;
-    this.roundRect(ctx, x, y, w, h, 10);
+    this.roundRect(ctx, x, y, w, h, 11);
     ctx.fill();
+
+    ctx.shadowBlur = 0;
+    ctx.shadowOffsetY = 0;
     ctx.strokeStyle = headline.border;
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 2.4;
     ctx.stroke();
 
     ctx.fillStyle = '#FFFFFF';
