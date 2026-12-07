@@ -1136,52 +1136,64 @@ export class BedwarsRenderer {
 
     if (gen.kind === 'diamond' || gen.kind === 'emerald') {
       const isDia = gen.kind === 'diamond';
+      const stock = isDia ? gen.diamond : gen.emerald;
       const cy = p.sy - m.bh * 1.1 + bob;
       const r = Math.max(4.5, m.tw * 0.44);
 
-      // Soft crystal aura
-      const glow = ctx.createRadialGradient(p.sx, cy, 1, p.sx, cy, r * 2.4);
-      glow.addColorStop(0, isDia ? 'rgba(56, 226, 255, 0.65)' : 'rgba(52, 238, 130, 0.65)');
-      glow.addColorStop(1, 'rgba(56, 226, 255, 0)');
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(p.sx, cy, r * 2.4, 0, Math.PI * 2);
-      ctx.fill();
+      if (stock <= 0) {
+        // Empty socket: dim dashed outline so picking up gems visibly clears the pad!
+        ctx.save();
+        ctx.strokeStyle = isDia ? 'rgba(103, 232, 249, 0.32)' : 'rgba(74, 222, 128, 0.32)';
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([2, 2]);
+        ctx.beginPath();
+        ctx.ellipse(p.sx, p.sy, m.tw * 0.48, m.th * 0.48, 0, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      } else {
+        // Soft crystal aura
+        const glow = ctx.createRadialGradient(p.sx, cy, 1, p.sx, cy, r * 2.4);
+        glow.addColorStop(0, isDia ? 'rgba(56, 226, 255, 0.65)' : 'rgba(52, 238, 130, 0.65)');
+        glow.addColorStop(1, 'rgba(56, 226, 255, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(p.sx, cy, r * 2.4, 0, Math.PI * 2);
+        ctx.fill();
 
-      // Faceted crystal gem
-      ctx.beginPath();
-      ctx.moveTo(p.sx, cy - r * 1.25);
-      ctx.lineTo(p.sx + r * 0.85, cy);
-      ctx.lineTo(p.sx, cy + r * 1.15);
-      ctx.lineTo(p.sx - r * 0.85, cy);
-      ctx.closePath();
-      ctx.fillStyle = isDia ? '#67E8F9' : '#4ADE80';
-      ctx.fill();
-      ctx.strokeStyle = '#FFFFFF';
-      ctx.lineWidth = 1.1;
-      ctx.stroke();
+        // Faceted crystal gem
+        ctx.beginPath();
+        ctx.moveTo(p.sx, cy - r * 1.25);
+        ctx.lineTo(p.sx + r * 0.85, cy);
+        ctx.lineTo(p.sx, cy + r * 1.15);
+        ctx.lineTo(p.sx - r * 0.85, cy);
+        ctx.closePath();
+        ctx.fillStyle = isDia ? '#67E8F9' : '#4ADE80';
+        ctx.fill();
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
 
-      // Inner bright facet
-      ctx.beginPath();
-      ctx.moveTo(p.sx, cy - r * 0.8);
-      ctx.lineTo(p.sx + r * 0.38, cy);
-      ctx.lineTo(p.sx, cy + r * 0.45);
-      ctx.lineTo(p.sx - r * 0.38, cy);
-      ctx.closePath();
-      ctx.fillStyle = isDia ? '#E0F9FF' : '#DCFCE7';
-      ctx.fill();
+        // Inner bright facet
+        ctx.beginPath();
+        ctx.moveTo(p.sx, cy - r * 0.8);
+        ctx.lineTo(p.sx + r * 0.38, cy);
+        ctx.lineTo(p.sx, cy + r * 0.45);
+        ctx.lineTo(p.sx - r * 0.38, cy);
+        ctx.closePath();
+        ctx.fillStyle = isDia ? '#E0F9FF' : '#DCFCE7';
+        ctx.fill();
 
-      // Stock count pip when visible & stocked
-      const stock = isDia ? gen.diamond : gen.emerald;
-      if (visible && stock > 0 && m.tw >= 7) {
-        this.drawMiniPill(
-          ctx,
-          p.sx,
-          cy - r * 1.55,
-          `${stock}`,
-          isDia ? '#0E7490' : '#047857',
-          '#FFFFFF',
-        );
+        // Stock count pip when visible & stocked
+        if (visible && m.tw >= 7) {
+          this.drawMiniPill(
+            ctx,
+            p.sx,
+            cy - r * 1.55,
+            `${stock}`,
+            isDia ? '#0E7490' : '#047857',
+            '#FFFFFF',
+          );
+        }
       }
     } else if (gen.kind === 'home') {
       // Hovering iron & gold ingot nuggets
@@ -2836,11 +2848,11 @@ export class BedwarsRenderer {
         upgradeEv.detail;
       const upgLower = rawUpg.toLowerCase();
       const upgName = upgLower.includes('forge')
-        ? 'FORGE'
+        ? 'FORGE (+67% GEN)'
         : upgLower.includes('sharp')
-          ? 'SHARPNESS'
+          ? 'SHARPNESS (+2 TEAM DMG)'
           : upgLower.includes('prot')
-            ? 'PROTECTION'
+            ? 'PROTECTION (-2 DMG TAKEN)'
             : 'TEAM UPGRADE';
       headline = {
         text: `💎 ${teamName} UNLOCKED ${upgName}!`,
