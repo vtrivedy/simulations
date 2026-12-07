@@ -31,8 +31,10 @@ replays/*.jsonl
 replays/*.mp4
 packages/ctf-viewer/videos/*.mp4
 packages/bedwars-viewer/videos/*.mp4
+packages/sky-siege-viewer/videos/*.mp4
 packages/ctf-eval/llm-runs/pvp-*/
 packages/bedwars-eval/llm-runs/live-bedwars/
+packages/sky-siege/llm-runs/live/
 jobs/
 *.log
 
