@@ -136,3 +136,27 @@ harbor run -c harbor/configs/sky-siege-claude-code-modal.json
 ```
 
 Tip: append `--disable-verification` to collect trajectories and replays without running the offline verifier container. Load `artifacts/skysiege-replay.json` or `verifier/verified-replay.json` directly into `packages/sky-siege-viewer`.
+
+---
+
+## 6. BLACKOUT (`blackout-live`) — Asymmetric-Eyes Fog-of-War Extraction (Harbor `0.28.0`)
+
+Single-seat interactive MCP task (`S1` Field Scavenger on anti-freeride Seed `2004` under zero-spoiler `corrupted_radar`; `oracle = 1.0000`, `nop = 0.0000`, `136/136` zero-leak checks, bitwise offline replay verification).
+
+```bash
+# Sync & lint
+node harbor/build-blackout-task.mjs
+harbor lint harbor/tasks/blackout-live
+
+# Bidirectional verification (Docker)
+harbor run -p harbor/tasks/blackout-live -a oracle --env docker   # reward = 1.0000
+harbor run -p harbor/tasks/blackout-live -a nop --env docker      # reward = 0.0000
+
+# Strict MCP-only Codex / Claude Code (Docker & Modal)
+harbor run -c harbor/configs/blackout-codex-docker.json
+harbor run -c harbor/configs/blackout-claude-code-docker.json
+MODAL_IMAGE_BUILDER_VERSION=2025.06 harbor run -c harbor/configs/blackout-codex-modal.json
+MODAL_IMAGE_BUILDER_VERSION=2025.06 harbor run -c harbor/configs/blackout-claude-code-modal.json
+```
+
+See [docs/blackout-findings.md](../docs/blackout-findings.md) for the 48-trial paired study results and load replays into `packages/blackout-viewer` (`:5189`).

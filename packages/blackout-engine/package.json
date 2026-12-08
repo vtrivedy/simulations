@@ -1,0 +1,19 @@
+{
+  "name": "@simulations/blackout-engine",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-dependency, bitwise-deterministic TypeScript engine for the BLACKOUT (blackout.v1) Asymmetric-Eyes Fog-of-War Extraction Benchmark",
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types.ts",
+    "./map-gen": "./src/map-gen.ts",
+    "./fog": "./src/fog.ts",
+    "./engine": "./src/engine.ts",
+    "./baselines": "./src/baselines.ts",
+    "./mcp-server": "./src/mcp-server.ts"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "calibrate": "node src/calibrate.ts"
+  }
+}
