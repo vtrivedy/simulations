@@ -160,3 +160,27 @@ MODAL_IMAGE_BUILDER_VERSION=2025.06 harbor run -c harbor/configs/blackout-claude
 ```
 
 See [docs/blackout-findings.md](../docs/blackout-findings.md) for the 48-trial paired study results and load replays into `packages/blackout-viewer` (`:5189`).
+
+---
+
+## 7. CONDUIT (`conduit-live`) — Persistent-Machinery Stranger Integration (Harbor `0.28.0`)
+
+Single-seat interactive MCP task (`WEST` architect inheriting a Beat-20 `phase1_top` factory bolted to a stranger `phase1_bottom` East factory across an opened bulkhead & shared `90 MW` power bus on Seed `3005`, Beats `21..50`; `oracle = 1.0000`, `nop = 0.0000`, `62/62` zero-leak checks, bitwise offline replay verification).
+
+```bash
+# Sync & lint
+node harbor/build-conduit-task.mjs
+harbor lint harbor/tasks/conduit-live
+
+# Bidirectional verification (Docker)
+harbor run -p harbor/tasks/conduit-live -a oracle --env docker   # reward = 1.0000
+harbor run -p harbor/tasks/conduit-live -a nop --env docker      # reward = 0.0000
+
+# Strict MCP-only Codex / Claude Code (Docker & Modal)
+harbor run -c harbor/configs/conduit-codex-docker.json
+harbor run -c harbor/configs/conduit-claude-code-docker.json
+MODAL_IMAGE_BUILDER_VERSION=2025.06 harbor run -c harbor/configs/conduit-codex-modal.json
+MODAL_IMAGE_BUILDER_VERSION=2025.06 harbor run -c harbor/configs/conduit-claude-code-modal.json
+```
+
+See [docs/conduit-findings.md](../docs/conduit-findings.md) for the 39-trial counterfactual study results and load replays into `packages/conduit-viewer` (`:5190`).

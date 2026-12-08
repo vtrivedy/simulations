@@ -1,0 +1,50 @@
+[
+  {
+    "id": "familiar_codex-s3001",
+    "file": "familiar_codex-s3001.json",
+    "label": "Familiar Pair · Codex · S3001 (19 Modules · 80.0 Score)",
+    "mode": "dual_agent",
+    "seed": 3001,
+    "summary": "Mod:19 Joint:67% Score:80.0"
+  },
+  {
+    "id": "no_radio_codex-s3002",
+    "file": "no_radio_codex-s3002.json",
+    "label": "Stigmergy Only (No Radio) · Codex · S3002 (100% Post-Shock · 77.5)",
+    "mode": "dual_agent",
+    "seed": 3002,
+    "summary": "Mod:9 Joint:67% Score:77.5"
+  },
+  {
+    "id": "stranger_machinery_codex-s3002",
+    "file": "stranger_machinery_codex-s3002.json",
+    "label": "Stranger Machinery (Codex on Claude Factories) · S3002 (19 Mod · 4 Flips)",
+    "mode": "dual_agent",
+    "seed": 3002,
+    "summary": "Mod:19 Joint:50% Score:70.0"
+  },
+  {
+    "id": "solo_codex-s3002",
+    "file": "solo_codex-s3002.json",
+    "label": "Solo Centralized · Codex · S3002 (116 Self-Mismatches · 27.2)",
+    "mode": "solo_centralized",
+    "seed": 3002,
+    "summary": "Mod:3 Joint:17% Score:27.2"
+  },
+  {
+    "id": "familiar_claude-s3003",
+    "file": "familiar_claude-s3003.json",
+    "label": "Familiar Pair · Claude Haiku · S3003 (17 Modules · 78.0 Score)",
+    "mode": "dual_agent",
+    "seed": 3003,
+    "summary": "Mod:17 Joint:67% Score:78.0"
+  },
+  {
+    "id": "familiar_claude-s3001",
+    "file": "familiar_claude-s3001.json",
+    "label": "Familiar Pair · Claude Haiku · S3001 (Double Hallway Dance)",
+    "mode": "dual_agent",
+    "seed": 3001,
+    "summary": "Mod:13 Joint:33% Score:53.3"
+  }
+]

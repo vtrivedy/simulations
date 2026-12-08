@@ -1,0 +1,20 @@
+{
+  "name": "@simulations/conduit-engine",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Zero-dependency, bitwise-deterministic TypeScript engine for CONDUIT (conduit.v1) — Persistent-Machinery Stranger Integration & Shared-Grid Factory Benchmark",
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types.ts",
+    "./map-gen": "./src/map-gen.ts",
+    "./fog": "./src/fog.ts",
+    "./engine": "./src/engine.ts",
+    "./baselines": "./src/baselines.ts",
+    "./calibrate": "./src/calibrate.ts",
+    "./mcp-server": "./src/mcp-server.ts"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "calibrate": "node src/calibrate.ts"
+  }
+}
