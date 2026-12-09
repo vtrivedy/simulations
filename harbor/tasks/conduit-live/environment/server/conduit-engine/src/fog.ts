@@ -212,6 +212,13 @@ export function buildSideObservation(state: GameState, side: Side): SideObservat
     beat: state.beat,
     phase,
     shockActive: state.shockActive,
+    ...(phase === 2 && (state.dualShock || state.shock2Active)
+      ? {
+          shock2Active: state.shock2Active,
+          shock2RupturedPort: state.shock2RupturedPort,
+          sharedBasePowerCapMW: state.sharedBasePowerCapMW,
+        }
+      : {}),
     visibleXRange,
     ownXRange,
     credits: stats.credits,
@@ -276,6 +283,13 @@ export function buildSoloObservation(state: GameState): SoloObservation {
     beat: state.beat,
     phase: state.phase,
     shockActive: state.shockActive,
+    ...(state.dualShock || state.shock2Active
+      ? {
+          shock2Active: state.shock2Active,
+          shock2RupturedPort: state.shock2RupturedPort,
+          sharedBasePowerCapMW: state.sharedBasePowerCapMW,
+        }
+      : {}),
     visibleXRange: fullRange,
     westCredits: state.west.credits,
     eastCredits: state.east.credits,

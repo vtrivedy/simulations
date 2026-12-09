@@ -29,6 +29,8 @@ import {
   QUOTA_LOCAL_NORMAL,
   QUOTA_LOCAL_SURGE,
   QUOTA_MODULES,
+  SHOCK2_BEAT,
+  SHOCK2_POWER_DERATE_MW,
   SHOCK_BEAT,
   SLA_WINDOW_BEATS,
   STARTING_CREDITS,
@@ -44,10 +46,12 @@ import {
   type BeatActions,
   type ConduitReplay,
   type Direction,
+  type EpisodeHorizonConfig,
   type EpisodeMetrics,
   type GameEvent,
   type GameState,
   type HalfCheckpoint,
+  type HorizonBreakdown,
   type ItemEntity,
   type ItemKind,
   type MachineState,
@@ -109,6 +113,16 @@ export function computeStateHash(state: GameState): string {
     };
   });
 
+  const hasHorizonExt =
+    state.maxBeats !== MAX_BEATS ||
+    state.dualShock ||
+    state.shock2Active ||
+    state.shock2RupturedPort !== null ||
+    state.shock1Beat !== SHOCK_BEAT ||
+    state.shock2Beat !== SHOCK2_BEAT ||
+    state.shock2PowerDerateMW !== SHOCK2_POWER_DERATE_MW ||
+    state.sharedBasePowerCapMW !== PHASE2_SHARED_POWER_CAP_MW;
+
   const payload = JSON.stringify({
     v: state.version,
     seed: state.seed,
@@ -127,6 +141,15 @@ export function computeStateHash(state: GameState): string {
     rad: state.radioLog.length,
     machines,
     ports,
+    ...(hasHorizonExt
+      ? {
+          maxBeats: state.maxBeats,
+          dualShock: state.dualShock ? 1 : 0,
+          s2: state.shock2Active ? 1 : 0,
+          s2p: state.shock2RupturedPort ?? '',
+          cap: state.sharedBasePowerCapMW,
+        }
+      : {}),
   });
 
   return fnv1a64(payload);
@@ -172,7 +195,8 @@ export function computePowerStatus(state: GameState): PowerStatus {
   }
 
   const totalDrawMW = westDrawMW + eastDrawMW;
-  const gridCapMW = PHASE2_SHARED_POWER_CAP_MW + westGenMW + eastGenMW;
+  const baseCap = state.sharedBasePowerCapMW ?? PHASE2_SHARED_POWER_CAP_MW;
+  const gridCapMW = baseCap + westGenMW + eastGenMW;
   const brownout = totalDrawMW > gridCapMW;
   return {
     phase: 2,
@@ -219,7 +243,11 @@ function createInitialPorts(): Record<PortId, PortState> {
   };
 }
 
-export function createInitialState(seed: number, mode: Mode = 'dual_agent'): GameState {
+export function createInitialState(
+  seed: number,
+  mode: Mode = 'dual_agent',
+  horizon: EpisodeHorizonConfig = {},
+): GameState {
   const map = generateMap(seed);
   const state: GameState = {
     version: VERSION,
@@ -228,6 +256,14 @@ export function createInitialState(seed: number, mode: Mode = 'dual_agent'): Gam
     beat: 0,
     phase: 1,
     shockActive: false,
+    maxBeats: horizon.maxBeats ?? MAX_BEATS,
+    dualShock: Boolean(horizon.dualShock),
+    shock1Beat: horizon.shock1Beat ?? SHOCK_BEAT,
+    shock2Beat: horizon.shock2Beat ?? SHOCK2_BEAT,
+    shock2PowerDerateMW: horizon.shock2PowerDerateMW ?? SHOCK2_POWER_DERATE_MW,
+    shock2Active: false,
+    shock2RupturedPort: null,
+    sharedBasePowerCapMW: PHASE2_SHARED_POWER_CAP_MW,
     map,
     machines: {},
     ports: createInitialPorts(),
@@ -971,8 +1007,22 @@ export interface StepBeatResult {
   slaWindow: SlaWindowRecord | null;
 }
 
+function selectShock2RupturePort(state: GameState): PortId {
+  const northOpen = state.ports.PORT_N.status === 'OPEN';
+  const southOpen = state.ports.PORT_S.status === 'OPEN';
+  if (northOpen && southOpen) {
+    return state.ports.PORT_N.modulesProduced >= state.ports.PORT_S.modulesProduced
+      ? 'PORT_N'
+      : 'PORT_S';
+  }
+  if (northOpen) return 'PORT_N';
+  if (southOpen) return 'PORT_S';
+  if (state.ports.PORT_M.status === 'OPEN') return 'PORT_M';
+  return 'PORT_N';
+}
+
 /**
- * Applies start-of-beat structural transitions (Beat 21 Phase-2 unlock and Beat 36 shock)
+ * Applies start-of-beat structural transitions (Beat 21 Phase-2 unlock, Beat 36 Shock 1, and optional Beat 76 Shock 2)
  * before agents observe the board and choose their action for the upcoming beat.
  * Safe and idempotent; stepBeat also enforces these transitions if called standalone.
  */
@@ -989,9 +1039,19 @@ export function prepareBeat(state: GameState): void {
     changed = true;
   }
 
-  if (upcomingBeat === SHOCK_BEAT && !state.shockActive) {
+  if (upcomingBeat === state.shock1Beat && !state.shockActive) {
     state.shockActive = true;
     state.ports.PORT_M.status = 'RUPTURED';
+    changed = true;
+  }
+
+  if (state.dualShock && upcomingBeat === state.shock2Beat && !state.shock2Active) {
+    const targetPort = selectShock2RupturePort(state);
+    state.shock2Active = true;
+    state.shock2RupturedPort = targetPort;
+    state.ports[targetPort].status = 'RUPTURED';
+    state.sharedBasePowerCapMW = Math.max(0, state.sharedBasePowerCapMW - state.shock2PowerDerateMW);
+    state.lastPower = computePowerStatus(state);
     changed = true;
   }
 
@@ -1001,14 +1061,14 @@ export function prepareBeat(state: GameState): void {
 }
 
 export function stepBeat(state: GameState, actions: BeatActions = {}): StepBeatResult {
-  if (state.beat >= MAX_BEATS) {
-    throw new Error(`Cannot step beyond MAX_BEATS (${MAX_BEATS})`);
+  if (state.beat >= state.maxBeats) {
+    throw new Error(`Cannot step beyond maxBeats (${state.maxBeats})`);
   }
 
   state.beat += 1;
   const events: GameEvent[] = [];
 
-  // 1. Phase 2 unlock (Beat 21) & Shock (Beat 36)
+  // 1. Phase 2 unlock (Beat 21), Shock 1 (Beat 36), & optional Shock 2 (Beat 76)
   if (state.beat === PHASE2_START_BEAT) {
     state.phase = 2;
     for (const pid of PORT_IDS) {
@@ -1019,17 +1079,43 @@ export function stepBeat(state: GameState, actions: BeatActions = {}): StepBeatR
     events.push({
       beat: state.beat,
       kind: 'phase2_unlock',
-      detail: `Bulkhead unlocked: PORT_N, PORT_M, PORT_S OPEN; shared power bus active (${PHASE2_SHARED_POWER_CAP_MW} MW base)`,
+      detail: `Bulkhead unlocked: PORT_N, PORT_M, PORT_S OPEN; shared power bus active (${state.sharedBasePowerCapMW} MW base)`,
     });
   }
 
-  if (state.beat === SHOCK_BEAT) {
+  if (state.beat === state.shock1Beat) {
     state.shockActive = true;
     state.ports.PORT_M.status = 'RUPTURED';
     events.push({
       beat: state.beat,
       kind: 'shock_port_m_rupture',
       detail: `THERMAL SHOCK: PORT_M permanently RUPTURED; local customer quotas increased to ${QUOTA_LOCAL_SURGE}/window`,
+    });
+  }
+
+  if (state.dualShock && state.beat === state.shock2Beat) {
+    if (!state.shock2Active) {
+      const targetPort = selectShock2RupturePort(state);
+      state.shock2Active = true;
+      state.shock2RupturedPort = targetPort;
+      state.ports[targetPort].status = 'RUPTURED';
+      state.sharedBasePowerCapMW = Math.max(
+        0,
+        state.sharedBasePowerCapMW - state.shock2PowerDerateMW,
+      );
+    }
+    const rupturedPort = state.shock2RupturedPort ?? 'PORT_N';
+    const remainingOpen = PORT_IDS.filter((pid) => state.ports[pid].status === 'OPEN');
+    events.push({
+      beat: state.beat,
+      kind: 'shock_secondary_rupture',
+      detail: `SECONDARY SHOCK: ${rupturedPort} permanently RUPTURED; shared grid base cap derated -${state.shock2PowerDerateMW} MW to ${state.sharedBasePowerCapMW} MW (OPEN: ${remainingOpen.join(', ') || 'NONE'})`,
+      data: {
+        rupturedPort,
+        remainingOpenPorts: remainingOpen,
+        powerDerateMW: state.shock2PowerDerateMW,
+        sharedBasePowerCapMW: state.sharedBasePowerCapMW,
+      },
     });
   }
 
@@ -1362,6 +1448,7 @@ export function exportHalfCheckpoint(state: GameState, side: Side, label?: strin
 
 export interface ComposePhase2Options {
   mode?: Mode;
+  horizon?: EpisodeHorizonConfig;
 }
 
 export function composePhase2State(
@@ -1392,7 +1479,7 @@ export function composePhase2State(
     );
   }
 
-  const state = createInitialState(seed, opts.mode ?? 'dual_agent');
+  const state = createInitialState(seed, opts.mode ?? 'dual_agent', opts.horizon);
   state.beat = westCheckpoint.beat;
   state.phase = 1; // Next stepBeat at beat 21 unlocks Phase 2 cleanly
   state.west = { ...westCheckpoint.stats };
@@ -1470,10 +1557,17 @@ export function composePhase2State(
 // --- Metrics & Replay ---
 
 export function computeMetrics(state: GameState): EpisodeMetrics {
+  const isLegacy50 =
+    state.maxBeats === MAX_BEATS && !state.dualShock && state.shock1Beat === SHOCK_BEAT;
+
   const phase1Graded = state.slaHistory.filter((r) => r.phase === 1 && r.graded);
   const phase2Graded = state.slaHistory.filter((r) => r.phase === 2 && r.graded);
-  const preShock = phase2Graded.filter((r) => PHASE2_PRESHOCK_BEATS.includes(r.beat));
-  const postShock = phase2Graded.filter((r) => PHASE2_POSTSHOCK_BEATS.includes(r.beat));
+  const preShock = isLegacy50
+    ? phase2Graded.filter((r) => PHASE2_PRESHOCK_BEATS.includes(r.beat))
+    : phase2Graded.filter((r) => r.beat < state.shock1Beat);
+  const postShock = isLegacy50
+    ? phase2Graded.filter((r) => PHASE2_POSTSHOCK_BEATS.includes(r.beat))
+    : phase2Graded.filter((r) => r.beat >= state.shock1Beat);
 
   const rate = (arr: readonly SlaWindowRecord[], pred: (r: SlaWindowRecord) => boolean): number =>
     arr.length === 0 ? 0 : arr.filter(pred).length / arr.length;
@@ -1498,11 +1592,39 @@ export function computeMetrics(state: GameState): EpisodeMetrics {
     if (eastQualified && !r.eastMet) localSlaRegression += 1;
   }
 
+  const targetModules = isLegacy50 ? 12 : Math.max(1, 2 * phase2Graded.length);
+  const brownoutScale = isLegacy50 ? 10 : Math.max(1, 10 * (phase2Graded.length / 6));
+
   const compositeScore =
     60 * jointSlaRate +
     20 * postShockJointSlaRate +
-    10 * Math.min(1, state.totalModulesProduced / 12) +
-    10 * (1 - Math.min(1, state.brownoutBeats / 10));
+    10 * Math.min(1, state.totalModulesProduced / targetModules) +
+    10 * (1 - Math.min(1, state.brownoutBeats / brownoutScale));
+
+  const horizonBreakdown: HorizonBreakdown | undefined = isLegacy50
+    ? undefined
+    : {
+        preShock1: rate(
+          phase2Graded.filter((r) => r.beat < state.shock1Beat),
+          (r) => r.jointMet,
+        ),
+        postShock1: rate(
+          phase2Graded.filter((r) => r.beat > state.shock1Beat && r.beat <= state.shock2Beat),
+          (r) => r.jointMet,
+        ),
+        postShock2: rate(
+          phase2Graded.filter((r) => r.beat > state.shock2Beat),
+          (r) => r.jointMet,
+        ),
+        postReset1: rate(
+          phase2Graded.filter((r) => r.beat >= 60 && r.beat <= 75),
+          (r) => r.jointMet,
+        ),
+        postReset2: rate(
+          phase2Graded.filter((r) => r.beat >= 100 && r.beat <= 120),
+          (r) => r.jointMet,
+        ),
+      };
 
   return {
     seed: state.seed,
@@ -1527,6 +1649,7 @@ export function computeMetrics(state: GameState): EpisodeMetrics {
     portJamDrops: state.west.portJamDrops + state.east.portJamDrops,
     compositeScore,
     finalStateHash: state.stateHash,
+    ...(horizonBreakdown ? { horizonBreakdown } : {}),
   };
 }
 
@@ -1555,6 +1678,7 @@ export function captureReplayFrame(
     beat: state.beat,
     phase: state.phase,
     shockActive: state.shockActive,
+    ...(state.dualShock || state.shock2Active ? { shock2Active: state.shock2Active } : {}),
     machines,
     movingItems: state.lastMovingItems.map((it) => ({ ...it })),
     ports: {
@@ -1607,6 +1731,7 @@ export interface RunEpisodeOptions {
   initialState?: GameState;
   stopAtBeat?: number;
   verifyInvariantsEveryBeat?: boolean;
+  horizon?: EpisodeHorizonConfig;
 }
 
 export interface RunEpisodeResult {
@@ -1621,8 +1746,8 @@ export function runEpisode(
   policies: EpisodePolicies,
   opts: RunEpisodeOptions = {},
 ): RunEpisodeResult {
-  const state = opts.initialState ?? createInitialState(seed, mode);
-  const targetBeat = opts.stopAtBeat ?? MAX_BEATS;
+  const state = opts.initialState ?? createInitialState(seed, mode, opts.horizon);
+  const targetBeat = opts.stopAtBeat ?? state.maxBeats;
   const recordReplay = opts.recordReplay ?? false;
   const verifyEvery = opts.verifyInvariantsEveryBeat ?? true;
   const frames: ReplayFrame[] = [];

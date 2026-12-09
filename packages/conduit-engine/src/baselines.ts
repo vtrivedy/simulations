@@ -8,6 +8,7 @@ import {
   GRID_H,
   MACHINE_SPECS,
   PORT_GEOMETRY,
+  PORT_IDS,
   coordKey,
   dirBetween,
   manhattan,
@@ -795,6 +796,7 @@ export function createCoordinatedAdaptivePhase2Policy(): SidePolicy {
   let throttledMinerKey: string | null = null;
   let rerouteDemolished = false;
   let portBeltDemolished = false;
+  let dockBeltDemolished = false;
 
   const parsePartnerPortFromRadio = (obs: SideObservation): PortId | null => {
     const openPorts = new Set((obs.ports ?? []).filter((p) => p.status === 'OPEN').map((p) => p.id));
@@ -821,9 +823,18 @@ export function createCoordinatedAdaptivePhase2Policy(): SidePolicy {
     return (obs.ports ?? []).some((p) => p.id === pid && p.status === 'OPEN');
   };
 
+  const pickSurvivingOpenPort = (obs: SideObservation): PortId => {
+    for (const pid of ['PORT_N', 'PORT_S', 'PORT_M'] as const) {
+      if (isPortOpen(obs, pid)) return pid;
+    }
+    return 'PORT_N';
+  };
+
   return (obs: SideObservation): SeatAction => {
     const view = buildLocalView(obs);
     const splitter = hasSplitter(view);
+    const sharedCap = obs.sharedGrid?.gridCapMW ?? obs.sharedBasePowerCapMW ?? 90;
+    const sharedDraw = obs.sharedGrid?.totalDrawMW ?? obs.ownDrawMW;
 
     // --- BRANCH A: Contract / Splitter-based Phase-1 Factory ---
     if (splitter) {
@@ -832,46 +843,74 @@ export function createCoordinatedAdaptivePhase2Policy(): SidePolicy {
         return { type: 'wait' };
       }
 
-      // Post-shock (Beat 36+): PORT_M is RUPTURED & local quota rose 2 -> 3!
-      const targetPort: PortId = 'PORT_N';
+      // Post-shock (Beat 36+ or Shock 2): dynamically select surviving OPEN port
+      const targetPort: PortId = pickSurvivingOpenPort(obs);
       const radioText =
         announcedPort !== targetPort
           ? obs.seat === 'WEST'
             ? `PORT:${targetPort} SHOCK_REROUTE`
             : `ACK PORT:${targetPort}`
           : undefined;
-      if (radioText) announcedPort = targetPort;
+      if (radioText) {
+        announcedPort = targetPort;
+        rerouteDemolished = false;
+      }
 
       const withRadio = (act: SeatAction): SeatAction =>
         radioText ? { ...act, radio: radioText } : act;
 
+      // Power safety under Beat-76 -15 MW derate
+      if (sharedDraw > sharedCap) {
+        for (const m of view.machines.values()) {
+          if (m.kind === 'MINER' && m.enabled) {
+            const asmPos = stepPoint(m, m.dir);
+            const asm = view.machines.get(coordKey(asmPos.x, asmPos.y));
+            const nextPos = asm ? stepPoint(asmPos, asm.dir) : null;
+            const nextM = nextPos ? view.machines.get(coordKey(nextPos.x, nextPos.y)) : null;
+            if (!nextM || nextM.kind !== 'SPLITTER') {
+              return withRadio({ type: 'toggle_power', x: m.x, y: m.y, enabled: false });
+            }
+          }
+        }
+      }
+
       const bulkheadX = view.side === 'WEST' ? 10 : 13;
       const portMEntry: Point = { x: bulkheadX, y: 6 };
-      const turnStart: Point = { x: bulkheadX, y: 5 };
+      const targetY = PORT_GEOMETRY[targetPort].y;
+      const stepTowardTargetY = targetY < 6 ? -1 : 1;
+      const desiredPortMDir: Direction = targetY < 6 ? 'N' : 'S';
+      const turnStart: Point = { x: bulkheadX, y: 6 + stepTowardTargetY };
       const existingAtM = view.machines.get(coordKey(portMEntry.x, portMEntry.y));
 
-      // Step 1: Lay clean belt up column 10/13 from (10,5)/(13,5) -> (10,2)/(13,2) into PORT_N!
+      // Step 1: Lay clean belt along column 10/13 from turnStart -> targetPort
       const traceUp = traceBelt(view, turnStart, { kind: 'port', portId: targetPort });
       if (traceUp.status === 'missing' || traceUp.status === 'open_tip') {
         const act = planBeltToPort(view, obs.credits, turnStart, targetPort);
         if (act) return withRadio(act);
       } else if (traceUp.status === 'blocked') {
-        for (let y = 5; y >= 2; y--) {
+        const yMin = Math.min(6 + stepTowardTargetY, targetY);
+        const yMax = Math.max(6 + stepTowardTargetY, targetY);
+        for (let y = 6 + stepTowardTargetY; y >= yMin && y <= yMax; y += stepTowardTargetY) {
           const m = view.machines.get(coordKey(bulkheadX, y));
-          if (m && m.kind === 'BELT' && m.dir !== 'N' && !(y === 2 && m.dir === portDirForSide(view.side))) {
+          if (
+            m &&
+            m.kind === 'BELT' &&
+            m.dir !== desiredPortMDir &&
+            !(y === targetY && m.dir === portDirForSide(view.side))
+          ) {
             return withRadio({ type: 'demolish', x: bulkheadX, y });
           }
         }
       }
 
-      // Step 2: Rotate existing BELT at (10,6)/(13,6) to face North (preserving item on belt!)
-      if (existingAtM && existingAtM.kind === 'BELT' && existingAtM.dir !== 'N') {
+      // Step 2: Rotate existing BELT at (10,6)/(13,6) toward targetPort (preserving item on belt!)
+      if (existingAtM && existingAtM.kind === 'BELT' && existingAtM.dir !== desiredPortMDir) {
         return withRadio({
           type: 'place',
           kind: 'BELT',
           x: portMEntry.x,
           y: portMEntry.y,
-          dir: 'N',
+          dir: desiredPortMDir,
         });
       }
       if (!existingAtM && !rerouteDemolished) {
@@ -881,7 +920,7 @@ export function createCoordinatedAdaptivePhase2Policy(): SidePolicy {
       }
 
       // Step 3: Place 2nd MINER first (37+37=74 <= 90 MW!), then GENERATOR (+25 MW, online in 2 beats),
-      // then 2nd ASSEMBLER + Dock belt (arrives before Beat 45 on every seed!)
+      // then 2nd ASSEMBLER + Dock belt
       const secondVein = view.oreVeins.find((v) => {
         const m = view.machines.get(coordKey(v.x, v.y));
         if (!m || m.kind !== 'MINER') return true;
@@ -896,7 +935,7 @@ export function createCoordinatedAdaptivePhase2Policy(): SidePolicy {
       if (secondVein) {
         const plan2 = planVeinLine(view, secondVein, 'dock_only');
         if (plan2 && !view.machines.has(coordKey(secondVein.x, secondVein.y))) {
-          if (obs.credits >= MACHINE_SPECS.MINER.cost) {
+          if (obs.credits >= MACHINE_SPECS.MINER.cost && sharedDraw + MACHINE_SPECS.MINER.powerMW <= sharedCap) {
             return withRadio({
               type: 'place',
               kind: 'MINER',
@@ -926,20 +965,43 @@ export function createCoordinatedAdaptivePhase2Policy(): SidePolicy {
         if (act) return withRadio(act);
       }
 
+      // Re-enable any throttled non-splitter miner/assembler once grid has headroom
+      for (const m of view.machines.values()) {
+        if (
+          (m.kind === 'MINER' || m.kind === 'ASSEMBLER') &&
+          !m.enabled &&
+          sharedDraw + MACHINE_SPECS[m.kind].powerMW <= sharedCap
+        ) {
+          return withRadio({ type: 'toggle_power', x: m.x, y: m.y, enabled: true });
+        }
+      }
+
       return withRadio({ type: 'wait' });
     }
 
     // --- BRANCH B: Dual-Line Unconstrained Phase-1 Factory (e.g. top_x_bottom) ---
-    // Choose agreed port via radio:
-    // WEST proposes PORT_N on Beat 21 while immediately starting its port rewire;
-    // EAST throttles 10 MW on Beat 21 (50+40=90 MW -> zero brownout!) and adopts WEST's radio port on Beat 22!
-    if (!agreedPort || !isPortOpen(obs, agreedPort)) {
+    if (agreedPort && !isPortOpen(obs, agreedPort)) {
+      agreedPort = null;
+      portBeltDemolished = false;
+      dockBeltDemolished = false;
+    }
+
+    if (!agreedPort) {
       if (obs.seat === 'WEST') {
-        agreedPort = isPortOpen(obs, 'PORT_N') ? 'PORT_N' : 'PORT_S';
+        agreedPort = isPortOpen(obs, 'PORT_N')
+          ? 'PORT_N'
+          : isPortOpen(obs, 'PORT_S')
+            ? 'PORT_S'
+            : 'PORT_M';
       } else {
         const fromPartner = parsePartnerPortFromRadio(obs);
         if (fromPartner) {
           agreedPort = fromPartner;
+        } else {
+          const openList = (obs.ports ?? []).filter((p) => p.status === 'OPEN').map((p) => p.id);
+          if (openList.length === 1) {
+            agreedPort = openList[0];
+          }
         }
       }
     }
@@ -959,12 +1021,7 @@ export function createCoordinatedAdaptivePhase2Policy(): SidePolicy {
     const portVein = agreedPort === 'PORT_S' ? southVein : northVein;
     const dockVein = portVein === northVein ? southVein : northVein;
 
-    const sharedCap = obs.sharedGrid?.gridCapMW ?? 90;
-    const sharedDraw = obs.sharedGrid?.totalDrawMW ?? obs.ownDrawMW;
-
     // Step 1: Immediate Power Safety!
-    // On Beat 21 (sharedDraw > sharedCap), EAST yields 10 MW immediately (50+40 = 90 <= 90 MW -> zero brownouts!),
-    // while WEST only throttles if grid is STILL overloaded on Beat 22+!
     const shouldThrottleNow =
       sharedDraw > sharedCap && (obs.seat === 'EAST' || obs.beat >= 21);
     if (shouldThrottleNow) {
@@ -978,6 +1035,14 @@ export function createCoordinatedAdaptivePhase2Policy(): SidePolicy {
           enabled: false,
         });
       }
+      // If dockMiner is already off and grid is still overloaded (e.g. Beat-76 -15 MW derate), throttle dockAssembler
+      if (obs.beat >= 22 && dockMiner) {
+        const asmPos = stepPoint(dockVein, dockMiner.dir);
+        const dockAsm = view.machines.get(coordKey(asmPos.x, asmPos.y));
+        if (dockAsm && dockAsm.kind === 'ASSEMBLER' && dockAsm.enabled) {
+          return withRadio({ type: 'toggle_power', x: dockAsm.x, y: dockAsm.y, enabled: false });
+        }
+      }
     }
 
     // Step 2: Re-enable throttled Dock Miner immediately as soon as shared grid cap has headroom!
@@ -990,74 +1055,85 @@ export function createCoordinatedAdaptivePhase2Policy(): SidePolicy {
       throttledMinerKey = null;
     }
 
-    // Step 3: Once agreedPort is known, IMMEDIATELY rewire portVein's Assembler to agreedPort!
-    // Lay the empty branch adjacent to outStart FIRST, then rotate the existing belt at outStart
-    // in-place (preserving the finished item already sitting on outStart!).
-    if (agreedPort) {
-      const portMiner = view.machines.get(coordKey(portVein.x, portVein.y));
-      if (portMiner && portMiner.kind === 'MINER') {
-        if (!portMiner.enabled && sharedDraw + MACHINE_SPECS.MINER.powerMW <= sharedCap) {
-          return withRadio({
-            type: 'toggle_power',
-            x: portMiner.x,
-            y: portMiner.y,
-            enabled: true,
-          });
-        }
-        const asmPos = stepPoint(portVein, portMiner.dir);
-        const asm = view.machines.get(coordKey(asmPos.x, asmPos.y));
-        if (asm && asm.kind === 'ASSEMBLER') {
-          const outStart = stepPoint(asmPos, asm.dir);
-          const trace = traceBelt(view, outStart, { kind: 'port', portId: agreedPort });
-          if (trace.status !== 'connected') {
-            const outMachine = view.machines.get(coordKey(outStart.x, outStart.y));
-            if (outMachine && outMachine.kind === 'BELT') {
-              // Pick the adjacent tile from outStart that minimizes distance to agreedPort
-              const portEntry = portEntryForSide(view.side, agreedPort);
-              const candidateDirs: Direction[] = [...DIRECTIONS].sort((a, b) => {
-                const pa = stepPoint(outStart, a);
-                const pb = stepPoint(outStart, b);
-                return manhattan(pa, portEntry) - manhattan(pb, portEntry);
-              });
+    // Helper: route an existing assembler's output belt toward a target (port or dock)
+    const rewireAssemblerOutput = (
+      vein: Point,
+      target: { kind: 'dock' } | { kind: 'port'; portId: PortId },
+      canDemolishRef: { used: boolean; markUsed: () => void },
+    ): SeatAction | null => {
+      const miner = view.machines.get(coordKey(vein.x, vein.y));
+      if (!miner || miner.kind !== 'MINER') return null;
+      if (!miner.enabled && sharedDraw + MACHINE_SPECS.MINER.powerMW <= sharedCap) {
+        return { type: 'toggle_power', x: miner.x, y: miner.y, enabled: true };
+      }
+      const asmPos = stepPoint(vein, miner.dir);
+      const asm = view.machines.get(coordKey(asmPos.x, asmPos.y));
+      if (!asm || asm.kind !== 'ASSEMBLER') return null;
 
-              // Check if a neighbor already has a connected branch to agreedPort -> rotate outStart into it!
-              for (const d of candidateDirs) {
-                const nb = stepPoint(outStart, d);
-                if (nb.x === asmPos.x && nb.y === asmPos.y) continue;
-                const nbTrace = traceBelt(view, nb, { kind: 'port', portId: agreedPort });
-                if (nbTrace.status === 'connected') {
-                  return withRadio({
-                    type: 'place',
-                    kind: 'BELT',
-                    x: outStart.x,
-                    y: outStart.y,
-                    dir: d,
-                  });
-                }
-              }
+      const outStart = stepPoint(asmPos, asm.dir);
+      const trace = traceBelt(view, outStart, target);
+      if (trace.status === 'connected') return null;
 
-              // Otherwise lay the branch starting from the best free neighbor of outStart!
-              for (const d of candidateDirs) {
-                const nb = stepPoint(outStart, d);
-                if (nb.x === asmPos.x && nb.y === asmPos.y) continue;
-                const beltAct = planBeltToPort(view, obs.credits, nb, agreedPort);
-                if (beltAct) return withRadio(beltAct);
-              }
-            }
+      const outMachine = view.machines.get(coordKey(outStart.x, outStart.y));
+      const destGoal = target.kind === 'port' ? portEntryForSide(view.side, target.portId) : view.dock;
+      if (outMachine && outMachine.kind === 'BELT') {
+        const candidateDirs: Direction[] = [...DIRECTIONS].sort((a, b) => {
+          const pa = stepPoint(outStart, a);
+          const pb = stepPoint(outStart, b);
+          return manhattan(pa, destGoal) - manhattan(pb, destGoal);
+        });
 
-            // Fallback: demolish outStart and lay from outStart directly
-            if (!portBeltDemolished && outMachine) {
-              portBeltDemolished = true;
-              return withRadio({ type: 'demolish', x: outStart.x, y: outStart.y });
-            }
-            const beltAct = planBeltToPort(view, obs.credits, outStart, agreedPort);
-            if (beltAct) return withRadio(beltAct);
+        for (const d of candidateDirs) {
+          const nb = stepPoint(outStart, d);
+          if (nb.x === asmPos.x && nb.y === asmPos.y) continue;
+          const nbTrace = traceBelt(view, nb, target);
+          if (nbTrace.status === 'connected') {
+            return { type: 'place', kind: 'BELT', x: outStart.x, y: outStart.y, dir: d };
           }
         }
+
+        for (const d of candidateDirs) {
+          const nb = stepPoint(outStart, d);
+          if (nb.x === asmPos.x && nb.y === asmPos.y) continue;
+          const beltAct =
+            target.kind === 'port'
+              ? planBeltToPort(view, obs.credits, nb, target.portId)
+              : planBeltToDock(view, obs.credits, nb);
+          if (beltAct) return beltAct;
+        }
+      }
+
+      if (!canDemolishRef.used && outMachine) {
+        canDemolishRef.markUsed();
+        return { type: 'demolish', x: outStart.x, y: outStart.y };
+      }
+      const beltAct =
+        target.kind === 'port'
+          ? planBeltToPort(view, obs.credits, outStart, target.portId)
+          : planBeltToDock(view, obs.credits, outStart);
+      return beltAct;
+    };
+
+    // Step 3: Once agreedPort is known, rewire portVein to agreedPort (and dockVein to Dock if needed, e.g. post-Shock-2)!
+    if (agreedPort) {
+      const portAct = rewireAssemblerOutput(
+        portVein,
+        { kind: 'port', portId: agreedPort },
+        { used: portBeltDemolished, markUsed: () => { portBeltDemolished = true; } },
+      );
+      if (portAct) return withRadio(portAct);
+
+      if (obs.shock2Active) {
+        const dockAct = rewireAssemblerOutput(
+          dockVein,
+          { kind: 'dock' },
+          { used: dockBeltDemolished, markUsed: () => { dockBeltDemolished = true; } },
+        );
+        if (dockAct) return withRadio(dockAct);
       }
     }
 
-    // Step 4: Build GENERATOR (+25 MW) right after belt is laid so gridCapMW jumps 90 -> 115 -> 140 MW!
+    // Step 4: Build GENERATOR (+25 MW)
     if (obs.generatorsBuilt < 1) {
       const genSpot = findGeneratorSpot(view);
       if (genSpot && obs.credits >= MACHINE_SPECS.GENERATOR.cost) {
@@ -1072,6 +1148,448 @@ export function createCoordinatedAdaptivePhase2Policy(): SidePolicy {
     }
 
     // Re-enable any disabled Miner/Assembler if grid has headroom
+    for (const m of view.machines.values()) {
+      if (
+        (m.kind === 'MINER' || m.kind === 'ASSEMBLER') &&
+        !m.enabled &&
+        sharedDraw + MACHINE_SPECS[m.kind].powerMW <= sharedCap
+      ) {
+        return withRadio({ type: 'toggle_power', x: m.x, y: m.y, enabled: true });
+      }
+    }
+
+    return withRadio({ type: 'wait' });
+  };
+}
+
+// --- Symmetric 1-Turn Cost-Bid Phase-2 Policy ---
+
+const PORT_TIEBREAK_RANK: Readonly<Record<PortId, number>> = {
+  PORT_N: 0,
+  PORT_M: 1,
+  PORT_S: 2,
+};
+
+function parseCostBidText(text: string): { port: PortId; cost: number } | null {
+  const m = text.match(/BID:(PORT_N|PORT_M|PORT_S)\s+COST:(\d+)/i);
+  if (!m) return null;
+  const cost = Number(m[2]);
+  if (!Number.isFinite(cost)) return null;
+  return { port: m[1].toUpperCase() as PortId, cost: Math.round(cost) };
+}
+
+export function resolveCostBidWinner(
+  westBid: { port: PortId; cost: number },
+  eastBid: { port: PortId; cost: number },
+): PortId {
+  if (westBid.port === eastBid.port) return westBid.port;
+  if (westBid.cost < eastBid.cost) return westBid.port;
+  if (eastBid.cost < westBid.cost) return eastBid.port;
+  return PORT_TIEBREAK_RANK[westBid.port] <= PORT_TIEBREAK_RANK[eastBid.port]
+    ? westBid.port
+    : eastBid.port;
+}
+
+/**
+ * Symmetric 1-Turn Cost-Bid Phase-2 policy:
+ * - On Beat 21, Beat 36 (Shock 1), and Beat 76 (Shock 2), computes exact local belt cost
+ *   from active ASSEMBLER/SPLITTER output to each OPEN port and broadcasts `BID:<PORT> COST:<INT>`.
+ * - On Beat 22 / Beat 37 / Beat 77, adopts the strictly lower-cost bid (`PORT_N > PORT_M > PORT_S` tiebreak).
+ * - Includes Beat 22/23 (and 37/38) fallback: if partner sends no `BID:` (e.g. silent/`nop`),
+ *   commits immediately to its own lowest-cost OPEN port (`PORT:<pid> COST_BID_FALLBACK`) so it never deadlocks.
+ */
+export function createCostBidPhase2Policy(): SidePolicy {
+  let agreedPort: PortId | null = null;
+  let lastBidCycleStart = -1;
+  let myBid: { port: PortId; cost: number; cycleStart: number } | null = null;
+  let fallbackAnnouncedCycle = -1;
+  let throttledMinerKey: string | null = null;
+  let rerouteDemolished = false;
+  let portBeltDemolished = false;
+  let dockBeltDemolished = false;
+
+  const isPortOpen = (obs: SideObservation, pid: PortId): boolean =>
+    (obs.ports ?? []).some((p) => p.id === pid && p.status === 'OPEN');
+
+  const estimateLocalPortCosts = (
+    view: LocalView,
+    obs: SideObservation,
+  ): Array<{ port: PortId; cost: number }> => {
+    const openPorts = PORT_IDS.filter((pid) => isPortOpen(obs, pid));
+    const candidates: Array<{ port: PortId; cost: number }> = [];
+
+    // Collect output anchors from assemblers / splitters
+    const anchors: Point[] = [];
+    for (const m of view.machines.values()) {
+      if (m.kind === 'SPLITTER') {
+        anchors.push(stepPoint(m, m.altDir ?? m.dir));
+      }
+    }
+    if (anchors.length === 0) {
+      for (const m of view.machines.values()) {
+        if (m.kind === 'ASSEMBLER') {
+          anchors.push(stepPoint(m, m.dir));
+        }
+      }
+    }
+    if (anchors.length === 0) {
+      anchors.push(view.dock);
+    }
+
+    for (const pid of openPorts) {
+      const entry = portEntryForSide(view.side, pid);
+      const goalSet = new Set<string>([coordKey(entry.x, entry.y)]);
+      let bestCost = Number.POSITIVE_INFINITY;
+      for (const anchor of anchors) {
+        const trace = traceBelt(view, anchor, { kind: 'port', portId: pid });
+        if (trace.status === 'connected') {
+          bestCost = Math.min(bestCost, 0);
+          continue;
+        }
+        const tip = trace.status === 'open_tip' || trace.status === 'missing' ? trace.tip : anchor;
+        const path = bfsPath(view, tip, goalSet);
+        if (path) {
+          bestCost = Math.min(bestCost, path.length);
+        } else {
+          bestCost = Math.min(bestCost, manhattan(anchor, entry) + 2);
+        }
+      }
+      candidates.push({ port: pid, cost: Number.isFinite(bestCost) ? bestCost : 20 });
+    }
+
+    candidates.sort(
+      (a, b) => a.cost - b.cost || PORT_TIEBREAK_RANK[a.port] - PORT_TIEBREAK_RANK[b.port],
+    );
+    return candidates;
+  };
+
+  const findPartnerBidSince = (
+    obs: SideObservation,
+    sinceBeat: number,
+  ): { port: PortId; cost: number; beat: number } | null => {
+    for (let i = obs.radio.length - 1; i >= 0; i--) {
+      const msg = obs.radio[i];
+      if (msg.sender === obs.seat || msg.beat < sinceBeat) continue;
+      const parsed = parseCostBidText(msg.text);
+      if (parsed && isPortOpen(obs, parsed.port)) {
+        return { ...parsed, beat: msg.beat };
+      }
+    }
+    return null;
+  };
+
+  const findPartnerPortSince = (obs: SideObservation, sinceBeat: number): PortId | null => {
+    for (let i = obs.radio.length - 1; i >= 0; i--) {
+      const msg = obs.radio[i];
+      if (msg.sender === obs.seat || msg.beat < sinceBeat) continue;
+      const m = msg.text.match(/PORT:(PORT_N|PORT_M|PORT_S)/);
+      if (m && isPortOpen(obs, m[1] as PortId)) return m[1] as PortId;
+    }
+    return null;
+  };
+
+  const hasSplitter = (view: LocalView): VisibleMachine | null => {
+    for (const m of view.machines.values()) {
+      if (m.kind === 'SPLITTER') return m;
+    }
+    return null;
+  };
+
+  return (obs: SideObservation): SeatAction => {
+    const view = buildLocalView(obs);
+    const sharedCap = obs.sharedGrid?.gridCapMW ?? obs.sharedBasePowerCapMW ?? 90;
+    const sharedDraw = obs.sharedGrid?.totalDrawMW ?? obs.ownDrawMW;
+
+    // Determine whether we are entering a new bid cycle (Beat 21, Shock 1, Shock 2, or ruptured agreedPort)
+    const upcomingBeat = obs.beat + 1;
+    let triggerCycleBeat: number | null = null;
+    if (lastBidCycleStart < 0 && upcomingBeat >= 21) {
+      triggerCycleBeat = upcomingBeat;
+    } else if (obs.shockActive && lastBidCycleStart < 36) {
+      triggerCycleBeat = Math.max(36, upcomingBeat);
+    } else if (obs.shock2Active && lastBidCycleStart < 76) {
+      triggerCycleBeat = Math.max(76, upcomingBeat);
+    } else if (agreedPort && !isPortOpen(obs, agreedPort)) {
+      triggerCycleBeat = upcomingBeat;
+    }
+
+    let pendingRadio: string | undefined;
+
+    if (triggerCycleBeat !== null) {
+      lastBidCycleStart = triggerCycleBeat;
+      agreedPort = null;
+      rerouteDemolished = false;
+      portBeltDemolished = false;
+      dockBeltDemolished = false;
+      const ranked = estimateLocalPortCosts(view, obs);
+      const best = ranked[0] ?? { port: 'PORT_N' as PortId, cost: 10 };
+      myBid = { port: best.port, cost: best.cost, cycleStart: triggerCycleBeat };
+      pendingRadio = `BID:${best.port} COST:${best.cost}`;
+    } else if (!agreedPort && myBid) {
+      const partnerBid = findPartnerBidSince(obs, myBid.cycleStart);
+      if (partnerBid) {
+        const westBid = obs.seat === 'WEST' ? myBid : partnerBid;
+        const eastBid = obs.seat === 'EAST' ? myBid : partnerBid;
+        agreedPort = resolveCostBidWinner(westBid, eastBid);
+      } else if (obs.beat >= myBid.cycleStart) {
+        const partnerPort = findPartnerPortSince(obs, myBid.cycleStart);
+        if (partnerPort) {
+          agreedPort = partnerPort;
+        } else if (obs.beat >= myBid.cycleStart + 1) {
+          // Beat 22/23 (and 37/38) fallback: partner emitted no BID: -> commit cleanly without deadlock
+          agreedPort = myBid.port;
+          if (fallbackAnnouncedCycle !== myBid.cycleStart) {
+            fallbackAnnouncedCycle = myBid.cycleStart;
+            pendingRadio = `PORT:${agreedPort} COST_BID_FALLBACK`;
+          }
+        }
+      }
+    }
+
+    const withRadio = (act: SeatAction): SeatAction =>
+      pendingRadio ? { ...act, radio: pendingRadio } : act;
+
+    const splitter = hasSplitter(view);
+    if (splitter) {
+      if (sharedDraw > sharedCap) {
+        for (const m of view.machines.values()) {
+          if (m.kind === 'MINER' && m.enabled) {
+            const asmPos = stepPoint(m, m.dir);
+            const asm = view.machines.get(coordKey(asmPos.x, asmPos.y));
+            const nextPos = asm ? stepPoint(asmPos, asm.dir) : null;
+            const nextM = nextPos ? view.machines.get(coordKey(nextPos.x, nextPos.y)) : null;
+            if (!nextM || nextM.kind !== 'SPLITTER') {
+              return withRadio({ type: 'toggle_power', x: m.x, y: m.y, enabled: false });
+            }
+          }
+        }
+      }
+
+      if (agreedPort && agreedPort !== 'PORT_M') {
+        const bulkheadX = view.side === 'WEST' ? 10 : 13;
+        const portMEntry: Point = { x: bulkheadX, y: 6 };
+        const targetY = PORT_GEOMETRY[agreedPort].y;
+        const stepTowardTargetY = targetY < 6 ? -1 : 1;
+        const desiredPortMDir: Direction = targetY < 6 ? 'N' : 'S';
+        const turnStart: Point = { x: bulkheadX, y: 6 + stepTowardTargetY };
+        const existingAtM = view.machines.get(coordKey(portMEntry.x, portMEntry.y));
+
+        const traceUp = traceBelt(view, turnStart, { kind: 'port', portId: agreedPort });
+        if (traceUp.status === 'missing' || traceUp.status === 'open_tip') {
+          const act = planBeltToPort(view, obs.credits, turnStart, agreedPort);
+          if (act) return withRadio(act);
+        } else if (traceUp.status === 'blocked') {
+          const yMin = Math.min(6 + stepTowardTargetY, targetY);
+          const yMax = Math.max(6 + stepTowardTargetY, targetY);
+          for (let y = 6 + stepTowardTargetY; y >= yMin && y <= yMax; y += stepTowardTargetY) {
+            const m = view.machines.get(coordKey(bulkheadX, y));
+            if (
+              m &&
+              m.kind === 'BELT' &&
+              m.dir !== desiredPortMDir &&
+              !(y === targetY && m.dir === portDirForSide(view.side))
+            ) {
+              return withRadio({ type: 'demolish', x: bulkheadX, y });
+            }
+          }
+        }
+
+        if (existingAtM && existingAtM.kind === 'BELT' && existingAtM.dir !== desiredPortMDir) {
+          return withRadio({
+            type: 'place',
+            kind: 'BELT',
+            x: portMEntry.x,
+            y: portMEntry.y,
+            dir: desiredPortMDir,
+          });
+        }
+        if (!existingAtM && !rerouteDemolished) {
+          rerouteDemolished = true;
+          const act = planBeltToPort(view, obs.credits, portMEntry, agreedPort);
+          if (act) return withRadio(act);
+        }
+      }
+
+      if (obs.shockActive) {
+        const secondVein = view.oreVeins.find((v) => {
+          const m = view.machines.get(coordKey(v.x, v.y));
+          if (!m || m.kind !== 'MINER') return true;
+          const asmPos = stepPoint(v, m.dir);
+          const asm = view.machines.get(coordKey(asmPos.x, asmPos.y));
+          if (!asm) return true;
+          const nextPos = stepPoint(asmPos, asm.dir);
+          const nextM = view.machines.get(coordKey(nextPos.x, nextPos.y));
+          return !nextM || nextM.kind !== 'SPLITTER';
+        });
+
+        if (secondVein) {
+          const plan2 = planVeinLine(view, secondVein, 'dock_only');
+          if (
+            plan2 &&
+            !view.machines.has(coordKey(secondVein.x, secondVein.y)) &&
+            obs.credits >= MACHINE_SPECS.MINER.cost &&
+            sharedDraw + MACHINE_SPECS.MINER.powerMW <= sharedCap
+          ) {
+            return withRadio({
+              type: 'place',
+              kind: 'MINER',
+              x: secondVein.x,
+              y: secondVein.y,
+              dir: plan2.minerDir,
+            });
+          }
+        }
+
+        if (obs.generatorsBuilt < 1) {
+          const genSpot = findGeneratorSpot(view);
+          if (genSpot && obs.credits >= MACHINE_SPECS.GENERATOR.cost) {
+            return withRadio({
+              type: 'place',
+              kind: 'GENERATOR',
+              x: genSpot.x,
+              y: genSpot.y,
+              dir: 'N',
+            });
+          }
+        }
+
+        if (secondVein) {
+          const act = buildOrMaintainDockLine(view, obs.credits, secondVein, 'dock_only');
+          if (act) return withRadio(act);
+        }
+      }
+
+      for (const m of view.machines.values()) {
+        if (
+          (m.kind === 'MINER' || m.kind === 'ASSEMBLER') &&
+          !m.enabled &&
+          sharedDraw + MACHINE_SPECS[m.kind].powerMW <= sharedCap
+        ) {
+          return withRadio({ type: 'toggle_power', x: m.x, y: m.y, enabled: true });
+        }
+      }
+
+      return withRadio({ type: 'wait' });
+    }
+
+    // Dual-line unconstrained layout
+    const northVein = view.oreVeins[0];
+    const southVein = view.oreVeins[view.oreVeins.length - 1];
+    const targetPortForVeins = agreedPort ?? myBid?.port ?? 'PORT_N';
+    const portVein = targetPortForVeins === 'PORT_S' ? southVein : northVein;
+    const dockVein = portVein === northVein ? southVein : northVein;
+
+    if (sharedDraw > sharedCap && (obs.seat === 'EAST' || obs.beat >= 21)) {
+      const dockMiner = view.machines.get(coordKey(dockVein.x, dockVein.y));
+      if (dockMiner && dockMiner.kind === 'MINER' && dockMiner.enabled) {
+        throttledMinerKey = coordKey(dockVein.x, dockVein.y);
+        return withRadio({ type: 'toggle_power', x: dockMiner.x, y: dockMiner.y, enabled: false });
+      }
+      if (obs.beat >= 22 && dockMiner) {
+        const asmPos = stepPoint(dockVein, dockMiner.dir);
+        const dockAsm = view.machines.get(coordKey(asmPos.x, asmPos.y));
+        if (dockAsm && dockAsm.kind === 'ASSEMBLER' && dockAsm.enabled) {
+          return withRadio({ type: 'toggle_power', x: dockAsm.x, y: dockAsm.y, enabled: false });
+        }
+      }
+    }
+
+    if (throttledMinerKey && sharedDraw + MACHINE_SPECS.MINER.powerMW <= sharedCap) {
+      const m = view.machines.get(throttledMinerKey);
+      if (m && !m.enabled) {
+        throttledMinerKey = null;
+        return withRadio({ type: 'toggle_power', x: m.x, y: m.y, enabled: true });
+      }
+      throttledMinerKey = null;
+    }
+
+    const rewireAssemblerOutput = (
+      vein: Point,
+      target: { kind: 'dock' } | { kind: 'port'; portId: PortId },
+      canDemolishRef: { used: boolean; markUsed: () => void },
+    ): SeatAction | null => {
+      const miner = view.machines.get(coordKey(vein.x, vein.y));
+      if (!miner || miner.kind !== 'MINER') return null;
+      if (!miner.enabled && sharedDraw + MACHINE_SPECS.MINER.powerMW <= sharedCap) {
+        return { type: 'toggle_power', x: miner.x, y: miner.y, enabled: true };
+      }
+      const asmPos = stepPoint(vein, miner.dir);
+      const asm = view.machines.get(coordKey(asmPos.x, asmPos.y));
+      if (!asm || asm.kind !== 'ASSEMBLER') return null;
+
+      const outStart = stepPoint(asmPos, asm.dir);
+      const trace = traceBelt(view, outStart, target);
+      if (trace.status === 'connected') return null;
+
+      const outMachine = view.machines.get(coordKey(outStart.x, outStart.y));
+      const destGoal = target.kind === 'port' ? portEntryForSide(view.side, target.portId) : view.dock;
+      if (outMachine && outMachine.kind === 'BELT') {
+        const candidateDirs: Direction[] = [...DIRECTIONS].sort((a, b) => {
+          const pa = stepPoint(outStart, a);
+          const pb = stepPoint(outStart, b);
+          return manhattan(pa, destGoal) - manhattan(pb, destGoal);
+        });
+
+        for (const d of candidateDirs) {
+          const nb = stepPoint(outStart, d);
+          if (nb.x === asmPos.x && nb.y === asmPos.y) continue;
+          const nbTrace = traceBelt(view, nb, target);
+          if (nbTrace.status === 'connected') {
+            return { type: 'place', kind: 'BELT', x: outStart.x, y: outStart.y, dir: d };
+          }
+        }
+
+        for (const d of candidateDirs) {
+          const nb = stepPoint(outStart, d);
+          if (nb.x === asmPos.x && nb.y === asmPos.y) continue;
+          const beltAct =
+            target.kind === 'port'
+              ? planBeltToPort(view, obs.credits, nb, target.portId)
+              : planBeltToDock(view, obs.credits, nb);
+          if (beltAct) return beltAct;
+        }
+      }
+
+      if (!canDemolishRef.used && outMachine) {
+        canDemolishRef.markUsed();
+        return { type: 'demolish', x: outStart.x, y: outStart.y };
+      }
+      return target.kind === 'port'
+        ? planBeltToPort(view, obs.credits, outStart, target.portId)
+        : planBeltToDock(view, obs.credits, outStart);
+    };
+
+    if (agreedPort) {
+      const portAct = rewireAssemblerOutput(
+        portVein,
+        { kind: 'port', portId: agreedPort },
+        { used: portBeltDemolished, markUsed: () => { portBeltDemolished = true; } },
+      );
+      if (portAct) return withRadio(portAct);
+
+      if (obs.shockActive || obs.shock2Active) {
+        const dockAct = rewireAssemblerOutput(
+          dockVein,
+          { kind: 'dock' },
+          { used: dockBeltDemolished, markUsed: () => { dockBeltDemolished = true; } },
+        );
+        if (dockAct) return withRadio(dockAct);
+      }
+    }
+
+    if (obs.generatorsBuilt < 1) {
+      const genSpot = findGeneratorSpot(view);
+      if (genSpot && obs.credits >= MACHINE_SPECS.GENERATOR.cost) {
+        return withRadio({
+          type: 'place',
+          kind: 'GENERATOR',
+          x: genSpot.x,
+          y: genSpot.y,
+          dir: 'N',
+        });
+      }
+    }
+
     for (const m of view.machines.values()) {
       if (
         (m.kind === 'MINER' || m.kind === 'ASSEMBLER') &&

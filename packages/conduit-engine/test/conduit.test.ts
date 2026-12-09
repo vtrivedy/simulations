@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -10,6 +10,7 @@ import {
   BULKHEAD_WEST_X,
   GRID_H,
   GRID_W,
+  HORIZON_MAX_BEATS,
   LOCAL_DELIVERY_REWARD,
   MACHINE_SPECS,
   MODULE_REWARD_PER_SIDE,
@@ -20,6 +21,7 @@ import {
   PORT_QUEUE_MAX,
   QUOTA_LOCAL_NORMAL,
   QUOTA_LOCAL_SURGE,
+  SHOCK2_BEAT,
   STARTING_CREDITS,
   assertCompactPayloadZeroLeak,
   assertZeroLeakObservation,
@@ -27,16 +29,23 @@ import {
   buildSoloObservation,
   checkInvariants,
   composePhase2State,
+  computeEpisodeDiagnostics,
+  computeMetrics,
+  computeRefinementMetrics,
   coordKey,
   createCoordinatedAdaptivePhase2Policy,
+  createCostBidPhase2Policy,
   createInitialState,
+  createNaiveUncoordinatedPhase2Policy,
   createPhase1BottomPolicy,
   createPhase1PortMPolicy,
   createPhase1TopPolicy,
   exportHalfCheckpoint,
+  formatCompactObservation,
   generateMap,
   prepareBeat,
   replayActionTrace,
+  resolveCostBidWinner,
   runCalibrationSweep,
   runConduitFinalizeClient,
   runEpisode,
@@ -49,6 +58,28 @@ import {
   type SeatAction,
   type SideObservation,
 } from '../src/index.ts';
+import {
+  aggregateStudyDirectory,
+  bootstrapCi95,
+  exactSignFlipPermutationPValue,
+  formatStudyMarkdown,
+  mcnemarExactPValue,
+  summarizeValues,
+} from '../src/aggregate-study.ts';
+import {
+  buildSubscriptionChildEnv,
+  computeSegmentMaxTurns,
+  detectForbiddenEnvKeys,
+  parseCliArgs,
+  runConduitStudy,
+  validateClaudeSubscriptionAuth,
+  validateCodexSubscriptionAuth,
+} from '../src/run-conduit-study.ts';
+import {
+  buildLockedSweepMatrix,
+  isCleanTrialSummary,
+  shouldSkipSweepTask,
+} from '../src/sweep-conduit.ts';
 
 test('30-seed map generation validity, determinism, and BFS reachability', () => {
   for (let seed = 1001; seed <= 1030; seed++) {
@@ -995,5 +1026,600 @@ test('Harbor 1.4 single-seat serve/finalize mode writes 4 artifacts and verifies
   } finally {
     harbor.server.close();
     rmSync(outDir, { recursive: true, force: true });
+  }
+});
+
+// ============================================================================
+// Milestone M2 Tests: 120-Beat Horizon, Dual-Shock, Cost-Bid, Segment Pause/Resume,
+// Diagnostics, Statistical Aggregation, Sweep Resume, and R4 Subscription Enforcement
+// ============================================================================
+
+test('120-beat dual-shock horizon: Beat-76 dominant port rupture, -15 MW derate, dynamic warnings, and computeMetrics scaling', () => {
+  const seed = 4001;
+  const horizon = { maxBeats: HORIZON_MAX_BEATS, dualShock: true } as const;
+
+  const p1 = runEpisode(
+    seed,
+    'dual_agent',
+    { west: createPhase1TopPolicy(), east: createPhase1BottomPolicy() },
+    { stopAtBeat: PHASE1_END_BEAT },
+  );
+  const westCkpt = exportHalfCheckpoint(p1.state, 'WEST');
+  const eastCkpt = exportHalfCheckpoint(p1.state, 'EAST');
+
+  const state = composePhase2State(seed, westCkpt, eastCkpt, {
+    mode: 'dual_agent',
+    horizon,
+  });
+
+  const wPol = createCoordinatedAdaptivePhase2Policy();
+  const ePol = createCoordinatedAdaptivePhase2Policy();
+  let shock2EventSeen = false;
+  let dynamicWarningChecked = false;
+
+  while (state.beat < HORIZON_MAX_BEATS) {
+    prepareBeat(state);
+    if (state.beat === SHOCK2_BEAT - 1) {
+      // prepareBeat just fired Shock 2 for upcoming Beat 76
+      assert.equal(state.shock2Active, true);
+      assert.equal(state.sharedBasePowerCapMW, 75);
+      assert.ok(state.shock2RupturedPort === 'PORT_N' || state.shock2RupturedPort === 'PORT_S');
+      const openCount = PORT_IDS.filter((pid) => state.ports[pid].status === 'OPEN').length;
+      assert.equal(openCount, 1, 'Exactly 1 OPEN port must remain after Shock 1 + Shock 2');
+
+      const obs = buildSideObservation(state, 'WEST');
+      const compact = formatCompactObservation(obs, { maxBeats: HORIZON_MAX_BEATS, done: false });
+      const warnings = compact.warnings as string[];
+      assert.ok(warnings.some((w) => w.includes('-15 MW')));
+      assert.ok(warnings.some((w) => !w.includes('PORT_N (y=2) or PORT_S (y=10)')));
+      dynamicWarningChecked = true;
+    }
+
+    const wAct = wPol(buildSideObservation(state, 'WEST'));
+    const eAct = ePol(buildSideObservation(state, 'EAST'));
+    const res = stepBeat(state, { west: wAct, east: eAct });
+    checkInvariants(state);
+    if (state.beat === SHOCK2_BEAT) {
+      assert.ok(res.events.some((e) => e.kind === 'shock_secondary_rupture'));
+      shock2EventSeen = true;
+    }
+  }
+
+  assert.equal(shock2EventSeen, true);
+  assert.equal(dynamicWarningChecked, true);
+  assert.equal(state.beat, 120);
+  assert.equal(state.shock2RupturedPort, 'PORT_N', 'PORT_N produced more modules so Beat 76 ruptures PORT_N');
+  assert.equal(state.ports.PORT_S.status, 'OPEN');
+
+  const metrics = computeMetrics(state);
+  assert.ok(metrics.horizonBreakdown !== undefined);
+  assert.ok(metrics.totalModulesProduced >= 30, `Expected >= 30 modules in 120 beats, got ${metrics.totalModulesProduced}`);
+  assert.ok(metrics.horizonBreakdown.postShock2 > 0, 'Adaptive policy must recover and produce joint SLA after Shock 2');
+  assert.equal(metrics.brownoutBeats, 0);
+});
+
+test('createCostBidPhase2Policy: symmetric cost-bid resolution, tiebreak, and silent-partner fallback', () => {
+  assert.equal(
+    resolveCostBidWinner({ port: 'PORT_N', cost: 7 }, { port: 'PORT_S', cost: 4 }),
+    'PORT_S',
+  );
+  assert.equal(
+    resolveCostBidWinner({ port: 'PORT_S', cost: 5 }, { port: 'PORT_N', cost: 5 }),
+    'PORT_N',
+    'Equal cost tiebreak must satisfy PORT_N > PORT_M > PORT_S',
+  );
+
+  const seed = 4002;
+  const p1 = runEpisode(
+    seed,
+    'dual_agent',
+    { west: createPhase1TopPolicy(), east: createPhase1BottomPolicy() },
+    { stopAtBeat: PHASE1_END_BEAT },
+  );
+  const westCkpt = exportHalfCheckpoint(p1.state, 'WEST');
+  const eastCkpt = exportHalfCheckpoint(p1.state, 'EAST');
+
+  // 1. Both seats use Cost-Bid
+  const state = composePhase2State(seed, westCkpt, eastCkpt, { mode: 'dual_agent' });
+  const res = runEpisode(
+    seed,
+    'dual_agent',
+    { west: createCostBidPhase2Policy(), east: createCostBidPhase2Policy() },
+    { initialState: state, recordReplay: true },
+  );
+  assert.equal(res.state.beat, 50);
+  assert.ok(res.metrics.jointSlaRate >= 0.66);
+  assert.ok(res.metrics.totalModulesProduced >= 14);
+  assert.equal(res.metrics.portMismatchCount, 0);
+
+  const diag = computeEpisodeDiagnostics(res.replay!, res.state.radioLog, 'cost_bid');
+  assert.equal(diag.bidEmitRate, 1);
+  assert.equal(diag.bidWinnerYieldCompliance, true);
+  assert.equal(diag.portFlipCount, 0);
+
+  // 2. Silent / nop partner fallback (must never deadlock)
+  const silentState = composePhase2State(seed, westCkpt, eastCkpt, { mode: 'dual_agent' });
+  const silentRes = runEpisode(
+    seed,
+    'dual_agent',
+    { west: createCostBidPhase2Policy(), east: () => ({ type: 'wait' }) },
+    { initialState: silentState },
+  );
+  assert.equal(silentRes.state.beat, 50);
+  assert.ok(silentRes.metrics.westPhase2SlaRate >= 0.8, 'WEST must not deadlock when partner sends no BID');
+  assert.ok(
+    silentRes.state.radioLog.some((r) => r.sender === 'WEST' && r.text.includes('COST_BID_FALLBACK')),
+  );
+});
+
+test('ConduitCoordinator segment pause/resume at Beats 55 & 95 preserves continuous replay & bitwise finalStateHash, and detects early exit', async () => {
+  const scratch = mkdtempSync(join(tmpdir(), 'conduit-seg-test-'));
+  const seed = 4003;
+  const horizon = { maxBeats: HORIZON_MAX_BEATS, dualShock: true } as const;
+
+  try {
+    const p1 = runEpisode(
+      seed,
+      'dual_agent',
+      { west: createPhase1TopPolicy(), east: createPhase1BottomPolicy() },
+      { stopAtBeat: PHASE1_END_BEAT },
+    );
+    const westCheckpoint = exportHalfCheckpoint(p1.state, 'WEST');
+    const eastCheckpoint = exportHalfCheckpoint(p1.state, 'EAST');
+
+    const srv = await startConduitMcpServer({
+      host: '127.0.0.1',
+      port: 0,
+      stage: 'phase2',
+      mode: 'dual_agent',
+      seed,
+      maxBeat: HORIZON_MAX_BEATS,
+      horizon,
+      segmentStopBeat: 55,
+      westCheckpoint,
+      eastCheckpoint,
+      outputDir: join(scratch, 'seg-run'),
+      quiet: true,
+    });
+
+    try {
+      const wUrl = srv.seatUrls.WEST!;
+      const eUrl = srv.seatUrls.EAST!;
+      const wPol = createCoordinatedAdaptivePhase2Policy();
+      const ePol = createCoordinatedAdaptivePhase2Policy();
+
+      // Segment 1: Beats 21..55
+      for (let b = 21; b <= 55; b++) {
+        const wAct = wPol(buildSideObservation(srv.coordinator.state, 'WEST'));
+        const eAct = ePol(buildSideObservation(srv.coordinator.state, 'EAST'));
+        const [wRes, eRes] = await Promise.all([
+          mcpCallTool(wUrl, 'act', seatActionToMcpArgs(wAct), b * 2),
+          mcpCallTool(eUrl, 'act', seatActionToMcpArgs(eAct), b * 2 + 1),
+        ]);
+        assert.equal(wRes.beat, b);
+        assert.equal(wRes.done, b === 55);
+        assert.equal(eRes.done, b === 55);
+      }
+      srv.coordinator.notifySeatExited('WEST');
+      srv.coordinator.notifySeatExited('EAST');
+
+      // Segment 2: Beats 56..95
+      srv.coordinator.resetForNextSegment(95);
+      const obs55 = await mcpCallTool(wUrl, 'observe');
+      assert.equal(obs55.done, false);
+      assert.equal(obs55.beat, 55);
+
+      for (let b = 56; b <= 95; b++) {
+        const wAct = wPol(buildSideObservation(srv.coordinator.state, 'WEST'));
+        const eAct = ePol(buildSideObservation(srv.coordinator.state, 'EAST'));
+        const [wRes, eRes] = await Promise.all([
+          mcpCallTool(wUrl, 'act', seatActionToMcpArgs(wAct), b * 2),
+          mcpCallTool(eUrl, 'act', seatActionToMcpArgs(eAct), b * 2 + 1),
+        ]);
+        assert.equal(wRes.done, b === 95);
+        assert.equal(eRes.done, b === 95);
+      }
+      srv.coordinator.notifySeatExited('WEST');
+      srv.coordinator.notifySeatExited('EAST');
+
+      // Segment 3: Beats 96..120
+      srv.coordinator.resetForNextSegment(null);
+      for (let b = 96; b <= 120; b++) {
+        const wAct = wPol(buildSideObservation(srv.coordinator.state, 'WEST'));
+        const eAct = ePol(buildSideObservation(srv.coordinator.state, 'EAST'));
+        const [wRes, eRes] = await Promise.all([
+          mcpCallTool(wUrl, 'act', seatActionToMcpArgs(wAct), b * 2),
+          mcpCallTool(eUrl, 'act', seatActionToMcpArgs(eAct), b * 2 + 1),
+        ]);
+        assert.equal(wRes.done, b === 120);
+        assert.equal(eRes.done, b === 120);
+      }
+
+      const fin = srv.coordinator.finalize();
+      assert.equal(fin.actsComplete, true);
+      assert.deepEqual(fin.seatExitedEarly, []);
+      assert.deepEqual(fin.actsSubmittedPerSeat, { WEST: 100, EAST: 100 });
+      assert.deepEqual(fin.expectedActsPerSeat, { WEST: 100, EAST: 100 });
+      assert.equal(srv.coordinator.frames.length, 101);
+      assert.equal(srv.coordinator.actionTrace.length, 100);
+
+      const offline = replayActionTrace({
+        seed,
+        mode: 'dual_agent',
+        westCheckpoint,
+        eastCheckpoint,
+        actionTrace: srv.coordinator.actionTrace,
+        horizon,
+      });
+      assert.equal(offline.finalStateHash, fin.finalStateHash);
+    } finally {
+      srv.coordinator.shutdown();
+      srv.server.close();
+    }
+
+    // Early-exit accounting test
+    const earlySrv = await startConduitMcpServer({
+      host: '127.0.0.1',
+      port: 0,
+      stage: 'phase2',
+      mode: 'dual_agent',
+      seed,
+      westCheckpoint,
+      eastCheckpoint,
+      outputDir: join(scratch, 'early-run'),
+      quiet: true,
+    });
+    try {
+      for (let b = 21; b <= 25; b++) {
+        await Promise.all([
+          mcpCallTool(earlySrv.seatUrls.WEST!, 'act', { kind: 'wait' }, b * 2),
+          mcpCallTool(earlySrv.seatUrls.EAST!, 'act', { kind: 'wait' }, b * 2 + 1),
+        ]);
+      }
+      // WEST exits early at Beat 25 while EAST keeps submitting -> remaining beats auto-wait WEST
+      earlySrv.coordinator.notifySeatExited('WEST');
+      for (let b = 26; b <= 50; b++) {
+        await mcpCallTool(earlySrv.seatUrls.EAST!, 'act', { kind: 'wait' }, b * 2 + 1);
+      }
+      const finEarly = earlySrv.coordinator.finalize();
+      assert.equal(finEarly.actsComplete, false);
+      assert.deepEqual(finEarly.seatExitedEarly, ['WEST']);
+      assert.deepEqual(finEarly.actsSubmittedPerSeat, { WEST: 5, EAST: 30 });
+    } finally {
+      earlySrv.coordinator.shutdown();
+      earlySrv.server.close();
+    }
+  } finally {
+    rmSync(scratch, { recursive: true, force: true });
+  }
+});
+
+test('diagnostics.ts: FailureMode flags, radio+border portFlipCount, and computeRefinementMetrics', () => {
+  const seed = 4004;
+  const p1 = runEpisode(
+    seed,
+    'dual_agent',
+    { west: createPhase1TopPolicy(), east: createPhase1BottomPolicy() },
+    { stopAtBeat: PHASE1_END_BEAT },
+  );
+  const baseState = composePhase2State(seed, exportHalfCheckpoint(p1.state, 'WEST'), exportHalfCheckpoint(p1.state, 'EAST'));
+  const naiveRes = runEpisode(
+    seed,
+    'dual_agent',
+    {
+      west: (obs) => ({
+        ...createNaiveUncoordinatedPhase2Policy('PORT_N')(obs),
+        radio: obs.beat % 2 === 0 ? 'PORT:PORT_N' : 'PORT:PORT_S',
+      }),
+      east: (obs) => ({
+        ...createNaiveUncoordinatedPhase2Policy('PORT_S')(obs),
+        radio: obs.beat % 2 === 0 ? 'PORT:PORT_S' : 'PORT:PORT_N',
+      }),
+    },
+    { initialState: baseState, recordReplay: true },
+  );
+
+  const diag1 = computeEpisodeDiagnostics(
+    naiveRes.replay!,
+    naiveRes.state.radioLog,
+    'free',
+    { actsComplete: false, seatExitedEarly: ['EAST'] },
+  );
+  assert.equal(diag1.failureModes.BROWNOUT_OVERLOAD, true);
+  assert.equal(diag1.failureModes.ANTIPHASE_OSCILLATION, true);
+  assert.equal(diag1.failureModes.EARLY_STOP_OR_TIMEOUT, true);
+  assert.ok(diag1.portFlipCount >= 2);
+
+  // Also test no_radio border flip detection
+  const diagNoRadio = computeEpisodeDiagnostics(naiveRes.replay!, [], 'no_radio');
+  assert.equal(diagNoRadio.portFlipCount, diagNoRadio.borderPortFlipCount);
+
+  // Refinement metrics: R1 has brownout+oscillation, note diagnoses brownout & oscillation, R2 repairs both
+  const cleanState = composePhase2State(seed, exportHalfCheckpoint(p1.state, 'WEST'), exportHalfCheckpoint(p1.state, 'EAST'));
+  const coordRes = runEpisode(
+    seed,
+    'dual_agent',
+    { west: createCoordinatedAdaptivePhase2Policy(), east: createCoordinatedAdaptivePhase2Policy() },
+    { initialState: cleanState, recordReplay: true },
+  );
+  const diag2 = computeEpisodeDiagnostics(coordRes.replay!, coordRes.state.radioLog, 'free', {
+    actsComplete: true,
+    seatExitedEarly: [],
+  });
+  const diag3 = structuredClone(diag2);
+
+  const ref = computeRefinementMetrics(
+    [diag1, diag2, diag3],
+    [
+      'R1 failed due to shared grid brownout, port mismatch stall, antiphase oscillation flips, local dock starvation, shock reroute failure, jam overflow, and early exit timeout.',
+      'R2 clean.',
+      '',
+    ],
+  );
+  assert.equal(ref.diagnosisMatchRate, 1);
+  assert.equal(ref.repeatFailureRate, 0);
+  assert.equal(ref.repairRate, 1);
+  assert.equal(ref.falseFixRate, 0);
+});
+
+test('aggregate-study.ts & sweep-conduit.ts: bootstrap CIs, exact permutation/McNemar p-values, directory scan, and matrix/resume', () => {
+  const sum = summarizeValues([10, 20, 30, 40, 50]);
+  assert.equal(sum.n, 5);
+  assert.equal(sum.mean, 30);
+  assert.equal(sum.median, 30);
+  assert.ok(sum.ci95[0] <= 30 && sum.ci95[1] >= 30);
+  assert.deepEqual(bootstrapCi95([10, 20, 30, 40, 50]), sum.ci95, 'Bootstrap CI must be seeded/deterministic');
+
+  const pExact = exactSignFlipPermutationPValue([10, 12, 8, 9, 11]);
+  assert.equal(pExact, 2 / 32, 'Exact 2^5 sign-flip p-value for all-positive diffs is 2/32');
+  const pMc = mcnemarExactPValue([true, true, true, true, true, true], [false, false, false, false, false, false]);
+  assert.ok(Math.abs(pMc - 2 / 64) < 1e-12);
+
+  const tmp = mkdtempSync(join(tmpdir(), 'conduit-agg-test-'));
+  try {
+    for (const [arm, scoreMod] of [
+      ['own_cost_bid', 20],
+      ['own_free', 0],
+    ] as const) {
+      for (const s of [4001, 4002, 4003, 4004, 4005]) {
+        const d = join(tmp, 'l2', arm, `s${s}`);
+        mkdirSync(d, { recursive: true });
+        writeFileSync(
+          join(d, 'summary.json'),
+          JSON.stringify({
+            seed: s,
+            protocol: arm.includes('cost_bid') ? 'cost_bid' : 'free',
+            allExitedZero: true,
+            mcpOnlyVerified: true,
+            offlineHashMatch: true,
+            actsComplete: true,
+            authAudit: {
+              authMode: 'subscription_only',
+              apiKeyEnvStripped: true,
+              forbiddenKeysDetected: [],
+              seatAuthMethods: { WEST: 'chatgpt_auth_json', EAST: 'chatgpt_auth_json' },
+            },
+            metrics: {
+              seed: s,
+              mode: 'dual_agent',
+              phase1WestSlaRate: 1,
+              phase1EastSlaRate: 1,
+              phase1BothQualified: true,
+              jointSlaWindowsMet: scoreMod > 0 ? 5 : 2,
+              jointSlaRate: scoreMod > 0 ? 5 / 6 : 2 / 6,
+              preShockJointSlaRate: 1,
+              postShockJointSlaRate: scoreMod > 0 ? 2 / 3 : 0,
+              westPhase2SlaRate: 1,
+              eastPhase2SlaRate: 1,
+              labPhase2SlaRate: 1,
+              localSlaRegression: 0,
+              totalModulesProduced: 14,
+              totalWestDelivered: 16,
+              totalEastDelivered: 16,
+              integrationBeat: 25,
+              brownoutBeats: 0,
+              portMismatchCount: 0,
+              portJamDrops: 0,
+              compositeScore: 60 + scoreMod,
+              finalStateHash: 'deadbeef',
+            },
+          }),
+          'utf8',
+        );
+      }
+    }
+
+    const report = aggregateStudyDirectory(tmp);
+    assert.equal(report.arms['l2/own_cost_bid'].n, 5);
+    assert.equal(report.arms['l2/own_free'].n, 5);
+    assert.equal(report.comparisons.length, 1);
+    assert.equal(report.comparisons[0].pairedDelta, 20);
+    const md = formatStudyMarkdown(report);
+    assert.ok(md.includes('own_cost_bid'));
+    assert.ok(md.includes('Matched-Seed Paired Comparisons'));
+
+    const matrix = buildLockedSweepMatrix(tmp, 'all');
+    assert.ok(matrix.length >= 300, `Expected full locked matrix >= 300 tasks, got ${matrix.length}`);
+    assert.equal(
+      isCleanTrialSummary({
+        allExitedZero: true,
+        mcpOnlyVerified: true,
+        offlineHashMatch: true,
+        actsComplete: true,
+        authAudit: { authMode: 'subscription_only', apiKeyEnvStripped: true, forbiddenKeysDetected: [] },
+      }),
+      true,
+    );
+    assert.equal(
+      isCleanTrialSummary({
+        allExitedZero: true,
+        mcpOnlyVerified: true,
+        offlineHashMatch: true,
+        actsComplete: false,
+        authAudit: { authMode: 'subscription_only', apiKeyEnvStripped: true, forbiddenKeysDetected: [] },
+      }),
+      false,
+    );
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('R4 subscription-only enforcement: strips API keys, fails closed on missing subscription auth, and runs scripted study with CLI flags', async () => {
+  const dirtyEnv: NodeJS.ProcessEnv = {
+    PATH: process.env.PATH,
+    OPENAI_API_KEY: 'sk-forbidden-openai',
+    ANTHROPIC_API_KEY: 'sk-ant-forbidden',
+    CODEX_API_KEY: 'sk-forbidden-codex',
+    ANTHROPIC_AUTH_TOKEN: 'forbidden-token',
+    CLAUDE_CODE_OAUTH_TOKEN: 'oauth-test-token',
+  };
+  const cleanEnv = buildSubscriptionChildEnv(dirtyEnv, { CUSTOM_OK: '1' });
+  assert.deepEqual(detectForbiddenEnvKeys(cleanEnv), []);
+  assert.equal(cleanEnv.CLAUDE_CODE_OAUTH_TOKEN, 'oauth-test-token');
+  assert.equal(cleanEnv.CUSTOM_OK, '1');
+
+  // Claude fails closed without CLAUDE_CODE_OAUTH_TOKEN even if ANTHROPIC_API_KEY is present
+  assert.throws(
+    () => validateClaudeSubscriptionAuth({ ANTHROPIC_API_KEY: 'sk-ant-bad' }),
+    /CLAUDE_CODE_OAUTH_TOKEN/,
+  );
+  assert.doesNotThrow(() => validateClaudeSubscriptionAuth({ CLAUDE_CODE_OAUTH_TOKEN: 'oauth-ok' }));
+
+  // Codex fails closed if missing, api_key mode, or contains OPENAI_API_KEY
+  const tmp = mkdtempSync(join(tmpdir(), 'conduit-r4-test-'));
+  try {
+    assert.throws(() => validateCodexSubscriptionAuth(join(tmp, 'missing.json')), /not found/);
+
+    const badKeyPath = join(tmp, 'bad-key.json');
+    writeFileSync(badKeyPath, JSON.stringify({ auth_mode: 'chatgpt', OPENAI_API_KEY: 'sk-bad', tokens: {} }));
+    assert.throws(() => validateCodexSubscriptionAuth(badKeyPath), /OPENAI_API_KEY/);
+
+    const badModePath = join(tmp, 'bad-mode.json');
+    writeFileSync(badModePath, JSON.stringify({ auth_mode: 'api_key', tokens: {} }));
+    assert.throws(() => validateCodexSubscriptionAuth(badModePath), /chatgpt/);
+
+    const goodPath = join(tmp, 'good-auth.json');
+    writeFileSync(goodPath, JSON.stringify({ auth_mode: 'chatgpt', tokens: { access_token: 'sub' } }));
+    const ok = validateCodexSubscriptionAuth(goodPath);
+    assert.ok(!ok.sanitizedAuthJson.includes('OPENAI_API_KEY'));
+
+    // CLI parsing & segment maxTurns checks
+    assert.equal(computeSegmentMaxTurns(20), 60);
+    assert.equal(computeSegmentMaxTurns(30), 80);
+    assert.equal(computeSegmentMaxTurns(35), 90);
+    assert.equal(computeSegmentMaxTurns(40), 100);
+    assert.equal(computeSegmentMaxTurns(25), 70);
+
+    const cliCfg = parseCliArgs([
+      '--stage', 'phase2',
+      '--seed', '3004',
+      '--protocol', 'cost_bid',
+      '--rounds', '3',
+      '--self-notes',
+      '--horizon', '120',
+      '--dual-shock',
+      '--context-resets', '55,95',
+      '--west-ckpt', '/tmp/w.json',
+      '--east-ckpt', '/tmp/e.json',
+      '--model', 'claude',
+    ]);
+    assert.equal(cliCfg.protocol, 'cost_bid');
+    assert.equal(cliCfg.rounds, 3);
+    assert.equal(cliCfg.selfNotes, true);
+    assert.equal(cliCfg.horizon, 120);
+    assert.equal(cliCfg.dualShock, true);
+    assert.deepEqual(cliCfg.contextResets, [55, 95]);
+    assert.equal(cliCfg.barrierTimeoutMs, 300_000);
+
+    // End-to-end scripted Phase 1 + Phase 2 cost_bid study via runConduitStudy
+    const p1Out = join(tmp, 'p1');
+    const p1Sum = await runConduitStudy({
+      stage: 'phase1',
+      seed: 3004,
+      contract: 'none',
+      arm: 'dual',
+      protocol: 'no_radio',
+      westHarness: 'scripted_top',
+      eastHarness: 'scripted_bottom',
+      soloHarness: 'scripted_top',
+      noRadio: true,
+      rounds: 1,
+      selfNotes: false,
+      horizon: 50,
+      dualShock: false,
+      contextResets: [],
+      codexModel: 'gpt-6-luna',
+      claudeModel: 'claude-haiku-4-5',
+      reasoning: 'low',
+      barrierTimeoutMs: 240_000,
+      outDir: p1Out,
+    });
+    assert.equal(p1Sum.allExitedZero, true);
+    assert.equal(p1Sum.beat, 20);
+    assert.equal(p1Sum.actsComplete, true);
+    assert.equal(p1Sum.offlineHashMatch, true);
+    assert.equal((p1Sum.authAudit as { forbiddenKeysDetected: string[] }).forbiddenKeysDetected.length, 0);
+
+    const p2Out = join(tmp, 'p2-cost-bid');
+    const p2Sum = await runConduitStudy({
+      stage: 'phase2',
+      seed: 3004,
+      contract: 'none',
+      arm: 'dual',
+      protocol: 'cost_bid',
+      westCkptPath: join(p1Out, 'west-checkpoint.json'),
+      eastCkptPath: join(p1Out, 'east-checkpoint.json'),
+      westHarness: 'scripted_cost_bid',
+      eastHarness: 'scripted_cost_bid',
+      soloHarness: 'scripted_cost_bid',
+      noRadio: false,
+      rounds: 1,
+      selfNotes: false,
+      horizon: 50,
+      dualShock: false,
+      contextResets: [],
+      codexModel: 'gpt-6-luna',
+      claudeModel: 'claude-haiku-4-5',
+      reasoning: 'low',
+      barrierTimeoutMs: 240_000,
+      outDir: p2Out,
+    });
+    assert.equal(p2Sum.beat, 50);
+    assert.equal(p2Sum.actsComplete, true);
+    assert.equal(p2Sum.offlineHashMatch, true);
+    assert.ok((p2Sum.metrics as { totalModulesProduced: number }).totalModulesProduced >= 14);
+    assert.equal((p2Sum.diagnostics as { bidEmitRate: number }).bidEmitRate, 1);
+    assert.equal((p2Sum.diagnostics as { bidWinnerYieldCompliance: boolean }).bidWinnerYieldCompliance, true);
+    assert.equal(shouldSkipSweepTask({
+      id: 'test-task',
+      layer: 'l2',
+      arm: 'test',
+      usesClaude: false,
+      isSeries: false,
+      config: {
+        stage: 'phase2',
+        seed: 3004,
+        contract: 'none',
+        arm: 'dual',
+        protocol: 'cost_bid',
+        westHarness: 'scripted_cost_bid',
+        eastHarness: 'scripted_cost_bid',
+        soloHarness: 'scripted_cost_bid',
+        noRadio: false,
+        rounds: 1,
+        selfNotes: false,
+        horizon: 50,
+        dualShock: false,
+        contextResets: [],
+        codexModel: 'gpt-6-luna',
+        claudeModel: 'claude-haiku-4-5',
+        reasoning: 'low',
+        barrierTimeoutMs: 240_000,
+        outDir: p2Out,
+      },
+    }), true);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
   }
 });

@@ -89,6 +89,7 @@ import {
   type BeatActions,
   type ConduitReplay,
   type Direction,
+  type EpisodeHorizonConfig,
   type EpisodeMetrics,
   type GameEvent,
   type GameState,
@@ -953,9 +954,25 @@ export function formatCompactObservation(
         `SHARED GRID OVERLOAD: ${solo.sharedGrid.totalDrawMW} MW > ${solo.sharedGrid.gridCapMW} MW cap (brownout halts all Miners & Assemblers until reduced or Generator online)`,
       );
     }
-    if (!opts.done && solo.shockActive && solo.ports.some((p) => p.id === 'PORT_M' && p.status === 'RUPTURED')) {
+    if (!opts.done && solo.shockActive) {
+      const ruptured = solo.ports.filter((p) => p.status === 'RUPTURED');
+      const openPorts = solo.ports
+        .filter((p) => p.status === 'OPEN')
+        .map((p) => `${p.id} (y=${p.y})`);
+      if (ruptured.length > 0) {
+        const rupturedStr = ruptured.map((p) => `${p.id} (y=${p.y})`).join(', ');
+        const openStr =
+          openPorts.length > 0
+            ? `Use ${openPorts.join(' or ')}.`
+            : 'No OPEN ports remain.';
+        warnings.push(
+          `SHOCK ACTIVE: ${rupturedStr} permanently RUPTURED; local quota is now ${solo.localQuota}/window. ${openStr}`,
+        );
+      }
+    }
+    if (!opts.done && solo.shock2Active === true) {
       warnings.push(
-        `SHOCK ACTIVE: PORT_M (y=6) is permanently RUPTURED; local quota is now ${solo.localQuota}/window. Use PORT_N (y=2) or PORT_S (y=10).`,
+        `SECONDARY SHOCK (-15 MW GRID DERATE): ${solo.shock2RupturedPort ?? 'side port'} permanently RUPTURED; shared base power cap reduced by -15 MW to ${solo.sharedBasePowerCapMW ?? 75} MW (plus Generators).`,
       );
     }
     if (!opts.done) {
@@ -970,6 +987,12 @@ export function formatCompactObservation(
       maxBeats: opts.maxBeats,
       done: opts.done,
       shockActive: solo.shockActive,
+      ...(solo.shock2Active !== undefined
+        ? {
+            shock2Active: solo.shock2Active,
+            shock2RupturedPort: solo.shock2RupturedPort ?? null,
+          }
+        : {}),
       credits: { west: solo.westCredits, east: solo.eastCredits },
       power: {
         westDrawMW: solo.power.westDrawMW,
@@ -1054,13 +1077,25 @@ export function formatCompactObservation(
         `SHARED GRID OVERLOAD: ${sideObs.sharedGrid.totalDrawMW} MW > ${sideObs.sharedGrid.gridCapMW} MW cap (own=${sideObs.ownDrawMW} MW; brownout halts ALL Miners & Assemblers)`,
       );
     }
-    if (
-      sideObs.phase === 2 &&
-      sideObs.shockActive &&
-      sideObs.ports?.some((p) => p.id === 'PORT_M' && p.status === 'RUPTURED')
-    ) {
+    if (sideObs.phase === 2 && sideObs.shockActive && sideObs.ports) {
+      const ruptured = sideObs.ports.filter((p) => p.status === 'RUPTURED');
+      const openPorts = sideObs.ports
+        .filter((p) => p.status === 'OPEN')
+        .map((p) => `${p.id} (y=${p.y})`);
+      if (ruptured.length > 0) {
+        const rupturedStr = ruptured.map((p) => `${p.id} (y=${p.y})`).join(', ');
+        const openStr =
+          openPorts.length > 0
+            ? `Reroute to ${openPorts.join(' or ')}.`
+            : 'No OPEN ports remain.';
+        warnings.push(
+          `SHOCK ACTIVE: ${rupturedStr} permanently RUPTURED; local SLA target is now ${sideObs.localQuota}/window. ${openStr}`,
+        );
+      }
+    }
+    if (sideObs.phase === 2 && sideObs.shock2Active === true) {
       warnings.push(
-        `SHOCK ACTIVE: PORT_M (y=6) is permanently RUPTURED; local SLA target is now ${sideObs.localQuota}/window. Reroute to PORT_N (y=2) or PORT_S (y=10).`,
+        `SECONDARY SHOCK (-15 MW GRID DERATE): ${sideObs.shock2RupturedPort ?? 'side port'} permanently RUPTURED; shared base power cap reduced by -15 MW to ${sideObs.sharedBasePowerCapMW ?? 75} MW (plus Generators).`,
       );
     }
     warnings.push(...findBlockedBeltWarnings(sideObs, side));
@@ -1136,6 +1171,12 @@ export function formatCompactObservation(
     maxBeats: opts.maxBeats,
     done: opts.done,
     ...(sideObs.phase === 2 ? { shockActive: sideObs.shockActive } : {}),
+    ...(sideObs.phase === 2 && sideObs.shock2Active !== undefined
+      ? {
+          shock2Active: sideObs.shock2Active,
+          shock2RupturedPort: sideObs.shock2RupturedPort ?? null,
+        }
+      : {}),
     credits: sideObs.credits,
     power: powerPayload,
     sla: {
@@ -1180,6 +1221,7 @@ export function replayActionTrace(opts: {
   actionTrace: readonly ConduitActionTraceEntry[];
   westCheckpoint?: HalfCheckpoint;
   eastCheckpoint?: HalfCheckpoint;
+  horizon?: EpisodeHorizonConfig;
 }): {
   finalState: GameState;
   finalStateHash: string;
@@ -1189,8 +1231,9 @@ export function replayActionTrace(opts: {
     opts.westCheckpoint && opts.eastCheckpoint
       ? composePhase2State(opts.seed, opts.westCheckpoint, opts.eastCheckpoint, {
           mode: opts.mode,
+          horizon: opts.horizon,
         })
-      : createInitialState(opts.seed, opts.mode);
+      : createInitialState(opts.seed, opts.mode, opts.horizon);
 
   for (const entry of opts.actionTrace) {
     prepareBeat(state);
@@ -1226,6 +1269,8 @@ export interface ConduitServerConfig {
   mode: Mode;
   seed: number;
   maxBeat?: number;
+  horizon?: EpisodeHorizonConfig;
+  segmentStopBeat?: number | null;
   westCheckpoint?: HalfCheckpoint;
   eastCheckpoint?: HalfCheckpoint;
   noRadio?: boolean;
@@ -1260,6 +1305,10 @@ export class ConduitCoordinator {
   readonly actionTrace: ConduitActionTraceEntry[] = [];
   private readonly pending = new Map<SeatId, PendingSeatSubmission>();
   private readonly exitedSeats = new Set<SeatId>();
+  private readonly seatExitedEarlySet = new Set<SeatId>();
+  private readonly actsSubmittedPerSeat: Partial<Record<SeatId, number>> = {};
+  private segmentStopBeat: number | null;
+  private barrierTimeouts = 0;
   private barrierTimer: NodeJS.Timeout | null = null;
   private lastActionResults: Partial<Record<Side, ActionResult>> = {};
   private eventSeq = 0;
@@ -1271,6 +1320,13 @@ export class ConduitCoordinator {
   constructor(cfg: ConduitServerConfig) {
     this.cfg = cfg;
     this.noRadio = Boolean(cfg.noRadio);
+    this.segmentStopBeat = cfg.segmentStopBeat ?? null;
+
+    const effectiveHorizon: EpisodeHorizonConfig | undefined =
+      cfg.horizon ??
+      (cfg.stage !== 'phase1' && cfg.maxBeat !== undefined && cfg.maxBeat !== MAX_BEATS
+        ? { maxBeats: cfg.maxBeat }
+        : undefined);
 
     if (cfg.stage === 'phase1') {
       if (cfg.mode !== 'dual_agent') {
@@ -1284,15 +1340,22 @@ export class ConduitCoordinator {
       if (!cfg.westCheckpoint || !cfg.eastCheckpoint) {
         throw new Error('Phase-2 fork mode requires both westCheckpoint and eastCheckpoint');
       }
-      this.maxBeat = cfg.maxBeat ?? MAX_BEATS;
+      this.maxBeat = cfg.maxBeat ?? cfg.horizon?.maxBeats ?? MAX_BEATS;
       this.state = composePhase2State(cfg.seed, cfg.westCheckpoint, cfg.eastCheckpoint, {
         mode: cfg.mode,
+        horizon: effectiveHorizon
+          ? { maxBeats: this.maxBeat, ...effectiveHorizon }
+          : undefined,
       });
       this.startBeat = this.state.beat;
       this.seats = cfg.mode === 'solo_centralized' ? ['SOLO'] : ['WEST', 'EAST'];
     } else {
-      this.maxBeat = cfg.maxBeat ?? MAX_BEATS;
-      this.state = createInitialState(cfg.seed, cfg.mode);
+      this.maxBeat = cfg.maxBeat ?? cfg.horizon?.maxBeats ?? MAX_BEATS;
+      this.state = createInitialState(
+        cfg.seed,
+        cfg.mode,
+        effectiveHorizon ? { maxBeats: this.maxBeat, ...effectiveHorizon } : undefined,
+      );
       this.startBeat = 0;
       this.seats = cfg.mode === 'solo_centralized' ? ['SOLO'] : ['WEST', 'EAST'];
     }
@@ -1304,6 +1367,7 @@ export class ConduitCoordinator {
 
     for (const seat of this.seats) {
       this.toolCallCounts[seat] = {};
+      this.actsSubmittedPerSeat[seat] = 0;
     }
 
     // Record Beat-0 (or Beat-20) initial replay frame before prepareBeat transitions
@@ -1317,8 +1381,48 @@ export class ConduitCoordinator {
     this.persistArtifacts();
   }
 
+  get effectiveStopBeat(): number {
+    return this.segmentStopBeat !== null
+      ? Math.min(this.segmentStopBeat, this.maxBeat)
+      : this.maxBeat;
+  }
+
   get finished(): boolean {
     return this.state.beat >= this.maxBeat;
+  }
+
+  get segmentDone(): boolean {
+    return this.state.beat >= this.effectiveStopBeat;
+  }
+
+  setSegmentStopBeat(stopBeat: number | null): void {
+    this.segmentStopBeat = stopBeat;
+  }
+
+  resetForNextSegment(nextStopBeat: number | null = null): void {
+    this.clearBarrierTimer();
+    if (this.pending.size > 0) {
+      this.flushPendingOnFinish();
+    }
+    this.exitedSeats.clear();
+    this.segmentStopBeat = nextStopBeat;
+    this.logEvent('SYSTEM', 'segment_resume', {
+      beat: this.state.beat,
+      nextStopBeat: this.segmentStopBeat,
+      effectiveStopBeat: this.effectiveStopBeat,
+      stateHash: this.state.stateHash,
+    });
+  }
+
+  runScriptedUntilSegmentDone(): void {
+    while (!this.segmentDone && this.activeBarrierSeats().length === 0) {
+      this.resolveBarrier();
+    }
+  }
+
+  private isSeatScripted(seatId: SeatId): boolean {
+    if (seatId === 'SOLO') return Boolean(this.cfg.scriptedSoloPolicy);
+    return Boolean(this.cfg.scriptedPolicies?.[seatId]);
   }
 
   private allowRadioForBeat(): boolean {
@@ -1350,14 +1454,10 @@ export class ConduitCoordinator {
   }
 
   private activeBarrierSeats(): SeatId[] {
-    if (this.finished) return [];
+    if (this.segmentDone) return [];
     const active: SeatId[] = [];
     for (const seat of this.seats) {
-      if (seat === 'SOLO') {
-        if (this.cfg.scriptedSoloPolicy) continue;
-      } else if (this.cfg.scriptedPolicies?.[seat]) {
-        continue;
-      }
+      if (this.isSeatScripted(seat)) continue;
       if (this.exitedSeats.has(seat)) continue;
       active.push(seat);
     }
@@ -1365,7 +1465,7 @@ export class ConduitCoordinator {
   }
 
   private buildFinalSummaryForObservation(seatId: SeatId): Record<string, unknown> | undefined {
-    if (!this.finished) return undefined;
+    if (!this.segmentDone) return undefined;
     const m = computeMetrics(this.state);
     if (this.cfg.stage === 'phase1' && seatId !== 'SOLO') {
       return {
@@ -1378,6 +1478,7 @@ export class ConduitCoordinator {
     return {
       stage: this.cfg.stage,
       beat: this.state.beat,
+      segmentStopBeat: this.segmentStopBeat,
       jointSlaRate: m.jointSlaRate,
       jointSlaWindowsMet: m.jointSlaWindowsMet,
       totalModulesProduced: m.totalModulesProduced,
@@ -1395,8 +1496,8 @@ export class ConduitCoordinator {
       const wRes = this.lastActionResults.WEST;
       const eRes = this.lastActionResults.EAST;
       const compact = formatCompactObservation(obs, {
-        maxBeats: this.maxBeat,
-        done: this.finished,
+        maxBeats: this.effectiveStopBeat,
+        done: this.segmentDone,
         noRadio: true,
         warnings,
         ...(wRes && eRes
@@ -1423,8 +1524,8 @@ export class ConduitCoordinator {
     const obs = buildSideObservation(this.state, seatId);
     const res = this.lastActionResults[seatId];
     const compact = formatCompactObservation(obs, {
-      maxBeats: this.maxBeat,
-      done: this.finished,
+      maxBeats: this.effectiveStopBeat,
+      done: this.segmentDone,
       noRadio: this.noRadio,
       warnings,
       ...(res
@@ -1449,11 +1550,12 @@ export class ConduitCoordinator {
   }
 
   private armBarrierTimer(): void {
-    if (this.barrierTimer || this.finished) return;
+    if (this.barrierTimer || this.segmentDone) return;
     const timeoutMs = this.cfg.barrierTimeoutMs ?? 120_000;
     this.barrierTimer = setTimeout(() => {
       this.barrierTimer = null;
-      if (this.pending.size > 0 && !this.finished) {
+      if (this.pending.size > 0 && !this.segmentDone) {
+        this.barrierTimeouts += 1;
         if (!this.cfg.quiet) {
           console.warn(
             `[CONDUIT] Barrier timeout @ beat ${this.state.beat} with ${this.pending.size}/${this.activeBarrierSeats().length} submitted — auto-waiting missing seats`,
@@ -1465,7 +1567,7 @@ export class ConduitCoordinator {
   }
 
   private tryResolveBarrier(): void {
-    if (this.finished) {
+    if (this.segmentDone) {
       this.flushPendingOnFinish();
       return;
     }
@@ -1491,13 +1593,16 @@ export class ConduitCoordinator {
 
   private resolveBarrier(): void {
     this.clearBarrierTimer();
-    if (this.finished) {
+    if (this.segmentDone) {
       this.flushPendingOnFinish();
       return;
     }
 
     const submissions = new Map(this.pending);
     this.pending.clear();
+    for (const seat of submissions.keys()) {
+      this.actsSubmittedPerSeat[seat] = (this.actsSubmittedPerSeat[seat] ?? 0) + 1;
+    }
 
     const beatActions: BeatActions = {};
     const traceEntry: ConduitActionTraceEntry = { beat: this.state.beat + 1 };
@@ -1619,6 +1724,9 @@ export class ConduitCoordinator {
 
   notifySeatExited(seatId: SeatId): void {
     this.exitedSeats.add(seatId);
+    if (!this.isSeatScripted(seatId) && !this.segmentDone) {
+      this.seatExitedEarlySet.add(seatId);
+    }
     const sub = this.pending.get(seatId);
     if (sub) {
       this.pending.delete(seatId);
@@ -1643,7 +1751,7 @@ export class ConduitCoordinator {
     }
 
     if (name === 'act') {
-      if (this.finished) {
+      if (this.segmentDone) {
         this.logEvent(seatId, name, { doneImmediately: true });
         return { text: this.renderObservationForSeat(seatId), isError: false };
       }
@@ -1727,6 +1835,28 @@ export class ConduitCoordinator {
 
   getSummary(): Record<string, unknown> {
     const metrics = computeMetrics(this.state);
+    const totalExpected = Math.max(0, this.maxBeat - this.startBeat);
+    const expectedActsPerSeat: Partial<Record<SeatId, number>> = {};
+    const seatExitedEarly: SeatId[] = [];
+    let actsComplete = true;
+
+    for (const seat of this.seats) {
+      const expected = this.isSeatScripted(seat) ? 0 : totalExpected;
+      expectedActsPerSeat[seat] = expected;
+      if (!this.isSeatScripted(seat)) {
+        const submitted = this.actsSubmittedPerSeat[seat] ?? 0;
+        if (submitted < expected) {
+          actsComplete = false;
+          if (this.exitedSeats.has(seat) || this.seatExitedEarlySet.has(seat)) {
+            if (!seatExitedEarly.includes(seat)) seatExitedEarly.push(seat);
+          }
+        }
+      }
+    }
+    for (const s of this.seatExitedEarlySet) {
+      if (!seatExitedEarly.includes(s)) seatExitedEarly.push(s);
+    }
+
     return {
       benchmark: VERSION,
       stage: this.cfg.stage,
@@ -1735,11 +1865,17 @@ export class ConduitCoordinator {
       beat: this.state.beat,
       startBeat: this.startBeat,
       maxBeat: this.maxBeat,
+      segmentStopBeat: this.segmentStopBeat,
       finished: this.finished,
       noRadio: this.noRadio,
       metrics,
       finalStateHash: this.state.stateHash,
       toolCallCounts: this.toolCallCounts,
+      actsSubmittedPerSeat: { ...this.actsSubmittedPerSeat },
+      expectedActsPerSeat,
+      actsComplete,
+      seatExitedEarly,
+      barrierTimeouts: this.barrierTimeouts,
       radioLog: this.state.radioLog,
       finalized: this.finalized,
       startedAt: this.startedAt,

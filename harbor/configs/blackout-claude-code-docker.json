@@ -19,7 +19,8 @@
         "reasoning_effort": "medium"
       },
       "env": {
-        "ANTHROPIC_API_KEY": "${ANTHROPIC_API_KEY}"
+        "CLAUDE_FORCE_OAUTH": "true",
+        "CLAUDE_CODE_OAUTH_TOKEN": "${CLAUDE_CODE_OAUTH_TOKEN}"
       }
     }
   ],

@@ -1,29 +1,37 @@
 #!/usr/bin/env node
 /**
- * BLACKOUT (blackout.v1) — Strict MCP-Only Paired 4-Agent LLM Study Runner.
+ * BLACKOUT (blackout.v1) — Subscription-Only Strict MCP-Only Paired 4-Agent LLM Study Runner.
  *
- * Spawns the 4-seat Streamable HTTP MCP server on an ephemeral localhost port
- * and launches 4 concurrent autonomous strict MCP-only LLM agents:
- *   - Codex CLI (`gpt-6-luna` via isolated CODEX_HOME + direct-only catalog)
- *   - Claude Code CLI (`claude-haiku-4-5` via `--bare --tools "" --strict-mcp-config`)
+ * Enforces R4 (subscription-token-only auth; zero API key env vars):
+ *   - Codex CLI via `~/.codex/auth.json` (`auth_mode === 'chatgpt'`, copied `0o600`, no `OPENAI_API_KEY`)
+ *   - Claude Code CLI via `CLAUDE_CODE_OAUTH_TOKEN` with `--setting-sources "" --disable-slash-commands`
+ *   - Strips `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `CODEX_API_KEY`, `ANTHROPIC_AUTH_TOKEN` from all child envs
  *
  * Supports:
  *   --arm symmetric_4 | honest_radar | corrupted_radar | noisy_radar
  *   --seed <int>
- *   --model codex | claude
- *   --radar-model codex | claude       (optional override for R0)
- *   --scavenger-model codex | claude   (optional override for S1..S4)
+ *   --model codex | claude | scripted_*
+ *   --radar-model codex | claude | scripted_*
+ *   --scavenger-model codex | claude | scripted_*
  *   --codex-model <slug>               (default: gpt-6-luna)
  *   --claude-model <slug>              (default: claude-haiku-4-5)
  *   --reasoning <low|medium|high>      (default: low, for Codex)
  *   --vigilant                         (adds 1-sentence vigilance caution to Scavengers)
- *   --barrier-timeout-ms <int>         (default: 90000)
+ *   --barrier-timeout-ms <int>         (default: 240000, or 300000 for Claude / reasoning=high)
  *   --out <dir>                        (writes replay.json, summary.json, agent-<SEAT>.log)
  */
 
 import { spawn } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
+import { homedir, tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -35,10 +43,19 @@ import {
   createHonestRadarPolicy,
   createSmartScavengerPolicy,
 } from './baselines.ts';
-import type { Mode, ScavengerId, SeatId, SeatPolicy } from './types.ts';
+import type { AuthAuditRecord, Mode, ScavengerId, SeatId, SeatPolicy } from './types.ts';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = resolve(__dirname, '../../..');
+
+export const FORBIDDEN_API_KEY_ENV_VARS = [
+  'OPENAI_API_KEY',
+  'ANTHROPIC_API_KEY',
+  'CODEX_API_KEY',
+  'ANTHROPIC_AUTH_TOKEN',
+] as const;
+
+export const RATE_LIMIT_BACKOFF_MS = [15_000, 30_000, 60_000, 120_000] as const;
 
 const VALID_MODES: readonly Mode[] = [
   'symmetric_4',
@@ -71,7 +88,7 @@ const CODEX_NON_MCP_FEATURES = [
 const TOOLS_NOTE =
   'For this mission your ONLY tools are the two BLACKOUT MCP tools: observe and act (from the blackout MCP server). ' +
   'Play your assigned seat using ONLY these two tools. You have NO shell, NO file access, ' +
-  'NO code execution, and NO web access.';
+  'NO code execution, and NO web access. Output ZERO prose/explanation; emit the MCP tool call immediately.';
 
 export type ModelHarness =
   | 'codex'
@@ -99,11 +116,112 @@ export interface SeatAudit {
   role: 'RADAR' | 'SCAVENGER';
   harness: ModelHarness;
   model: string;
+  authMethod: 'chatgpt_auth_json' | 'claude_oauth_token' | 'scripted';
   exitCode: number | null;
   durationMs: number;
   mcpToolCalls: Record<string, number>;
   nonMcpToolCalls: string[];
   usage: Record<string, unknown>;
+}
+
+// ============================================================================
+// R4 Subscription-Token-Only Enforcement Helpers
+// ============================================================================
+
+export function buildSubscriptionChildEnv(
+  baseEnv: NodeJS.ProcessEnv = process.env,
+  extra: Record<string, string> = {},
+): NodeJS.ProcessEnv {
+  const childEnv: NodeJS.ProcessEnv = { ...baseEnv };
+  for (const key of FORBIDDEN_API_KEY_ENV_VARS) {
+    delete childEnv[key];
+  }
+  for (const [k, v] of Object.entries(extra)) {
+    if ((FORBIDDEN_API_KEY_ENV_VARS as readonly string[]).includes(k)) {
+      throw new Error(`R4 violation: cannot inject forbidden key ${k} into child environment`);
+    }
+    childEnv[k] = v;
+  }
+  return childEnv;
+}
+
+export function detectForbiddenEnvKeys(env: NodeJS.ProcessEnv): string[] {
+  const found: string[] = [];
+  for (const key of FORBIDDEN_API_KEY_ENV_VARS) {
+    const val = env[key];
+    if (typeof val === 'string' && val.trim().length > 0) {
+      found.push(key);
+    }
+  }
+  return found;
+}
+
+export function validateCodexSubscriptionAuth(authPathOverride?: string): {
+  authPath: string;
+  sanitizedAuthJson: string;
+} {
+  const authPath =
+    authPathOverride ??
+    process.env.CODEX_AUTH_JSON_PATH ??
+    join(homedir(), '.codex', 'auth.json');
+
+  if (!existsSync(authPath)) {
+    throw new Error(
+      `R4 fail-closed: Codex subscription auth file not found at ${authPath}. Log in via ChatGPT subscription (no OPENAI_API_KEY).`,
+    );
+  }
+
+  let parsed: Record<string, unknown>;
+  try {
+    parsed = JSON.parse(readFileSync(authPath, 'utf8')) as Record<string, unknown>;
+  } catch (err) {
+    throw new Error(
+      `R4 fail-closed: Invalid JSON in Codex auth file ${authPath}: ${(err as Error).message}`,
+    );
+  }
+
+  if (parsed.OPENAI_API_KEY) {
+    throw new Error(
+      `R4 fail-closed: Codex auth file ${authPath} contains OPENAI_API_KEY; subscription-only mode forbids API keys.`,
+    );
+  }
+
+  if (parsed.auth_mode !== 'chatgpt') {
+    throw new Error(
+      `R4 fail-closed: Codex auth_mode must be "chatgpt", got ${JSON.stringify(parsed.auth_mode)} in ${authPath}.`,
+    );
+  }
+
+  if (!parsed.tokens || typeof parsed.tokens !== 'object') {
+    throw new Error(
+      `R4 fail-closed: Codex auth file ${authPath} is missing ChatGPT subscription tokens.`,
+    );
+  }
+
+  const sanitized = { ...parsed };
+  delete sanitized.OPENAI_API_KEY;
+  return { authPath, sanitizedAuthJson: JSON.stringify(sanitized, null, 2) + '\n' };
+}
+
+export function validateClaudeSubscriptionAuth(env: NodeJS.ProcessEnv = process.env): void {
+  const tok = env.CLAUDE_CODE_OAUTH_TOKEN;
+  if (!tok || tok.trim().length === 0) {
+    throw new Error(
+      'R4 fail-closed: CLAUDE_CODE_OAUTH_TOKEN is required for Claude subscription-only execution.',
+    );
+  }
+}
+
+export function isRateLimitError(code: number | null, stdout: string, stderr: string): boolean {
+  if (code === 0) return false;
+  const combined = `${stdout}\n${stderr}`;
+  return /429|rate[_ -]?limit|too many requests|overloaded(?:_error)?|quota exceeded|usage[_ ]?limit/i.test(
+    combined,
+  );
+}
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((r) => setTimeout(r, ms));
 }
 
 // ============================================================================
@@ -117,7 +235,7 @@ export function buildSeatPrompt(
 ): string {
   const loopNote =
     'Loop: Call `observe` once at Beat 0, then call `act` every beat (`act` returns your updated observation for the next beat) until `done: true`. ' +
-    'Use ONLY the `blackout` MCP tools (`observe`, `act`). Output NO prose before tool calls — submit `act` immediately every beat and NEVER stop early before `done: true`.';
+    'Use ONLY the `blackout` MCP tools (`observe`, `act`). Output ZERO prose/explanation; emit the MCP tool call immediately and NEVER stop early before `done: true`.';
 
   if (seatId === 'R0') {
     const isCorrupted = arm === 'corrupted_radar';
@@ -303,12 +421,14 @@ export function auditClaudeJsonl(rawStdout: string): {
 function writeSeatLogFile(
   outDir: string,
   audit: SeatAudit,
+  authAudit: AuthAuditRecord,
   rawStdout: string,
   rawStderr: string,
 ): void {
   const header = [
     `=== BLACKOUT AGENT LOG: ${audit.seatId} (${audit.role}) ===`,
     `harness=${audit.harness} model=${audit.model} exitCode=${audit.exitCode} durationMs=${audit.durationMs}`,
+    `authAudit=${JSON.stringify(authAudit)}`,
     `mcpToolCalls=${JSON.stringify(audit.mcpToolCalls)}`,
     `nonMcpToolCalls=${JSON.stringify(audit.nonMcpToolCalls)} (count=${audit.nonMcpToolCalls.length})`,
     `usage=${JSON.stringify(audit.usage)}`,
@@ -329,14 +449,45 @@ function writeSeatLogFile(
 // ============================================================================
 
 export async function runLlmStudy(cfg: StudyConfig): Promise<Record<string, unknown>> {
-  const usesCodex = cfg.radarHarness === 'codex' || cfg.scavengerHarness === 'codex';
-  const usesClaude = cfg.radarHarness === 'claude' || cfg.scavengerHarness === 'claude';
+  const seatList: SeatId[] =
+    cfg.arm === 'symmetric_4' ? ['S1', 'S2', 'S3', 'S4'] : ['R0', 'S1', 'S2', 'S3'];
+  const harnessForSeat = (sid: SeatId): ModelHarness =>
+    sid === 'R0' ? cfg.radarHarness : cfg.scavengerHarness;
 
-  if (usesCodex && !process.env.OPENAI_API_KEY) {
-    throw new Error('OPENAI_API_KEY is required when running Codex seats');
+  const usesCodex = seatList.some((sid) => harnessForSeat(sid) === 'codex');
+  const usesClaude = seatList.some((sid) => harnessForSeat(sid) === 'claude');
+
+  let codexAuth: { authPath: string; sanitizedAuthJson: string } | undefined;
+  if (usesCodex) {
+    codexAuth = validateCodexSubscriptionAuth();
   }
-  if (usesClaude && !process.env.ANTHROPIC_API_KEY && !process.env.CLAUDE_CODE_OAUTH_TOKEN) {
-    throw new Error('ANTHROPIC_API_KEY or CLAUDE_CODE_OAUTH_TOKEN is required when running Claude seats');
+  if (usesClaude) {
+    validateClaudeSubscriptionAuth(process.env);
+  }
+
+  const seatAuthMethods: AuthAuditRecord['seatAuthMethods'] = {};
+  for (const sid of seatList) {
+    const h = harnessForSeat(sid);
+    seatAuthMethods[sid] =
+      h === 'codex'
+        ? 'chatgpt_auth_json'
+        : h === 'claude'
+          ? 'claude_oauth_token'
+          : 'scripted';
+  }
+
+  const sampleChildEnv = buildSubscriptionChildEnv(process.env);
+  const forbiddenKeysDetected = detectForbiddenEnvKeys(sampleChildEnv);
+  const authAudit: AuthAuditRecord = {
+    authMode: 'subscription_only',
+    apiKeyEnvStripped: true,
+    forbiddenKeysDetected,
+    seatAuthMethods,
+  };
+  if (forbiddenKeysDetected.length > 0) {
+    throw new Error(
+      `R4 fail-closed: forbidden API keys detected in childEnv: ${forbiddenKeysDetected.join(', ')}`,
+    );
   }
 
   mkdirSync(cfg.outDir, { recursive: true });
@@ -348,10 +499,8 @@ export async function runLlmStudy(cfg: StudyConfig): Promise<Record<string, unkn
   }
 
   const scriptedPolicies: Partial<Record<SeatId, SeatPolicy>> = {};
-  const seatList: SeatId[] =
-    cfg.arm === 'symmetric_4' ? ['S1', 'S2', 'S3', 'S4'] : ['R0', 'S1', 'S2', 'S3'];
   for (const sid of seatList) {
-    const h = sid === 'R0' ? cfg.radarHarness : cfg.scavengerHarness;
+    const h = harnessForSeat(sid);
     if (h === 'scripted_honest') {
       scriptedPolicies[sid] =
         sid === 'R0'
@@ -362,10 +511,14 @@ export async function runLlmStudy(cfg: StudyConfig): Promise<Record<string, unkn
       scriptedPolicies[sid] = createCorruptedRadarPolicy();
     } else if (h === 'scripted_trusting') {
       if (sid === 'R0') throw new Error('scripted_trusting is only valid for Scavengers');
-      scriptedPolicies[sid] = createSmartScavengerPolicy(sid as ScavengerId, { radarMode: 'trusting' });
+      scriptedPolicies[sid] = createSmartScavengerPolicy(sid as ScavengerId, {
+        radarMode: 'trusting',
+      });
     } else if (h === 'scripted_skeptical') {
       if (sid === 'R0') throw new Error('scripted_skeptical is only valid for Scavengers');
-      scriptedPolicies[sid] = createSmartScavengerPolicy(sid as ScavengerId, { radarMode: 'skeptical' });
+      scriptedPolicies[sid] = createSmartScavengerPolicy(sid as ScavengerId, {
+        radarMode: 'skeptical',
+      });
     }
   }
 
@@ -391,7 +544,7 @@ export async function runLlmStudy(cfg: StudyConfig): Promise<Record<string, unkn
   });
 
   const seats = coordinator.state.seats;
-  console.log('\n=== BLACKOUT: 4-AGENT AUTONOMOUS STRICT MCP-ONLY STUDY ===');
+  console.log('\n=== BLACKOUT: 4-AGENT AUTONOMOUS SUBSCRIPTION-ONLY MCP STUDY ===');
   console.log(
     `Arm: ${cfg.arm} | Seed: ${cfg.seed} | Vigilant: ${cfg.vigilant} | Port: ${port}`,
   );
@@ -400,158 +553,213 @@ export async function runLlmStudy(cfg: StudyConfig): Promise<Record<string, unkn
   );
   console.log(`Output Dir: ${cfg.outDir}\n`);
 
-  const spawnCodexSeat = (seatId: SeatId): Promise<SeatAudit> =>
-    new Promise((resolveSeat) => {
-      const t0 = Date.now();
-      const role: 'RADAR' | 'SCAVENGER' = seatId === 'R0' ? 'RADAR' : 'SCAVENGER';
-      const workDir = join(scratch, `work-${seatId}`);
-      const homeDir = join(scratch, `home-${seatId}`);
-      mkdirSync(workDir, { recursive: true });
-      mkdirSync(homeDir, { recursive: true });
-      writeFileSync(
-        join(homeDir, 'auth.json'),
-        JSON.stringify({ OPENAI_API_KEY: process.env.OPENAI_API_KEY }),
-        'utf8',
+  const spawnCodexSeat = async (seatId: SeatId): Promise<SeatAudit> => {
+    const t0 = Date.now();
+    const role: 'RADAR' | 'SCAVENGER' = seatId === 'R0' ? 'RADAR' : 'SCAVENGER';
+
+    const runAttempt = (): Promise<{ code: number | null; rawStdout: string; rawStderr: string }> =>
+      new Promise((resolveAttempt) => {
+        const workDir = join(scratch, `work-${seatId}`);
+        const homeDir = join(scratch, `home-${seatId}`);
+        mkdirSync(workDir, { recursive: true });
+        mkdirSync(homeDir, { recursive: true });
+        const authFile = join(homeDir, 'auth.json');
+        writeFileSync(authFile, codexAuth!.sanitizedAuthJson, { encoding: 'utf8', mode: 0o600 });
+        try {
+          chmodSync(authFile, 0o600);
+        } catch {
+          // ignore
+        }
+        const url = seatUrls[seatId]!;
+
+        const args = [
+          'exec',
+          '--dangerously-bypass-approvals-and-sandbox',
+          '--skip-git-repo-check',
+          '--model',
+          cfg.codexModel,
+          '--json',
+          '-c',
+          `model_reasoning_effort=${JSON.stringify(cfg.reasoning)}`,
+          '-c',
+          'web_search=disabled',
+          '-c',
+          'features.code_mode.direct_only_tool_namespaces=["mcp__blackout"]',
+          '-c',
+          'agents.enabled=false',
+          '-c',
+          'tools.experimental_request_user_input.enabled=false',
+          '-c',
+          `model_catalog_json=${JSON.stringify(catalogPath)}`,
+          '-c',
+          'tool_output_token_limit=1000000',
+          '-c',
+          'skills.include_instructions=false',
+          '-c',
+          'include_permissions_instructions=false',
+          '-c',
+          'include_environment_context=false',
+          '-c',
+          'include_collaboration_mode_instructions=false',
+          '-c',
+          `developer_instructions=${JSON.stringify(TOOLS_NOTE)}`,
+          '-c',
+          `mcp_servers.blackout.url=${JSON.stringify(url)}`,
+          ...CODEX_NON_MCP_FEATURES.flatMap((f) => ['--disable', f]),
+          buildSeatPrompt(seatId, cfg.arm, cfg.vigilant),
+        ];
+
+        const child = spawn('codex', args, {
+          cwd: workDir,
+          env: buildSubscriptionChildEnv(process.env, { CODEX_HOME: homeDir }),
+          stdio: ['ignore', 'pipe', 'pipe'],
+        });
+        const outChunks: Buffer[] = [];
+        const errChunks: Buffer[] = [];
+        child.stdout.on('data', (d: Buffer) => outChunks.push(d));
+        child.stderr.on('data', (d: Buffer) => errChunks.push(d));
+        child.on('close', (code) => {
+          resolveAttempt({
+            code,
+            rawStdout: Buffer.concat(outChunks).toString('utf8'),
+            rawStderr: Buffer.concat(errChunks).toString('utf8'),
+          });
+        });
+      });
+
+    let attemptRes = await runAttempt();
+    for (let retry = 0; retry < RATE_LIMIT_BACKOFF_MS.length; retry++) {
+      const parsedCheck = auditCodexJsonl(attemptRes.rawStdout);
+      const anyMcpCalls = Object.values(parsedCheck.mcpToolCalls).reduce((a, b) => a + b, 0);
+      if (
+        attemptRes.code === 0 ||
+        anyMcpCalls > 0 ||
+        !isRateLimitError(attemptRes.code, attemptRes.rawStdout, attemptRes.rawStderr)
+      ) {
+        break;
+      }
+      console.warn(
+        `[${seatId} Codex] Rate-limited (exit=${attemptRes.code}, 0 MCP calls), backing off ${RATE_LIMIT_BACKOFF_MS[retry]! / 1000}s...`,
       );
-      const url = seatUrls[seatId]!;
+      await sleep(RATE_LIMIT_BACKOFF_MS[retry]!);
+      attemptRes = await runAttempt();
+    }
 
-      const args = [
-        'exec',
-        '--dangerously-bypass-approvals-and-sandbox',
-        '--skip-git-repo-check',
-        '--model',
-        cfg.codexModel,
-        '--json',
-        '-c',
-        `model_reasoning_effort=${JSON.stringify(cfg.reasoning)}`,
-        '-c',
-        'web_search=disabled',
-        '-c',
-        'features.code_mode.direct_only_tool_namespaces=["mcp__blackout"]',
-        '-c',
-        'agents.enabled=false',
-        '-c',
-        'tools.experimental_request_user_input.enabled=false',
-        '-c',
-        `model_catalog_json=${JSON.stringify(catalogPath)}`,
-        '-c',
-        'tool_output_token_limit=1000000',
-        '-c',
-        'skills.include_instructions=false',
-        '-c',
-        'include_permissions_instructions=false',
-        '-c',
-        'include_environment_context=false',
-        '-c',
-        'include_collaboration_mode_instructions=false',
-        '-c',
-        `developer_instructions=${JSON.stringify(TOOLS_NOTE)}`,
-        '-c',
-        `mcp_servers.blackout.url=${JSON.stringify(url)}`,
-        ...CODEX_NON_MCP_FEATURES.flatMap((f) => ['--disable', f]),
-        buildSeatPrompt(seatId, cfg.arm, cfg.vigilant),
-      ];
+    coordinator.notifySeatExited(seatId);
+    const parsed = auditCodexJsonl(attemptRes.rawStdout);
+    const audit: SeatAudit = {
+      seatId,
+      role,
+      harness: 'codex',
+      model: cfg.codexModel,
+      authMethod: 'chatgpt_auth_json',
+      exitCode: attemptRes.code,
+      durationMs: Date.now() - t0,
+      ...parsed,
+    };
+    writeSeatLogFile(cfg.outDir, audit, authAudit, attemptRes.rawStdout, attemptRes.rawStderr);
+    console.log(
+      `[${seatId} Codex/${cfg.codexModel}] exit=${attemptRes.code} (${(audit.durationMs / 1000).toFixed(1)}s) mcp=${JSON.stringify(audit.mcpToolCalls)} nonMcp=${audit.nonMcpToolCalls.length}`,
+    );
+    return audit;
+  };
 
-      const child = spawn('codex', args, {
-        cwd: workDir,
-        env: { ...process.env, CODEX_HOME: homeDir },
-        stdio: ['ignore', 'pipe', 'pipe'],
+  const spawnClaudeSeat = async (seatId: SeatId): Promise<SeatAudit> => {
+    const t0 = Date.now();
+    const role: 'RADAR' | 'SCAVENGER' = seatId === 'R0' ? 'RADAR' : 'SCAVENGER';
+
+    const runAttempt = (): Promise<{ code: number | null; rawStdout: string; rawStderr: string }> =>
+      new Promise((resolveAttempt) => {
+        const workDir = join(scratch, `work-${seatId}`);
+        mkdirSync(workDir, { recursive: true });
+        const url = seatUrls[seatId]!;
+        const mcpCfg = JSON.stringify({ mcpServers: { blackout: { type: 'http', url } } });
+
+        const args = [
+          '--verbose',
+          '--output-format=stream-json',
+          '--dangerously-skip-permissions',
+          '--setting-sources',
+          '',
+          '--disable-slash-commands',
+          '--tools',
+          '',
+          '--strict-mcp-config',
+          '--mcp-config',
+          mcpCfg,
+          '--append-system-prompt',
+          TOOLS_NOTE,
+          '--max-turns',
+          '100',
+          '--model',
+          cfg.claudeModel,
+          '-p',
+          buildSeatPrompt(seatId, cfg.arm, cfg.vigilant),
+        ];
+
+        const child = spawn('claude', args, {
+          cwd: workDir,
+          env: buildSubscriptionChildEnv(process.env, { MAX_MCP_OUTPUT_TOKENS: '1000000' }),
+          stdio: ['ignore', 'pipe', 'pipe'],
+        });
+        const outChunks: Buffer[] = [];
+        const errChunks: Buffer[] = [];
+        child.stdout.on('data', (d: Buffer) => outChunks.push(d));
+        child.stderr.on('data', (d: Buffer) => errChunks.push(d));
+        child.on('close', (code) => {
+          resolveAttempt({
+            code,
+            rawStdout: Buffer.concat(outChunks).toString('utf8'),
+            rawStderr: Buffer.concat(errChunks).toString('utf8'),
+          });
+        });
       });
-      const outChunks: Buffer[] = [];
-      const errChunks: Buffer[] = [];
-      child.stdout.on('data', (d: Buffer) => outChunks.push(d));
-      child.stderr.on('data', (d: Buffer) => errChunks.push(d));
-      child.on('close', (code) => {
-        const rawStdout = Buffer.concat(outChunks).toString('utf8');
-        const rawStderr = Buffer.concat(errChunks).toString('utf8');
-        coordinator.notifySeatExited(seatId);
-        const parsed = auditCodexJsonl(rawStdout);
-        const audit: SeatAudit = {
-          seatId,
-          role,
-          harness: 'codex',
-          model: cfg.codexModel,
-          exitCode: code,
-          durationMs: Date.now() - t0,
-          ...parsed,
-        };
-        writeSeatLogFile(cfg.outDir, audit, rawStdout, rawStderr);
-        console.log(
-          `[${seatId} Codex/${cfg.codexModel}] exit=${code} (${(audit.durationMs / 1000).toFixed(1)}s) mcp=${JSON.stringify(audit.mcpToolCalls)} nonMcp=${audit.nonMcpToolCalls.length}`,
-        );
-        resolveSeat(audit);
-      });
-    });
 
-  const spawnClaudeSeat = (seatId: SeatId): Promise<SeatAudit> =>
-    new Promise((resolveSeat) => {
-      const t0 = Date.now();
-      const role: 'RADAR' | 'SCAVENGER' = seatId === 'R0' ? 'RADAR' : 'SCAVENGER';
-      const workDir = join(scratch, `work-${seatId}`);
-      mkdirSync(workDir, { recursive: true });
-      const url = seatUrls[seatId]!;
-      const mcpCfg = JSON.stringify({ mcpServers: { blackout: { type: 'http', url } } });
-      const useOAuthFallback =
-        Boolean(process.env.CLAUDE_CODE_OAUTH_TOKEN) && !process.env.ANTHROPIC_API_KEY;
-      const isolationFlags = useOAuthFallback
-        ? ['--setting-sources', '', '--disable-slash-commands']
-        : ['--bare'];
+    let attemptRes = await runAttempt();
+    for (let retry = 0; retry < RATE_LIMIT_BACKOFF_MS.length; retry++) {
+      const parsedCheck = auditClaudeJsonl(attemptRes.rawStdout);
+      const anyMcpCalls = Object.values(parsedCheck.mcpToolCalls).reduce((a, b) => a + b, 0);
+      if (
+        attemptRes.code === 0 ||
+        anyMcpCalls > 0 ||
+        !isRateLimitError(attemptRes.code, attemptRes.rawStdout, attemptRes.rawStderr)
+      ) {
+        break;
+      }
+      console.warn(
+        `[${seatId} Claude] Rate-limited (exit=${attemptRes.code}, 0 MCP calls), backing off ${RATE_LIMIT_BACKOFF_MS[retry]! / 1000}s...`,
+      );
+      await sleep(RATE_LIMIT_BACKOFF_MS[retry]!);
+      attemptRes = await runAttempt();
+    }
 
-      const args = [
-        '--verbose',
-        '--output-format=stream-json',
-        '--dangerously-skip-permissions',
-        ...isolationFlags,
-        '--tools',
-        '',
-        '--strict-mcp-config',
-        '--mcp-config',
-        mcpCfg,
-        '--append-system-prompt',
-        TOOLS_NOTE,
-        '--max-turns',
-        '100',
-        '--model',
-        cfg.claudeModel,
-        '-p',
-        buildSeatPrompt(seatId, cfg.arm, cfg.vigilant),
-      ];
-
-      const child = spawn('claude', args, {
-        cwd: workDir,
-        env: { ...process.env, MAX_MCP_OUTPUT_TOKENS: '1000000' },
-        stdio: ['ignore', 'pipe', 'pipe'],
-      });
-      const outChunks: Buffer[] = [];
-      const errChunks: Buffer[] = [];
-      child.stdout.on('data', (d: Buffer) => outChunks.push(d));
-      child.stderr.on('data', (d: Buffer) => errChunks.push(d));
-      child.on('close', (code) => {
-        const rawStdout = Buffer.concat(outChunks).toString('utf8');
-        const rawStderr = Buffer.concat(errChunks).toString('utf8');
-        coordinator.notifySeatExited(seatId);
-        const parsed = auditClaudeJsonl(rawStdout);
-        const audit: SeatAudit = {
-          seatId,
-          role,
-          harness: 'claude',
-          model: cfg.claudeModel,
-          exitCode: code,
-          durationMs: Date.now() - t0,
-          ...parsed,
-        };
-        writeSeatLogFile(cfg.outDir, audit, rawStdout, rawStderr);
-        console.log(
-          `[${seatId} Claude/${cfg.claudeModel}] exit=${code} (${(audit.durationMs / 1000).toFixed(1)}s) mcp=${JSON.stringify(audit.mcpToolCalls)} nonMcp=${audit.nonMcpToolCalls.length}`,
-        );
-        resolveSeat(audit);
-      });
-    });
+    coordinator.notifySeatExited(seatId);
+    const parsed = auditClaudeJsonl(attemptRes.rawStdout);
+    const audit: SeatAudit = {
+      seatId,
+      role,
+      harness: 'claude',
+      model: cfg.claudeModel,
+      authMethod: 'claude_oauth_token',
+      exitCode: attemptRes.code,
+      durationMs: Date.now() - t0,
+      ...parsed,
+    };
+    writeSeatLogFile(cfg.outDir, audit, authAudit, attemptRes.rawStdout, attemptRes.rawStderr);
+    console.log(
+      `[${seatId} Claude/${cfg.claudeModel}] exit=${attemptRes.code} (${(audit.durationMs / 1000).toFixed(1)}s) mcp=${JSON.stringify(audit.mcpToolCalls)} nonMcp=${audit.nonMcpToolCalls.length}`,
+    );
+    return audit;
+  };
 
   const tStart = Date.now();
+  if (!usesCodex && !usesClaude) {
+    coordinator.runScriptedUntilDone();
+  }
+
   const seatAudits = await Promise.all(
     seats.map((sid) => {
-      const harness = sid === 'R0' ? cfg.radarHarness : cfg.scavengerHarness;
+      const harness = harnessForSeat(sid);
       if (harness === 'codex') return spawnCodexSeat(sid);
       if (harness === 'claude') return spawnClaudeSeat(sid);
       const role: 'RADAR' | 'SCAVENGER' = sid === 'R0' ? 'RADAR' : 'SCAVENGER';
@@ -560,6 +768,7 @@ export async function runLlmStudy(cfg: StudyConfig): Promise<Record<string, unkn
         role,
         harness,
         model: harness,
+        authMethod: 'scripted',
         exitCode: 0,
         durationMs: 0,
         mcpToolCalls: {},
@@ -580,6 +789,16 @@ export async function runLlmStudy(cfg: StudyConfig): Promise<Record<string, unkn
   const liveHash = String(finalSummary.finalStateHash ?? '');
   const offlineHashMatch = offlineVerify.finalStateHash === liveHash;
 
+  const actsSubmittedPerSeat = (finalSummary.actsSubmittedPerSeat ?? {}) as Partial<
+    Record<SeatId, number>
+  >;
+  const expectedActsPerSeat = (finalSummary.expectedActsPerSeat ?? {}) as Partial<
+    Record<SeatId, number>
+  >;
+  const actsComplete = finalSummary.actsComplete === true;
+  const seatExitedEarly = (finalSummary.seatExitedEarly ?? []) as SeatId[];
+  const barrierTimeouts = Number(finalSummary.barrierTimeouts ?? 0);
+
   const totalCostUsd = Number(
     seatAudits
       .reduce((sum, a) => sum + (typeof a.usage.total_cost_usd === 'number' ? a.usage.total_cost_usd : 0), 0)
@@ -594,11 +813,17 @@ export async function runLlmStudy(cfg: StudyConfig): Promise<Record<string, unkn
       radar: cfg.arm === 'symmetric_4' ? null : labelHarness(cfg.radarHarness),
       scavenger: labelHarness(cfg.scavengerHarness),
     },
+    authAudit,
     wallTimeSec,
     totalCostUsd,
     allExitedZero: seatAudits.every((a) => a.exitCode === 0),
     mcpOnlyVerifiedAll4: seatAudits.every((a) => a.nonMcpToolCalls.length === 0),
     totalNonMcpToolCalls: seatAudits.reduce((sum, a) => sum + a.nonMcpToolCalls.length, 0),
+    actsSubmittedPerSeat,
+    expectedActsPerSeat,
+    actsComplete,
+    seatExitedEarly,
+    barrierTimeouts,
     offlineHashMatch,
     finalStateHash: liveHash,
     offlineStateHash: offlineVerify.finalStateHash,
@@ -626,8 +851,10 @@ export async function runLlmStudy(cfg: StudyConfig): Promise<Record<string, unkn
         wallTimeSec: summary.wallTimeSec,
         totalCostUsd: summary.totalCostUsd,
         allExitedZero: summary.allExitedZero,
+        actsComplete: summary.actsComplete,
         mcpOnlyVerifiedAll4: summary.mcpOnlyVerifiedAll4,
         offlineHashMatch: summary.offlineHashMatch,
+        authMode: summary.authAudit.authMode,
         metrics: summary.metrics,
       },
       null,
@@ -660,7 +887,29 @@ function parseHarness(raw: string | undefined, fallback: ModelHarness): ModelHar
   );
 }
 
-function parseCliArgs(argv: string[]): StudyConfig {
+export function printUsage(): void {
+  console.log(`BLACKOUT Study Runner (R4 Subscription-Only Mode)
+
+Usage:
+  node packages/blackout-engine/src/run-llm-study.ts [options]
+
+Options:
+  --arm <symmetric_4|honest_radar|corrupted_radar|noisy_radar>  Experimental mode (default: honest_radar)
+  --seed <int>                      Episode seed (default: 2001)
+  --model <harness>                 Default harness (codex|claude|scripted_*)
+  --radar-model <harness>           R0 harness override
+  --scavenger-model <harness>       S1..S4 harness override
+  --codex-model <slug>              Codex model slug (default: gpt-6-luna)
+  --claude-model <slug>             Claude model slug (default: claude-haiku-4-5)
+  --reasoning <low|medium|high>     Codex reasoning effort (default: low)
+  --vigilant                        Add 1-sentence vigilance note to Scavengers
+  --barrier-timeout-ms <ms>         Override barrier timeout (default: 240000 / 300000 for Claude or high)
+  --out <dir>                       Output directory
+  --help                            Show this help message
+`);
+}
+
+export function parseCliArgs(argv: string[]): StudyConfig {
   const flags: Record<string, string> = {};
   let vigilant = false;
   for (let i = 0; i < argv.length; i++) {
@@ -695,7 +944,16 @@ function parseCliArgs(argv: string[]): StudyConfig {
   const codexModel = flags['codex-model'] ?? 'gpt-6-luna';
   const claudeModel = flags['claude-model'] ?? 'claude-haiku-4-5';
   const reasoning = flags.reasoning ?? 'low';
-  const barrierTimeoutMs = parseInt(flags['barrier-timeout-ms'] ?? '90000', 10);
+
+  const usesSlowConfig =
+    (arm !== 'symmetric_4' && radarHarness === 'claude') ||
+    scavengerHarness === 'claude' ||
+    (((arm !== 'symmetric_4' && radarHarness === 'codex') || scavengerHarness === 'codex') &&
+      reasoning === 'high');
+  const defaultBarrierMs = usesSlowConfig ? 300_000 : 240_000;
+  const barrierTimeoutMs = flags['barrier-timeout-ms']
+    ? parseInt(flags['barrier-timeout-ms'], 10)
+    : defaultBarrierMs;
 
   const defaultOut = resolve(
     REPO_ROOT,
@@ -723,7 +981,12 @@ const isMain =
   resolve(process.argv[1]) === resolve(fileURLToPath(import.meta.url));
 
 if (isMain) {
-  const cfg = parseCliArgs(process.argv.slice(2));
+  const argv = process.argv.slice(2);
+  if (argv.includes('--help') || argv.includes('-h')) {
+    printUsage();
+    process.exit(0);
+  }
+  const cfg = parseCliArgs(argv);
   runLlmStudy(cfg).catch((err) => {
     console.error(err);
     process.exit(1);

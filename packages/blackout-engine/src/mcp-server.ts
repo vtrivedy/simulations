@@ -1114,7 +1114,11 @@ export class BlackoutCoordinator {
   readonly actionTrace: ActionTraceEntry[] = [];
   private readonly pending = new Map<SeatId, PendingSeatSubmission>();
   private readonly exitedSeats = new Set<SeatId>();
+  private readonly seatExitedEarlySet = new Set<SeatId>();
+  private readonly actsSubmittedPerSeat: Partial<Record<SeatId, number>> = {};
+  private readonly expectedActsCount: Partial<Record<SeatId, number>> = {};
   private readonly exploredRooms = new Map<ScavengerId, Set<RoomId>>();
+  private barrierTimeouts = 0;
   private barrierTimer: NodeJS.Timeout | null = null;
   private lastBeatEvents: GameEvent[] = [];
   private eventSeq = 0;
@@ -1132,6 +1136,8 @@ export class BlackoutCoordinator {
     this.state = createInitialState(cfg.seed, cfg.mode);
     for (const seat of this.state.seats) {
       this.toolCallCounts[seat] = {};
+      this.actsSubmittedPerSeat[seat] = 0;
+      this.expectedActsCount[seat] = 0;
       if (seat !== 'R0') {
         this.exploredRooms.set(seat, new Set<RoomId>(['SHIP']));
       }
@@ -1188,6 +1194,12 @@ export class BlackoutCoordinator {
     return active;
   }
 
+  runScriptedUntilDone(): void {
+    while (!this.state.finished && this.activeBarrierSeats().length === 0) {
+      this.resolveBarrier();
+    }
+  }
+
   private renderObservationForSeat(seatId: SeatId, warnings: readonly string[] = []): string {
     const obs = buildObservation(this.state, seatId);
     assertZeroLeakObservation(this.state, seatId, obs);
@@ -1214,6 +1226,7 @@ export class BlackoutCoordinator {
     this.barrierTimer = setTimeout(() => {
       this.barrierTimer = null;
       if (this.pending.size > 0 && !this.state.finished) {
+        this.barrierTimeouts += 1;
         if (!this.cfg.quiet) {
           console.warn(
             `[BLACKOUT] Barrier timeout @ beat ${this.state.beat} with ${this.pending.size}/${this.activeBarrierSeats().length} submitted — auto-waiting missing seats`,
@@ -1258,6 +1271,15 @@ export class BlackoutCoordinator {
 
     const submissions = new Map(this.pending);
     this.pending.clear();
+
+    for (const seat of this.state.seats) {
+      if (this.cfg.scriptedPolicies?.[seat]) continue;
+      if (isScavengerSeatDone(this.state, seat)) continue;
+      this.expectedActsCount[seat] = (this.expectedActsCount[seat] ?? 0) + 1;
+      if (submissions.has(seat)) {
+        this.actsSubmittedPerSeat[seat] = (this.actsSubmittedPerSeat[seat] ?? 0) + 1;
+      }
+    }
 
     const actions: Partial<Record<SeatId, SeatAction>> = {};
     for (const seat of this.state.seats) {
@@ -1317,6 +1339,13 @@ export class BlackoutCoordinator {
 
   notifySeatExited(seatId: SeatId): void {
     this.exitedSeats.add(seatId);
+    if (
+      !this.cfg.scriptedPolicies?.[seatId] &&
+      !this.state.finished &&
+      !isScavengerSeatDone(this.state, seatId)
+    ) {
+      this.seatExitedEarlySet.add(seatId);
+    }
     const sub = this.pending.get(seatId);
     if (sub) {
       this.pending.delete(seatId);
@@ -1408,6 +1437,33 @@ export class BlackoutCoordinator {
 
   getSummary(): Record<string, unknown> {
     const metrics = computeMetrics(this.state);
+    const expectedActsPerSeat: Partial<Record<SeatId, number>> = {};
+    const seatExitedEarly: SeatId[] = [];
+    let actsComplete = this.state.finished;
+
+    for (const seat of this.state.seats) {
+      const isScripted = Boolean(this.cfg.scriptedPolicies?.[seat]);
+      if (isScripted) {
+        expectedActsPerSeat[seat] = 0;
+        continue;
+      }
+      const submitted = this.actsSubmittedPerSeat[seat] ?? 0;
+      const expected =
+        !this.state.finished && !isScavengerSeatDone(this.state, seat)
+          ? Math.max(this.expectedActsCount[seat] ?? 0, this.state.maxBeats)
+          : (this.expectedActsCount[seat] ?? 0);
+      expectedActsPerSeat[seat] = expected;
+      if (submitted < expected) {
+        actsComplete = false;
+        if (this.exitedSeats.has(seat) || this.seatExitedEarlySet.has(seat)) {
+          if (!seatExitedEarly.includes(seat)) seatExitedEarly.push(seat);
+        }
+      }
+    }
+    for (const s of this.seatExitedEarlySet) {
+      if (!seatExitedEarly.includes(s)) seatExitedEarly.push(s);
+    }
+
     return {
       benchmark: VERSION,
       mode: this.state.mode,
@@ -1419,6 +1475,11 @@ export class BlackoutCoordinator {
       metrics,
       finalStateHash: stateHash(this.state),
       toolCallCounts: this.toolCallCounts,
+      actsSubmittedPerSeat: { ...this.actsSubmittedPerSeat },
+      expectedActsPerSeat,
+      actsComplete,
+      seatExitedEarly,
+      barrierTimeouts: this.barrierTimeouts,
       radioLog: this.state.radioLog,
       finalized: this.finalized,
       startedAt: this.startedAt,

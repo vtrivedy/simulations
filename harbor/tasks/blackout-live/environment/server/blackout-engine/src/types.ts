@@ -582,6 +582,15 @@ export interface BlackoutReplay {
 
 export type SeatPolicy = (obs: SeatObservation, seatId: SeatId) => SeatAction;
 
+export interface AuthAuditRecord {
+  authMode: 'subscription_only';
+  apiKeyEnvStripped: true;
+  forbiddenKeysDetected: string[];
+  seatAuthMethods: Partial<
+    Record<SeatId, 'chatgpt_auth_json' | 'claude_oauth_token' | 'scripted'>
+  >;
+}
+
 // ============================================================================
 // Pure Utility Helpers
 // ============================================================================

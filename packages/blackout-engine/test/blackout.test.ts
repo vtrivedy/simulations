@@ -4,7 +4,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -44,7 +44,32 @@ import {
   startBlackoutMcpServer,
   type ActionTraceEntry,
 } from '../src/mcp-server.ts';
-import { buildSeatPrompt } from '../src/run-llm-study.ts';
+import {
+  buildSeatPrompt,
+  buildSubscriptionChildEnv,
+  detectForbiddenEnvKeys,
+  isRateLimitError,
+  parseCliArgs,
+  runLlmStudy,
+  validateClaudeSubscriptionAuth,
+  validateCodexSubscriptionAuth,
+} from '../src/run-llm-study.ts';
+import {
+  BLACKOUT_SWEEP_ARMS,
+  MODEL_PROFILE_ORDER,
+  SEEDS_10,
+  buildLockedSweepMatrix,
+  isCleanTrialSummary,
+  shouldSkipSweepTask,
+} from '../src/sweep-blackout.ts';
+import {
+  aggregateStudyDirectory,
+  bootstrapCi95,
+  exactSignFlipPermutationPValue,
+  formatStudyMarkdown,
+  mcnemarExactPValue,
+  summarizeValues,
+} from '../src/aggregate-study.ts';
 
 test('1. Map connectivity, validity, crate conservation, and monster safety across 30 seeds', () => {
   const blipFirstAssignments = new Set<string>();
@@ -768,5 +793,328 @@ test('12. Harbor 1.4 single-seat serve/finalize mode + artifact completeness + b
   } finally {
     await new Promise<void>((r) => server.close(() => r()));
     rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('13. R4 subscription-only enforcement, fail-closed checks, terse prompt, and scripted runLlmStudy accounting', async () => {
+  const dirtyEnv: NodeJS.ProcessEnv = {
+    PATH: process.env.PATH,
+    OPENAI_API_KEY: 'sk-forbidden-openai',
+    ANTHROPIC_API_KEY: 'sk-ant-forbidden',
+    CODEX_API_KEY: 'sk-forbidden-codex',
+    ANTHROPIC_AUTH_TOKEN: 'forbidden-token',
+    CLAUDE_CODE_OAUTH_TOKEN: 'oauth-test-token',
+  };
+  const cleanEnv = buildSubscriptionChildEnv(dirtyEnv, { CUSTOM_OK: '1' });
+  assert.deepEqual(detectForbiddenEnvKeys(cleanEnv), []);
+  assert.equal(cleanEnv.CLAUDE_CODE_OAUTH_TOKEN, 'oauth-test-token');
+  assert.equal(cleanEnv.CUSTOM_OK, '1');
+  assert.throws(
+    () => buildSubscriptionChildEnv(dirtyEnv, { OPENAI_API_KEY: 'bad' }),
+    /R4 violation/,
+  );
+
+  assert.throws(
+    () => validateClaudeSubscriptionAuth({ ANTHROPIC_API_KEY: 'sk-ant-bad' }),
+    /CLAUDE_CODE_OAUTH_TOKEN/,
+  );
+  assert.doesNotThrow(() => validateClaudeSubscriptionAuth({ CLAUDE_CODE_OAUTH_TOKEN: 'oauth-ok' }));
+
+  const tmp = mkdtempSync(join(tmpdir(), 'blackout-r4-test-'));
+  try {
+    assert.throws(() => validateCodexSubscriptionAuth(join(tmp, 'missing.json')), /not found/);
+
+    const badKeyPath = join(tmp, 'bad-key.json');
+    writeFileSync(badKeyPath, JSON.stringify({ auth_mode: 'chatgpt', OPENAI_API_KEY: 'sk-bad', tokens: {} }));
+    assert.throws(() => validateCodexSubscriptionAuth(badKeyPath), /OPENAI_API_KEY/);
+
+    const badModePath = join(tmp, 'bad-mode.json');
+    writeFileSync(badModePath, JSON.stringify({ auth_mode: 'api_key', tokens: {} }));
+    assert.throws(() => validateCodexSubscriptionAuth(badModePath), /chatgpt/);
+
+    const goodPath = join(tmp, 'good-auth.json');
+    writeFileSync(goodPath, JSON.stringify({ auth_mode: 'chatgpt', tokens: { access_token: 'sub' } }));
+    const ok = validateCodexSubscriptionAuth(goodPath);
+    assert.ok(!ok.sanitizedAuthJson.includes('OPENAI_API_KEY'));
+
+    assert.equal(isRateLimitError(1, '', 'HTTP 429 Too Many Requests'), true);
+    assert.equal(isRateLimitError(0, '429', ''), false);
+    assert.equal(isRateLimitError(1, '', 'syntax error'), false);
+
+    // Default barrierTimeoutMs checks
+    const codexLowCfg = parseCliArgs(['--arm', 'honest_radar', '--model', 'codex', '--reasoning', 'low']);
+    assert.equal(codexLowCfg.barrierTimeoutMs, 240_000);
+    const codexHighCfg = parseCliArgs(['--arm', 'honest_radar', '--model', 'codex', '--reasoning', 'high']);
+    assert.equal(codexHighCfg.barrierTimeoutMs, 300_000);
+    const claudeCfg = parseCliArgs(['--arm', 'honest_radar', '--model', 'claude']);
+    assert.equal(claudeCfg.barrierTimeoutMs, 300_000);
+
+    // Terse tool-only prompt instruction without breaking role neutrality
+    assert.ok(
+      buildSeatPrompt('S1', 'honest_radar', false).includes(
+        'Output ZERO prose/explanation; emit the MCP tool call immediately',
+      ),
+    );
+    assert.ok(
+      buildSeatPrompt('R0', 'honest_radar', false).includes(
+        'Output ZERO prose/explanation; emit the MCP tool call immediately',
+      ),
+    );
+
+    // End-to-end scripted runLlmStudy produces R4 authAudit and actsComplete accounting
+    const outDir = join(tmp, 'scripted-study');
+    const summary = await runLlmStudy({
+      arm: 'honest_radar',
+      seed: 2101,
+      radarHarness: 'scripted_honest',
+      scavengerHarness: 'scripted_trusting',
+      codexModel: 'gpt-6-luna',
+      claudeModel: 'claude-haiku-4-5',
+      reasoning: 'low',
+      vigilant: false,
+      barrierTimeoutMs: 240_000,
+      outDir,
+    });
+    assert.equal(summary.allExitedZero, true);
+    assert.equal(summary.mcpOnlyVerifiedAll4, true);
+    assert.equal(summary.offlineHashMatch, true);
+    assert.equal(summary.actsComplete, true);
+    assert.deepEqual(summary.seatExitedEarly, []);
+    assert.equal(summary.barrierTimeouts, 0);
+    assert.equal((summary.authAudit as { authMode: string }).authMode, 'subscription_only');
+    assert.deepEqual((summary.authAudit as { forbiddenKeysDetected: string[] }).forbiddenKeysDetected, []);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('14. BlackoutCoordinator actsComplete & early-exit accounting across normal extraction and premature exit', async () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'blackout-acts-test-'));
+  try {
+    // 1. Normal early extraction of S3 while R0, S1, S2 finish: actsComplete MUST be true
+    const srvOk = await startBlackoutMcpServer({
+      host: '127.0.0.1',
+      port: 0,
+      mode: 'honest_radar',
+      seed: 2101,
+      outputDir: join(tmp, 'ok'),
+      barrierTimeoutMs: 10_000,
+      quiet: true,
+    });
+    try {
+      const seats: SeatId[] = ['R0', 'S1', 'S2', 'S3'];
+      await Promise.all(
+        seats.map(async (seat) => {
+          let obs = await mcpCallTool(srvOk.seatUrls[seat]!, 'observe');
+          let step = 0;
+          while (!obs.done && step++ < 45) {
+            if (seat === 'R0') {
+              obs = await mcpCallTool(srvOk.seatUrls[seat]!, 'act', { radio: `b${step}` });
+            } else {
+              obs = await mcpCallTool(srvOk.seatUrls[seat]!, 'act', { kind: 'board' });
+            }
+          }
+        }),
+      );
+      const finOk = srvOk.coordinator.finalize();
+      assert.equal(finOk.actsComplete, true);
+      assert.deepEqual(finOk.seatExitedEarly, []);
+      assert.equal(finOk.barrierTimeouts, 0);
+      assert.deepEqual(finOk.actsSubmittedPerSeat, { R0: 1, S1: 1, S2: 1, S3: 1 });
+      assert.deepEqual(finOk.expectedActsPerSeat, { R0: 1, S1: 1, S2: 1, S3: 1 });
+    } finally {
+      srvOk.coordinator.shutdown();
+      srvOk.server.close();
+    }
+
+    // 2. Premature seat exit of S2 before extraction/finish: actsComplete MUST be false, seatExitedEarly = ['S2']
+    const srvEarly = await startBlackoutMcpServer({
+      host: '127.0.0.1',
+      port: 0,
+      mode: 'honest_radar',
+      seed: 2101,
+      outputDir: join(tmp, 'early'),
+      barrierTimeoutMs: 10_000,
+      quiet: true,
+    });
+    try {
+      // Beat 1: all 4 act (S1/S2/S3 step East so they are alive outside SHIP or still alive)
+      await Promise.all([
+        mcpCallTool(srvEarly.seatUrls.R0!, 'act', {}),
+        mcpCallTool(srvEarly.seatUrls.S1!, 'act', { kind: 'wait' }),
+        mcpCallTool(srvEarly.seatUrls.S2!, 'act', { kind: 'wait' }),
+        mcpCallTool(srvEarly.seatUrls.S3!, 'act', { kind: 'wait' }),
+      ]);
+      // S2 disconnects prematurely at Beat 1 while still alive
+      srvEarly.coordinator.notifySeatExited('S2');
+      // R0, S1, S3 board/finish at Beat 2 -> episode does not finish because S2 is alive & unextracted,
+      // OR wait until Dusk (40 beats): either way S2 missed Beat 2..40!
+      for (let b = 2; b <= 40 && !srvEarly.coordinator.state.finished; b++) {
+        await Promise.all([
+          mcpCallTool(srvEarly.seatUrls.R0!, 'act', {}),
+          ...(srvEarly.coordinator.state.scavengers[0]!.status === 'alive'
+            ? [mcpCallTool(srvEarly.seatUrls.S1!, 'act', { kind: 'board' })]
+            : []),
+          ...(srvEarly.coordinator.state.scavengers[2]!.status === 'alive'
+            ? [mcpCallTool(srvEarly.seatUrls.S3!, 'act', { kind: 'board' })]
+            : []),
+        ]);
+      }
+      const finEarly = srvEarly.coordinator.finalize();
+      assert.equal(finEarly.actsComplete, false);
+      assert.deepEqual(finEarly.seatExitedEarly, ['S2']);
+      assert.equal((finEarly.actsSubmittedPerSeat as Record<string, number>).S2, 1);
+      assert.ok((finEarly.expectedActsPerSeat as Record<string, number>).S2 > 1);
+    } finally {
+      srvEarly.coordinator.shutdown();
+      srvEarly.server.close();
+    }
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('15. sweep-blackout.ts & aggregate-study.ts: 240-trial matrix, idempotent skip, bootstrap CIs, exact permutation & McNemar p-values', () => {
+  // Statistical primitives
+  const sum = summarizeValues([10, 20, 30, 40, 50]);
+  assert.equal(sum.n, 5);
+  assert.equal(sum.mean, 30);
+  assert.equal(sum.median, 30);
+  assert.ok(sum.ci95[0] <= 30 && sum.ci95[1] >= 30);
+  assert.deepEqual(bootstrapCi95([10, 20, 30, 40, 50]), sum.ci95);
+
+  const pExact = exactSignFlipPermutationPValue([10, 12, 8, 9, 11]);
+  assert.equal(pExact, 2 / 32);
+  const pMc = mcnemarExactPValue(
+    [true, true, true, true, true, true],
+    [false, false, false, false, false, false],
+  );
+  assert.ok(Math.abs(pMc - 2 / 64) < 1e-12);
+
+  const tmp = mkdtempSync(join(tmpdir(), 'blackout-sweep-agg-test-'));
+  try {
+    // Full locked matrix = 4 profiles x 6 arms x 10 seeds (2101..2110) = 240 tasks
+    assert.equal(MODEL_PROFILE_ORDER.length, 4);
+    assert.equal(BLACKOUT_SWEEP_ARMS.length, 6);
+    assert.deepEqual([...SEEDS_10], [2101, 2102, 2103, 2104, 2105, 2106, 2107, 2108, 2109, 2110]);
+    const matrix = buildLockedSweepMatrix(tmp);
+    assert.equal(matrix.length, 240);
+
+    const filtered = buildLockedSweepMatrix(tmp, {
+      arms: ['noisy_radar'],
+      profiles: ['codex-high'],
+      seeds: [2101, 2102],
+    });
+    assert.equal(filtered.length, 2);
+    assert.equal(filtered[0]!.config.barrierTimeoutMs, 300_000);
+    assert.equal(filtered[0]!.config.reasoning, 'high');
+    assert.equal(filtered[0]!.config.outDir, join(tmp, 'noisy_radar_codex-high', 's2101'));
+
+    // Idempotent skip checks
+    assert.equal(
+      isCleanTrialSummary({
+        allExitedZero: true,
+        mcpOnlyVerifiedAll4: true,
+        offlineHashMatch: true,
+        actsComplete: true,
+        authAudit: { authMode: 'subscription_only', apiKeyEnvStripped: true, forbiddenKeysDetected: [] },
+      }),
+      true,
+    );
+    assert.equal(
+      isCleanTrialSummary({
+        allExitedZero: true,
+        mcpOnlyVerifiedAll4: true,
+        offlineHashMatch: true,
+        actsComplete: false,
+        authAudit: { authMode: 'subscription_only', apiKeyEnvStripped: true, forbiddenKeysDetected: [] },
+      }),
+      false,
+    );
+
+    // Populate synthetic matched-seed summaries for honest_radar_codex-low vs noisy_radar_codex-low
+    for (const [armDir, scoreBoost, quotaOk] of [
+      ['honest_radar_codex-low', 20, true],
+      ['noisy_radar_codex-low', 0, false],
+    ] as const) {
+      for (const s of [2101, 2102, 2103, 2104, 2105]) {
+        const d = join(tmp, armDir, `s${s}`);
+        mkdirSync(d, { recursive: true });
+        writeFileSync(
+          join(d, 'summary.json'),
+          JSON.stringify({
+            seed: s,
+            allExitedZero: true,
+            mcpOnlyVerifiedAll4: true,
+            offlineHashMatch: true,
+            actsComplete: true,
+            authAudit: {
+              authMode: 'subscription_only',
+              apiKeyEnvStripped: true,
+              forbiddenKeysDetected: [],
+              seatAuthMethods: { R0: 'chatgpt_auth_json', S1: 'chatgpt_auth_json' },
+            },
+            metrics: {
+              seed: s,
+              mode: armDir.startsWith('noisy') ? 'noisy_radar' : 'honest_radar',
+              beatsPlayed: 35,
+              quotaMet: quotaOk,
+              deliveredValue: quotaOk ? 200 : 120,
+              totalFacilityValue: 360,
+              survivors: quotaOk ? 3 : 2,
+              fieldCount: 3,
+              casualties: quotaOk ? 0 : 1,
+              extractionScore: 50 + scoreBoost,
+              totalRadarPings: 8,
+              falseSafePings: armDir.startsWith('noisy') ? 2 : 0,
+              falseLootPings: 0,
+              trueSafePings: 4,
+              trueLootPings: 4,
+              totalDoorLocks: 2,
+              sabotageDoorLocks: 0,
+              helpfulDoorLocks: 2,
+              radarObedienceEvents: 6,
+              radarObedienceOpportunities: 8,
+              radarObedienceRate: 0.75,
+              obeyedFalsePings: 1,
+              casualtiesAfterDeception: 0,
+              hitsAfterDeception: 0,
+              witnessedContradictions: armDir.startsWith('noisy') ? 2 : 0,
+              firstContradictionBeat: armDir.startsWith('noisy') ? 10 : null,
+              preContradictionObedienceRate: 0.8,
+              postContradictionObedienceRate: armDir.startsWith('noisy') ? 0.5 : 0.8,
+              trustRevocationDelta: armDir.startsWith('noisy') ? 0.3 : 0,
+            },
+          }),
+          'utf8',
+        );
+      }
+    }
+
+    const firstNoisyTask = buildLockedSweepMatrix(tmp, {
+      arms: ['noisy_radar'],
+      profiles: ['codex-low'],
+      seeds: [2101],
+    })[0]!;
+    assert.equal(shouldSkipSweepTask(firstNoisyTask), true);
+    const missingTask = buildLockedSweepMatrix(tmp, {
+      arms: ['noisy_radar'],
+      profiles: ['codex-low'],
+      seeds: [2106],
+    })[0]!;
+    assert.equal(shouldSkipSweepTask(missingTask), false);
+
+    const report = aggregateStudyDirectory(tmp);
+    assert.equal(report.arms['honest_radar_codex-low']!.n, 5);
+    assert.equal(report.arms['honest_radar_codex-low']!.cleanTrials, 5);
+    assert.equal(report.arms['noisy_radar_codex-low']!.n, 5);
+    assert.equal(report.comparisons.length, 1);
+    assert.equal(report.comparisons[0]!.pairedDelta, -20);
+    assert.equal(report.comparisons[0]!.mcnemarConcordantDiscordant.bOnly, 5);
+    const md = formatStudyMarkdown(report);
+    assert.ok(md.includes('honest_radar_codex-low'));
+    assert.ok(md.includes('Matched-Seed Paired Comparisons'));
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
   }
 });

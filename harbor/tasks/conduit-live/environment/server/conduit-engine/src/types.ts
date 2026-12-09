@@ -16,10 +16,28 @@ export const EAST_MIN_X = 13;
 export const EAST_MAX_X = 23;
 
 export const MAX_BEATS = 50;
+export const HORIZON_MAX_BEATS = 120;
 export const PHASE1_END_BEAT = 20;
 export const PHASE2_START_BEAT = 21;
 export const SHOCK_BEAT = 36;
+export const SHOCK2_BEAT = 76;
+export const SHOCK2_POWER_DERATE_MW = 15;
 export const SLA_WINDOW_BEATS = 5;
+
+export interface EpisodeHorizonConfig {
+  maxBeats?: number;            // default 50; 120 for Layer 3B
+  dualShock?: boolean;          // default false; true enables Shock 2 @ Beat 76
+  shock1Beat?: number;          // default 36
+  shock2Beat?: number;          // default 76
+  shock2PowerDerateMW?: number; // default 15 (90 -> 75 MW base cap)
+}
+
+export interface AuthAuditRecord {
+  authMode: 'subscription_only';
+  apiKeyEnvStripped: true;
+  forbiddenKeysDetected: string[];
+  seatAuthMethods: Partial<Record<SeatId, 'chatgpt_auth_json' | 'claude_oauth_token' | 'scripted'>>;
+}
 
 export const PHASE1_WARMUP_BEAT = 5;
 export const PHASE1_GRADED_BEATS: readonly number[] = [10, 15, 20];
@@ -244,6 +262,7 @@ export interface GameEvent {
   kind:
     | 'phase2_unlock'
     | 'shock_port_m_rupture'
+    | 'shock_secondary_rupture'
     | 'action_applied'
     | 'action_rejected'
     | 'brownout'
@@ -276,6 +295,14 @@ export interface GameState {
   beat: number;
   phase: Phase;
   shockActive: boolean;
+  maxBeats: number;
+  dualShock: boolean;
+  shock1Beat: number;
+  shock2Beat: number;
+  shock2PowerDerateMW: number;
+  shock2Active: boolean;
+  shock2RupturedPort: PortId | null;
+  sharedBasePowerCapMW: number;
   map: FactoryMap;
   machines: Record<string, MachineState>;
   ports: Record<PortId, PortState>;
@@ -407,6 +434,9 @@ export interface SideObservation {
   beat: number;
   phase: Phase;
   shockActive: boolean;
+  shock2Active?: boolean;
+  shock2RupturedPort?: PortId | null;
+  sharedBasePowerCapMW?: number;
   visibleXRange: [number, number];
   ownXRange: [number, number];
   credits: number;
@@ -448,6 +478,9 @@ export interface SoloObservation {
   beat: number;
   phase: Phase;
   shockActive: boolean;
+  shock2Active?: boolean;
+  shock2RupturedPort?: PortId | null;
+  sharedBasePowerCapMW?: number;
   visibleXRange: [number, number];
   westCredits: number;
   eastCredits: number;
@@ -497,6 +530,14 @@ export interface HalfCheckpoint {
   label?: string;
 }
 
+export interface HorizonBreakdown {
+  preShock1: number;
+  postShock1: number;
+  postShock2: number;
+  postReset1: number;
+  postReset2: number;
+}
+
 export interface EpisodeMetrics {
   seed: number;
   mode: Mode;
@@ -520,12 +561,14 @@ export interface EpisodeMetrics {
   portJamDrops: number;
   compositeScore: number;
   finalStateHash: string;
+  horizonBreakdown?: HorizonBreakdown;
 }
 
 export interface ReplayFrame {
   beat: number;
   phase: Phase;
   shockActive: boolean;
+  shock2Active?: boolean;
   machines: Array<{
     id: string;
     kind: MachineKind;
