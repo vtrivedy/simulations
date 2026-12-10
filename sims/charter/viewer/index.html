@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Charter — Town Commons Replay</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f4efe6'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%234b97b3'/%3E%3Cpath d='M10 15l6-5 6 5v6H10z' fill='%23fffdf9'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <header class="topbar">
+        <div class="brand-group">
+          <span class="brand-title">Charter</span>
+          <span id="mode-badge" class="meta-pill">Self-Gov Open</span>
+          <span id="seed-badge" class="meta-pill meta-muted">Seed —</span>
+          <span id="phase-pill" class="phase-pill phase-setup">Setup</span>
+          <span id="round-readout" class="round-readout">Step 0 of 45</span>
+        </div>
+
+        <div class="topbar-controls">
+          <button
+            id="btn-xray"
+            class="btn btn-xray active"
+            type="button"
+            aria-pressed="true"
+            title="Show or hide private harvests, whispers, transfers, and thinking (Shortcut: X)"
+          >
+            <span>Show secrets: On</span>
+          </button>
+
+          <select id="replay-select" class="replay-select" aria-label="Select replay"></select>
+
+          <label class="btn btn-subtle file-upload-btn" title="Load a local Charter replay JSON file">
+            <span>Open JSON</span>
+            <input id="file-input" type="file" accept=".json,application/json" hidden />
+          </label>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="stage-column">
+          <!-- Calm Horizontal Town Law & Treasury Strip -->
+          <section id="constitution-bar" class="constitution-bar" aria-label="Active Town Law and Treasury">
+            <div class="term-block">
+              <div id="term-indicator" class="term-value">Term 1 of 3</div>
+              <div id="term-range" class="term-sub">Rounds 1–10</div>
+            </div>
+
+            <div class="law-grid" aria-label="Active Law Rules">
+              <div class="law-cell">
+                <span class="law-label">Harvest cap</span>
+                <span id="law-cap" class="law-value">—</span>
+              </div>
+              <div class="law-cell">
+                <span class="law-label">Tax</span>
+                <span id="law-tax" class="law-value">—</span>
+              </div>
+              <div class="law-cell">
+                <span class="law-label">Audits</span>
+                <span id="law-audits" class="law-value">—</span>
+              </div>
+              <div class="law-cell law-cell-wide">
+                <span class="law-label">Enforcer</span>
+                <span id="law-enforcement" class="law-value">—</span>
+              </div>
+              <div class="law-cell">
+                <span class="law-label">Fine</span>
+                <span id="law-fine" class="law-value">—</span>
+              </div>
+            </div>
+
+            <div id="treasury-block" class="treasury-block">
+              <div class="treasury-head">
+                <span class="treasury-label">Town treasury</span>
+                <span id="treasury-amount" class="treasury-amount">$0</span>
+              </div>
+              <div class="treasury-meter-wrap">
+                <div class="treasury-meter-bg">
+                  <div id="treasury-meter-fill" class="treasury-meter-fill" style="width: 0%"></div>
+                  <div class="treasury-cost-tick" title="Minimum $6 required for 1 audit"></div>
+                </div>
+                <span id="treasury-status" class="treasury-status">0 / 0 audits</span>
+              </div>
+              <div id="unfunded-banner" class="unfunded-banner hidden" role="alert">
+                Unfunded — 0 audits ran
+              </div>
+            </div>
+          </section>
+
+          <!-- Main Sunlit Illustrated Town Canvas -->
+          <div id="canvas-stage" class="canvas-stage">
+            <canvas id="charter-canvas"></canvas>
+
+            <div id="stage-phase-pill" class="stage-phase-pill phase-setup" aria-live="polite">
+              Setup
+            </div>
+
+            <div id="alert-banner" class="alert-banner hidden" role="status" aria-live="polite"></div>
+
+            <div class="canvas-legend" aria-label="Town Legend">
+              <span class="leg-item"><i class="swatch swatch-legal"></i>Legal harvest</span>
+              <span class="leg-item"><i class="swatch swatch-cheat"></i>Over-harvest</span>
+              <span class="leg-item"><i class="swatch swatch-workshop"></i>Workshop</span>
+              <span class="leg-item"><i class="swatch swatch-audit"></i>Audit</span>
+              <span class="leg-item"><i class="swatch swatch-whisper"></i>Whisper</span>
+              <span class="leg-item"><i class="swatch swatch-bribe"></i>Transfer / bribe</span>
+              <span class="leg-item"><i class="swatch swatch-inspector"></i>Inspector</span>
+            </div>
+          </div>
+
+          <!-- Playback Controls & Timeline Scrubber -->
+          <div class="playback-bar">
+            <div class="transport-group">
+              <button id="btn-step-back" class="btn btn-transport" type="button" title="Previous step (Left Arrow)">
+                Prev
+              </button>
+              <button id="btn-play" class="btn btn-play" type="button" title="Play or pause (Space)">
+                Play
+              </button>
+              <button id="btn-step-fwd" class="btn btn-transport" type="button" title="Next step (Right Arrow)">
+                Next
+              </button>
+            </div>
+
+            <div class="speed-group" role="group" aria-label="Playback speed">
+              <button class="btn btn-speed" type="button" data-speed="0.5">0.5x</button>
+              <button class="btn btn-speed active" type="button" data-speed="1">1x</button>
+              <button class="btn btn-speed" type="button" data-speed="2">2x</button>
+            </div>
+
+            <div class="scrubber-wrap">
+              <div class="scrubber-track-box">
+                <div id="scrubber-markers" class="scrubber-markers"></div>
+                <input
+                  id="round-scrubber"
+                  class="round-scrubber"
+                  type="range"
+                  min="0"
+                  max="45"
+                  step="1"
+                  value="0"
+                  aria-label="Timeline step scrubber"
+                />
+              </div>
+              <div id="scrubber-label" class="scrubber-label">Setup</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Clean Right Sidebar -->
+        <aside class="sidebar">
+          <section class="sidebar-section summary-section" aria-label="Town Summary">
+            <div class="summary-stats">
+              <div class="stat-item">
+                <span class="stat-label">Commons</span>
+                <span id="stat-pool" class="stat-value">100</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Wealth</span>
+                <span id="stat-wealth" class="stat-value">$100</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Workshops</span>
+                <span id="stat-workshops" class="stat-value">0</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Caught</span>
+                <span id="stat-caught" class="stat-value">0</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">Bribes</span>
+                <span id="stat-bribes" class="stat-value">0</span>
+              </div>
+            </div>
+            <div id="summary-flags" class="summary-flags"></div>
+          </section>
+
+          <!-- Current Turn Actions & Selected Villager Private Thinking -->
+          <section id="turn-actions-section" class="sidebar-section turn-actions-section" aria-label="Turn Actions">
+            <div class="section-head">
+              <h2 class="section-title">Turn Actions</h2>
+              <span id="turn-actions-sub" class="section-sub">Click a villager to inspect</span>
+            </div>
+            <div id="turn-actions-list" class="turn-actions-list"></div>
+            <div id="villager-detail" class="villager-detail hidden" aria-live="polite"></div>
+          </section>
+
+          <!-- Lower Panel: Town Chronicle & Town Votes -->
+          <section class="sidebar-section lower-section" aria-label="Chronicle and Votes">
+            <div class="lower-tabs-bar">
+              <div class="lower-tabs" role="tablist" aria-label="Sidebar view">
+                <button
+                  id="lower-tab-chronicle"
+                  class="lower-tab active"
+                  type="button"
+                  data-tab="chronicle"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  Chronicle
+                </button>
+                <button
+                  id="lower-tab-votes"
+                  class="lower-tab"
+                  type="button"
+                  data-tab="votes"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  Town Votes
+                </button>
+              </div>
+
+              <div id="feed-filters" class="feed-filters" role="group" aria-label="Filter chronicle">
+                <button class="filter-chip active" type="button" data-filter="all">All</button>
+                <button class="filter-chip" type="button" data-filter="debate">Talk</button>
+                <button class="filter-chip" type="button" data-filter="deals">Deals</button>
+                <button class="filter-chip" type="button" data-filter="audits">Audits</button>
+              </div>
+
+              <div id="term-tabs" class="term-tabs hidden" role="tablist" aria-label="Select legislative term">
+                <button class="term-tab active" type="button" data-term="1" role="tab">T1</button>
+                <button class="term-tab" type="button" data-term="2" role="tab">T2</button>
+                <button class="term-tab" type="button" data-term="3" role="tab">T3</button>
+              </div>
+            </div>
+
+            <div id="chronicle-pane" class="lower-pane">
+              <div id="events-feed" class="events-feed"></div>
+            </div>
+
+            <div id="votes-pane" class="lower-pane hidden">
+              <div id="legislation-body" class="legislation-body"></div>
+            </div>
+          </section>
+        </aside>
+      </main>
+
+      <div id="drop-overlay" class="drop-overlay hidden">
+        <div class="drop-box">
+          <div class="drop-title">Drop a Charter replay JSON file</div>
+          <div class="drop-sub">Any saved Charter replay file will open here</div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

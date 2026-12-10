@@ -13,34 +13,21 @@ venv/
 .pytest_cache/
 .ruff_cache/
 
-# Node / TypeScript / Bun
+# Node / TypeScript
 node_modules/
 dist/
 build/
-.next/
 *.tsbuildinfo
+package-lock.json
 
-# Rust
-target/
-
-# Eval runs, traces & secrets
+# Eval runs, Harbor jobs, media caches & logs
 .env
 .env.*
-runs/
-replays/*.jsonl
-replays/*.mp4
-packages/ctf-viewer/videos/*.mp4
-packages/bedwars-viewer/videos/*.mp4
-packages/sky-siege-viewer/videos/*.mp4
-packages/blackout-viewer/videos/*.mp4
-packages/blackout-viewer/screenshots/
-packages/conduit-viewer/videos/*.mp4
-packages/conduit-viewer/screenshots/
-packages/ctf-eval/llm-runs/pvp-*/
-packages/bedwars-eval/llm-runs/live-bedwars/
-packages/sky-siege/llm-runs/live/
 jobs/
+runs/
+runs/*/agent-*.log
+.media/
+.hyperframes/
+screenshots/
 *.log
-
-# Generated root lockfile (workspace installs)
-package-lock.json
+*.mp4

@@ -16,6 +16,8 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true
   },
-  "include": ["packages/engine/src/**/*.ts"],
-  "exclude": ["packages/engine/src/cli.ts"]
+  "include": [
+    "sims/charter/engine/src/**/*.ts",
+    "sims/charter/engine/test/**/*.ts"
+  ]
 }

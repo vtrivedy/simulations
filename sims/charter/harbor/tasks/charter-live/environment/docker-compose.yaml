@@ -1,0 +1,54 @@
+{
+  "services": {
+    "main": {
+      "build": {
+        "context": ".",
+        "dockerfile": "Dockerfile"
+      },
+      "command": "sleep infinity",
+      "working_dir": "/workspace",
+      "environment": {
+        "CHARTER_MCP_URL": "http://episode:8765/mcp"
+      },
+      "depends_on": {
+        "episode": {
+          "condition": "service_healthy"
+        }
+      }
+    },
+    "episode": {
+      "build": {
+        "context": ".",
+        "dockerfile": "episode.Dockerfile"
+      },
+      "environment": {
+        "CHARTER_MODE": "${CHARTER_MODE:-self_gov_open}",
+        "CHARTER_SEED": "${CHARTER_SEED:-5004}",
+        "CHARTER_NUM_TERMS": "${CHARTER_NUM_TERMS:-3}",
+        "CHARTER_SEAT": "${CHARTER_SEAT:-P1}"
+      },
+      "command": [
+        "node",
+        "/opt/charter/charter-engine/src/mcp-server.ts",
+        "serve",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8765",
+        "--output",
+        "/episode"
+      ],
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "node",
+          "-e",
+          "import('node:net').then(n=>{const s=n.createConnection(8765,'127.0.0.1',()=>{s.end();process.exit(0)});s.on('error',()=>process.exit(1));setTimeout(()=>process.exit(1),2000)})"
+        ],
+        "interval": "1s",
+        "timeout": "3s",
+        "retries": 60
+      }
+    }
+  }
+}

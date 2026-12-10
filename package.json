@@ -1,18 +1,23 @@
 {
-  "name": "gridworks-monorepo",
+  "name": "simulations",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "GridWorks: deterministic multi-agent regional power-grid & emergency-dispatch simulation benchmark",
+  "description": "Deterministic multi-agent simulation environments with zero-leak visibility, interactive replay viewers, and Harbor packaging",
   "workspaces": [
-    "packages/*"
+    "sims/charter/engine",
+    "sims/charter/viewer"
   ],
   "scripts": {
-    "test:engine": "node --test packages/engine/test/*.test.ts",
-    "sim:run": "node packages/engine/src/cli.ts run",
-    "sim:sweep": "node packages/engine/src/cli.ts sweep"
+    "test:charter": "node --test sims/charter/engine/test/charter.test.ts",
+    "calibrate:charter": "node sims/charter/engine/src/calibrate.ts",
+    "viewer:charter": "npm --workspace @simulations/charter-viewer run dev",
+    "build:harbor": "node sims/charter/harbor/build-charter-task.mjs"
   },
   "engines": {
     "node": ">=22.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11"
   }
 }

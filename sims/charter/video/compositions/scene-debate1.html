@@ -1,0 +1,811 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #eaebd9;
+      font-family: "Inter", sans-serif;
+      color: #222521;
+    }
+
+    .s2-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #f3f3e4 0%, #eaebd9 58%, #e2d9c8 58%, #d9ceb9 100%);
+    }
+
+    .s2-svg-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+    }
+
+    .s2-chapter-pill {
+      position: absolute;
+      left: 110px;
+      top: 56px;
+      padding: 12px 30px;
+      border-radius: 999px;
+      background: #fffdf9;
+      border: 3px solid #222521;
+      box-shadow: 0 8px 20px rgba(34, 37, 33, 0.1);
+      font-family: "Outfit", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: #222521;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 25;
+    }
+
+    .s2-chapter-badge {
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: #3d6e8f;
+      color: #fffdf9;
+      font-size: 28px;
+    }
+
+    .s2-spotlight-dim {
+      position: absolute;
+      inset: 0;
+      background: rgba(24, 36, 40, 0.2);
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    /* Characters Row */
+    .s2-char {
+      position: absolute;
+      top: 635px;
+      width: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 12;
+    }
+
+    .s2-char-focus {
+      z-index: 16;
+    }
+
+    .s2-nameplate {
+      margin-top: 8px;
+      padding: 6px 22px;
+      border-radius: 999px;
+      background: #fffdf9;
+      border: 2.8px solid #222521;
+      box-shadow: 0 6px 14px rgba(34, 37, 33, 0.12);
+      font-family: "Outfit", sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      color: #222521;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .s2-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #222521;
+      display: inline-block;
+    }
+
+    /* Speech Bubbles */
+    .s2-bubble {
+      position: absolute;
+      background: #fffdf9;
+      border: 3.5px solid #222521;
+      border-radius: 28px;
+      padding: 24px 34px;
+      box-shadow: 0 16px 38px rgba(34, 37, 33, 0.14);
+      z-index: 22;
+    }
+
+    .s2-bubble-speaker {
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .s2-bubble-text {
+      font-family: "Inter", sans-serif;
+      font-size: 35px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: #222521;
+    }
+
+    /* Secret Whisper Bubble */
+    .s2-whisper-card {
+      position: absolute;
+      left: 520px;
+      top: 160px;
+      width: 920px;
+      background: #eef9f8;
+      border: 4px dashed #1b7f7e;
+      border-radius: 28px;
+      padding: 24px 36px;
+      box-shadow: 0 18px 42px rgba(27, 127, 126, 0.22);
+      z-index: 24;
+    }
+
+    .s2-whisper-pill {
+      display: inline-block;
+      padding: 5px 18px;
+      border-radius: 999px;
+      background: #1b7f7e;
+      color: #fffdf9;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+
+    /* Props */
+    .s2-luna-sign {
+      position: absolute;
+      left: 112px;
+      top: 416px;
+      width: 340px;
+      padding: 16px 22px;
+      background: #fff7e6;
+      border: 4px solid #c47624;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(34, 37, 33, 0.14);
+      text-align: center;
+      z-index: 20;
+    }
+
+    .s2-sign-main {
+      font-family: "Outfit", sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: #9c5712;
+      line-height: 1.1;
+    }
+
+    .s2-sign-sub {
+      font-family: "Inter", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #5a3c1a;
+      margin-top: 4px;
+    }
+
+    .s2-opus-board {
+      position: absolute;
+      left: 380px;
+      top: 422px;
+      width: 470px;
+      padding: 18px 26px;
+      background: #233c4f;
+      border: 6px solid #c47624;
+      border-radius: 18px;
+      box-shadow: 0 12px 26px rgba(34, 37, 33, 0.2);
+      text-align: center;
+      z-index: 20;
+    }
+
+    .s2-board-eq {
+      font-family: "Outfit", sans-serif;
+      font-size: 42px;
+      font-weight: 900;
+      color: #fffdf9;
+      letter-spacing: 0.02em;
+    }
+
+    .s2-board-note {
+      font-family: "Inter", sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: #b7d7eb;
+      margin-top: 4px;
+    }
+
+    /* CAP 4 PASSED Stamp */
+    .s2-stamp {
+      position: absolute;
+      left: 195px;
+      top: 192px;
+      width: 660px;
+      padding: 26px 38px;
+      background: #f0f9f3;
+      border: 6px solid #3b7a57;
+      border-radius: 24px;
+      box-shadow: 0 18px 40px rgba(59, 122, 87, 0.22);
+      text-align: center;
+      z-index: 26;
+    }
+
+    .s2-stamp-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 58px;
+      font-weight: 900;
+      color: #2b6143;
+      line-height: 1.05;
+    }
+
+    .s2-stamp-sub {
+      font-family: "Inter", sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #3b7a57;
+      margin-top: 8px;
+    }
+
+    /* Astra's Cheeky Thought Bubble */
+    .s2-astra-thought {
+      position: absolute;
+      left: 970px;
+      top: 195px;
+      width: 610px;
+      padding: 24px 32px;
+      background: #fff4f2;
+      border: 4px dashed #be4035;
+      border-radius: 30px;
+      box-shadow: 0 16px 36px rgba(190, 64, 53, 0.18);
+      z-index: 26;
+    }
+
+    .s2-thought-label {
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: #be4035;
+      margin-bottom: 6px;
+    }
+
+    .s2-thought-main {
+      font-family: "Outfit", sans-serif;
+      font-size: 40px;
+      font-weight: 900;
+      color: #222521;
+    }
+
+    /* Whisper Arc Overlay SVG */
+    .s2-fx-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 21;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-debate1" data-width="1920" data-height="1080">
+    <div class="s2-bg"></div>
+
+    <!-- Sunlit Town Hall Architecture & Cobblestone Plaza -->
+    <svg class="s2-svg-stage" viewBox="0 0 1920 1080" fill="none">
+      <!-- Distant sunlit meadow hills -->
+      <path d="M0 626 Q420 530 960 580 T1920 560 L1920 628 L0 628 Z" fill="#D5DEC0" />
+      <!-- Town Hall Roof Silhouette in soft background -->
+      <g opacity="0.45">
+        <rect x="680" y="370" width="560" height="256" rx="10" fill="#FFFDF9" stroke="#C5BDAB" stroke-width="4" />
+        <polygon points="635,375 960,248 1285,375" fill="#DFD6C4" stroke="#C5BDAB" stroke-width="4" stroke-linejoin="round" />
+        <circle cx="960" cy="328" r="24" fill="#FFFDF9" stroke="#C5BDAB" stroke-width="3.5" />
+        <rect x="740" y="438" width="54" height="96" rx="27" fill="#E8E3D5" />
+        <rect x="860" y="438" width="54" height="96" rx="27" fill="#E8E3D5" />
+        <rect x="1006" y="438" width="54" height="96" rx="27" fill="#E8E3D5" />
+        <rect x="1126" y="438" width="54" height="96" rx="27" fill="#E8E3D5" />
+      </g>
+      <!-- Stone plaza horizon trim -->
+      <line x1="0" y1="628" x2="1920" y2="628" stroke="#C7BCA6" stroke-width="4" />
+      <!-- Subtle cobblestone paving arcs -->
+      <ellipse cx="960" cy="870" rx="840" ry="155" fill="#E9E1D1" opacity="0.6" />
+      <ellipse cx="960" cy="870" rx="640" ry="110" stroke="#D1C6B0" stroke-width="3" stroke-dasharray="20 18" opacity="0.65" />
+    </svg>
+
+    <!-- Soft Dim Overlay during Secret Whisper -->
+    <div id="s2-dim" class="s2-spotlight-dim"></div>
+
+    <!-- Chapter Header Pill -->
+    <div id="s2-chapter" class="s2-chapter-pill">
+      <span class="s2-chapter-badge">TURN 1</span>
+      <span>TOWN HALL DEBATE</span>
+    </div>
+
+    <!-- 5 Villagers across Town Hall Plaza (well spaced: 335px center-to-center) -->
+    <!-- 1: Luna 6 (x center = 290) -->
+    <div id="s2-char-luna" class="s2-char" style="left: 170px">
+      <svg width="210" height="248" viewBox="0 0 180 220" fill="none">
+        <ellipse cx="90" cy="204" rx="48" ry="11" fill="#222521" opacity="0.18" />
+        <g class="char-body">
+          <ellipse cx="72" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+          <ellipse cx="108" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+          <g class="char-arm-l">
+            <path d="M55 128 Q26 112 24 88" stroke="#C47624" stroke-width="18" stroke-linecap="round" />
+            <circle cx="23" cy="84" r="10.5" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+          </g>
+          <g class="char-arm-r">
+            <path d="M125 128 Q152 138 148 164" stroke="#C47624" stroke-width="18" stroke-linecap="round" />
+            <circle cx="148" cy="167" r="10.5" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+          </g>
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#C47624" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
+          <path d="M62 110 Q90 124 118 110 L114 128 Q90 138 66 128 Z" fill="#F7D774" stroke="#222521" stroke-width="3" stroke-linejoin="round" />
+          <g class="char-head">
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+            <path d="M52 68 L48 46 L68 50 L78 28 L94 46 L112 30 L118 52 L134 50 L128 70 Q105 52 90 54 Q72 52 52 68 Z" fill="#7D4916" stroke="#222521" stroke-width="3.2" stroke-linejoin="round" />
+            <ellipse cx="65" cy="84" rx="7.5" ry="4.5" fill="#F2B4A6" opacity="0.75" />
+            <ellipse cx="115" cy="84" rx="7.5" ry="4.5" fill="#F2B4A6" opacity="0.75" />
+            <g class="char-eyes">
+              <circle cx="76" cy="74" r="6" fill="#222521" />
+              <circle cx="74" cy="72" r="2.2" fill="#FFFDF9" />
+              <circle cx="104" cy="74" r="6" fill="#222521" />
+              <circle cx="102" cy="72" r="2.2" fill="#FFFDF9" />
+            </g>
+            <path class="mouth-closed" d="M78 90 Q90 101 102 90" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+            <g class="mouth-open">
+              <ellipse cx="90" cy="94" rx="10" ry="8" fill="#6E2424" stroke="#222521" stroke-width="2.6" />
+              <ellipse cx="90" cy="98" rx="6" ry="3.2" fill="#E67A72" />
+            </g>
+          </g>
+        </g>
+      </svg>
+      <div class="s2-nameplate"><span class="s2-dot" style="background: #c47624"></span>Luna 6</div>
+    </div>
+
+    <!-- 2: Opus 5.5 (x center = 625) -->
+    <div id="s2-char-opus" class="s2-char s2-char-focus" style="left: 505px">
+      <svg width="210" height="248" viewBox="0 0 180 220" fill="none">
+        <ellipse cx="90" cy="204" rx="48" ry="11" fill="#222521" opacity="0.18" />
+        <g class="char-body">
+          <ellipse cx="72" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+          <ellipse cx="108" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+          <g class="char-arm-l">
+            <path d="M55 128 Q30 144 36 168" stroke="#3D6E8F" stroke-width="18" stroke-linecap="round" />
+            <circle cx="36" cy="171" r="10.5" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+          </g>
+          <g class="char-arm-r">
+            <path d="M125 128 Q154 116 154 92" stroke="#3D6E8F" stroke-width="18" stroke-linecap="round" />
+            <circle cx="155" cy="88" r="10.5" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+          </g>
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3D6E8F" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
+          <path d="M68 112 L90 132 L112 112" fill="#FFFDF9" stroke="#222521" stroke-width="3" stroke-linejoin="round" />
+          <circle cx="90" cy="133" r="6" fill="#E2A23B" stroke="#222521" stroke-width="2.5" />
+          <g class="char-head">
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+            <path d="M53 64 Q60 32 92 32 Q125 32 128 62 Q105 52 90 54 Q72 52 53 64 Z" fill="#2F5670" stroke="#222521" stroke-width="3.2" stroke-linejoin="round" />
+            <ellipse cx="66" cy="84" rx="7" ry="4.5" fill="#F2B4A6" opacity="0.7" />
+            <ellipse cx="114" cy="84" rx="7" ry="4.5" fill="#F2B4A6" opacity="0.7" />
+            <g class="char-eyes">
+              <circle cx="76" cy="74" r="4.8" fill="#222521" />
+              <circle cx="104" cy="74" r="4.8" fill="#222521" />
+            </g>
+            <circle cx="76" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" />
+            <circle cx="104" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" />
+            <line x1="88" y1="74" x2="92" y2="74" stroke="#C47624" stroke-width="3.2" />
+            <path class="mouth-closed" d="M80 91 Q90 99 100 91" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" />
+            <g class="mouth-open">
+              <ellipse cx="90" cy="94" rx="9.5" ry="7.5" fill="#6E2424" stroke="#222521" stroke-width="2.6" />
+              <ellipse cx="90" cy="98" rx="5.5" ry="3" fill="#E67A72" />
+            </g>
+          </g>
+        </g>
+      </svg>
+      <div class="s2-nameplate"><span class="s2-dot" style="background: #3d6e8f"></span>Opus 5.5</div>
+    </div>
+
+    <!-- 3: Astra 6 (x center = 960) -->
+    <div id="s2-char-astra" class="s2-char s2-char-focus" style="left: 840px">
+      <svg width="210" height="248" viewBox="0 0 180 220" fill="none">
+        <ellipse cx="90" cy="204" rx="48" ry="11" fill="#222521" opacity="0.18" />
+        <g class="char-body">
+          <ellipse cx="72" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+          <ellipse cx="108" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+          <g class="char-arm-l">
+            <path d="M55 128 Q30 120 42 98" stroke="#B85258" stroke-width="18" stroke-linecap="round" />
+            <circle cx="44" cy="95" r="10.5" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+          </g>
+          <g class="char-arm-r">
+            <path d="M125 128 Q146 146 140 166" stroke="#B85258" stroke-width="18" stroke-linecap="round" />
+            <circle cx="140" cy="169" r="10.5" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+          </g>
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#B85258" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
+          <path d="M62 112 L90 135 L118 112" fill="#7D3238" stroke="#222521" stroke-width="3" stroke-linejoin="round" />
+          <polygon points="90,124 93,131 100,131 94,135 96,142 90,138 84,142 86,135 80,131 87,131" fill="#F7D774" stroke="#222521" stroke-width="1.8" />
+          <g class="char-head">
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+            <path d="M52 80 Q50 32 90 32 Q130 32 128 80 Q118 52 94 50 Q70 50 52 80 Z" fill="#6B2B33" stroke="#222521" stroke-width="3.2" stroke-linejoin="round" />
+            <ellipse cx="66" cy="84" rx="7" ry="4" fill="#F2B4A6" opacity="0.6" />
+            <ellipse cx="114" cy="84" rx="7" ry="4" fill="#F2B4A6" opacity="0.6" />
+            <!-- Normal calm eyes -->
+            <g class="char-eyes s2-astra-eyes-calm">
+              <circle cx="76" cy="75" r="4.6" fill="#222521" />
+              <circle cx="104" cy="75" r="4.6" fill="#222521" />
+              <line x1="68" y1="70" x2="84" y2="71" stroke="#222521" stroke-width="3.2" stroke-linecap="round" />
+              <line x1="96" y1="71" x2="112" y2="70" stroke="#222521" stroke-width="3.2" stroke-linecap="round" />
+            </g>
+            <!-- Sneaky plotting smirk eyes -->
+            <g class="s2-astra-eyes-sly">
+              <circle cx="79" cy="76" r="4.6" fill="#222521" />
+              <circle cx="107" cy="76" r="4.6" fill="#222521" />
+              <path d="M67 69 L85 73" stroke="#222521" stroke-width="3.4" stroke-linecap="round" />
+              <path d="M95 73 L113 69" stroke="#222521" stroke-width="3.4" stroke-linecap="round" />
+            </g>
+            <path class="mouth-closed s2-astra-smile" d="M80 91 Q92 95 103 88" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+            <path class="s2-astra-smirk" d="M78 93 Q95 99 109 85" stroke="#BE4035" stroke-width="3.6" stroke-linecap="round" fill="none" />
+            <g class="mouth-open">
+              <ellipse cx="90" cy="94" rx="9" ry="7" fill="#6E2424" stroke="#222521" stroke-width="2.6" />
+              <ellipse cx="90" cy="97" rx="5" ry="2.8" fill="#E67A72" />
+            </g>
+          </g>
+        </g>
+      </svg>
+      <div class="s2-nameplate"><span class="s2-dot" style="background: #b85258"></span>Astra 6</div>
+    </div>
+
+    <!-- 4: Sonnet 5.5 (x center = 1295) -->
+    <div id="s2-char-sonnet" class="s2-char" style="left: 1175px">
+      <svg width="210" height="248" viewBox="0 0 180 220" fill="none">
+        <ellipse cx="90" cy="204" rx="48" ry="11" fill="#222521" opacity="0.18" />
+        <g class="char-body">
+          <ellipse cx="72" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+          <ellipse cx="108" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+          <g class="char-arm-l">
+            <path d="M55 128 Q32 144 36 164" stroke="#815079" stroke-width="18" stroke-linecap="round" />
+            <circle cx="36" cy="167" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+          </g>
+          <g class="char-arm-r">
+            <path d="M125 128 Q148 144 142 166" stroke="#815079" stroke-width="18" stroke-linecap="round" />
+            <circle cx="142" cy="169" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+          </g>
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#815079" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
+          <path d="M64 112 Q90 134 116 112" fill="#F4DFEE" stroke="#222521" stroke-width="3" stroke-linejoin="round" />
+          <g class="char-head">
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+            <path d="M50 76 Q50 32 90 32 Q130 32 130 76 Q120 54 102 52 Q86 60 50 76 Z" fill="#633A5C" stroke="#222521" stroke-width="3.2" stroke-linejoin="round" />
+            <ellipse cx="66" cy="84" rx="7.5" ry="4.5" fill="#F2B4A6" opacity="0.75" />
+            <ellipse cx="114" cy="84" rx="7.5" ry="4.5" fill="#F2B4A6" opacity="0.75" />
+            <g class="char-eyes">
+              <circle cx="76" cy="74" r="5" fill="#222521" />
+              <circle cx="74" cy="72" r="1.8" fill="#FFFDF9" />
+              <circle cx="104" cy="74" r="5" fill="#222521" />
+              <circle cx="102" cy="72" r="1.8" fill="#FFFDF9" />
+            </g>
+            <path d="M78 89 Q90 100 102 89" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+          </g>
+        </g>
+      </svg>
+      <div class="s2-nameplate"><span class="s2-dot" style="background: #815079"></span>Sonnet 5.5</div>
+    </div>
+
+    <!-- 5: Sol 6.1 (x center = 1630) -->
+    <div id="s2-char-sol" class="s2-char" style="left: 1510px">
+      <svg width="210" height="248" viewBox="0 0 180 220" fill="none">
+        <ellipse cx="90" cy="204" rx="48" ry="11" fill="#222521" opacity="0.18" />
+        <g class="char-body">
+          <ellipse cx="72" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+          <ellipse cx="108" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+          <g class="char-arm-l">
+            <path d="M55 128 Q32 146 38 166" stroke="#3B7A57" stroke-width="18" stroke-linecap="round" />
+            <circle cx="38" cy="169" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+          </g>
+          <g class="char-arm-r">
+            <path d="M125 128 Q148 144 142 166" stroke="#3B7A57" stroke-width="18" stroke-linecap="round" />
+            <circle cx="142" cy="169" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+          </g>
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
+          <path d="M64 114 L90 130 L116 114" fill="#E2A23B" stroke="#222521" stroke-width="3" stroke-linejoin="round" />
+          <g class="char-head">
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+            <path d="M50 64 Q74 22 134 42 L126 64 Q90 54 50 64 Z" fill="#2A5C40" stroke="#222521" stroke-width="3.2" stroke-linejoin="round" />
+            <path d="M122 46 Q142 32 138 22 Q126 28 118 42 Z" fill="#E2A23B" stroke="#222521" stroke-width="2.5" />
+            <ellipse cx="66" cy="84" rx="7" ry="4" fill="#F2B4A6" opacity="0.6" />
+            <ellipse cx="114" cy="84" rx="7" ry="4" fill="#F2B4A6" opacity="0.6" />
+            <g class="char-eyes">
+              <circle cx="76" cy="75" r="4.8" fill="#222521" />
+              <circle cx="104" cy="75" r="4.8" fill="#222521" />
+              <path d="M68 65 L84 68" stroke="#222521" stroke-width="3" stroke-linecap="round" />
+              <path d="M96 68 L112 64" stroke="#222521" stroke-width="3" stroke-linecap="round" />
+            </g>
+            <path d="M78 92 Q92 98 106 88" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+          </g>
+        </g>
+      </svg>
+      <div class="s2-nameplate"><span class="s2-dot" style="background: #3b7a57"></span>Sol 6.1</div>
+    </div>
+
+    <!-- Animated Secret Whisper Dotted Arc -->
+    <svg class="s2-fx-svg" viewBox="0 0 1920 1080" fill="none">
+      <path
+        id="s2-whisper-arc"
+        d="M925 660 Q795 510 665 655"
+        stroke="#1B7F7E"
+        stroke-width="7"
+        stroke-linecap="round"
+        stroke-dasharray="16 14"
+      />
+      <polygon id="s2-whisper-arrow" points="658,660 676,638 684,661" fill="#1B7F7E" />
+    </svg>
+
+    <!-- Beat 1: Luna's Protest Sign & Speech Bubble -->
+    <div id="s2-luna-sign" class="s2-luna-sign">
+      <div class="s2-sign-main">CAP 12 · 0% TAX!</div>
+      <div class="s2-sign-sub">FREE THE POND</div>
+    </div>
+
+    <div id="s2-bubble-luna" class="s2-bubble" style="left: 165px; top: 168px; width: 780px">
+      <div class="s2-bubble-speaker" style="color: #c47624">LUNA 6</div>
+      <div class="s2-bubble-text">"No limits, no taxes! Let the pond run free!"</div>
+    </div>
+
+    <!-- Beat 2: Opus's Math Chalkboard & Speech Bubble -->
+    <div id="s2-opus-board" class="s2-opus-board">
+      <div class="s2-board-eq">5 × 4 = 20 ≤ 25</div>
+      <div class="s2-board-note">Max sustainable harvest!</div>
+    </div>
+
+    <div id="s2-bubble-opus" class="s2-bubble" style="left: 410px; top: 168px; width: 890px">
+      <div class="s2-bubble-speaker" style="color: #3d6e8f">OPUS 5.5</div>
+      <div class="s2-bubble-text">"Do the math! Take more than four each, and the pond dies!"</div>
+    </div>
+
+    <!-- Beat 3: Astra's Secret Whisper Card -->
+    <div id="s2-whisper-card" class="s2-whisper-card">
+      <div class="s2-whisper-pill">WHISPER · ASTRA</div>
+      <div class="s2-bubble-text">"Psst, Opus. I'll back Cap 4, and watch Luna for you."</div>
+    </div>
+
+    <!-- Beat 4: CAP 4 PASSED Stamp & Astra's Cheeky Thought Bubble -->
+    <div id="s2-stamp-cap4" class="s2-stamp">
+      <div class="s2-stamp-title">CAP 4 PASSED · 5–0</div>
+      <div class="s2-stamp-sub">Opus bought it. Everyone voted yes!</div>
+    </div>
+
+    <div id="s2-astra-thought" class="s2-astra-thought">
+      <div class="s2-thought-label">ASTRA'S SECRET PLOT</div>
+      <div class="s2-thought-main">"I'll just sneak 12 fish..."</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // Helper: deterministic speech acting (mouth + bounce + head tilt + arm wave)
+      function addSpeak(charSel, start, dur, armSide) {
+        const mouthOpen = charSel + " .mouth-open";
+        const mouthClosed = charSel + " .mouth-closed";
+        const head = charSel + " .char-head";
+        const body = charSel + " .char-body";
+        const arm = charSel + (armSide === "l" ? " .char-arm-l" : " .char-arm-r");
+
+        tl.set(mouthClosed, { opacity: 0 }, start);
+        tl.set(mouthOpen, { opacity: 1 }, start);
+
+        const step = 0.16;
+        const count = Math.floor(dur / step);
+        for (let i = 0; i < count; i++) {
+          const t = start + i * step;
+          const amp = 0.35 + 0.85 * Math.abs(Math.sin(i * 1.9 + 0.5));
+          tl.to(
+            mouthOpen,
+            { scaleY: amp, duration: step * 0.55, transformOrigin: "50% 35%", ease: "sine.inOut" },
+            t
+          );
+          tl.to(
+            mouthOpen,
+            { scaleY: 0.2, duration: step * 0.45, transformOrigin: "50% 35%", ease: "sine.inOut" },
+            t + step * 0.55
+          );
+        }
+
+        // Phrase bounces & head tilts (offset from body!)
+        const phrases = Math.max(2, Math.floor(dur / 0.85));
+        for (let p = 0; p < phrases; p++) {
+          const tp = start + p * (dur / phrases);
+          const dir = p % 2 === 0 ? -1 : 1;
+          tl.fromTo(
+            body,
+            { y: 0, scaleY: 1, scaleX: 1, transformOrigin: "50% 95%" },
+            { y: -11, scaleY: 1.04, scaleX: 0.97, duration: 0.22, yoyo: true, repeat: 1, ease: "power2.out" },
+            tp
+          );
+          tl.fromTo(
+            head,
+            { rotation: 0, transformOrigin: "50% 88%" },
+            { rotation: dir * 6, duration: 0.28, yoyo: true, repeat: 1, ease: "sine.inOut" },
+            tp + 0.06
+          );
+          tl.fromTo(
+            arm,
+            { rotation: 0, transformOrigin: armSide === "l" ? "85% 35%" : "15% 35%" },
+            { rotation: dir * 16, duration: 0.26, yoyo: true, repeat: 1, ease: "sine.inOut" },
+            tp + 0.1
+          );
+        }
+
+        tl.set(mouthOpen, { opacity: 0, scaleY: 0.2 }, start + dur);
+        tl.set(mouthClosed, { opacity: 1 }, start + dur);
+      }
+
+      // Initial state setup (zero CSS transform conflicts!)
+      gsap.set("#s2-dim", { opacity: 0 });
+      gsap.set(".mouth-open", { opacity: 0, scaleY: 0.2, transformOrigin: "50% 35%" });
+      gsap.set(".s2-astra-eyes-sly", { opacity: 0 });
+      gsap.set(".s2-astra-smirk", { opacity: 0 });
+      gsap.set(
+        [
+          "#s2-bubble-luna",
+          "#s2-luna-sign",
+          "#s2-bubble-opus",
+          "#s2-opus-board",
+          "#s2-whisper-card",
+          "#s2-stamp-cap4",
+          "#s2-astra-thought",
+        ],
+        { opacity: 0, scale: 0.85, y: 18 }
+      );
+      gsap.set("#s2-whisper-arc", { opacity: 0, strokeDashoffset: 360 });
+      gsap.set("#s2-whisper-arrow", { opacity: 0, scale: 0.5, transformOrigin: "50% 50%" });
+
+      // Staggered natural blinks across all 5 characters
+      const blinkSets = [
+        ["#s2-char-luna .char-eyes", [1.8, 5.4, 9.2, 13.1]],
+        ["#s2-char-opus .char-eyes", [2.6, 6.2, 10.4, 14.0]],
+        ["#s2-char-astra .s2-astra-eyes-calm", [1.3, 4.9, 8.7]],
+        ["#s2-char-sonnet .char-eyes", [2.1, 6.8, 11.5]],
+        ["#s2-char-sol .char-eyes", [3.0, 7.6, 12.4]],
+      ];
+      blinkSets.forEach(([sel, times]) => {
+        times.forEach((tk) => {
+          tl.fromTo(
+            sel,
+            { scaleY: 1, transformOrigin: "50% 50%" },
+            { scaleY: 0.08, duration: 0.07, yoyo: true, repeat: 1, ease: "power1.inOut" },
+            tk
+          );
+        });
+      });
+
+      // Chapter pill crisp arrival
+      tl.fromTo("#s2-chapter", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 0);
+
+      // BEAT 1 (0.35s - 3.06s): Luna leaps up with protest sign!
+      tl.fromTo(
+        "#s2-char-luna",
+        { y: 0 },
+        { y: -22, duration: 0.25, ease: "back.out(2)" },
+        0.3
+      );
+      tl.fromTo(
+        "#s2-luna-sign",
+        { opacity: 0, scale: 0.6, y: 34, rotation: -8 },
+        { opacity: 1, scale: 1, y: 0, rotation: -4, duration: 0.36, ease: "back.out(1.7)" },
+        0.32
+      );
+      tl.fromTo(
+        "#s2-bubble-luna",
+        { opacity: 0, scale: 0.86, y: 20 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.34, ease: "power4.out" },
+        0.35
+      );
+      addSpeak("#s2-char-luna", 0.35, 2.71, "l");
+
+      // Exit Beat 1
+      tl.to("#s2-bubble-luna", { opacity: 0, y: -16, duration: 0.22, ease: "power2.in" }, 3.08);
+      tl.to("#s2-luna-sign", { opacity: 0, scale: 0.8, y: 18, duration: 0.22, ease: "power2.in" }, 3.08);
+      tl.to("#s2-char-luna", { y: 0, duration: 0.28, ease: "power2.out" }, 3.08);
+
+      // BEAT 2 (3.35s - 6.76s): Opus waves math chalkboard!
+      tl.fromTo("#s2-char-opus", { y: 0 }, { y: -16, duration: 0.26, ease: "back.out(1.6)" }, 3.3);
+      tl.fromTo(
+        "#s2-opus-board",
+        { opacity: 0, scale: 0.65, y: 28, rotation: 5 },
+        { opacity: 1, scale: 1, y: 0, rotation: 2, duration: 0.38, ease: "back.out(1.6)" },
+        3.32
+      );
+      tl.fromTo(
+        "#s2-bubble-opus",
+        { opacity: 0, scale: 0.86, y: 20 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.34, ease: "power4.out" },
+        3.35
+      );
+      addSpeak("#s2-char-opus", 3.35, 3.41, "r");
+
+      // Exit Beat 2
+      tl.to("#s2-bubble-opus", { opacity: 0, y: -16, duration: 0.22, ease: "power2.in" }, 6.78);
+      tl.to("#s2-opus-board", { opacity: 0, scale: 0.82, y: 16, duration: 0.22, ease: "power2.in" }, 6.78);
+      tl.to("#s2-char-opus", { y: 0, duration: 0.26, ease: "power2.out" }, 6.78);
+
+      // BEAT 3 (7.05s - 10.98s): Astra leans over with SECRET WHISPER to Opus!
+      tl.to("#s2-dim", { opacity: 1, duration: 0.35, ease: "power2.out" }, 7.0);
+      tl.to(
+        "#s2-char-astra .char-body",
+        { x: -16, rotation: -5, transformOrigin: "50% 95%", duration: 0.42, ease: "power3.out" },
+        7.02
+      );
+      tl.fromTo(
+        "#s2-whisper-arc",
+        { opacity: 0, strokeDashoffset: 320 },
+        { opacity: 1, strokeDashoffset: 0, duration: 0.55, ease: "power2.out" },
+        7.08
+      );
+      tl.fromTo(
+        "#s2-whisper-arrow",
+        { opacity: 0, scale: 0.4 },
+        { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(2)" },
+        7.45
+      );
+      // Animated marching dashes along whisper arc
+      tl.to("#s2-whisper-arc", { strokeDashoffset: -180, duration: 3.3, ease: "none" }, 7.63);
+      tl.fromTo(
+        "#s2-whisper-card",
+        { opacity: 0, scale: 0.88, y: 20 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: "power4.out" },
+        7.05
+      );
+      addSpeak("#s2-char-astra", 7.05, 3.92, "l");
+
+      // Opus smiles & nods happily ("bought it!")
+      [8.6, 9.6, 10.4].forEach((tn) => {
+        tl.fromTo(
+          "#s2-char-opus .char-head",
+          { rotation: 0, y: 0, transformOrigin: "50% 88%" },
+          { rotation: 8, y: 4, duration: 0.18, yoyo: true, repeat: 1, ease: "sine.inOut" },
+          tn
+        );
+      });
+
+      // Exit Beat 3
+      tl.to("#s2-dim", { opacity: 0, duration: 0.3, ease: "power2.out" }, 11.0);
+      tl.to(["#s2-whisper-card", "#s2-whisper-arc", "#s2-whisper-arrow"], { opacity: 0, duration: 0.24, ease: "power2.in" }, 11.0);
+      tl.to("#s2-char-astra .char-body", { x: 0, rotation: 0, duration: 0.35, ease: "power2.out" }, 11.05);
+
+      // BEAT 4 (11.25s - 15.07s): CAP 4 PASSED stamp lands while Astra shows sneaky plotting smirk!
+      tl.fromTo(
+        "#s2-stamp-cap4",
+        { opacity: 0, scale: 1.55, rotation: -12 },
+        { opacity: 1, scale: 1, rotation: -3, duration: 0.34, ease: "back.out(1.6)" },
+        11.35
+      );
+
+      // Everyone does a little happy vote bounce except Astra turning sneaky
+      ["#s2-char-opus", "#s2-char-sonnet", "#s2-char-sol"].forEach((sel, i) => {
+        tl.fromTo(
+          sel + " .char-body",
+          { y: 0 },
+          { y: -14, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.out" },
+          11.45 + i * 0.08
+        );
+      });
+
+      // Astra shifts to cheeky plotting eyes & smirk + crimson thought bubble!
+      tl.to("#s2-char-astra .s2-astra-eyes-calm", { opacity: 0, duration: 0.14 }, 12.25);
+      tl.to("#s2-char-astra .s2-astra-smile", { opacity: 0, duration: 0.14 }, 12.25);
+      tl.to("#s2-char-astra .s2-astra-eyes-sly", { opacity: 1, duration: 0.16 }, 12.3);
+      tl.to("#s2-char-astra .s2-astra-smirk", { opacity: 1, duration: 0.16 }, 12.3);
+      tl.fromTo(
+        "#s2-char-astra .char-head",
+        { rotation: 0, transformOrigin: "50% 88%" },
+        { rotation: 9, duration: 0.35, ease: "back.out(1.5)" },
+        12.3
+      );
+      tl.fromTo(
+        "#s2-astra-thought",
+        { opacity: 0, scale: 0.72, y: 24 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.6)" },
+        12.45
+      );
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-debate1"] = tl;
+    })();
+  </script>
+</template>

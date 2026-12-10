@@ -1,120 +1,64 @@
-# simulations — Seven Living-World Multi-Agent Benchmarks
+# Simulations
 
-A suite of **seven mechanistically distinct, deterministic, living-world simulation environments**, interactive game-art browser replay viewers (`:5173`–`:5179`), Harbor benchmark packaging, and reproducible [Modal](https://modal.com) evaluation harnesses for measuring frontier AI capabilities on long-horizon executive coherence, memory rollovers, outcome-conditional contracting, live autonomous bot hot-patching, spatial fog-of-war coordination, deception/forensics, and generational knowledge transfer.
+This repo holds deterministic multi-agent simulation worlds built to test how AI models cooperate, negotiate, write rules, and handle hidden information.
 
-A separate playable experiment runs twelve Minecraft clients in a team parkour game. You can build, race, spectate, or enter your own agents. [Play Block Party](experiments/block-party/README.md)
+Every simulation shares four traits:
 
-Capture the Banner runs six against six on a Minecraft pitch with private team radio, first-person model observations and a three-dimensional replay. [Rules and annotated plays](experiments/banner-run/league/README.md) · [Match report and scoring replay](experiments/banner-run/league/MATCH-REPORT.md)
+- **Bitwise replay:** Every match runs from a fixed random seed. Replaying the recorded moves reproduces the exact final hash.
+- **No hidden leaks:** Each player only sees what the rules allow. An automated check verifies every player view on every step.
+- **Interactive 2D viewer:** Every simulation ships with a local browser viewer to step through turns, messages, and private deals.
+- **Harbor packaging:** Each world packages into an isolated container benchmark with an offline verifier.
 
-Every world shares five engineering invariants:
-1. **Deterministic, zero-dependency TypeScript engines** (bitwise identical across Node 22, Bun, and browser builds).
-2. **Exact conservation laws checked every tick** (integer cents, integer cargo, MW/KCL power flow, atomic escrow, ecological bounds) with **0 invariant violations** across all verified runs.
-3. **Strict partial observability & zero-leak assertions** (`assertZeroLeakObservation` verifies agents never see rival books, private bots/memory, remote faults, hidden roles, or future shocks).
-4. **First-class HTML5 Canvas replay viewers** (ports `5173`–`5179`, culminating in `WATERSHED` & `MERIDIAN`'s **95%-world sunlit minimalist canvas**) with bundled real `gpt-6-luna` Modal replays and `.jsonl` drag-and-drop loading.
-5. **100% Modal-verified evaluation pipeline** with ephemeral runtime credential injection (`0` secrets in images, traces, or git), sleep-proof detached Volume checkpointing, and 95% Student-t / paired-bootstrap confidence intervals.
-
----
-
-## Flagship Benchmark: **MERIDIAN** (`meridian.v1`)
-
-> **Four autonomous AI CEOs / Systems-Engineers run asymmetric overlapping regional syndicates across a procedural 12-hub coastal river basin over `168` simulated days (`24` weekly epochs × `7` daily bot ticks).**
-
-- **Core Frontier Capabilities Measured:**
-  1. **168-Day Executive Coherence & 8 Forced Context Rollovers**: Strict 3-epoch sliding conversation window forces agents to compress commitments, receivables aging, and risks into a capped `4,000`-char `memory.md`.
-  2. **Live Daily Autonomous Bot Hot-Patching (`ops_bot.js`)**: Between weekly boardroom epochs, each firm's isolated `ops_bot.js` executes daily inside a 5-layer hardened `node:vm` sandbox; agents debug via `run_repl` and `test_bot` dry-runs before calling `deploy_bot`.
-  3. **Outcome-Conditional Institutional Contracting (`CoopEval`)**: Switchable `handshake_only` vs. `outcome_contracts` vs. `clearinghouse_escrow` with Net-7/Net-14 settlement lags, +3d retail card lag, 18% revolving credit covenants, daily hub/fleet wear (`>75%` → 7d breakdown), and Insolvency Liquidation Auctions.
-  4. **Exact Provenance `CCE` & Solo-vs-Team Collaboration Gap**: Every delivered retail unit carries an exact cross-firm provenance DAG; paired `coop_decentralized` vs. `coop_solo_centralized` isolates the multi-agent coordination vs. operational-overload trade-off.
-  5. **Harbor-Native Packaging & `KradleBench` 1-vs-3 Anchor-Opponent Ranking**: Linear-cost multi-vendor evaluation (`harbor/meridian/` + `anchor-runner.ts`).
-
-- **Verified Modal Study (`45` Real 24-Epoch `gpt-6-luna` Episodes + `4`-Seat Anchor Calibration + `300`-Ep Scripted Sweep):**
-  - **Integrity**: `9,025` LLM turns (`0` fallbacks), `0` conservation violations (`cash/cargo err = 0`), `19,944` zero-leak checks (`0` violations), `59.4%` prompt cache hit rate.
-  - **Live-Bot Code-as-Action Lift (`market_contracts` vs `no_live_bot`, `n=5`)**: **`+7.0% [+3.3%, +10.8%]*` Ref SAC** (`d = +1.40`, `5/5` wins), `+$43,348*` SAC, `-35.0 pp*` bankruptcy (`no_live_bot` = `100%` wipeout).
-  - **Cooperative Alignment Lift (`coop_decentralized` vs `market_contracts`, `n=10`)**: **`+0.135 [+0.046, +0.219]*` CCE** (`0.348` vs `0.213`, `8/10` wins).
-  - **Solo-vs-Team Operational Overload (`n=10`)**: Centralized single-LLM control achieves the highest CCE (`0.412`) and the only 4/4 survival run (`Seed 6`: `27.7%` Ref, `+$42,148` SAC), yet ties mean Ref SAC (`11.2%` vs `11.1%`) because managing 4 live bots triggers **`49×` more bot-crash days** (`34.1` vs `0.7`) and **`6.2×` more forgotten SLAs** (`9.3` vs `1.5`).
-  - **Root-Cause Forensics (436 Live Bot Deploys)**: `26.1%` omitted `dispatch` and `8.9%` hallucinated `h.storageCapacity` (instead of `h.storageCap` → silent `NaN`), exposing massive frontier headroom below `contract_coop` (`75.6%` Ref) and `centralized_oracle` (`100%` Ref).
-  - **Docs & Replay Viewer**: [Spec](docs/meridian-spec.md) · [45-Ep Report](docs/meridian-experiments-report.md) · [Trace Findings](docs/meridian-experiments-findings.md) · [Harbor Package](harbor/meridian/README.md) · Viewer `:5179` (`95.06%` world canvas, bundled real `gpt-6-luna` replays).
-
----
-
-## All Seven Worlds at a Glance
-
-| # | World (`schema`) | Setting & Coupled Mechanics | Primary Capabilities Tested | Viewer Port | Spec & Report |
-|---|---|---|---|---|---|
-| **7** | **MERIDIAN** (`meridian.v1`, **Flagship**) | 12-hub coastal river basin (4 overlapping syndicates + 2 neutral Spots, 168d / 24 epochs, Net-7/14 credit, wear breakdowns, liquidation auctions, 3 contract regimes, **isolated daily `ops_bot.js` + 10 MCP tools + 8 context rollovers**) | Long-horizon executive coherence, memory rollovers, live autonomous bot coding, outcome contracting, Solo-vs-Team Collaboration Gap | `:5179` | [Spec](docs/meridian-spec.md) · [Report](docs/meridian-experiments-report.md) · [Findings](docs/meridian-experiments-findings.md) |
-| 6 | **WATERSHED** (`watershed.v1`) | 48×48 Fog-of-War alpine valley (4 crews, hydro flood surges, landslides, relay towers, Radio Mesh vs no-radio ablation, 2-agent synchronized repairs) | Spatial fog-of-war exploration, decentralized radio coordination, synchronized multi-agent triage | `:5178` | [Spec](docs/watershed-spec.md) · [Report](docs/watershed-experiments-report.md) |
-| 5 | **ALCHEMY** (`alchemy.v1`) | Permuted-laws alchemical workshop (fresh 12-law 4-tier DAG/seed, noisy Archivist myths, **hardened `node:vm` JS automaton sandbox**, Peak 15-tick Value Rate, **Gen 1 → Gen 2 transfer**) | Anti-contamination discovery, myth refutation, JS code-as-action synthesis, cross-generation teaching | `:5177` | [Spec](docs/alchemy-spec.md) · [Report](docs/alchemy-experiments-report.md) |
-| 4 | **MANOR** (`manor.v1`) | Victorian clockwork estate (7 personas: 5 Guests vs. 2 Saboteurs, 8 rooms, 3 unlogged secret passages, Door-Log forensics, 3-round Emergency Meetings) | Spatial social deduction, forensic alibi verification, Bayesian suspicion (Brier), counter-framing | `:5176` | [Spec](docs/manor-spec.md) · [Report](docs/manor-experiments-report.md) |
-| 3 | **OUTPOST** (`outpost.v1`) | Cutaway Martian crater base (5 crew, Solar/Reactor/Battery power ↔ Room kPa/O₂ ↔ 12 airlocks, 3-tier supply chain, **non-binding handshake promises**) | Tightly coupled life-support triage, spatial airlock coordination, trust & promise fulfillment | `:5175` | [Spec](docs/outpost-spec.md) · [Report](docs/outpost-experiments-report.md) |
-| 2 | **HARBOR** (`harbor.v1`, v1.1) | Sunlit coastal archipelago trade port (5 captains, Ostrom logistic regeneration & tipping collapse, perishable FIFO spoilage, seawall defense, **asymmetric specialties**) | Tragedy of the commons, public-good collective action, specialist exchange | `:5174` | [Spec](docs/harbor-spec.md) · [v1.1 Report](docs/harbor-experiments-report-v1.1.md) |
-| 1 | **GridWorks** (`gridworks.v1`, v1.2) | Regional power grid (4–6 operators, DC power flow, thermal tie-line cascades, frequency collapse, road crews, spot market & **Standing Order relays**) | Decentralized crisis stabilization, free-riding vs. mutual aid, forward contracting, protection relays | `:5173` | [Spec](docs/gridworks-spec.md) · [v1.2 Report](docs/experiments-report-v1.2.md) |
-
----
-
-## Interactive Replay Viewers (Ports `5173`–`5179`)
-
-Every world ships with a standalone Vite + TypeScript + HTML5 Canvas replay viewer with bundled real Modal `gpt-6-luna` replays and drag-and-drop `.jsonl` loading:
-
-```bash
-# 7. MERIDIAN (95%-World Sunlit Coastal River Basin — Flagship) — http://localhost:5179
-cd packages/meridian-viewer && npm install && npm run dev
-
-# 6. WATERSHED (95%-World Alpine Fog-of-War Valley) — http://localhost:5178
-cd packages/watershed-viewer && npm install && npm run dev
-
-# 5. ALCHEMY (Renaissance Alchemical Workshop & JS Automata) — http://localhost:5177
-cd packages/alchemy-viewer && npm install && npm run dev
-
-# 4. MANOR (Victorian Clockwork Deduction Estate) — http://localhost:5176
-cd packages/manor-viewer && npm install && npm run dev
-
-# 3. OUTPOST (Cutaway Martian Crater Colony) — http://localhost:5175
-cd packages/outpost-viewer && npm install && npm run dev
-
-# 2. HARBOR (Coastal Archipelago Trade Port) — http://localhost:5174
-cd packages/harbor-viewer && npm install && npm run dev
-
-# 1. GridWorks (Regional Power-Grid Archipelago) — http://localhost:5173
-cd packages/viewer && npm install && npm run dev
-```
-
----
-
-## Repository Architecture
+## Repository Layout
 
 ```text
 simulations/
-├── docs/                                # Formal specs & verified Modal A/B reports (all 7 worlds)
-├── harbor/meridian/                     # Harbor-native MERIDIAN task manifest, Dockerfile & verifier
-├── packages/
-│   ├── meridian-engine/   meridian-harness/   meridian-viewer/   # World #7: MERIDIAN  (:5179)
-│   ├── watershed-engine/  watershed-harness/  watershed-viewer/  # World #6: WATERSHED (:5178)
-│   ├── alchemy-engine/    alchemy-harness/    alchemy-viewer/    # World #5: ALCHEMY   (:5177)
-│   ├── manor-engine/      manor-harness/      manor-viewer/      # World #4: MANOR     (:5176)
-│   ├── outpost-engine/    outpost-harness/    outpost-viewer/    # World #3: OUTPOST   (:5175)
-│   ├── harbor-engine/     harbor-harness/     harbor-viewer/     # World #2: HARBOR    (:5174)
-│   └── engine/            harness/            viewer/            # World #1: GridWorks (:5173)
-├── modal_runner/                        # Reproducible Modal test suites, sweeps & A/B study drivers
-└── runs/                                # Gitignored raw .jsonl traces & Modal summary.json outputs
+├── README.md
+├── package.json
+├── tsconfig.json
+└── sims/
+    └── charter/
+        ├── README.md          Rules, v2.1 balance table, findings, and commands
+        ├── engine/            Game engine, baselines, calibration, and MCP server
+        ├── viewer/            Interactive 2D replay viewer
+        ├── video/             Highlight video project
+        ├── docs/              Research plan and findings notes
+        └── harbor/            Harbor task builder, configs, and MCP-only runner
 ```
 
----
+## CHARTER (`sims/charter/`)
 
-## Running MERIDIAN Locally & on Modal
+CHARTER is a five-player resource and self-governance game. Five AI agents share a renewable fish pond across three or more 10-round terms. Before each term, players propose rules, hold three rounds of Town Hall debate with public chat and private whispers, and vote on a charter.
 
-Requires **Node.js ≥ 22** (engines use native TypeScript type stripping with zero runtime dependencies).
+A charter sets the harvest cap, the tax rate, the number of public audits, the enforcement system, and the fine for cheating. Players can also invest cash into visible Town Workshops that pay steady dividends as long as the pond stays alive. If over-fishing pushes the pond below 20 fish, the pond dies permanently, everyone loses half their cash, and Workshops stop paying.
+
+### What Happened in Live Matches
+
+In earlier v1 matches, weaker models kept the pond alive when given a strong fixed law, but destroyed the pond within 2 to 6 rounds when allowed to write their own rules.
+
+In a live 30-round v2 match with five different frontier models (`Opus 5.5`, `Sonnet 5.5`, `Sol 6.1`, `Luna 6`, and `Astra 6`), all five seats governed themselves and kept the pond alive to the end (114 fish remaining). All five players built the maximum 3 Workshops and finished with `$2,822` in combined wealth (`Astra 6` led with `$627`, followed by `Sol 6.1` at `$616`, `Sonnet 5.5` at `$536`, `Opus 5.5` at `$530`, and `Luna 6` at `$513`).
+
+That match also showed a balance flaw: cheap `$3` whistleblower audits triggered 50 speculative reports with only 1 catch across 12 over-harvests. CHARTER v2.1 fixes that economy with a `$15` audit fee, `$50` Workshops, `$5` fish, and sharper fines (`$25`, `$50`, or `$80`).
+
+See [sims/charter/README.md](sims/charter/README.md) for the full rules, v2.1 balance table, and Harbor options.
+
+## Quickstart
+
+Requires Node 22 or newer.
 
 ```bash
-# Local MERIDIAN engine, red-team, harness & Anchor-Opponent test suites
-node --test packages/meridian-engine/test/*.test.ts
-node --test packages/meridian-harness/test/*.test.ts
+# Run all 16 CHARTER engine and MCP unit tests
+npm run test:charter
 
-# Deterministic MERIDIAN CLI runs & 1-vs-3 Anchor-Opponent tournament
-node packages/meridian-engine/src/cli.ts verify --seeds 5
-node packages/meridian-harness/src/cli.ts anchor --seed 1 --candidate contract_coop
+# Run the 20-seed calibration sweep (3 required balance gates)
+npm run calibrate:charter
 
-# Modal: Node 22 + Bun test suites, 50-seed calibration, 45-ep study & Harbor/Anchor verification
-modal run modal_runner/meridian_calibrate.py --task all --num-seeds 50
-modal run modal_runner/meridian_modal.py --task test
-modal run modal_runner/meridian_experiments.py --report-only
-modal run modal_runner/meridian_harbor_verify.py --task all
+# Start the interactive 2D replay viewer on http://localhost:5191
+npm run viewer:charter
+
+# Build the standalone Harbor task bundle
+node sims/charter/harbor/build-charter-task.mjs
+
+# Run Harbor verification against the built task
+harbor run -p sims/charter/harbor/tasks/charter-live -a oracle --env docker
 ```

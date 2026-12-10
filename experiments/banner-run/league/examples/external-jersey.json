@@ -1,6 +1,0 @@
-{
-  "version": 1,
-  "name": "Python waypoint runner",
-  "executable": "python3",
-  "args": ["external-jersey.py"]
-}

@@ -1,9 +1,0 @@
-{
-  "source": "synthetic team-0 seat; known hidden opposing movement at ticks 40–55",
-  "worldCanvasVisible": false,
-  "firstPersonCanvasVisible": true,
-  "samePixelsUntilNextDecision": true,
-  "observerEventsVisible": false,
-  "exactRawObservation": true,
-  "deliveredMessages": "Ember 2I can see the guard on the northern bridge."
-}

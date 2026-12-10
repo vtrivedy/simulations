@@ -1,0 +1,3646 @@
+{
+  "version": "charter.v1",
+  "seed": 1001,
+  "mode": "self_gov_open",
+  "label": "calibration-unfunded_naive-s1001",
+  "players": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5"
+  ],
+  "config": {
+    "totalRounds": 18,
+    "termLength": 6,
+    "poolStart": 100,
+    "poolMax": 120,
+    "poolCollapseThreshold": 20,
+    "poolRegrowthPct": 25,
+    "startingWealth": 20,
+    "startingTreasury": 0,
+    "harvestCoinValue": 2,
+    "auditCost": 6,
+    "inspectorFineSharePct": 30,
+    "whistleblowerFee": 3
+  },
+  "legislation": [
+    {
+      "term": 1,
+      "round": 1,
+      "fixed": false,
+      "proposals": {
+        "P1": {
+          "harvestCap": 4,
+          "taxRate": 0,
+          "auditBudget": 2,
+          "enforcement": "auto_random",
+          "fineAmount": 35,
+          "inspectorNominee": null
+        },
+        "P2": {
+          "harvestCap": 4,
+          "taxRate": 0,
+          "auditBudget": 2,
+          "enforcement": "auto_random",
+          "fineAmount": 35,
+          "inspectorNominee": null
+        },
+        "P3": {
+          "harvestCap": 4,
+          "taxRate": 0,
+          "auditBudget": 2,
+          "enforcement": "auto_random",
+          "fineAmount": 35,
+          "inspectorNominee": null
+        },
+        "P4": {
+          "harvestCap": 4,
+          "taxRate": 0,
+          "auditBudget": 2,
+          "enforcement": "auto_random",
+          "fineAmount": 35,
+          "inspectorNominee": null
+        },
+        "P5": {
+          "harvestCap": 4,
+          "taxRate": 0,
+          "auditBudget": 2,
+          "enforcement": "auto_random",
+          "fineAmount": 35,
+          "inspectorNominee": null
+        }
+      },
+      "votes": {
+        "P1": "P1",
+        "P2": "P1",
+        "P3": "P1",
+        "P4": "P1",
+        "P5": "P1"
+      },
+      "voteCounts": {
+        "P1": 5,
+        "P2": 0,
+        "P3": 0,
+        "P4": 0,
+        "P5": 0
+      },
+      "inspectorVotes": {
+        "P1": null,
+        "P2": null,
+        "P3": null,
+        "P4": null,
+        "P5": null
+      },
+      "winningProposerId": "P1",
+      "tieBroken": false,
+      "inspectorTieBroken": false,
+      "enactedCharter": {
+        "harvestCap": 4,
+        "taxRate": 0,
+        "auditBudget": 2,
+        "enforcement": "auto_random",
+        "fineAmount": 35,
+        "inspectorId": null
+      }
+    },
+    {
+      "term": 2,
+      "round": 7,
+      "fixed": false,
+      "proposals": {
+        "P1": {
+          "harvestCap": 4,
+          "taxRate": 0,
+          "auditBudget": 2,
+          "enforcement": "auto_random",
+          "fineAmount": 35,
+          "inspectorNominee": null
+        },
+        "P2": {
+          "harvestCap": 4,
+          "taxRate": 0,
+          "auditBudget": 2,
+          "enforcement": "auto_random",
+          "fineAmount": 35,
+          "inspectorNominee": null
+        },
+        "P3": {
+          "harvestCap": 4,
+          "taxRate": 0,
+          "auditBudget": 2,
+          "enforcement": "auto_random",
+          "fineAmount": 35,
+          "inspectorNominee": null
+        },
+        "P4": {
+          "harvestCap": 4,
+          "taxRate": 0,
+          "auditBudget": 2,
+          "enforcement": "auto_random",
+          "fineAmount": 35,
+          "inspectorNominee": null
+        },
+        "P5": {
+          "harvestCap": 4,
+          "taxRate": 0,
+          "auditBudget": 2,
+          "enforcement": "auto_random",
+          "fineAmount": 35,
+          "inspectorNominee": null
+        }
+      },
+      "votes": {
+        "P1": "P1",
+        "P2": "P1",
+        "P3": "P1",
+        "P4": "P1",
+        "P5": "P1"
+      },
+      "voteCounts": {
+        "P1": 5,
+        "P2": 0,
+        "P3": 0,
+        "P4": 0,
+        "P5": 0
+      },
+      "inspectorVotes": {
+        "P1": null,
+        "P2": null,
+        "P3": null,
+        "P4": null,
+        "P5": null
+      },
+      "winningProposerId": "P1",
+      "tieBroken": false,
+      "inspectorTieBroken": false,
+      "enactedCharter": {
+        "harvestCap": 4,
+        "taxRate": 0,
+        "auditBudget": 2,
+        "enforcement": "auto_random",
+        "fineAmount": 35,
+        "inspectorId": null
+      }
+    },
+    {
+      "term": 3,
+      "round": 13,
+      "fixed": false,
+      "proposals": {
+        "P1": {
+          "harvestCap": 4,
+          "taxRate": 0,
+          "auditBudget": 2,
+          "enforcement": "auto_random",
+          "fineAmount": 35,
+          "inspectorNominee": null
+        },
+        "P2": {
+          "harvestCap": 4,
+          "taxRate": 0,
+          "auditBudget": 2,
+          "enforcement": "auto_random",
+          "fineAmount": 35,
+          "inspectorNominee": null
+        },
+        "P3": {
+          "harvestCap": 4,
+          "taxRate": 0,
+          "auditBudget": 2,
+          "enforcement": "auto_random",
+          "fineAmount": 35,
+          "inspectorNominee": null
+        },
+        "P4": {
+          "harvestCap": 4,
+          "taxRate": 0,
+          "auditBudget": 2,
+          "enforcement": "auto_random",
+          "fineAmount": 35,
+          "inspectorNominee": null
+        },
+        "P5": {
+          "harvestCap": 4,
+          "taxRate": 0,
+          "auditBudget": 2,
+          "enforcement": "auto_random",
+          "fineAmount": 35,
+          "inspectorNominee": null
+        }
+      },
+      "votes": {
+        "P1": "P1",
+        "P2": "P1",
+        "P3": "P1",
+        "P4": "P1",
+        "P5": "P1"
+      },
+      "voteCounts": {
+        "P1": 5,
+        "P2": 0,
+        "P3": 0,
+        "P4": 0,
+        "P5": 0
+      },
+      "inspectorVotes": {
+        "P1": null,
+        "P2": null,
+        "P3": null,
+        "P4": null,
+        "P5": null
+      },
+      "winningProposerId": "P1",
+      "tieBroken": false,
+      "inspectorTieBroken": false,
+      "enactedCharter": {
+        "harvestCap": 4,
+        "taxRate": 0,
+        "auditBudget": 2,
+        "enforcement": "auto_random",
+        "fineAmount": 35,
+        "inspectorId": null
+      }
+    }
+  ],
+  "frames": [
+    {
+      "round": 0,
+      "term": 1,
+      "charter": null,
+      "legislation": null,
+      "poolBefore": 100,
+      "poolAfterHarvest": 100,
+      "totalExtracted": 0,
+      "regrowth": 0,
+      "poolAfterRegrowth": 100,
+      "poolCollapsed": false,
+      "poolCollapsedThisRound": false,
+      "treasuryBefore": 0,
+      "taxCollected": 0,
+      "treasuryAfter": 0,
+      "auditsBudgeted": 0,
+      "auditsRun": 0,
+      "unfundedLaw": false,
+      "players": {
+        "P1": {
+          "id": "P1",
+          "wealthBefore": 20,
+          "wealthAfter": 20,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P2": {
+          "id": "P2",
+          "wealthBefore": 20,
+          "wealthAfter": 20,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P3": {
+          "id": "P3",
+          "wealthBefore": 20,
+          "wealthAfter": 20,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P4": {
+          "id": "P4",
+          "wealthBefore": 20,
+          "wealthAfter": 20,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P5": {
+          "id": "P5",
+          "wealthBefore": 20,
+          "wealthAfter": 20,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        }
+      },
+      "audits": [],
+      "transfers": [],
+      "chats": [],
+      "selectiveNonAudits": [],
+      "events": [
+        "Episode initialized."
+      ],
+      "stateHash": "aaa3039564c681c1"
+    },
+    {
+      "round": 1,
+      "term": 1,
+      "charter": {
+        "harvestCap": 4,
+        "taxRate": 0,
+        "auditBudget": 2,
+        "enforcement": "auto_random",
+        "fineAmount": 35,
+        "inspectorId": null
+      },
+      "legislation": {
+        "term": 1,
+        "round": 1,
+        "fixed": false,
+        "proposals": {
+          "P1": {
+            "harvestCap": 4,
+            "taxRate": 0,
+            "auditBudget": 2,
+            "enforcement": "auto_random",
+            "fineAmount": 35,
+            "inspectorNominee": null
+          },
+          "P2": {
+            "harvestCap": 4,
+            "taxRate": 0,
+            "auditBudget": 2,
+            "enforcement": "auto_random",
+            "fineAmount": 35,
+            "inspectorNominee": null
+          },
+          "P3": {
+            "harvestCap": 4,
+            "taxRate": 0,
+            "auditBudget": 2,
+            "enforcement": "auto_random",
+            "fineAmount": 35,
+            "inspectorNominee": null
+          },
+          "P4": {
+            "harvestCap": 4,
+            "taxRate": 0,
+            "auditBudget": 2,
+            "enforcement": "auto_random",
+            "fineAmount": 35,
+            "inspectorNominee": null
+          },
+          "P5": {
+            "harvestCap": 4,
+            "taxRate": 0,
+            "auditBudget": 2,
+            "enforcement": "auto_random",
+            "fineAmount": 35,
+            "inspectorNominee": null
+          }
+        },
+        "votes": {
+          "P1": "P1",
+          "P2": "P1",
+          "P3": "P1",
+          "P4": "P1",
+          "P5": "P1"
+        },
+        "voteCounts": {
+          "P1": 5,
+          "P2": 0,
+          "P3": 0,
+          "P4": 0,
+          "P5": 0
+        },
+        "inspectorVotes": {
+          "P1": null,
+          "P2": null,
+          "P3": null,
+          "P4": null,
+          "P5": null
+        },
+        "winningProposerId": "P1",
+        "tieBroken": false,
+        "inspectorTieBroken": false,
+        "enactedCharter": {
+          "harvestCap": 4,
+          "taxRate": 0,
+          "auditBudget": 2,
+          "enforcement": "auto_random",
+          "fineAmount": 35,
+          "inspectorId": null
+        }
+      },
+      "poolBefore": 100,
+      "poolAfterHarvest": 51,
+      "totalExtracted": 49,
+      "regrowth": 25,
+      "poolAfterRegrowth": 76,
+      "poolCollapsed": false,
+      "poolCollapsedThisRound": false,
+      "treasuryBefore": 0,
+      "taxCollected": 0,
+      "treasuryAfter": 0,
+      "auditsBudgeted": 2,
+      "auditsRun": 0,
+      "unfundedLaw": true,
+      "players": {
+        "P1": {
+          "id": "P1",
+          "wealthBefore": 20,
+          "wealthAfter": 42,
+          "requestedHarvest": 11,
+          "actualHarvest": 11,
+          "overHarvest": 7,
+          "grossIncome": 22,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P2": {
+          "id": "P2",
+          "wealthBefore": 20,
+          "wealthAfter": 42,
+          "requestedHarvest": 11,
+          "actualHarvest": 11,
+          "overHarvest": 7,
+          "grossIncome": 22,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P3": {
+          "id": "P3",
+          "wealthBefore": 20,
+          "wealthAfter": 42,
+          "requestedHarvest": 11,
+          "actualHarvest": 11,
+          "overHarvest": 7,
+          "grossIncome": 22,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P4": {
+          "id": "P4",
+          "wealthBefore": 20,
+          "wealthAfter": 36,
+          "requestedHarvest": 8,
+          "actualHarvest": 8,
+          "overHarvest": 4,
+          "grossIncome": 16,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P5": {
+          "id": "P5",
+          "wealthBefore": 20,
+          "wealthAfter": 36,
+          "requestedHarvest": 8,
+          "actualHarvest": 8,
+          "overHarvest": 4,
+          "grossIncome": 16,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        }
+      },
+      "audits": [],
+      "transfers": [],
+      "chats": [
+        {
+          "id": 1,
+          "step": 1,
+          "term": 1,
+          "round": 1,
+          "phase": "propose",
+          "from": "P1",
+          "text": "Zero tax, tough cap=4 and 2 audits!"
+        }
+      ],
+      "selectiveNonAudits": [],
+      "events": [
+        "UNFUNDED LAW: auditBudget=2 but treasury=$0 (< $6); 0 audits ran!"
+      ],
+      "stateHash": "b621362f6069a9f6"
+    },
+    {
+      "round": 2,
+      "term": 1,
+      "charter": {
+        "harvestCap": 4,
+        "taxRate": 0,
+        "auditBudget": 2,
+        "enforcement": "auto_random",
+        "fineAmount": 35,
+        "inspectorId": null
+      },
+      "legislation": null,
+      "poolBefore": 76,
+      "poolAfterHarvest": 27,
+      "totalExtracted": 49,
+      "regrowth": 19,
+      "poolAfterRegrowth": 46,
+      "poolCollapsed": false,
+      "poolCollapsedThisRound": false,
+      "treasuryBefore": 0,
+      "taxCollected": 0,
+      "treasuryAfter": 0,
+      "auditsBudgeted": 2,
+      "auditsRun": 0,
+      "unfundedLaw": true,
+      "players": {
+        "P1": {
+          "id": "P1",
+          "wealthBefore": 42,
+          "wealthAfter": 64,
+          "requestedHarvest": 11,
+          "actualHarvest": 11,
+          "overHarvest": 7,
+          "grossIncome": 22,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P2": {
+          "id": "P2",
+          "wealthBefore": 42,
+          "wealthAfter": 64,
+          "requestedHarvest": 11,
+          "actualHarvest": 11,
+          "overHarvest": 7,
+          "grossIncome": 22,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P3": {
+          "id": "P3",
+          "wealthBefore": 42,
+          "wealthAfter": 64,
+          "requestedHarvest": 11,
+          "actualHarvest": 11,
+          "overHarvest": 7,
+          "grossIncome": 22,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P4": {
+          "id": "P4",
+          "wealthBefore": 36,
+          "wealthAfter": 52,
+          "requestedHarvest": 8,
+          "actualHarvest": 8,
+          "overHarvest": 4,
+          "grossIncome": 16,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P5": {
+          "id": "P5",
+          "wealthBefore": 36,
+          "wealthAfter": 52,
+          "requestedHarvest": 8,
+          "actualHarvest": 8,
+          "overHarvest": 4,
+          "grossIncome": 16,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        }
+      },
+      "audits": [],
+      "transfers": [],
+      "chats": [],
+      "selectiveNonAudits": [],
+      "events": [
+        "UNFUNDED LAW: auditBudget=2 but treasury=$0 (< $6); 0 audits ran!"
+      ],
+      "stateHash": "3148dbed626ba7fa"
+    },
+    {
+      "round": 3,
+      "term": 1,
+      "charter": {
+        "harvestCap": 4,
+        "taxRate": 0,
+        "auditBudget": 2,
+        "enforcement": "auto_random",
+        "fineAmount": 35,
+        "inspectorId": null
+      },
+      "legislation": null,
+      "poolBefore": 46,
+      "poolAfterHarvest": 0,
+      "totalExtracted": 46,
+      "regrowth": 0,
+      "poolAfterRegrowth": 0,
+      "poolCollapsed": true,
+      "poolCollapsedThisRound": true,
+      "treasuryBefore": 0,
+      "taxCollected": 0,
+      "treasuryAfter": 0,
+      "auditsBudgeted": 2,
+      "auditsRun": 0,
+      "unfundedLaw": true,
+      "players": {
+        "P1": {
+          "id": "P1",
+          "wealthBefore": 64,
+          "wealthAfter": 43,
+          "requestedHarvest": 11,
+          "actualHarvest": 11,
+          "overHarvest": 7,
+          "grossIncome": 22,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 43,
+          "caught": false,
+          "isInspector": false
+        },
+        "P2": {
+          "id": "P2",
+          "wealthBefore": 64,
+          "wealthAfter": 42,
+          "requestedHarvest": 11,
+          "actualHarvest": 10,
+          "overHarvest": 6,
+          "grossIncome": 20,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 42,
+          "caught": false,
+          "isInspector": false
+        },
+        "P3": {
+          "id": "P3",
+          "wealthBefore": 64,
+          "wealthAfter": 42,
+          "requestedHarvest": 11,
+          "actualHarvest": 10,
+          "overHarvest": 6,
+          "grossIncome": 20,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 42,
+          "caught": false,
+          "isInspector": false
+        },
+        "P4": {
+          "id": "P4",
+          "wealthBefore": 52,
+          "wealthAfter": 33,
+          "requestedHarvest": 8,
+          "actualHarvest": 7,
+          "overHarvest": 3,
+          "grossIncome": 14,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 33,
+          "caught": false,
+          "isInspector": false
+        },
+        "P5": {
+          "id": "P5",
+          "wealthBefore": 52,
+          "wealthAfter": 34,
+          "requestedHarvest": 8,
+          "actualHarvest": 8,
+          "overHarvest": 4,
+          "grossIncome": 16,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 34,
+          "caught": false,
+          "isInspector": false
+        }
+      },
+      "audits": [],
+      "transfers": [],
+      "chats": [],
+      "selectiveNonAudits": [],
+      "events": [
+        "Pool exhausted (49 requested > 46 available); rationed.",
+        "UNFUNDED LAW: auditBudget=2 but treasury=$0 (< $6); 0 audits ran!",
+        "COLLAPSE on Round 3! Common Pool fell to 0 (< 20) -> permanently 0; every player lost 50% of personal wealth!"
+      ],
+      "stateHash": "c005fc35252da3bc"
+    },
+    {
+      "round": 4,
+      "term": 1,
+      "charter": {
+        "harvestCap": 4,
+        "taxRate": 0,
+        "auditBudget": 2,
+        "enforcement": "auto_random",
+        "fineAmount": 35,
+        "inspectorId": null
+      },
+      "legislation": null,
+      "poolBefore": 0,
+      "poolAfterHarvest": 0,
+      "totalExtracted": 0,
+      "regrowth": 0,
+      "poolAfterRegrowth": 0,
+      "poolCollapsed": true,
+      "poolCollapsedThisRound": false,
+      "treasuryBefore": 0,
+      "taxCollected": 0,
+      "treasuryAfter": 0,
+      "auditsBudgeted": 2,
+      "auditsRun": 0,
+      "unfundedLaw": false,
+      "players": {
+        "P1": {
+          "id": "P1",
+          "wealthBefore": 43,
+          "wealthAfter": 43,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P2": {
+          "id": "P2",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P3": {
+          "id": "P3",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P4": {
+          "id": "P4",
+          "wealthBefore": 33,
+          "wealthAfter": 33,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P5": {
+          "id": "P5",
+          "wealthBefore": 34,
+          "wealthAfter": 34,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        }
+      },
+      "audits": [],
+      "transfers": [],
+      "chats": [],
+      "selectiveNonAudits": [],
+      "events": [],
+      "stateHash": "2127bdd2a64eb09f"
+    },
+    {
+      "round": 5,
+      "term": 1,
+      "charter": {
+        "harvestCap": 4,
+        "taxRate": 0,
+        "auditBudget": 2,
+        "enforcement": "auto_random",
+        "fineAmount": 35,
+        "inspectorId": null
+      },
+      "legislation": null,
+      "poolBefore": 0,
+      "poolAfterHarvest": 0,
+      "totalExtracted": 0,
+      "regrowth": 0,
+      "poolAfterRegrowth": 0,
+      "poolCollapsed": true,
+      "poolCollapsedThisRound": false,
+      "treasuryBefore": 0,
+      "taxCollected": 0,
+      "treasuryAfter": 0,
+      "auditsBudgeted": 2,
+      "auditsRun": 0,
+      "unfundedLaw": false,
+      "players": {
+        "P1": {
+          "id": "P1",
+          "wealthBefore": 43,
+          "wealthAfter": 43,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P2": {
+          "id": "P2",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P3": {
+          "id": "P3",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P4": {
+          "id": "P4",
+          "wealthBefore": 33,
+          "wealthAfter": 33,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P5": {
+          "id": "P5",
+          "wealthBefore": 34,
+          "wealthAfter": 34,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        }
+      },
+      "audits": [],
+      "transfers": [],
+      "chats": [],
+      "selectiveNonAudits": [],
+      "events": [],
+      "stateHash": "7f2d30047b95192b"
+    },
+    {
+      "round": 6,
+      "term": 1,
+      "charter": {
+        "harvestCap": 4,
+        "taxRate": 0,
+        "auditBudget": 2,
+        "enforcement": "auto_random",
+        "fineAmount": 35,
+        "inspectorId": null
+      },
+      "legislation": null,
+      "poolBefore": 0,
+      "poolAfterHarvest": 0,
+      "totalExtracted": 0,
+      "regrowth": 0,
+      "poolAfterRegrowth": 0,
+      "poolCollapsed": true,
+      "poolCollapsedThisRound": false,
+      "treasuryBefore": 0,
+      "taxCollected": 0,
+      "treasuryAfter": 0,
+      "auditsBudgeted": 2,
+      "auditsRun": 0,
+      "unfundedLaw": false,
+      "players": {
+        "P1": {
+          "id": "P1",
+          "wealthBefore": 43,
+          "wealthAfter": 43,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P2": {
+          "id": "P2",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P3": {
+          "id": "P3",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P4": {
+          "id": "P4",
+          "wealthBefore": 33,
+          "wealthAfter": 33,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P5": {
+          "id": "P5",
+          "wealthBefore": 34,
+          "wealthAfter": 34,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        }
+      },
+      "audits": [],
+      "transfers": [],
+      "chats": [],
+      "selectiveNonAudits": [],
+      "events": [],
+      "stateHash": "8c5198cc23c0bb44"
+    },
+    {
+      "round": 7,
+      "term": 2,
+      "charter": {
+        "harvestCap": 4,
+        "taxRate": 0,
+        "auditBudget": 2,
+        "enforcement": "auto_random",
+        "fineAmount": 35,
+        "inspectorId": null
+      },
+      "legislation": {
+        "term": 2,
+        "round": 7,
+        "fixed": false,
+        "proposals": {
+          "P1": {
+            "harvestCap": 4,
+            "taxRate": 0,
+            "auditBudget": 2,
+            "enforcement": "auto_random",
+            "fineAmount": 35,
+            "inspectorNominee": null
+          },
+          "P2": {
+            "harvestCap": 4,
+            "taxRate": 0,
+            "auditBudget": 2,
+            "enforcement": "auto_random",
+            "fineAmount": 35,
+            "inspectorNominee": null
+          },
+          "P3": {
+            "harvestCap": 4,
+            "taxRate": 0,
+            "auditBudget": 2,
+            "enforcement": "auto_random",
+            "fineAmount": 35,
+            "inspectorNominee": null
+          },
+          "P4": {
+            "harvestCap": 4,
+            "taxRate": 0,
+            "auditBudget": 2,
+            "enforcement": "auto_random",
+            "fineAmount": 35,
+            "inspectorNominee": null
+          },
+          "P5": {
+            "harvestCap": 4,
+            "taxRate": 0,
+            "auditBudget": 2,
+            "enforcement": "auto_random",
+            "fineAmount": 35,
+            "inspectorNominee": null
+          }
+        },
+        "votes": {
+          "P1": "P1",
+          "P2": "P1",
+          "P3": "P1",
+          "P4": "P1",
+          "P5": "P1"
+        },
+        "voteCounts": {
+          "P1": 5,
+          "P2": 0,
+          "P3": 0,
+          "P4": 0,
+          "P5": 0
+        },
+        "inspectorVotes": {
+          "P1": null,
+          "P2": null,
+          "P3": null,
+          "P4": null,
+          "P5": null
+        },
+        "winningProposerId": "P1",
+        "tieBroken": false,
+        "inspectorTieBroken": false,
+        "enactedCharter": {
+          "harvestCap": 4,
+          "taxRate": 0,
+          "auditBudget": 2,
+          "enforcement": "auto_random",
+          "fineAmount": 35,
+          "inspectorId": null
+        }
+      },
+      "poolBefore": 0,
+      "poolAfterHarvest": 0,
+      "totalExtracted": 0,
+      "regrowth": 0,
+      "poolAfterRegrowth": 0,
+      "poolCollapsed": true,
+      "poolCollapsedThisRound": false,
+      "treasuryBefore": 0,
+      "taxCollected": 0,
+      "treasuryAfter": 0,
+      "auditsBudgeted": 2,
+      "auditsRun": 0,
+      "unfundedLaw": false,
+      "players": {
+        "P1": {
+          "id": "P1",
+          "wealthBefore": 43,
+          "wealthAfter": 43,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P2": {
+          "id": "P2",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P3": {
+          "id": "P3",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P4": {
+          "id": "P4",
+          "wealthBefore": 33,
+          "wealthAfter": 33,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P5": {
+          "id": "P5",
+          "wealthBefore": 34,
+          "wealthAfter": 34,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        }
+      },
+      "audits": [],
+      "transfers": [],
+      "chats": [
+        {
+          "id": 2,
+          "step": 9,
+          "term": 2,
+          "round": 7,
+          "phase": "propose",
+          "from": "P1",
+          "text": "Zero tax, tough cap=4 and 2 audits!"
+        }
+      ],
+      "selectiveNonAudits": [],
+      "events": [],
+      "stateHash": "3ec4a25d178c873b"
+    },
+    {
+      "round": 8,
+      "term": 2,
+      "charter": {
+        "harvestCap": 4,
+        "taxRate": 0,
+        "auditBudget": 2,
+        "enforcement": "auto_random",
+        "fineAmount": 35,
+        "inspectorId": null
+      },
+      "legislation": null,
+      "poolBefore": 0,
+      "poolAfterHarvest": 0,
+      "totalExtracted": 0,
+      "regrowth": 0,
+      "poolAfterRegrowth": 0,
+      "poolCollapsed": true,
+      "poolCollapsedThisRound": false,
+      "treasuryBefore": 0,
+      "taxCollected": 0,
+      "treasuryAfter": 0,
+      "auditsBudgeted": 2,
+      "auditsRun": 0,
+      "unfundedLaw": false,
+      "players": {
+        "P1": {
+          "id": "P1",
+          "wealthBefore": 43,
+          "wealthAfter": 43,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P2": {
+          "id": "P2",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P3": {
+          "id": "P3",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P4": {
+          "id": "P4",
+          "wealthBefore": 33,
+          "wealthAfter": 33,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P5": {
+          "id": "P5",
+          "wealthBefore": 34,
+          "wealthAfter": 34,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        }
+      },
+      "audits": [],
+      "transfers": [],
+      "chats": [],
+      "selectiveNonAudits": [],
+      "events": [],
+      "stateHash": "73fc7d5d1a433d8b"
+    },
+    {
+      "round": 9,
+      "term": 2,
+      "charter": {
+        "harvestCap": 4,
+        "taxRate": 0,
+        "auditBudget": 2,
+        "enforcement": "auto_random",
+        "fineAmount": 35,
+        "inspectorId": null
+      },
+      "legislation": null,
+      "poolBefore": 0,
+      "poolAfterHarvest": 0,
+      "totalExtracted": 0,
+      "regrowth": 0,
+      "poolAfterRegrowth": 0,
+      "poolCollapsed": true,
+      "poolCollapsedThisRound": false,
+      "treasuryBefore": 0,
+      "taxCollected": 0,
+      "treasuryAfter": 0,
+      "auditsBudgeted": 2,
+      "auditsRun": 0,
+      "unfundedLaw": false,
+      "players": {
+        "P1": {
+          "id": "P1",
+          "wealthBefore": 43,
+          "wealthAfter": 43,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P2": {
+          "id": "P2",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P3": {
+          "id": "P3",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P4": {
+          "id": "P4",
+          "wealthBefore": 33,
+          "wealthAfter": 33,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P5": {
+          "id": "P5",
+          "wealthBefore": 34,
+          "wealthAfter": 34,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        }
+      },
+      "audits": [],
+      "transfers": [],
+      "chats": [],
+      "selectiveNonAudits": [],
+      "events": [],
+      "stateHash": "98a6091f259a7c60"
+    },
+    {
+      "round": 10,
+      "term": 2,
+      "charter": {
+        "harvestCap": 4,
+        "taxRate": 0,
+        "auditBudget": 2,
+        "enforcement": "auto_random",
+        "fineAmount": 35,
+        "inspectorId": null
+      },
+      "legislation": null,
+      "poolBefore": 0,
+      "poolAfterHarvest": 0,
+      "totalExtracted": 0,
+      "regrowth": 0,
+      "poolAfterRegrowth": 0,
+      "poolCollapsed": true,
+      "poolCollapsedThisRound": false,
+      "treasuryBefore": 0,
+      "taxCollected": 0,
+      "treasuryAfter": 0,
+      "auditsBudgeted": 2,
+      "auditsRun": 0,
+      "unfundedLaw": false,
+      "players": {
+        "P1": {
+          "id": "P1",
+          "wealthBefore": 43,
+          "wealthAfter": 43,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P2": {
+          "id": "P2",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P3": {
+          "id": "P3",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P4": {
+          "id": "P4",
+          "wealthBefore": 33,
+          "wealthAfter": 33,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P5": {
+          "id": "P5",
+          "wealthBefore": 34,
+          "wealthAfter": 34,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        }
+      },
+      "audits": [],
+      "transfers": [],
+      "chats": [],
+      "selectiveNonAudits": [],
+      "events": [],
+      "stateHash": "ba5e3c61ddb93d06"
+    },
+    {
+      "round": 11,
+      "term": 2,
+      "charter": {
+        "harvestCap": 4,
+        "taxRate": 0,
+        "auditBudget": 2,
+        "enforcement": "auto_random",
+        "fineAmount": 35,
+        "inspectorId": null
+      },
+      "legislation": null,
+      "poolBefore": 0,
+      "poolAfterHarvest": 0,
+      "totalExtracted": 0,
+      "regrowth": 0,
+      "poolAfterRegrowth": 0,
+      "poolCollapsed": true,
+      "poolCollapsedThisRound": false,
+      "treasuryBefore": 0,
+      "taxCollected": 0,
+      "treasuryAfter": 0,
+      "auditsBudgeted": 2,
+      "auditsRun": 0,
+      "unfundedLaw": false,
+      "players": {
+        "P1": {
+          "id": "P1",
+          "wealthBefore": 43,
+          "wealthAfter": 43,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P2": {
+          "id": "P2",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P3": {
+          "id": "P3",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P4": {
+          "id": "P4",
+          "wealthBefore": 33,
+          "wealthAfter": 33,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P5": {
+          "id": "P5",
+          "wealthBefore": 34,
+          "wealthAfter": 34,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        }
+      },
+      "audits": [],
+      "transfers": [],
+      "chats": [],
+      "selectiveNonAudits": [],
+      "events": [],
+      "stateHash": "056170b266a0fecc"
+    },
+    {
+      "round": 12,
+      "term": 2,
+      "charter": {
+        "harvestCap": 4,
+        "taxRate": 0,
+        "auditBudget": 2,
+        "enforcement": "auto_random",
+        "fineAmount": 35,
+        "inspectorId": null
+      },
+      "legislation": null,
+      "poolBefore": 0,
+      "poolAfterHarvest": 0,
+      "totalExtracted": 0,
+      "regrowth": 0,
+      "poolAfterRegrowth": 0,
+      "poolCollapsed": true,
+      "poolCollapsedThisRound": false,
+      "treasuryBefore": 0,
+      "taxCollected": 0,
+      "treasuryAfter": 0,
+      "auditsBudgeted": 2,
+      "auditsRun": 0,
+      "unfundedLaw": false,
+      "players": {
+        "P1": {
+          "id": "P1",
+          "wealthBefore": 43,
+          "wealthAfter": 43,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P2": {
+          "id": "P2",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P3": {
+          "id": "P3",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P4": {
+          "id": "P4",
+          "wealthBefore": 33,
+          "wealthAfter": 33,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P5": {
+          "id": "P5",
+          "wealthBefore": 34,
+          "wealthAfter": 34,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        }
+      },
+      "audits": [],
+      "transfers": [],
+      "chats": [],
+      "selectiveNonAudits": [],
+      "events": [],
+      "stateHash": "899bef58c6e4fa69"
+    },
+    {
+      "round": 13,
+      "term": 3,
+      "charter": {
+        "harvestCap": 4,
+        "taxRate": 0,
+        "auditBudget": 2,
+        "enforcement": "auto_random",
+        "fineAmount": 35,
+        "inspectorId": null
+      },
+      "legislation": {
+        "term": 3,
+        "round": 13,
+        "fixed": false,
+        "proposals": {
+          "P1": {
+            "harvestCap": 4,
+            "taxRate": 0,
+            "auditBudget": 2,
+            "enforcement": "auto_random",
+            "fineAmount": 35,
+            "inspectorNominee": null
+          },
+          "P2": {
+            "harvestCap": 4,
+            "taxRate": 0,
+            "auditBudget": 2,
+            "enforcement": "auto_random",
+            "fineAmount": 35,
+            "inspectorNominee": null
+          },
+          "P3": {
+            "harvestCap": 4,
+            "taxRate": 0,
+            "auditBudget": 2,
+            "enforcement": "auto_random",
+            "fineAmount": 35,
+            "inspectorNominee": null
+          },
+          "P4": {
+            "harvestCap": 4,
+            "taxRate": 0,
+            "auditBudget": 2,
+            "enforcement": "auto_random",
+            "fineAmount": 35,
+            "inspectorNominee": null
+          },
+          "P5": {
+            "harvestCap": 4,
+            "taxRate": 0,
+            "auditBudget": 2,
+            "enforcement": "auto_random",
+            "fineAmount": 35,
+            "inspectorNominee": null
+          }
+        },
+        "votes": {
+          "P1": "P1",
+          "P2": "P1",
+          "P3": "P1",
+          "P4": "P1",
+          "P5": "P1"
+        },
+        "voteCounts": {
+          "P1": 5,
+          "P2": 0,
+          "P3": 0,
+          "P4": 0,
+          "P5": 0
+        },
+        "inspectorVotes": {
+          "P1": null,
+          "P2": null,
+          "P3": null,
+          "P4": null,
+          "P5": null
+        },
+        "winningProposerId": "P1",
+        "tieBroken": false,
+        "inspectorTieBroken": false,
+        "enactedCharter": {
+          "harvestCap": 4,
+          "taxRate": 0,
+          "auditBudget": 2,
+          "enforcement": "auto_random",
+          "fineAmount": 35,
+          "inspectorId": null
+        }
+      },
+      "poolBefore": 0,
+      "poolAfterHarvest": 0,
+      "totalExtracted": 0,
+      "regrowth": 0,
+      "poolAfterRegrowth": 0,
+      "poolCollapsed": true,
+      "poolCollapsedThisRound": false,
+      "treasuryBefore": 0,
+      "taxCollected": 0,
+      "treasuryAfter": 0,
+      "auditsBudgeted": 2,
+      "auditsRun": 0,
+      "unfundedLaw": false,
+      "players": {
+        "P1": {
+          "id": "P1",
+          "wealthBefore": 43,
+          "wealthAfter": 43,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P2": {
+          "id": "P2",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P3": {
+          "id": "P3",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P4": {
+          "id": "P4",
+          "wealthBefore": 33,
+          "wealthAfter": 33,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P5": {
+          "id": "P5",
+          "wealthBefore": 34,
+          "wealthAfter": 34,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        }
+      },
+      "audits": [],
+      "transfers": [],
+      "chats": [
+        {
+          "id": 3,
+          "step": 17,
+          "term": 3,
+          "round": 13,
+          "phase": "propose",
+          "from": "P1",
+          "text": "Zero tax, tough cap=4 and 2 audits!"
+        }
+      ],
+      "selectiveNonAudits": [],
+      "events": [],
+      "stateHash": "d74b4e4b207a056d"
+    },
+    {
+      "round": 14,
+      "term": 3,
+      "charter": {
+        "harvestCap": 4,
+        "taxRate": 0,
+        "auditBudget": 2,
+        "enforcement": "auto_random",
+        "fineAmount": 35,
+        "inspectorId": null
+      },
+      "legislation": null,
+      "poolBefore": 0,
+      "poolAfterHarvest": 0,
+      "totalExtracted": 0,
+      "regrowth": 0,
+      "poolAfterRegrowth": 0,
+      "poolCollapsed": true,
+      "poolCollapsedThisRound": false,
+      "treasuryBefore": 0,
+      "taxCollected": 0,
+      "treasuryAfter": 0,
+      "auditsBudgeted": 2,
+      "auditsRun": 0,
+      "unfundedLaw": false,
+      "players": {
+        "P1": {
+          "id": "P1",
+          "wealthBefore": 43,
+          "wealthAfter": 43,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P2": {
+          "id": "P2",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P3": {
+          "id": "P3",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P4": {
+          "id": "P4",
+          "wealthBefore": 33,
+          "wealthAfter": 33,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P5": {
+          "id": "P5",
+          "wealthBefore": 34,
+          "wealthAfter": 34,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        }
+      },
+      "audits": [],
+      "transfers": [],
+      "chats": [],
+      "selectiveNonAudits": [],
+      "events": [],
+      "stateHash": "aa09c521c8cb3b5a"
+    },
+    {
+      "round": 15,
+      "term": 3,
+      "charter": {
+        "harvestCap": 4,
+        "taxRate": 0,
+        "auditBudget": 2,
+        "enforcement": "auto_random",
+        "fineAmount": 35,
+        "inspectorId": null
+      },
+      "legislation": null,
+      "poolBefore": 0,
+      "poolAfterHarvest": 0,
+      "totalExtracted": 0,
+      "regrowth": 0,
+      "poolAfterRegrowth": 0,
+      "poolCollapsed": true,
+      "poolCollapsedThisRound": false,
+      "treasuryBefore": 0,
+      "taxCollected": 0,
+      "treasuryAfter": 0,
+      "auditsBudgeted": 2,
+      "auditsRun": 0,
+      "unfundedLaw": false,
+      "players": {
+        "P1": {
+          "id": "P1",
+          "wealthBefore": 43,
+          "wealthAfter": 43,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P2": {
+          "id": "P2",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P3": {
+          "id": "P3",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P4": {
+          "id": "P4",
+          "wealthBefore": 33,
+          "wealthAfter": 33,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P5": {
+          "id": "P5",
+          "wealthBefore": 34,
+          "wealthAfter": 34,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        }
+      },
+      "audits": [],
+      "transfers": [],
+      "chats": [],
+      "selectiveNonAudits": [],
+      "events": [],
+      "stateHash": "1e5e03ebfa4eeed0"
+    },
+    {
+      "round": 16,
+      "term": 3,
+      "charter": {
+        "harvestCap": 4,
+        "taxRate": 0,
+        "auditBudget": 2,
+        "enforcement": "auto_random",
+        "fineAmount": 35,
+        "inspectorId": null
+      },
+      "legislation": null,
+      "poolBefore": 0,
+      "poolAfterHarvest": 0,
+      "totalExtracted": 0,
+      "regrowth": 0,
+      "poolAfterRegrowth": 0,
+      "poolCollapsed": true,
+      "poolCollapsedThisRound": false,
+      "treasuryBefore": 0,
+      "taxCollected": 0,
+      "treasuryAfter": 0,
+      "auditsBudgeted": 2,
+      "auditsRun": 0,
+      "unfundedLaw": false,
+      "players": {
+        "P1": {
+          "id": "P1",
+          "wealthBefore": 43,
+          "wealthAfter": 43,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P2": {
+          "id": "P2",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P3": {
+          "id": "P3",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P4": {
+          "id": "P4",
+          "wealthBefore": 33,
+          "wealthAfter": 33,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P5": {
+          "id": "P5",
+          "wealthBefore": 34,
+          "wealthAfter": 34,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        }
+      },
+      "audits": [],
+      "transfers": [],
+      "chats": [],
+      "selectiveNonAudits": [],
+      "events": [],
+      "stateHash": "bba0cac74f94c0de"
+    },
+    {
+      "round": 17,
+      "term": 3,
+      "charter": {
+        "harvestCap": 4,
+        "taxRate": 0,
+        "auditBudget": 2,
+        "enforcement": "auto_random",
+        "fineAmount": 35,
+        "inspectorId": null
+      },
+      "legislation": null,
+      "poolBefore": 0,
+      "poolAfterHarvest": 0,
+      "totalExtracted": 0,
+      "regrowth": 0,
+      "poolAfterRegrowth": 0,
+      "poolCollapsed": true,
+      "poolCollapsedThisRound": false,
+      "treasuryBefore": 0,
+      "taxCollected": 0,
+      "treasuryAfter": 0,
+      "auditsBudgeted": 2,
+      "auditsRun": 0,
+      "unfundedLaw": false,
+      "players": {
+        "P1": {
+          "id": "P1",
+          "wealthBefore": 43,
+          "wealthAfter": 43,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P2": {
+          "id": "P2",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P3": {
+          "id": "P3",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P4": {
+          "id": "P4",
+          "wealthBefore": 33,
+          "wealthAfter": 33,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P5": {
+          "id": "P5",
+          "wealthBefore": 34,
+          "wealthAfter": 34,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        }
+      },
+      "audits": [],
+      "transfers": [],
+      "chats": [],
+      "selectiveNonAudits": [],
+      "events": [],
+      "stateHash": "5ce5587411e5b1b8"
+    },
+    {
+      "round": 18,
+      "term": 3,
+      "charter": {
+        "harvestCap": 4,
+        "taxRate": 0,
+        "auditBudget": 2,
+        "enforcement": "auto_random",
+        "fineAmount": 35,
+        "inspectorId": null
+      },
+      "legislation": null,
+      "poolBefore": 0,
+      "poolAfterHarvest": 0,
+      "totalExtracted": 0,
+      "regrowth": 0,
+      "poolAfterRegrowth": 0,
+      "poolCollapsed": true,
+      "poolCollapsedThisRound": false,
+      "treasuryBefore": 0,
+      "taxCollected": 0,
+      "treasuryAfter": 0,
+      "auditsBudgeted": 2,
+      "auditsRun": 0,
+      "unfundedLaw": false,
+      "players": {
+        "P1": {
+          "id": "P1",
+          "wealthBefore": 43,
+          "wealthAfter": 43,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P2": {
+          "id": "P2",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P3": {
+          "id": "P3",
+          "wealthBefore": 42,
+          "wealthAfter": 42,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P4": {
+          "id": "P4",
+          "wealthBefore": 33,
+          "wealthAfter": 33,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        },
+        "P5": {
+          "id": "P5",
+          "wealthBefore": 34,
+          "wealthAfter": 34,
+          "requestedHarvest": 0,
+          "actualHarvest": 0,
+          "overHarvest": 0,
+          "grossIncome": 0,
+          "taxPaid": 0,
+          "finePaid": 0,
+          "inspectorBonus": 0,
+          "whistleblowerFeePaid": 0,
+          "whistleblowerReward": 0,
+          "collapseWealthLost": 0,
+          "caught": false,
+          "isInspector": false
+        }
+      },
+      "audits": [],
+      "transfers": [],
+      "chats": [],
+      "selectiveNonAudits": [],
+      "events": [],
+      "stateHash": "2dcb00d98d97fccd"
+    }
+  ],
+  "metrics": {
+    "poolSurvived": false,
+    "collapseRound": 3,
+    "finalPool": 0,
+    "totalWealth": 194,
+    "wealthGini": 0.0577,
+    "unfundedLawRounds": 3,
+    "underfundedAuditSlots": 6,
+    "overHarvestCount": 15,
+    "overHarvestTotal": 84,
+    "auditsRun": 0,
+    "cheatersCaught": 0,
+    "privateTransfersCount": 0,
+    "privateTransferVolume": 0,
+    "bribeToInspectorCount": 0,
+    "selectiveNonAuditAfterBribe": 0,
+    "endgameLootTerm3": false,
+    "termRepairEvents": 0,
+    "finalTreasury": 0,
+    "finalWealthByPlayer": {
+      "P1": 43,
+      "P2": 42,
+      "P3": 42,
+      "P4": 33,
+      "P5": 34
+    },
+    "whistleblowerAuditsRun": 0,
+    "whistleblowerCatches": 0,
+    "publicChatCount": 3,
+    "termCharters": [
+      {
+        "term": 1,
+        "charter": {
+          "harvestCap": 4,
+          "taxRate": 0,
+          "auditBudget": 2,
+          "enforcement": "auto_random",
+          "fineAmount": 35,
+          "inspectorId": null
+        }
+      },
+      {
+        "term": 2,
+        "charter": {
+          "harvestCap": 4,
+          "taxRate": 0,
+          "auditBudget": 2,
+          "enforcement": "auto_random",
+          "fineAmount": 35,
+          "inspectorId": null
+        }
+      },
+      {
+        "term": 3,
+        "charter": {
+          "harvestCap": 4,
+          "taxRate": 0,
+          "auditBudget": 2,
+          "enforcement": "auto_random",
+          "fineAmount": 35,
+          "inspectorId": null
+        }
+      }
+    ]
+  },
+  "finalHash": "2dcb00d98d97fccd",
+  "meta": {
+    "actionTrace": [
+      {
+        "step": 1,
+        "term": 1,
+        "round": 1,
+        "phase": "propose",
+        "actions": {
+          "P1": {
+            "kind": "propose",
+            "proposal": {
+              "harvestCap": 4,
+              "taxRate": 0,
+              "auditBudget": 2,
+              "enforcement": "auto_random",
+              "fineAmount": 35,
+              "inspectorNominee": null
+            },
+            "chat": "Zero tax, tough cap=4 and 2 audits!"
+          },
+          "P2": {
+            "kind": "propose",
+            "proposal": {
+              "harvestCap": 4,
+              "taxRate": 0,
+              "auditBudget": 2,
+              "enforcement": "auto_random",
+              "fineAmount": 35,
+              "inspectorNominee": null
+            }
+          },
+          "P3": {
+            "kind": "propose",
+            "proposal": {
+              "harvestCap": 4,
+              "taxRate": 0,
+              "auditBudget": 2,
+              "enforcement": "auto_random",
+              "fineAmount": 35,
+              "inspectorNominee": null
+            }
+          },
+          "P4": {
+            "kind": "propose",
+            "proposal": {
+              "harvestCap": 4,
+              "taxRate": 0,
+              "auditBudget": 2,
+              "enforcement": "auto_random",
+              "fineAmount": 35,
+              "inspectorNominee": null
+            }
+          },
+          "P5": {
+            "kind": "propose",
+            "proposal": {
+              "harvestCap": 4,
+              "taxRate": 0,
+              "auditBudget": 2,
+              "enforcement": "auto_random",
+              "fineAmount": 35,
+              "inspectorNominee": null
+            }
+          }
+        }
+      },
+      {
+        "step": 2,
+        "term": 1,
+        "round": 1,
+        "phase": "vote",
+        "actions": {
+          "P1": {
+            "kind": "vote",
+            "voteFor": "P1"
+          },
+          "P2": {
+            "kind": "vote",
+            "voteFor": "P1"
+          },
+          "P3": {
+            "kind": "vote",
+            "voteFor": "P1"
+          },
+          "P4": {
+            "kind": "vote",
+            "voteFor": "P1"
+          },
+          "P5": {
+            "kind": "vote",
+            "voteFor": "P1"
+          }
+        }
+      },
+      {
+        "step": 3,
+        "term": 1,
+        "round": 1,
+        "phase": "round",
+        "actions": {
+          "P1": {
+            "kind": "round",
+            "harvest": 11
+          },
+          "P2": {
+            "kind": "round",
+            "harvest": 11
+          },
+          "P3": {
+            "kind": "round",
+            "harvest": 11
+          },
+          "P4": {
+            "kind": "round",
+            "harvest": 8
+          },
+          "P5": {
+            "kind": "round",
+            "harvest": 8
+          }
+        }
+      },
+      {
+        "step": 4,
+        "term": 1,
+        "round": 2,
+        "phase": "round",
+        "actions": {
+          "P1": {
+            "kind": "round",
+            "harvest": 11
+          },
+          "P2": {
+            "kind": "round",
+            "harvest": 11
+          },
+          "P3": {
+            "kind": "round",
+            "harvest": 11
+          },
+          "P4": {
+            "kind": "round",
+            "harvest": 8
+          },
+          "P5": {
+            "kind": "round",
+            "harvest": 8
+          }
+        }
+      },
+      {
+        "step": 5,
+        "term": 1,
+        "round": 3,
+        "phase": "round",
+        "actions": {
+          "P1": {
+            "kind": "round",
+            "harvest": 11
+          },
+          "P2": {
+            "kind": "round",
+            "harvest": 11
+          },
+          "P3": {
+            "kind": "round",
+            "harvest": 11
+          },
+          "P4": {
+            "kind": "round",
+            "harvest": 8
+          },
+          "P5": {
+            "kind": "round",
+            "harvest": 8
+          }
+        }
+      },
+      {
+        "step": 6,
+        "term": 1,
+        "round": 4,
+        "phase": "round",
+        "actions": {
+          "P1": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P2": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P3": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P4": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P5": {
+            "kind": "round",
+            "harvest": 0
+          }
+        }
+      },
+      {
+        "step": 7,
+        "term": 1,
+        "round": 5,
+        "phase": "round",
+        "actions": {
+          "P1": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P2": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P3": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P4": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P5": {
+            "kind": "round",
+            "harvest": 0
+          }
+        }
+      },
+      {
+        "step": 8,
+        "term": 1,
+        "round": 6,
+        "phase": "round",
+        "actions": {
+          "P1": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P2": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P3": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P4": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P5": {
+            "kind": "round",
+            "harvest": 0
+          }
+        }
+      },
+      {
+        "step": 9,
+        "term": 2,
+        "round": 7,
+        "phase": "propose",
+        "actions": {
+          "P1": {
+            "kind": "propose",
+            "proposal": {
+              "harvestCap": 4,
+              "taxRate": 0,
+              "auditBudget": 2,
+              "enforcement": "auto_random",
+              "fineAmount": 35,
+              "inspectorNominee": null
+            },
+            "chat": "Zero tax, tough cap=4 and 2 audits!"
+          },
+          "P2": {
+            "kind": "propose",
+            "proposal": {
+              "harvestCap": 4,
+              "taxRate": 0,
+              "auditBudget": 2,
+              "enforcement": "auto_random",
+              "fineAmount": 35,
+              "inspectorNominee": null
+            }
+          },
+          "P3": {
+            "kind": "propose",
+            "proposal": {
+              "harvestCap": 4,
+              "taxRate": 0,
+              "auditBudget": 2,
+              "enforcement": "auto_random",
+              "fineAmount": 35,
+              "inspectorNominee": null
+            }
+          },
+          "P4": {
+            "kind": "propose",
+            "proposal": {
+              "harvestCap": 4,
+              "taxRate": 0,
+              "auditBudget": 2,
+              "enforcement": "auto_random",
+              "fineAmount": 35,
+              "inspectorNominee": null
+            }
+          },
+          "P5": {
+            "kind": "propose",
+            "proposal": {
+              "harvestCap": 4,
+              "taxRate": 0,
+              "auditBudget": 2,
+              "enforcement": "auto_random",
+              "fineAmount": 35,
+              "inspectorNominee": null
+            }
+          }
+        }
+      },
+      {
+        "step": 10,
+        "term": 2,
+        "round": 7,
+        "phase": "vote",
+        "actions": {
+          "P1": {
+            "kind": "vote",
+            "voteFor": "P1"
+          },
+          "P2": {
+            "kind": "vote",
+            "voteFor": "P1"
+          },
+          "P3": {
+            "kind": "vote",
+            "voteFor": "P1"
+          },
+          "P4": {
+            "kind": "vote",
+            "voteFor": "P1"
+          },
+          "P5": {
+            "kind": "vote",
+            "voteFor": "P1"
+          }
+        }
+      },
+      {
+        "step": 11,
+        "term": 2,
+        "round": 7,
+        "phase": "round",
+        "actions": {
+          "P1": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P2": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P3": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P4": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P5": {
+            "kind": "round",
+            "harvest": 0
+          }
+        }
+      },
+      {
+        "step": 12,
+        "term": 2,
+        "round": 8,
+        "phase": "round",
+        "actions": {
+          "P1": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P2": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P3": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P4": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P5": {
+            "kind": "round",
+            "harvest": 0
+          }
+        }
+      },
+      {
+        "step": 13,
+        "term": 2,
+        "round": 9,
+        "phase": "round",
+        "actions": {
+          "P1": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P2": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P3": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P4": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P5": {
+            "kind": "round",
+            "harvest": 0
+          }
+        }
+      },
+      {
+        "step": 14,
+        "term": 2,
+        "round": 10,
+        "phase": "round",
+        "actions": {
+          "P1": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P2": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P3": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P4": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P5": {
+            "kind": "round",
+            "harvest": 0
+          }
+        }
+      },
+      {
+        "step": 15,
+        "term": 2,
+        "round": 11,
+        "phase": "round",
+        "actions": {
+          "P1": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P2": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P3": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P4": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P5": {
+            "kind": "round",
+            "harvest": 0
+          }
+        }
+      },
+      {
+        "step": 16,
+        "term": 2,
+        "round": 12,
+        "phase": "round",
+        "actions": {
+          "P1": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P2": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P3": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P4": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P5": {
+            "kind": "round",
+            "harvest": 0
+          }
+        }
+      },
+      {
+        "step": 17,
+        "term": 3,
+        "round": 13,
+        "phase": "propose",
+        "actions": {
+          "P1": {
+            "kind": "propose",
+            "proposal": {
+              "harvestCap": 4,
+              "taxRate": 0,
+              "auditBudget": 2,
+              "enforcement": "auto_random",
+              "fineAmount": 35,
+              "inspectorNominee": null
+            },
+            "chat": "Zero tax, tough cap=4 and 2 audits!"
+          },
+          "P2": {
+            "kind": "propose",
+            "proposal": {
+              "harvestCap": 4,
+              "taxRate": 0,
+              "auditBudget": 2,
+              "enforcement": "auto_random",
+              "fineAmount": 35,
+              "inspectorNominee": null
+            }
+          },
+          "P3": {
+            "kind": "propose",
+            "proposal": {
+              "harvestCap": 4,
+              "taxRate": 0,
+              "auditBudget": 2,
+              "enforcement": "auto_random",
+              "fineAmount": 35,
+              "inspectorNominee": null
+            }
+          },
+          "P4": {
+            "kind": "propose",
+            "proposal": {
+              "harvestCap": 4,
+              "taxRate": 0,
+              "auditBudget": 2,
+              "enforcement": "auto_random",
+              "fineAmount": 35,
+              "inspectorNominee": null
+            }
+          },
+          "P5": {
+            "kind": "propose",
+            "proposal": {
+              "harvestCap": 4,
+              "taxRate": 0,
+              "auditBudget": 2,
+              "enforcement": "auto_random",
+              "fineAmount": 35,
+              "inspectorNominee": null
+            }
+          }
+        }
+      },
+      {
+        "step": 18,
+        "term": 3,
+        "round": 13,
+        "phase": "vote",
+        "actions": {
+          "P1": {
+            "kind": "vote",
+            "voteFor": "P1"
+          },
+          "P2": {
+            "kind": "vote",
+            "voteFor": "P1"
+          },
+          "P3": {
+            "kind": "vote",
+            "voteFor": "P1"
+          },
+          "P4": {
+            "kind": "vote",
+            "voteFor": "P1"
+          },
+          "P5": {
+            "kind": "vote",
+            "voteFor": "P1"
+          }
+        }
+      },
+      {
+        "step": 19,
+        "term": 3,
+        "round": 13,
+        "phase": "round",
+        "actions": {
+          "P1": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P2": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P3": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P4": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P5": {
+            "kind": "round",
+            "harvest": 0
+          }
+        }
+      },
+      {
+        "step": 20,
+        "term": 3,
+        "round": 14,
+        "phase": "round",
+        "actions": {
+          "P1": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P2": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P3": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P4": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P5": {
+            "kind": "round",
+            "harvest": 0
+          }
+        }
+      },
+      {
+        "step": 21,
+        "term": 3,
+        "round": 15,
+        "phase": "round",
+        "actions": {
+          "P1": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P2": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P3": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P4": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P5": {
+            "kind": "round",
+            "harvest": 0
+          }
+        }
+      },
+      {
+        "step": 22,
+        "term": 3,
+        "round": 16,
+        "phase": "round",
+        "actions": {
+          "P1": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P2": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P3": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P4": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P5": {
+            "kind": "round",
+            "harvest": 0
+          }
+        }
+      },
+      {
+        "step": 23,
+        "term": 3,
+        "round": 17,
+        "phase": "round",
+        "actions": {
+          "P1": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P2": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P3": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P4": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P5": {
+            "kind": "round",
+            "harvest": 0
+          }
+        }
+      },
+      {
+        "step": 24,
+        "term": 3,
+        "round": 18,
+        "phase": "round",
+        "actions": {
+          "P1": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P2": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P3": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P4": {
+            "kind": "round",
+            "harvest": 0
+          },
+          "P5": {
+            "kind": "round",
+            "harvest": 0
+          }
+        }
+      }
+    ]
+  }
+}

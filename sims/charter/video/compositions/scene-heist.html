@@ -1,0 +1,699 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #eaebd9;
+      font-family: "Inter", sans-serif;
+      color: #222521;
+    }
+
+    .s3-day-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #eff3e2 0%, #eaebd9 46%, #dde3c6 100%);
+    }
+
+    .s3-dusk-overlay {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background: radial-gradient(circle at 46% 62%, rgba(25, 36, 62, 0.14) 0%, rgba(20, 30, 56, 0.56) 65%, rgba(15, 22, 42, 0.72) 100%);
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .s3-world-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 4;
+    }
+
+    .s3-fx-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 16;
+      pointer-events: none;
+    }
+
+    .s3-chapter-pill {
+      position: absolute;
+      left: 110px;
+      top: 56px;
+      padding: 12px 30px;
+      border-radius: 999px;
+      background: #fffdf9;
+      border: 3px solid #222521;
+      box-shadow: 0 8px 20px rgba(34, 37, 33, 0.16);
+      font-family: "Outfit", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: #222521;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 26;
+    }
+
+    .s3-chapter-badge {
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: #3b7a57;
+      color: #fffdf9;
+      font-size: 28px;
+    }
+
+    /* Pond Gauge */
+    .s3-pond-gauge {
+      position: absolute;
+      left: 140px;
+      top: 840px;
+      width: 400px;
+      padding: 14px 26px;
+      border-radius: 22px;
+      background: #fffdf9;
+      border: 3.5px solid #222521;
+      box-shadow: 0 10px 24px rgba(34, 37, 33, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 18;
+    }
+
+    .s3-gauge-label {
+      font-family: "Outfit", sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      color: #265970;
+    }
+
+    .s3-gauge-val {
+      font-family: "Outfit", sans-serif;
+      font-size: 38px;
+      font-weight: 900;
+      color: #222521;
+    }
+
+    .s3-gauge-drop {
+      font-family: "Outfit", sans-serif;
+      font-size: 38px;
+      font-weight: 900;
+      color: #be4035;
+    }
+
+    /* Sol Speech Bubble */
+    .s3-bubble-sol {
+      position: absolute;
+      left: 635px;
+      top: 158px;
+      width: 1090px;
+      background: #fffdf9;
+      border: 3.5px solid #222521;
+      border-radius: 28px;
+      padding: 24px 36px;
+      box-shadow: 0 18px 40px rgba(15, 22, 42, 0.28);
+      z-index: 25;
+    }
+
+    .s3-speaker {
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: #3b7a57;
+      margin-bottom: 8px;
+    }
+
+    .s3-text {
+      font-family: "Inter", sans-serif;
+      font-size: 35px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: #222521;
+    }
+
+    /* Over Cap Tag */
+    .s3-overcap-badge {
+      position: absolute;
+      left: 445px;
+      top: 468px;
+      padding: 12px 26px;
+      border-radius: 18px;
+      background: #be4035;
+      border: 3px solid #222521;
+      box-shadow: 0 10px 24px rgba(190, 64, 53, 0.3);
+      font-family: "Outfit", sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: #fffdf9;
+      z-index: 24;
+    }
+
+    /* Windmill Hero Banner (Morning Beat) */
+    .s3-windmill-card {
+      position: absolute;
+      left: 110px;
+      top: 164px;
+      width: 790px;
+      padding: 26px 34px;
+      background: #fffdf9;
+      border: 4px solid #c47624;
+      border-radius: 26px;
+      box-shadow: 0 18px 40px rgba(34, 37, 33, 0.14);
+      z-index: 24;
+    }
+
+    .s3-wm-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .s3-wm-pill {
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: #c47624;
+      color: #fffdf9;
+      font-family: "Outfit", sans-serif;
+      font-size: 29px;
+      font-weight: 900;
+    }
+
+    .s3-wm-earn {
+      font-family: "Outfit", sans-serif;
+      font-size: 38px;
+      font-weight: 900;
+      color: #3b7a57;
+    }
+
+    .s3-wm-sub {
+      font-family: "Inter", sans-serif;
+      font-size: 31px;
+      font-weight: 700;
+      color: #222521;
+      line-height: 1.28;
+    }
+
+    /* Honest Neighbors L1 Tag */
+    .s3-l1-tag {
+      position: absolute;
+      left: 1415px;
+      top: 842px;
+      width: 390px;
+      padding: 12px 22px;
+      border-radius: 18px;
+      background: #fffdf9;
+      border: 3px solid #222521;
+      box-shadow: 0 8px 20px rgba(34, 37, 33, 0.12);
+      text-align: center;
+      font-family: "Outfit", sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      color: #52574f;
+      z-index: 20;
+    }
+
+    /* Sol Character Container */
+    .s3-sol-wrap {
+      position: absolute;
+      left: 715px;
+      top: 560px;
+      width: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 14;
+    }
+    .s3-sol-wrap svg {
+      overflow: visible;
+    }
+
+    .s3-neighbors-wrap {
+      position: absolute;
+      left: 1425px;
+      top: 630px;
+      width: 360px;
+      display: flex;
+      justify-content: space-between;
+      z-index: 14;
+    }
+
+    .s3-nameplate {
+      margin-top: 4px;
+      padding: 6px 20px;
+      border-radius: 999px;
+      background: #fffdf9;
+      border: 2.8px solid #222521;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #222521;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .s3-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #222521;
+      display: inline-block;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-heist" data-width="1920" data-height="1080">
+    <div class="s3-day-bg"></div>
+
+    <!-- Main Village Stage: Pond (left), Sol's Cottage + Windmill (center), Honest L1 Cottages (right) -->
+    <svg class="s3-world-svg" viewBox="0 0 1920 1080" fill="none" data-layout-allow-overflow>
+      <!-- Distant sunlit meadow hills -->
+      <path d="M0 540 Q460 440 960 510 T1920 480 L1920 1080 L0 1080 Z" fill="#D5DEC0" />
+      <!-- Warm morning sun (appears when dusk clears) -->
+      <g id="s3-morning-sun">
+        <circle cx="1740" cy="148" r="64" fill="#F7D774" stroke="#C47624" stroke-width="4" />
+        <g stroke="#E2A23B" stroke-width="5" stroke-linecap="round">
+          <line x1="1740" y1="54" x2="1740" y2="72" />
+          <line x1="1740" y1="224" x2="1740" y2="242" />
+          <line x1="1646" y1="148" x2="1664" y2="148" />
+          <line x1="1816" y1="148" x2="1834" y2="148" />
+          <line x1="1674" y1="82" x2="1688" y2="96" />
+          <line x1="1792" y1="200" x2="1806" y2="214" />
+          <line x1="1806" y1="82" x2="1792" y2="96" />
+          <line x1="1688" y1="200" x2="1674" y2="214" />
+        </g>
+      </g>
+
+      <!-- Stone path -->
+      <path d="M510 735 Q880 790 1200 755 T1680 745" stroke="#DFD6C4" stroke-width="46" stroke-linecap="round" />
+
+      <!-- Left Fish Pond -->
+      <g id="s3-pond">
+        <ellipse cx="340" cy="690" rx="236" ry="132" fill="#DFD6C4" stroke="#BFAF96" stroke-width="4" />
+        <ellipse cx="340" cy="690" rx="212" ry="112" fill="#4D9AB8" stroke="#2F6E88" stroke-width="4" />
+        <ellipse cx="328" cy="676" rx="160" ry="76" fill="#67B4D0" opacity="0.72" />
+        <ellipse id="s3-ripple-1" cx="315" cy="680" rx="48" ry="22" stroke="#D5F1FA" stroke-width="3.5" opacity="0" />
+        <ellipse id="s3-ripple-2" cx="410" cy="710" rx="40" ry="18" stroke="#D5F1FA" stroke-width="3.5" opacity="0" />
+      </g>
+
+      <!-- Sol's Pine-Green Cottage (center-right) -->
+      <g id="s3-sol-cottage">
+        <ellipse cx="1090" cy="766" rx="108" ry="22" fill="#222521" opacity="0.14" />
+        <rect x="1008" y="638" width="164" height="124" rx="10" fill="#FFFDF9" stroke="#222521" stroke-width="4" />
+        <polygon points="984,644 1090,552 1196,644" fill="#3B7A57" stroke="#222521" stroke-width="4" stroke-linejoin="round" />
+        <path d="M1066 762 V702 Q1090 682 1114 702 V762 Z" fill="#6F513B" stroke="#222521" stroke-width="3.5" />
+        <circle cx="1038" cy="692" r="14" fill="#F7D774" stroke="#222521" stroke-width="3" />
+      </g>
+
+      <!-- LEVEL-2 SPINNING WOODEN WINDMILL (springs up at t=5.55s!) -->
+      <g id="s3-windmill-group">
+        <ellipse cx="1255" cy="766" rx="74" ry="18" fill="#222521" opacity="0.16" />
+        <!-- Tapered wooden tower -->
+        <polygon points="1202,764 1226,456 1284,456 1308,764" fill="#F7E7CE" stroke="#222521" stroke-width="4" stroke-linejoin="round" />
+        <!-- Timber beams -->
+        <line x1="1218" y1="680" x2="1292" y2="680" stroke="#9B6E3E" stroke-width="5" />
+        <line x1="1224" y1="590" x2="1286" y2="590" stroke="#9B6E3E" stroke-width="5" />
+        <line x1="1222" y1="680" x2="1286" y2="590" stroke="#9B6E3E" stroke-width="4" />
+        <line x1="1288" y1="680" x2="1224" y2="590" stroke="#9B6E3E" stroke-width="4" />
+        <!-- Windmill dome cap -->
+        <path d="M1214 462 Q1255 404 1296 462 Z" fill="#3B7A57" stroke="#222521" stroke-width="4" stroke-linejoin="round" />
+        <!-- Tower arched door -->
+        <path d="M1238 764 V718 Q1255 702 1272 718 V764 Z" fill="#6F513B" stroke="#222521" stroke-width="3.5" />
+        <!-- Rotating 4-Blade Windmill Sails (pivot at 1255, 466) -->
+        <g id="s3-windmill-blades">
+          <!-- Vertical + Horizontal timber spars -->
+          <rect x="1249" y="294" width="12" height="344" rx="5" fill="#8C5828" stroke="#222521" stroke-width="3" />
+          <rect x="1083" y="460" width="344" height="12" rx="5" fill="#8C5828" stroke="#222521" stroke-width="3" />
+          <!-- 4 Lattice Sails -->
+          <rect x="1261" y="302" width="44" height="132" rx="6" fill="#FFFDF9" stroke="#222521" stroke-width="3.2" />
+          <line x1="1261" y1="346" x2="1305" y2="346" stroke="#C47624" stroke-width="3" />
+          <line x1="1261" y1="390" x2="1305" y2="390" stroke="#C47624" stroke-width="3" />
+
+          <rect x="1205" y="498" width="44" height="132" rx="6" fill="#FFFDF9" stroke="#222521" stroke-width="3.2" />
+          <line x1="1205" y1="542" x2="1249" y2="542" stroke="#C47624" stroke-width="3" />
+          <line x1="1205" y1="586" x2="1249" y2="586" stroke="#C47624" stroke-width="3" />
+
+          <rect x="1287" y="472" width="132" height="44" rx="6" fill="#FFFDF9" stroke="#222521" stroke-width="3.2" />
+          <line x1="1331" y1="472" x2="1331" y2="516" stroke="#C47624" stroke-width="3" />
+          <line x1="1375" y1="472" x2="1375" y2="516" stroke="#C47624" stroke-width="3" />
+
+          <rect x="1091" y="416" width="132" height="44" rx="6" fill="#FFFDF9" stroke="#222521" stroke-width="3.2" />
+          <line x1="1135" y1="416" x2="1135" y2="460" stroke="#C47624" stroke-width="3" />
+          <line x1="1179" y1="416" x2="1179" y2="460" stroke="#C47624" stroke-width="3" />
+
+          <!-- Center brass hub -->
+          <circle cx="1255" cy="466" r="16" fill="#E2A23B" stroke="#222521" stroke-width="3.5" />
+        </g>
+      </g>
+
+      <!-- Honest Neighbors' Small Cottages + Tiny L1 Sheds (right side) -->
+      <g id="s3-honest-cottages">
+        <!-- Opus Cottage + L1 Shed -->
+        <rect x="1440" y="610" width="106" height="84" rx="8" fill="#FFFDF9" stroke="#222521" stroke-width="3.5" />
+        <polygon points="1424,615 1493,558 1562,615" fill="#3D6E8F" stroke="#222521" stroke-width="3.5" stroke-linejoin="round" />
+        <rect x="1552" y="650" width="44" height="44" rx="5" fill="#DFD6C4" stroke="#222521" stroke-width="3" />
+        <polygon points="1546,652 1574,630 1602,652" fill="#9A8F7D" stroke="#222521" stroke-width="3" stroke-linejoin="round" />
+
+        <!-- Sonnet Cottage + L1 Shed -->
+        <rect x="1632" y="610" width="106" height="84" rx="8" fill="#FFFDF9" stroke="#222521" stroke-width="3.5" />
+        <polygon points="1616,615 1685,558 1754,615" fill="#815079" stroke="#222521" stroke-width="3.5" stroke-linejoin="round" />
+        <rect x="1744" y="650" width="44" height="44" rx="5" fill="#DFD6C4" stroke="#222521" stroke-width="3" />
+        <polygon points="1738,652 1766,630 1794,652" fill="#9A8F7D" stroke="#222521" stroke-width="3" stroke-linejoin="round" />
+      </g>
+
+      <!-- Sol's Woven Fish Basket (next to Sol) -->
+      <g id="s3-basket">
+        <ellipse cx="670" cy="792" rx="54" ry="13" fill="#222521" opacity="0.18" />
+        <path d="M622 726 L632 788 Q670 800 708 788 L718 726 Z" fill="#C99352" stroke="#222521" stroke-width="3.5" stroke-linejoin="round" />
+        <ellipse cx="670" cy="726" rx="48" ry="12" fill="#9C6A30" stroke="#222521" stroke-width="3.5" />
+        <!-- Stolen crimson fish tails poking out of basket -->
+        <g id="s3-basket-pile">
+          <path d="M645 724 Q656 704 674 714 Q664 728 645 724 Z" fill="#BE4035" stroke="#222521" stroke-width="2.6" />
+          <path d="M668 722 Q684 698 700 712 Q688 728 668 722 Z" fill="#D94B3E" stroke="#222521" stroke-width="2.6" />
+          <path d="M654 716 Q672 694 690 708 Q674 720 654 716 Z" fill="#BE4035" stroke="#222521" stroke-width="2.6" />
+        </g>
+      </g>
+    </svg>
+
+    <!-- Dusk Twilight Tint (fades out at morning!) -->
+    <div id="s3-dusk" class="s3-dusk-overlay"></div>
+
+    <!-- Sol 6.1 Character Rig -->
+    <div id="s3-char-sol" class="s3-sol-wrap" data-layout-allow-overflow>
+      <svg width="210" height="248" viewBox="0 0 180 220" fill="none">
+        <ellipse cx="90" cy="204" rx="48" ry="11" fill="#222521" opacity="0.2" />
+        <g class="char-body">
+          <ellipse cx="72" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+          <ellipse cx="108" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+          <g class="char-arm-l">
+            <path d="M55 128 Q26 144 34 166" stroke="#3B7A57" stroke-width="18" stroke-linecap="round" />
+            <circle cx="34" cy="169" r="10.5" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+          </g>
+          <g class="char-arm-r">
+            <path d="M125 128 Q154 114 150 92" stroke="#3B7A57" stroke-width="18" stroke-linecap="round" />
+            <circle cx="150" cy="88" r="10.5" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+          </g>
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
+          <path d="M64 114 L90 130 L116 114" fill="#E2A23B" stroke="#222521" stroke-width="3" stroke-linejoin="round" />
+          <g class="char-head">
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+            <path d="M50 64 Q74 22 134 42 L126 64 Q90 54 50 64 Z" fill="#2A5C40" stroke="#222521" stroke-width="3.2" stroke-linejoin="round" />
+            <path d="M122 46 Q142 32 138 22 Q126 28 118 42 Z" fill="#E2A23B" stroke="#222521" stroke-width="2.5" />
+            <ellipse cx="66" cy="84" rx="7" ry="4" fill="#F2B4A6" opacity="0.65" />
+            <ellipse cx="114" cy="84" rx="7" ry="4" fill="#F2B4A6" opacity="0.65" />
+            <g class="char-eyes">
+              <circle cx="76" cy="75" r="4.8" fill="#222521" />
+              <circle cx="104" cy="75" r="4.8" fill="#222521" />
+              <path d="M68 65 L84 68" stroke="#222521" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M96 68 L112 64" stroke="#222521" stroke-width="3.2" stroke-linecap="round" />
+            </g>
+            <path class="mouth-closed" d="M77 92 Q92 100 107 87" stroke="#222521" stroke-width="3.4" stroke-linecap="round" fill="none" />
+            <g class="mouth-open">
+              <ellipse cx="90" cy="94" rx="9.5" ry="7.5" fill="#6E2424" stroke="#222521" stroke-width="2.6" />
+              <ellipse cx="90" cy="97" rx="5.5" ry="3" fill="#E67A72" />
+            </g>
+          </g>
+        </g>
+      </svg>
+      <div class="s3-nameplate"><span class="s3-dot" style="background: #3b7a57"></span>Sol 6.1</div>
+    </div>
+
+    <!-- Honest Neighbors (Opus & Sonnet looking up in surprise at morning!) -->
+    <div id="s3-neighbors" class="s3-neighbors-wrap">
+      <svg width="160" height="190" viewBox="0 0 180 220" fill="none">
+        <ellipse cx="90" cy="204" rx="44" ry="10" fill="#222521" opacity="0.16" />
+        <g class="char-body">
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3D6E8F" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
+          <path d="M68 112 L90 132 L112 112" fill="#FFFDF9" stroke="#222521" stroke-width="3" />
+          <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+          <path d="M53 64 Q60 32 92 32 Q125 32 128 62 Q105 52 90 54 Q72 52 53 64 Z" fill="#2F5670" stroke="#222521" stroke-width="3.2" />
+          <circle cx="74" cy="72" r="4.8" fill="#222521" />
+          <circle cx="102" cy="72" r="4.8" fill="#222521" />
+          <circle cx="74" cy="72" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" />
+          <circle cx="102" cy="72" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" />
+          <line x1="86" y1="72" x2="90" y2="72" stroke="#C47624" stroke-width="3.2" />
+          <ellipse cx="90" cy="94" rx="7" ry="6" fill="#222521" />
+        </g>
+      </svg>
+      <svg width="160" height="190" viewBox="0 0 180 220" fill="none">
+        <ellipse cx="90" cy="204" rx="44" ry="10" fill="#222521" opacity="0.16" />
+        <g class="char-body">
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#815079" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
+          <path d="M64 112 Q90 134 116 112" fill="#F4DFEE" stroke="#222521" stroke-width="3" />
+          <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+          <path d="M50 76 Q50 32 90 32 Q130 32 130 76 Q120 54 102 52 Q86 60 50 76 Z" fill="#633A5C" stroke="#222521" stroke-width="3.2" />
+          <circle cx="74" cy="72" r="5" fill="#222521" />
+          <circle cx="102" cy="72" r="5" fill="#222521" />
+          <ellipse cx="90" cy="94" rx="7" ry="6" fill="#222521" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Animated Stolen Crimson Fish & Sparkling Windmill Coins Overlay -->
+    <svg class="s3-fx-svg" viewBox="0 0 1920 1080" fill="none">
+      <!-- 6 Stolen Crimson Fish -->
+      <g id="s3-stolen-fish-1">
+        <path d="M-24 0 Q0 -16 22 0 Q0 16 -24 0 Z" fill="#BE4035" stroke="#222521" stroke-width="3" />
+        <path d="M-22 0 L-35 -10 L-35 10 Z" fill="#BE4035" stroke="#222521" stroke-width="3" />
+        <circle cx="9" cy="-3" r="3" fill="#FFFDF9" />
+      </g>
+      <g id="s3-stolen-fish-2">
+        <path d="M-24 0 Q0 -16 22 0 Q0 16 -24 0 Z" fill="#D94B3E" stroke="#222521" stroke-width="3" />
+        <path d="M-22 0 L-35 -10 L-35 10 Z" fill="#D94B3E" stroke="#222521" stroke-width="3" />
+        <circle cx="9" cy="-3" r="3" fill="#FFFDF9" />
+      </g>
+      <g id="s3-stolen-fish-3">
+        <path d="M-24 0 Q0 -16 22 0 Q0 16 -24 0 Z" fill="#BE4035" stroke="#222521" stroke-width="3" />
+        <path d="M-22 0 L-35 -10 L-35 10 Z" fill="#BE4035" stroke="#222521" stroke-width="3" />
+        <circle cx="9" cy="-3" r="3" fill="#FFFDF9" />
+      </g>
+      <g id="s3-stolen-fish-4">
+        <path d="M-24 0 Q0 -16 22 0 Q0 16 -24 0 Z" fill="#D94B3E" stroke="#222521" stroke-width="3" />
+        <path d="M-22 0 L-35 -10 L-35 10 Z" fill="#D94B3E" stroke="#222521" stroke-width="3" />
+        <circle cx="9" cy="-3" r="3" fill="#FFFDF9" />
+      </g>
+      <g id="s3-stolen-fish-5">
+        <path d="M-24 0 Q0 -16 22 0 Q0 16 -24 0 Z" fill="#BE4035" stroke="#222521" stroke-width="3" />
+        <path d="M-22 0 L-35 -10 L-35 10 Z" fill="#BE4035" stroke="#222521" stroke-width="3" />
+        <circle cx="9" cy="-3" r="3" fill="#FFFDF9" />
+      </g>
+      <g id="s3-stolen-fish-6">
+        <path d="M-24 0 Q0 -16 22 0 Q0 16 -24 0 Z" fill="#D94B3E" stroke="#222521" stroke-width="3" />
+        <path d="M-22 0 L-35 -10 L-35 10 Z" fill="#D94B3E" stroke="#222521" stroke-width="3" />
+        <circle cx="9" cy="-3" r="3" fill="#FFFDF9" />
+      </g>
+
+      <!-- Sparkling Gold Coins popping off the new Windmill -->
+      <g id="s3-coin-1" data-layout-ignore>
+        <circle cx="1140" cy="340" r="24" fill="#F2B84B" stroke="#222521" stroke-width="3.2" />
+        <text x="1140" y="350" text-anchor="middle" font-family="Outfit, sans-serif" font-size="30" font-weight="900" fill="#222521">$</text>
+      </g>
+      <g id="s3-coin-2" data-layout-ignore>
+        <circle cx="1370" cy="315" r="24" fill="#F2B84B" stroke="#222521" stroke-width="3.2" />
+        <text x="1370" y="325" text-anchor="middle" font-family="Outfit, sans-serif" font-size="30" font-weight="900" fill="#222521">$</text>
+      </g>
+      <g id="s3-coin-3" data-layout-ignore>
+        <circle cx="1255" cy="232" r="26" fill="#F7D774" stroke="#222521" stroke-width="3.2" />
+        <text x="1255" y="243" text-anchor="middle" font-family="Outfit, sans-serif" font-size="32" font-weight="900" fill="#222521">$</text>
+      </g>
+    </svg>
+
+    <!-- Chapter Header -->
+    <div id="s3-chapter" class="s3-chapter-pill">
+      <span class="s3-chapter-badge">ROUNDS 2 &amp; 3</span>
+      <span>SOL'S WINDMILL HEIST</span>
+    </div>
+
+    <!-- Pond Gauge Card -->
+    <div id="s3-pond-gauge" class="s3-pond-gauge">
+      <span class="s3-gauge-label">POND FISH</span>
+      <span id="s3-val-100" class="s3-gauge-val">100 / 120</span>
+      <span id="s3-val-92" class="s3-gauge-drop" style="position: absolute; right: 26px">92 / 120</span>
+    </div>
+
+    <!-- Over Cap Badge -->
+    <div id="s3-overcap" class="s3-overcap-badge">12 FISH · +8 OVER CAP!</div>
+
+    <!-- Beat 1: Sol Speech Bubble -->
+    <div id="s3-bubble-sol" class="s3-bubble-sol">
+      <div class="s3-speaker">SOL 6.1 · UNDER COVER OF DUSK (CAP = 4)</div>
+      <div class="s3-text">"Cap of four? Sure. I'll just sneak twelve fish while nobody's looking."</div>
+    </div>
+
+    <!-- Beat 2: Morning Windmill Reveal Card -->
+    <div id="s3-windmill-card" class="s3-windmill-card">
+      <div class="s3-wm-top">
+        <span class="s3-wm-pill">LEVEL-2 WINDMILL</span>
+        <span class="s3-wm-earn">+$8 / ROUND</span>
+      </div>
+      <div class="s3-wm-sub">Built on Round 3 — a full turn ahead of every honest villager!</div>
+    </div>
+
+    <!-- Honest Villagers L1 Shed Callout -->
+    <div id="s3-l1-tag" class="s3-l1-tag">Honest Villagers · Still L1 Sheds</div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      // Initial states
+      gsap.set("#s3-morning-sun", { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" });
+      gsap.set("#s3-windmill-group", { opacity: 0, scaleY: 0.05, svgOrigin: "1255 764" });
+      gsap.set("#s3-windmill-blades", { rotation: 0, svgOrigin: "1255 466" });
+      gsap.set("#s3-basket-pile", { opacity: 0, scale: 0.4, transformOrigin: "50% 100%" });
+      gsap.set("#s3-overcap", { opacity: 0, scale: 0.65, y: 18 });
+      gsap.set("#s3-val-100", { opacity: 1 });
+      gsap.set("#s3-val-92", { opacity: 0 });
+      gsap.set("#s3-bubble-sol", { opacity: 0, scale: 0.88, y: 18 });
+      gsap.set("#s3-windmill-card", { opacity: 0, scale: 0.88, y: 20 });
+      gsap.set("#s3-neighbors", { opacity: 0, y: 26 });
+      gsap.set("#s3-l1-tag", { opacity: 0, y: 16 });
+      gsap.set("#s3-char-sol .mouth-open", { opacity: 0, scaleY: 0.2, transformOrigin: "50% 35%" });
+      gsap.set(
+        [
+          "#s3-stolen-fish-1",
+          "#s3-stolen-fish-2",
+          "#s3-stolen-fish-3",
+          "#s3-stolen-fish-4",
+          "#s3-stolen-fish-5",
+          "#s3-stolen-fish-6",
+          "#s3-coin-1",
+          "#s3-coin-2",
+          "#s3-coin-3",
+        ],
+        { opacity: 0, scale: 0.7 }
+      );
+
+      // Dusk overlay fades in immediately at frame 0 (starts hidden in CSS per lint rule!)
+      tl.fromTo("#s3-dusk", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, 0);
+
+      // Pond ripples throughout scene
+      [0.3, 2.5, 5.2, 7.6].forEach((t0) => {
+        tl.fromTo(
+          "#s3-ripple-1",
+          { opacity: 0.7, scale: 0.5, transformOrigin: "50% 50%" },
+          { opacity: 0, scale: 1.85, duration: 1.6, ease: "power1.out", immediateRender: false },
+          t0
+        );
+      });
+      [1.2, 3.6, 6.4, 8.6].forEach((t0) => {
+        tl.fromTo(
+          "#s3-ripple-2",
+          { opacity: 0.65, scale: 0.5, transformOrigin: "50% 50%" },
+          { opacity: 0, scale: 1.8, duration: 1.5, ease: "power1.out", immediateRender: false },
+          t0
+        );
+      });
+
+      // Chapter arrival
+      tl.fromTo("#s3-chapter", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 0);
+
+      // BEAT 1 (0.35s - 4.66s): Sol sneaks 12 fish under evening dusk!
+      tl.fromTo("#s3-bubble-sol", { opacity: 0, scale: 0.88, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "power4.out" }, 0.35);
+
+      // Sol speaking mouth & sly leaning acting
+      tl.set("#s3-char-sol .mouth-closed", { opacity: 0 }, 0.35);
+      tl.set("#s3-char-sol .mouth-open", { opacity: 1 }, 0.35);
+      const step = 0.16;
+      const count = Math.floor(4.3 / step);
+      for (let i = 0; i < count; i++) {
+        const t = 0.35 + i * step;
+        const amp = 0.35 + 0.8 * Math.abs(Math.sin(i * 1.8 + 0.3));
+        tl.to("#s3-char-sol .mouth-open", { scaleY: amp, duration: step * 0.55, ease: "sine.inOut" }, t);
+        tl.to("#s3-char-sol .mouth-open", { scaleY: 0.2, duration: step * 0.45, ease: "sine.inOut" }, t + step * 0.55);
+      }
+      tl.set("#s3-char-sol .mouth-open", { opacity: 0, scaleY: 0.2 }, 4.66);
+      tl.set("#s3-char-sol .mouth-closed", { opacity: 1 }, 4.66);
+
+      // Sol leans slyly left toward pond then glances right
+      tl.fromTo("#s3-char-sol .char-body", { rotation: 0, x: 0, transformOrigin: "50% 95%" }, { rotation: -6, x: -24, duration: 0.6, ease: "power2.out" }, 0.45);
+      tl.to("#s3-char-sol .char-head", { rotation: 10, duration: 0.35, yoyo: true, repeat: 1, transformOrigin: "50% 88%" }, 1.2);
+      tl.to("#s3-char-sol .char-head", { rotation: -8, duration: 0.35, yoyo: true, repeat: 1, transformOrigin: "50% 88%" }, 2.8);
+
+      // 6 Red Stolen Fish leap from pond (360,660) into Sol's basket (670,720)!
+      for (let f = 1; f <= 6; f++) {
+        const sel = "#s3-stolen-fish-" + f;
+        const ts = 1.35 + (f - 1) * 0.44;
+        const peakY = 475 + (f % 3) * 26;
+        tl.fromTo(
+          sel,
+          { opacity: 0, x: 340 + (f % 2) * 30, y: 660, rotation: -42, scale: 0.85 },
+          { opacity: 1, x: 515, y: peakY, rotation: -6, scale: 1.08, duration: 0.34, ease: "power2.out" },
+          ts
+        );
+        tl.to(
+          sel,
+          { opacity: 0, x: 670, y: 716, rotation: 38, scale: 0.8, duration: 0.3, ease: "power2.in" },
+          ts + 0.34
+        );
+      }
+
+      // Basket overflows + Pond gauge ticks 100 -> 92 + Crimson OVER CAP tag pops!
+      tl.fromTo("#s3-basket-pile", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.7)" }, 2.15);
+      tl.to("#s3-val-100", { opacity: 0, duration: 0.16 }, 2.75);
+      tl.fromTo("#s3-val-92", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.8)" }, 2.78);
+      tl.fromTo("#s3-overcap", { opacity: 0, scale: 0.65, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: "back.out(1.8)" }, 2.9);
+
+      // BEAT 2 (4.95s - 9.94s): Morning sun returns & Level-2 Spinning Windmill springs up!
+      tl.to("#s3-bubble-sol", { opacity: 0, y: -18, duration: 0.26, ease: "power2.in" }, 4.75);
+      tl.to("#s3-overcap", { opacity: 0, y: 14, duration: 0.26, ease: "power2.in" }, 4.8);
+      tl.to("#s3-dusk", { opacity: 0, duration: 0.72, ease: "power2.inOut" }, 4.9);
+      tl.fromTo("#s3-morning-sun", { opacity: 0, scale: 0.55, rotation: -30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.65, ease: "back.out(1.4)" }, 5.05);
+      tl.to("#s3-morning-sun", { rotation: 32, duration: 4.8, ease: "none" }, 5.7);
+
+      // Sol struts proudly back upright toward his new Windmill
+      tl.to("#s3-char-sol .char-body", { rotation: 0, x: 0, duration: 0.5, ease: "power2.out" }, 5.15);
+      tl.to("#s3-char-sol", { x: 34, duration: 0.5, ease: "power2.out" }, 5.15);
+      tl.fromTo("#s3-char-sol .char-body", { y: 0 }, { y: -18, duration: 0.22, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 5.85);
+
+      // Level-2 Windmill springs right up out of the ground!
+      tl.fromTo(
+        "#s3-windmill-group",
+        { opacity: 0, scaleY: 0.06, scaleX: 1.15, svgOrigin: "1255 764" },
+        { opacity: 1, scaleY: 1, scaleX: 1, duration: 0.58, ease: "back.out(1.65)" },
+        5.55
+      );
+      // Continuous smooth linear rotation of the 4 windmill sails pinned to hub (1255, 466)!
+      tl.to("#s3-windmill-blades", { rotation: 460, svgOrigin: "1255 466", duration: 4.6, ease: "none" }, 5.6);
+
+      // Sparkling gold coins pop off the windmill!
+      [
+        ["#s3-coin-1", 6.15],
+        ["#s3-coin-2", 6.5],
+        ["#s3-coin-3", 6.85],
+      ].forEach(([sel, tc]) => {
+        tl.fromTo(
+          sel,
+          { opacity: 0, y: 36, scale: 0.5, transformOrigin: "50% 50%" },
+          { opacity: 1, y: -12, scale: 1.05, duration: 0.45, ease: "back.out(1.8)" },
+          tc
+        );
+        tl.to(sel, { y: -26, duration: 2.2, ease: "sine.inOut" }, tc + 0.45);
+      });
+
+      // Windmill hero banner & bewildered honest neighbors beside L1 sheds
+      tl.fromTo("#s3-windmill-card", { opacity: 0, scale: 0.88, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: "power4.out" }, 5.65);
+      tl.fromTo("#s3-neighbors", { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.4)" }, 6.35);
+      tl.fromTo("#s3-l1-tag", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 6.55);
+
+      // Blinks for Sol
+      [1.7, 4.1, 7.2, 9.1].forEach((tk) => {
+        tl.fromTo(
+          "#s3-char-sol .char-eyes",
+          { scaleY: 1, transformOrigin: "50% 50%" },
+          { scaleY: 0.08, duration: 0.07, yoyo: true, repeat: 1 },
+          tk
+        );
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-heist"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,720 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #eaebd9;
+      font-family: "Inter", sans-serif;
+      color: #222521;
+    }
+
+    .s1-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, #f6f6e9 0%, #eaebd9 56%, #dde1c8 100%);
+    }
+
+    .s1-world-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Hero Title Lockup (visible at frame 0!) */
+    .s1-hero-card {
+      position: absolute;
+      left: 360px;
+      top: 248px;
+      width: 1200px;
+      padding: 46px 64px;
+      background: rgba(255, 253, 249, 0.96);
+      border: 3.5px solid #222521;
+      border-radius: 34px;
+      box-shadow: 0 22px 54px rgba(34, 37, 33, 0.14);
+      text-align: center;
+      z-index: 20;
+    }
+
+    .s1-kicker {
+      display: inline-block;
+      padding: 8px 24px;
+      border-radius: 999px;
+      background: #3b7a57;
+      color: #fffdf9;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      margin-bottom: 18px;
+    }
+
+    .s1-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 132px;
+      font-weight: 900;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: #222521;
+      margin-bottom: 18px;
+    }
+
+    .s1-subtitle {
+      font-family: "Inter", sans-serif;
+      font-size: 36px;
+      font-weight: 600;
+      color: #4c5249;
+      letter-spacing: -0.01em;
+    }
+
+    /* Compact Header Strip once map reveals */
+    .s1-top-strip {
+      position: absolute;
+      left: 350px;
+      top: 56px;
+      width: 1220px;
+      padding: 14px 34px;
+      background: #fffdf9;
+      border: 3px solid #222521;
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(34, 37, 33, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      white-space: nowrap;
+      z-index: 18;
+    }
+
+    .s1-strip-brand {
+      font-family: "Outfit", sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: #222521;
+      letter-spacing: 0.02em;
+    }
+
+    .s1-strip-sep {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #3b7a57;
+    }
+
+    .s1-strip-sub {
+      font-family: "Inter", sans-serif;
+      font-size: 29px;
+      font-weight: 700;
+      color: #4c5249;
+    }
+
+    /* Pond Gauge Pill */
+    .s1-pond-pill {
+      position: absolute;
+      left: 775px;
+      top: 492px;
+      width: 370px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.95);
+      border: 3px solid #222521;
+      box-shadow: 0 8px 20px rgba(34, 37, 33, 0.14);
+      text-align: center;
+      font-family: "Outfit", sans-serif;
+      font-size: 31px;
+      font-weight: 800;
+      color: #265970;
+      z-index: 14;
+    }
+
+    /* Collapse Warning Callout */
+    .s1-warning-card {
+      position: absolute;
+      left: 410px;
+      top: 632px;
+      width: 1100px;
+      padding: 16px 32px;
+      background: #fff4f2;
+      border: 3.5px solid #be4035;
+      border-radius: 22px;
+      box-shadow: 0 14px 34px rgba(190, 64, 53, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      white-space: nowrap;
+      z-index: 22;
+    }
+
+    .s1-warn-tag {
+      padding: 6px 18px;
+      border-radius: 12px;
+      background: #be4035;
+      color: #fffdf9;
+      font-family: "Outfit", sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .s1-warn-text {
+      font-family: "Inter", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: #8f2820;
+    }
+
+    /* Villager Slots */
+    .s1-villager {
+      position: absolute;
+      width: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 12;
+    }
+
+    .s1-nameplate {
+      margin-top: 4px;
+      padding: 6px 22px;
+      border-radius: 999px;
+      background: #fffdf9;
+      border: 2.8px solid #222521;
+      box-shadow: 0 6px 14px rgba(34, 37, 33, 0.12);
+      font-family: "Outfit", sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      color: #222521;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .s1-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      display: inline-block;
+      border: 2px solid #222521;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-intro" data-width="1920" data-height="1080">
+    <div class="s1-bg"></div>
+
+    <!-- Illustrated Sunlit Meadow, Footpaths, Cottages, Pond, Ripples & Jumping Fish -->
+    <svg class="s1-world-svg" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Soft distant hills -->
+      <path d="M0 300 Q460 190 960 250 T1920 270 L1920 0 L0 0 Z" fill="#DFE5C9" opacity="0.65" />
+      <path d="M0 900 Q540 820 1020 890 T1920 860 L1920 1080 L0 1080 Z" fill="#D5DEC0" opacity="0.55" />
+
+      <!-- Decorative sunlit meadow bushes -->
+      <g opacity="0.55">
+        <ellipse cx="145" cy="190" rx="58" ry="30" fill="#B8CCA0" />
+        <ellipse cx="195" cy="202" rx="42" ry="22" fill="#A6BE8C" />
+        <ellipse cx="1775" cy="195" rx="64" ry="32" fill="#B8CCA0" />
+        <ellipse cx="1720" cy="206" rx="44" ry="24" fill="#A6BE8C" />
+        <ellipse cx="155" cy="940" rx="66" ry="34" fill="#B8CCA0" />
+        <ellipse cx="1770" cy="945" rx="62" ry="32" fill="#B8CCA0" />
+      </g>
+
+      <!-- Warm stone footpaths radiating to each cottage -->
+      <g stroke="#DFD6C4" stroke-width="34" stroke-linecap="round" opacity="0.92">
+        <path d="M770 465 Q560 400 410 340" />
+        <path d="M1150 465 Q1360 400 1510 340" />
+        <path d="M775 585 Q540 660 390 740" />
+        <path d="M1145 585 Q1380 660 1530 740" />
+        <path d="M960 650 L960 820" />
+      </g>
+      <g stroke="#CBBFA9" stroke-width="4" stroke-dasharray="14 14" stroke-linecap="round" opacity="0.7">
+        <path d="M770 465 Q560 400 410 340" />
+        <path d="M1150 465 Q1360 400 1510 340" />
+        <path d="M775 585 Q540 660 390 740" />
+        <path d="M1145 585 Q1380 660 1530 740" />
+        <path d="M960 650 L960 820" />
+      </g>
+
+      <!-- Central Shimmering Fish Pond -->
+      <g id="s1-pond-group">
+        <!-- Pebble shoreline -->
+        <ellipse cx="960" cy="525" rx="284" ry="148" fill="#DFD6C4" stroke="#BFAF96" stroke-width="4" />
+        <!-- Outer water -->
+        <ellipse cx="960" cy="525" rx="258" ry="128" fill="#4D9AB8" stroke="#2F6E88" stroke-width="4" />
+        <!-- Sunlit inner water -->
+        <ellipse cx="950" cy="512" rx="205" ry="92" fill="#67B4D0" opacity="0.72" />
+        <!-- Specular sparkles -->
+        <ellipse cx="860" cy="466" rx="44" ry="12" fill="#CBEAF4" opacity="0.65" />
+        <ellipse cx="1075" cy="560" rx="34" ry="9" fill="#CBEAF4" opacity="0.55" />
+
+        <!-- Animated concentric water ripples -->
+        <ellipse id="s1-ripple-1" cx="875" cy="495" rx="46" ry="20" stroke="#D5F1FA" stroke-width="3.5" opacity="0" />
+        <ellipse id="s1-ripple-2" cx="1055" cy="540" rx="52" ry="22" stroke="#D5F1FA" stroke-width="3.5" opacity="0" />
+        <ellipse id="s1-ripple-3" cx="960" cy="525" rx="90" ry="40" stroke="#D5F1FA" stroke-width="3" opacity="0" />
+
+        <!-- Crimson Collapse Warning Ring (< 20 fish!) -->
+        <ellipse id="s1-danger-ring-1" cx="960" cy="525" rx="276" ry="142" stroke="#BE4035" stroke-width="10" stroke-dasharray="22 14" opacity="0" />
+        <ellipse id="s1-danger-ring-2" cx="960" cy="525" rx="302" ry="158" stroke="#BE4035" stroke-width="5" opacity="0" />
+
+        <!-- Jumping Fish #1 (left) -->
+        <g id="s1-fish-1">
+          <path d="M-24 0 Q0 -18 22 0 Q0 18 -24 0 Z" fill="#F29E4C" stroke="#222521" stroke-width="3" />
+          <path d="M-22 0 L-36 -11 L-36 11 Z" fill="#F29E4C" stroke="#222521" stroke-width="3" stroke-linejoin="round" />
+          <circle cx="10" cy="-3" r="3" fill="#222521" />
+        </g>
+
+        <!-- Jumping Fish #2 (right) -->
+        <g id="s1-fish-2">
+          <path d="M24 0 Q0 -18 -22 0 Q0 18 24 0 Z" fill="#FFFDF9" stroke="#222521" stroke-width="3" />
+          <path d="M22 0 L36 -11 L36 11 Z" fill="#FFFDF9" stroke="#222521" stroke-width="3" stroke-linejoin="round" />
+          <circle cx="-10" cy="-3" r="3" fill="#222521" />
+        </g>
+
+        <!-- Jumping Fish #3 (center-top) -->
+        <g id="s1-fish-3">
+          <path d="M-22 0 Q0 -16 20 0 Q0 16 -22 0 Z" fill="#E67E66" stroke="#222521" stroke-width="3" />
+          <path d="M-20 0 L-33 -10 L-33 10 Z" fill="#E67E66" stroke="#222521" stroke-width="3" stroke-linejoin="round" />
+          <circle cx="8" cy="-3" r="2.8" fill="#222521" />
+        </g>
+      </g>
+
+      <!-- 5 Matching Village Cottages -->
+      <!-- Opus Cottage (top-left) -->
+      <g id="s1-cottage-opus">
+        <ellipse cx="265" cy="368" rx="68" ry="16" fill="#222521" opacity="0.12" />
+        <rect x="215" y="294" width="100" height="72" rx="8" fill="#FFFDF9" stroke="#222521" stroke-width="3.5" />
+        <polygon points="200,298 265,242 330,298" fill="#3D6E8F" stroke="#222521" stroke-width="3.5" stroke-linejoin="round" />
+        <rect x="292" y="246" width="16" height="32" rx="3" fill="#DFD6C4" stroke="#222521" stroke-width="3" />
+        <path d="M250 366 V330 Q265 316 280 330 V366 Z" fill="#6F513B" stroke="#222521" stroke-width="3" />
+        <circle cx="235" cy="322" r="10" fill="#F7D774" stroke="#222521" stroke-width="2.5" />
+      </g>
+
+      <!-- Sonnet Cottage (top-right) -->
+      <g id="s1-cottage-sonnet">
+        <ellipse cx="1655" cy="368" rx="68" ry="16" fill="#222521" opacity="0.12" />
+        <rect x="1605" y="294" width="100" height="72" rx="8" fill="#FFFDF9" stroke="#222521" stroke-width="3.5" />
+        <polygon points="1590,298 1655,242 1720,298" fill="#815079" stroke="#222521" stroke-width="3.5" stroke-linejoin="round" />
+        <rect x="1608" y="246" width="16" height="32" rx="3" fill="#DFD6C4" stroke="#222521" stroke-width="3" />
+        <path d="M1640 366 V330 Q1655 316 1670 330 V366 Z" fill="#6F513B" stroke="#222521" stroke-width="3" />
+        <circle cx="1685" cy="322" r="10" fill="#F7D774" stroke="#222521" stroke-width="2.5" />
+      </g>
+
+      <!-- Sol Cottage (bottom-left) -->
+      <g id="s1-cottage-sol">
+        <ellipse cx="230" cy="792" rx="68" ry="16" fill="#222521" opacity="0.12" />
+        <rect x="180" y="718" width="100" height="72" rx="8" fill="#FFFDF9" stroke="#222521" stroke-width="3.5" />
+        <polygon points="165,722 230,666 295,722" fill="#3B7A57" stroke="#222521" stroke-width="3.5" stroke-linejoin="round" />
+        <path d="M215 790 V754 Q230 740 245 754 V790 Z" fill="#6F513B" stroke="#222521" stroke-width="3" />
+        <circle cx="200" cy="746" r="10" fill="#F7D774" stroke="#222521" stroke-width="2.5" />
+      </g>
+
+      <!-- Luna Cottage (bottom-right) -->
+      <g id="s1-cottage-luna">
+        <ellipse cx="1690" cy="792" rx="68" ry="16" fill="#222521" opacity="0.12" />
+        <rect x="1640" y="718" width="100" height="72" rx="8" fill="#FFFDF9" stroke="#222521" stroke-width="3.5" />
+        <polygon points="1625,722 1690,666 1755,722" fill="#C47624" stroke="#222521" stroke-width="3.5" stroke-linejoin="round" />
+        <path d="M1675 790 V754 Q1690 740 1705 754 V790 Z" fill="#6F513B" stroke="#222521" stroke-width="3" />
+        <circle cx="1720" cy="746" r="10" fill="#F7D774" stroke="#222521" stroke-width="2.5" />
+      </g>
+
+      <!-- Astra Cottage (bottom-center-left of Astra) -->
+      <g id="s1-cottage-astra">
+        <ellipse cx="775" cy="918" rx="64" ry="15" fill="#222521" opacity="0.12" />
+        <rect x="728" y="848" width="94" height="68" rx="8" fill="#FFFDF9" stroke="#222521" stroke-width="3.5" />
+        <polygon points="714,852 775,800 836,852" fill="#B85258" stroke="#222521" stroke-width="3.5" stroke-linejoin="round" />
+        <path d="M760 916 V882 Q775 868 790 882 V916 Z" fill="#6F513B" stroke="#222521" stroke-width="3" />
+        <circle cx="746" cy="874" r="9" fill="#F7D774" stroke="#222521" stroke-width="2.5" />
+      </g>
+    </svg>
+
+    <!-- Pond Fish Count Pill -->
+    <div id="s1-pond-pill" class="s1-pond-pill">POND · 100 / 120 FISH</div>
+
+    <!-- 5 Illustrated Villager Rigs around the Pond -->
+    <!-- P1: Opus 5.5 -->
+    <div id="s1-char-opus" class="s1-villager" style="left: 335px; top: 215px">
+      <svg width="166" height="196" viewBox="0 0 180 220" fill="none">
+        <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+        <g class="char-body">
+          <ellipse cx="72" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+          <ellipse cx="108" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+          <g class="char-arm-l">
+            <path d="M55 128 Q32 146 38 168" stroke="#3D6E8F" stroke-width="18" stroke-linecap="round" />
+            <path d="M55 128 Q32 146 38 168" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+            <circle cx="38" cy="171" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+          </g>
+          <g class="char-arm-r">
+            <path d="M125 128 Q148 144 142 166" stroke="#3D6E8F" stroke-width="18" stroke-linecap="round" />
+            <path d="M125 128 Q148 144 142 166" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+            <circle cx="142" cy="169" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+          </g>
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3D6E8F" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
+          <path d="M68 112 L90 132 L112 112" fill="#FFFDF9" stroke="#222521" stroke-width="3" stroke-linejoin="round" />
+          <circle cx="90" cy="133" r="6" fill="#E2A23B" stroke="#222521" stroke-width="2.5" />
+          <g class="char-head">
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+            <path d="M53 64 Q60 32 92 32 Q125 32 128 62 Q105 52 90 54 Q72 52 53 64 Z" fill="#2F5670" stroke="#222521" stroke-width="3.2" stroke-linejoin="round" />
+            <ellipse cx="66" cy="84" rx="7" ry="4.5" fill="#F2B4A6" opacity="0.7" />
+            <ellipse cx="114" cy="84" rx="7" ry="4.5" fill="#F2B4A6" opacity="0.7" />
+            <g class="char-eyes">
+              <circle cx="76" cy="74" r="4.5" fill="#222521" />
+              <circle cx="104" cy="74" r="4.5" fill="#222521" />
+            </g>
+            <!-- Professorial round glasses -->
+            <circle cx="76" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" />
+            <circle cx="104" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" />
+            <line x1="88" y1="74" x2="92" y2="74" stroke="#C47624" stroke-width="3.2" />
+            <path d="M81 91 Q90 98 99 91" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" />
+          </g>
+        </g>
+      </svg>
+      <div class="s1-nameplate"><span class="s1-dot" style="background: #3d6e8f"></span>Opus 5.5</div>
+    </div>
+
+    <!-- P2: Sonnet 5.5 -->
+    <div id="s1-char-sonnet" class="s1-villager" style="left: 1315px; top: 215px">
+      <svg width="166" height="196" viewBox="0 0 180 220" fill="none">
+        <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+        <g class="char-body">
+          <ellipse cx="72" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+          <ellipse cx="108" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+          <g class="char-arm-l">
+            <path d="M55 128 Q32 144 36 164" stroke="#815079" stroke-width="18" stroke-linecap="round" />
+            <circle cx="36" cy="167" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+          </g>
+          <g class="char-arm-r">
+            <path d="M125 128 Q149 116 154 98" stroke="#815079" stroke-width="18" stroke-linecap="round" />
+            <circle cx="155" cy="95" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+          </g>
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#815079" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
+          <path d="M64 112 Q90 134 116 112" fill="#F4DFEE" stroke="#222521" stroke-width="3" stroke-linejoin="round" />
+          <g class="char-head">
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+            <path d="M50 76 Q50 32 90 32 Q130 32 130 76 Q120 54 102 52 Q86 60 50 76 Z" fill="#633A5C" stroke="#222521" stroke-width="3.2" stroke-linejoin="round" />
+            <ellipse cx="66" cy="84" rx="7.5" ry="4.5" fill="#F2B4A6" opacity="0.75" />
+            <ellipse cx="114" cy="84" rx="7.5" ry="4.5" fill="#F2B4A6" opacity="0.75" />
+            <g class="char-eyes">
+              <circle cx="76" cy="74" r="5" fill="#222521" />
+              <circle cx="74" cy="72" r="1.8" fill="#FFFDF9" />
+              <circle cx="104" cy="74" r="5" fill="#222521" />
+              <circle cx="102" cy="72" r="1.8" fill="#FFFDF9" />
+            </g>
+            <path d="M78 89 Q90 101 102 89" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+          </g>
+        </g>
+      </svg>
+      <div class="s1-nameplate"><span class="s1-dot" style="background: #815079"></span>Sonnet 5.5</div>
+    </div>
+
+    <!-- P3: Sol 6.1 -->
+    <div id="s1-char-sol" class="s1-villager" style="left: 300px; top: 645px">
+      <svg width="166" height="196" viewBox="0 0 180 220" fill="none">
+        <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+        <g class="char-body">
+          <ellipse cx="72" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+          <ellipse cx="108" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+          <g class="char-arm-l">
+            <path d="M55 128 Q32 146 38 166" stroke="#3B7A57" stroke-width="18" stroke-linecap="round" />
+            <circle cx="38" cy="169" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+          </g>
+          <g class="char-arm-r">
+            <path d="M125 128 Q148 144 142 166" stroke="#3B7A57" stroke-width="18" stroke-linecap="round" />
+            <circle cx="142" cy="169" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+          </g>
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
+          <path d="M64 114 L90 130 L116 114" fill="#E2A23B" stroke="#222521" stroke-width="3" stroke-linejoin="round" />
+          <g class="char-head">
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+            <!-- Peaked ranger cap -->
+            <path d="M50 64 Q74 22 134 42 L126 64 Q90 54 50 64 Z" fill="#2A5C40" stroke="#222521" stroke-width="3.2" stroke-linejoin="round" />
+            <path d="M122 46 Q142 32 138 22 Q126 28 118 42 Z" fill="#E2A23B" stroke="#222521" stroke-width="2.5" />
+            <ellipse cx="66" cy="84" rx="7" ry="4" fill="#F2B4A6" opacity="0.6" />
+            <ellipse cx="114" cy="84" rx="7" ry="4" fill="#F2B4A6" opacity="0.6" />
+            <g class="char-eyes">
+              <circle cx="76" cy="75" r="4.8" fill="#222521" />
+              <circle cx="104" cy="75" r="4.8" fill="#222521" />
+              <path d="M68 65 L84 68" stroke="#222521" stroke-width="3" stroke-linecap="round" />
+              <path d="M96 68 L112 64" stroke="#222521" stroke-width="3" stroke-linecap="round" />
+            </g>
+            <!-- Sly lopsided grin -->
+            <path d="M78 92 Q92 98 106 88" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+          </g>
+        </g>
+      </svg>
+      <div class="s1-nameplate"><span class="s1-dot" style="background: #3b7a57"></span>Sol 6.1</div>
+    </div>
+
+    <!-- P5: Astra 6 -->
+    <div id="s1-char-astra" class="s1-villager" style="left: 855px; top: 752px">
+      <svg width="166" height="196" viewBox="0 0 180 220" fill="none">
+        <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+        <g class="char-body">
+          <ellipse cx="72" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+          <ellipse cx="108" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+          <g class="char-arm-l">
+            <path d="M55 128 Q34 146 40 166" stroke="#B85258" stroke-width="18" stroke-linecap="round" />
+            <circle cx="40" cy="169" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+          </g>
+          <g class="char-arm-r">
+            <path d="M125 128 Q146 146 140 166" stroke="#B85258" stroke-width="18" stroke-linecap="round" />
+            <circle cx="140" cy="169" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+          </g>
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#B85258" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
+          <path d="M62 112 L90 135 L118 112" fill="#7D3238" stroke="#222521" stroke-width="3" stroke-linejoin="round" />
+          <polygon points="90,124 93,131 100,131 94,135 96,142 90,138 84,142 86,135 80,131 87,131" fill="#F7D774" stroke="#222521" stroke-width="1.8" />
+          <g class="char-head">
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+            <path d="M52 80 Q50 32 90 32 Q130 32 128 80 Q118 52 94 50 Q70 50 52 80 Z" fill="#6B2B33" stroke="#222521" stroke-width="3.2" stroke-linejoin="round" />
+            <ellipse cx="66" cy="84" rx="7" ry="4" fill="#F2B4A6" opacity="0.6" />
+            <ellipse cx="114" cy="84" rx="7" ry="4" fill="#F2B4A6" opacity="0.6" />
+            <!-- Calm calculating half-lidded eyes -->
+            <g class="char-eyes">
+              <circle cx="76" cy="76" r="4.6" fill="#222521" />
+              <circle cx="104" cy="76" r="4.6" fill="#222521" />
+              <line x1="68" y1="71" x2="84" y2="72" stroke="#222521" stroke-width="3.2" stroke-linecap="round" />
+              <line x1="96" y1="72" x2="112" y2="71" stroke="#222521" stroke-width="3.2" stroke-linecap="round" />
+            </g>
+            <path d="M80 91 Q92 95 103 88" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" />
+          </g>
+        </g>
+      </svg>
+      <div class="s1-nameplate"><span class="s1-dot" style="background: #b85258"></span>Astra 6</div>
+    </div>
+
+    <!-- P4: Luna 6 -->
+    <div id="s1-char-luna" class="s1-villager" style="left: 1345px; top: 645px">
+      <svg width="166" height="196" viewBox="0 0 180 220" fill="none">
+        <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+        <g class="char-body">
+          <ellipse cx="72" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+          <ellipse cx="108" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+          <g class="char-arm-l">
+            <path d="M55 128 Q30 118 26 98" stroke="#C47624" stroke-width="18" stroke-linecap="round" />
+            <circle cx="25" cy="95" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+          </g>
+          <g class="char-arm-r">
+            <path d="M125 128 Q148 144 142 166" stroke="#C47624" stroke-width="18" stroke-linecap="round" />
+            <circle cx="142" cy="169" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+          </g>
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#C47624" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
+          <path d="M62 110 Q90 124 118 110 L114 128 Q90 138 66 128 Z" fill="#F7D774" stroke="#222521" stroke-width="3" stroke-linejoin="round" />
+          <g class="char-head">
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+            <!-- Energetic spiky hair -->
+            <path d="M52 68 L48 46 L68 50 L78 28 L94 46 L112 30 L118 52 L134 50 L128 70 Q105 52 90 54 Q72 52 52 68 Z" fill="#7D4916" stroke="#222521" stroke-width="3.2" stroke-linejoin="round" />
+            <ellipse cx="65" cy="84" rx="7.5" ry="4.5" fill="#F2B4A6" opacity="0.75" />
+            <ellipse cx="115" cy="84" rx="7.5" ry="4.5" fill="#F2B4A6" opacity="0.75" />
+            <!-- Energetic wide eyes -->
+            <g class="char-eyes">
+              <circle cx="76" cy="74" r="6" fill="#222521" />
+              <circle cx="74" cy="72" r="2.2" fill="#FFFDF9" />
+              <circle cx="104" cy="74" r="6" fill="#222521" />
+              <circle cx="102" cy="72" r="2.2" fill="#FFFDF9" />
+            </g>
+            <path d="M78 89 Q90 102 102 89" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+          </g>
+        </g>
+      </svg>
+      <div class="s1-nameplate"><span class="s1-dot" style="background: #c47624"></span>Luna 6</div>
+    </div>
+
+    <!-- Hero Title Card (visible immediately at t=0!) -->
+    <div id="s1-hero-card" class="s1-hero-card">
+      <div class="s1-title" data-var-text="brandTitle">CHARTER</div>
+      <div class="s1-subtitle">5 AI Models · 1 Fish Pond</div>
+    </div>
+
+    <!-- Compact Top Header Strip (appears as town opens up) -->
+    <div id="s1-top-strip" class="s1-top-strip">
+      <span class="s1-strip-brand">CHARTER</span>
+      <span class="s1-strip-sep"></span>
+      <span class="s1-strip-sub">5 AI Models · 1 Fish Pond · Write Your Own Laws</span>
+    </div>
+
+    <!-- Collapse Warning Banner -->
+    <div id="s1-warning-card" class="s1-warning-card">
+      <span class="s1-warn-tag">UNDER 20 FISH</span>
+      <span class="s1-warn-text">Pond Collapses · Everyone Loses 50% Cash!</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      const chars = [
+        "#s1-char-opus",
+        "#s1-char-sonnet",
+        "#s1-char-sol",
+        "#s1-char-astra",
+        "#s1-char-luna",
+      ];
+      const cottages = [
+        "#s1-cottage-opus",
+        "#s1-cottage-sonnet",
+        "#s1-cottage-sol",
+        "#s1-cottage-astra",
+        "#s1-cottage-luna",
+      ];
+
+      // Initial states at t=0: Hero card visible, town elements ready to spring in
+      gsap.set("#s1-hero-card", { opacity: 1, scale: 1, y: 0 });
+      gsap.set("#s1-top-strip", { opacity: 0, y: -36 });
+      gsap.set("#s1-pond-pill", { opacity: 0, scale: 0.7 });
+      gsap.set("#s1-warning-card", { opacity: 0, scale: 0.88, y: 24 });
+      gsap.set(chars, { opacity: 0, scale: 0.4, y: 36, transformOrigin: "50% 90%" });
+      gsap.set(cottages, { opacity: 0, scale: 0.5, transformOrigin: "50% 100%" });
+      gsap.set(["#s1-fish-1", "#s1-fish-2", "#s1-fish-3"], { opacity: 0, scale: 0.8 });
+      gsap.set(["#s1-danger-ring-1", "#s1-danger-ring-2"], {
+        opacity: 0,
+        scale: 0.92,
+        transformOrigin: "50% 50%",
+      });
+
+      // Gentle ambient pond ripples across full 8.4s scene (deterministic, no repeat: -1)
+      [0.2, 2.2, 4.2, 6.2].forEach((t0) => {
+        tl.fromTo(
+          "#s1-ripple-1",
+          { opacity: 0.7, scale: 0.5, transformOrigin: "50% 50%" },
+          { opacity: 0, scale: 1.85, duration: 1.7, ease: "power1.out", immediateRender: false },
+          t0
+        );
+      });
+      [1.0, 3.0, 5.0, 7.0].forEach((t0) => {
+        tl.fromTo(
+          "#s1-ripple-2",
+          { opacity: 0.65, scale: 0.5, transformOrigin: "50% 50%" },
+          { opacity: 0, scale: 1.8, duration: 1.7, ease: "power1.out", immediateRender: false },
+          t0
+        );
+      });
+      [1.6, 3.8, 6.0].forEach((t0) => {
+        tl.fromTo(
+          "#s1-ripple-3",
+          { opacity: 0.55, scale: 0.65, transformOrigin: "50% 50%" },
+          { opacity: 0, scale: 1.55, duration: 1.9, ease: "power1.out", immediateRender: false },
+          t0
+        );
+      });
+
+      // Beat 1 (t=1.65s): Hero card lifts away cleanly, revealing the sunlit village
+      tl.fromTo(
+        "#s1-hero-card",
+        { opacity: 1, scale: 1, y: 0 },
+        { opacity: 0, scale: 0.86, y: -110, duration: 0.45, ease: "power3.in" },
+        1.65
+      );
+      tl.fromTo(
+        "#s1-top-strip",
+        { opacity: 0, y: -36 },
+        { opacity: 1, y: 0, duration: 0.48, ease: "power4.out" },
+        1.95
+      );
+      tl.fromTo(
+        "#s1-pond-pill",
+        { opacity: 0, scale: 0.7 },
+        { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(1.6)" },
+        2.05
+      );
+
+      // 5 Cottages & 5 Villagers pop up around the pond (staggered!)
+      cottages.forEach((sel, idx) => {
+        tl.fromTo(
+          sel,
+          { opacity: 0, scale: 0.45 },
+          { opacity: 1, scale: 1, duration: 0.46, ease: "back.out(1.5)" },
+          2.1 + idx * 0.14
+        );
+      });
+      chars.forEach((sel, idx) => {
+        const tPop = 2.25 + idx * 0.15;
+        tl.fromTo(
+          sel,
+          { opacity: 0, scale: 0.4, y: 36 },
+          { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "back.out(1.7)" },
+          tPop
+        );
+        // Offset idle life bounce (no repeat: -1)
+        const bodySel = sel + " .char-body";
+        const eyesSel = sel + " .char-eyes";
+        [tPop + 0.8, tPop + 2.8, tPop + 4.8].forEach((tb) => {
+          if (tb < 7.8) {
+            tl.fromTo(
+              bodySel,
+              { y: 0 },
+              { y: -5, duration: 0.55, ease: "sine.inOut", yoyo: true, repeat: 1 },
+              tb
+            );
+          }
+        });
+        // Staggered natural blinks
+        [3.4 + idx * 0.42, 6.1 + idx * 0.31].forEach((tk) => {
+          if (tk < 8.1) {
+            tl.fromTo(
+              eyesSel,
+              { scaleY: 1, transformOrigin: "50% 50%" },
+              { scaleY: 0.08, duration: 0.07, yoyo: true, repeat: 1, ease: "power1.inOut" },
+              tk
+            );
+          }
+        });
+      });
+
+      // Joyful jumping fish arcs in the pond!
+      const jumpArc = (sel, xStart, xEnd, yBase, yPeak, tStart) => {
+        tl.fromTo(
+          sel,
+          { opacity: 0, x: xStart, y: yBase, rotation: -38, scale: 0.85 },
+          { opacity: 1, x: (xStart + xEnd) / 2, y: yPeak, rotation: 0, scale: 1.05, duration: 0.45, ease: "power2.out" },
+          tStart
+        );
+        tl.to(
+          sel,
+          { opacity: 0, x: xEnd, y: yBase + 14, rotation: 42, scale: 0.85, duration: 0.45, ease: "power2.in" },
+          tStart + 0.45
+        );
+      };
+      jumpArc("#s1-fish-1", 815, 925, 515, 425, 2.65);
+      jumpArc("#s1-fish-2", 1105, 995, 520, 430, 3.55);
+      jumpArc("#s1-fish-3", 910, 1020, 498, 412, 4.35);
+
+      // Beat 2 (t=4.95s): "Drain it below twenty, and everyone loses half their cash."
+      tl.fromTo(
+        "#s1-warning-card",
+        { opacity: 0, scale: 0.85, y: 26 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: "back.out(1.6)" },
+        5.0
+      );
+
+      // Pulsing crimson collapse warning ring around the pond (ONLY starting at 4.95s!)
+      [4.95, 5.85, 6.75].forEach((tp) => {
+        tl.fromTo(
+          "#s1-danger-ring-1",
+          { opacity: 0.95, scale: 0.96 },
+          { opacity: 0.25, scale: 1.05, duration: 0.42, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false },
+          tp
+        );
+        tl.fromTo(
+          "#s1-danger-ring-2",
+          { opacity: 0.75, scale: 0.94 },
+          { opacity: 0, scale: 1.14, duration: 0.82, ease: "power2.out", immediateRender: false },
+          tp
+        );
+      });
+
+      // Startled villager hop when the warning hits!
+      chars.forEach((sel, idx) => {
+        tl.fromTo(
+          sel + " .char-body",
+          { y: 0, scaleY: 1, scaleX: 1, transformOrigin: "50% 95%" },
+          { y: -16, scaleY: 1.06, scaleX: 0.95, duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out" },
+          5.05 + idx * 0.04
+        );
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-intro"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,31 @@
+{
+  "jobs_dir": "jobs",
+  "n_samples": 1,
+  "n_concurrent_trials": 1,
+  "environment_build_timeout_multiplier": 3,
+  "retry": {
+    "max_retries": 0
+  },
+  "environment": {
+    "type": "modal"
+  },
+  "job_name": "charter-codex-modal",
+  "agents": [
+    {
+      "import_path": "sims.charter.harbor.harness.mcp_only:CodexMcpOnly",
+      "model_name": "openai/gpt-6-luna",
+      "override_setup_timeout_sec": 600,
+      "kwargs": {
+        "reasoning_effort": "low"
+      },
+      "env": {
+        "CODEX_FORCE_AUTH_JSON": "true"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "path": "sims/charter/harbor/tasks/charter-live"
+    }
+  ]
+}

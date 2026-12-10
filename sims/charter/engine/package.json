@@ -1,0 +1,20 @@
+{
+  "name": "@simulations/charter-engine",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Zero-dependency, bitwise-deterministic Node 22 TypeScript engine for CHARTER (charter.v2) — Rule Design, Visible Workshops, Multi-Round Debate, Second-Order Incentives, Bribery, and Institutional Repair",
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types.ts",
+    "./fog": "./src/fog.ts",
+    "./engine": "./src/engine.ts",
+    "./baselines": "./src/baselines.ts",
+    "./calibrate": "./src/calibrate.ts",
+    "./mcp-server": "./src/mcp-server.ts",
+    "./run-charter-study": "./src/run-charter-study.ts"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "calibrate": "node src/calibrate.ts"
+  }
+}

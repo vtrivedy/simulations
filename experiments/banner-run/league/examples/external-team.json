@@ -1,7 +1,0 @@
-{
-  "version": 1,
-  "name": "Python team dispatcher",
-  "mode": "team",
-  "executable": "python3",
-  "args": ["external-team.py"]
-}

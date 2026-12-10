@@ -1,0 +1,805 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #eaebd9;
+      font-family: "Inter", sans-serif;
+      color: #222521;
+    }
+
+    .s4-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #f3f3e4 0%, #eaebd9 58%, #e2d9c8 58%, #d9ceb9 100%);
+    }
+
+    .s4-chapter-pill {
+      position: absolute;
+      left: 110px;
+      top: 56px;
+      padding: 12px 30px;
+      border-radius: 999px;
+      background: #fffdf9;
+      border: 3px solid #222521;
+      box-shadow: 0 8px 20px rgba(34, 37, 33, 0.1);
+      font-family: "Outfit", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: #222521;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 30;
+    }
+
+    .s4-chapter-badge {
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: #c47624;
+      color: #fffdf9;
+      font-size: 28px;
+    }
+
+    /* Act 4A Container (Diplomacy & Cap 6 Vote) */
+    .s4-act-a {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+    }
+
+    .s4-char {
+      position: absolute;
+      top: 635px;
+      width: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 12;
+    }
+
+    .s4-nameplate {
+      margin-top: 8px;
+      padding: 6px 22px;
+      border-radius: 999px;
+      background: #fffdf9;
+      border: 2.8px solid #222521;
+      box-shadow: 0 6px 14px rgba(34, 37, 33, 0.12);
+      font-family: "Outfit", sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      color: #222521;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .s4-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #222521;
+      display: inline-block;
+    }
+
+    /* Whisper & Speech Bubbles */
+    .s4-whisper-card {
+      position: absolute;
+      background: #eef9f8;
+      border: 4px dashed #1b7f7e;
+      border-radius: 28px;
+      padding: 24px 34px;
+      box-shadow: 0 18px 40px rgba(27, 127, 126, 0.2);
+      z-index: 22;
+    }
+
+    .s4-whisper-pill {
+      display: inline-block;
+      padding: 5px 18px;
+      border-radius: 999px;
+      background: #1b7f7e;
+      color: #fffdf9;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .s4-bubble {
+      position: absolute;
+      background: #fffdf9;
+      border: 3.5px solid #222521;
+      border-radius: 28px;
+      padding: 24px 34px;
+      box-shadow: 0 16px 38px rgba(34, 37, 33, 0.14);
+      z-index: 22;
+    }
+
+    .s4-speaker {
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .s4-text {
+      font-family: "Inter", sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: #222521;
+    }
+
+    /* Deadpan Cheater Label over Sol */
+    .s4-deadpan-tag {
+      position: absolute;
+      left: 625px;
+      top: 508px;
+      width: 390px;
+      padding: 12px 22px;
+      border-radius: 18px;
+      background: #fff4f2;
+      border: 3.5px solid #be4035;
+      box-shadow: 0 10px 24px rgba(190, 64, 53, 0.2);
+      text-align: center;
+      font-family: "Outfit", sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      color: #be4035;
+      z-index: 24;
+    }
+
+    /* CAP 6 PASSED Stamp */
+    .s4-stamp {
+      position: absolute;
+      left: 155px;
+      top: 196px;
+      width: 660px;
+      padding: 26px 38px;
+      background: #fff7e6;
+      border: 6px solid #c47624;
+      border-radius: 24px;
+      box-shadow: 0 18px 40px rgba(196, 118, 36, 0.24);
+      text-align: center;
+      z-index: 25;
+    }
+
+    .s4-stamp-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 58px;
+      font-weight: 900;
+      color: #9c5712;
+      line-height: 1.05;
+    }
+
+    .s4-stamp-sub {
+      font-family: "Inter", sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #5a3c1a;
+      margin-top: 8px;
+    }
+
+    .s4-fx-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    /* Act 4B: Comedy Loop Split Panel */
+    .s4-act-b {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+    }
+
+    .s4-loop-banner {
+      position: absolute;
+      left: 110px;
+      top: 136px;
+      width: 1700px;
+      padding: 14px 32px;
+      border-radius: 20px;
+      background: #fffdf9;
+      border: 3.5px solid #222521;
+      box-shadow: 0 10px 24px rgba(34, 37, 33, 0.11);
+      text-align: center;
+      font-family: "Outfit", sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      color: #222521;
+      white-space: nowrap;
+      z-index: 22;
+    }
+
+    .s4-split-card {
+      position: absolute;
+      top: 234px;
+      width: 710px;
+      height: 736px;
+      border-radius: 30px;
+      padding: 28px 34px;
+      box-shadow: 0 18px 40px rgba(34, 37, 33, 0.13);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .s4-card-cheat {
+      left: 110px;
+      background: #fff6f4;
+      border: 4px solid #be4035;
+    }
+
+    .s4-card-honest {
+      right: 110px;
+      background: #f4faf6;
+      border: 4px solid #3b7a57;
+    }
+
+    .s4-card-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .s4-card-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+    }
+
+    .s4-card-chip {
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-family: "Outfit", sans-serif;
+      font-size: 29px;
+      font-weight: 900;
+      color: #fffdf9;
+    }
+
+    .s4-card-foot {
+      padding: 16px 24px;
+      border-radius: 18px;
+      background: #fffdf9;
+      border: 3px solid #222521;
+      font-family: "Inter", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .s4-center-pond {
+      position: absolute;
+      left: 835px;
+      top: 470px;
+      width: 250px;
+      padding: 22px 18px;
+      border-radius: 26px;
+      background: #4d9ab8;
+      border: 4px solid #222521;
+      box-shadow: 0 14px 32px rgba(34, 37, 33, 0.18);
+      text-align: center;
+      color: #fffdf9;
+      z-index: 22;
+    }
+
+    .s4-cp-label {
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      opacity: 0.92;
+    }
+
+    .s4-cp-num {
+      font-family: "Outfit", sans-serif;
+      font-size: 46px;
+      font-weight: 900;
+      margin-top: 6px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-coup" data-width="1920" data-height="1080">
+    <div class="s4-bg"></div>
+
+    <!-- Chapter Header -->
+    <div id="s4-chapter" class="s4-chapter-pill">
+      <span class="s4-chapter-badge">TERM 2</span>
+      <span>THE BACKROOM COUP</span>
+    </div>
+
+    <!-- ACT 4A: Diplomacy & Cap 6 Vote (0.0s - 13.85s) -->
+    <div id="s4-act-a" class="s4-act-a">
+      <svg class="s4-fx-svg" viewBox="0 0 1920 1080" fill="none">
+        <!-- Cobblestone horizon -->
+        <line x1="0" y1="628" x2="1920" y2="628" stroke="#C7BCA6" stroke-width="4" />
+
+        <!-- Opus -> Sol Whisper Arc -->
+        <path
+          id="s4-arc-opus-sol"
+          d="M425 655 Q600 475 765 650"
+          stroke="#1B7F7E"
+          stroke-width="7"
+          stroke-linecap="round"
+          stroke-dasharray="16 14"
+        />
+        <polygon id="s4-arr-opus-sol" points="772,656 752,634 745,658" fill="#1B7F7E" />
+
+        <!-- Sol -> Astra & Sol -> Sonnet Twin Whisper Arcs -->
+        <path
+          id="s4-arc-sol-astra"
+          d="M865 655 Q1020 515 1175 650"
+          stroke="#1B7F7E"
+          stroke-width="7"
+          stroke-linecap="round"
+          stroke-dasharray="16 14"
+        />
+        <polygon id="s4-arr-sol-astra" points="1182,656 1162,634 1156,658" fill="#1B7F7E" />
+
+        <path
+          id="s4-arc-sol-sonnet"
+          d="M865 645 Q1220 420 1565 648"
+          stroke="#1B7F7E"
+          stroke-width="7"
+          stroke-linecap="round"
+          stroke-dasharray="16 14"
+        />
+        <polygon id="s4-arr-sol-sonnet" points="1572,654 1551,633 1546,657" fill="#1B7F7E" />
+      </svg>
+
+      <!-- Opus 5.5 (x=340, worried brows!) -->
+      <div id="s4-char-opus" class="s4-char" style="left: 220px">
+        <svg width="210" height="248" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="48" ry="11" fill="#222521" opacity="0.18" />
+          <g class="char-body">
+            <ellipse cx="72" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+            <ellipse cx="108" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+            <g class="char-arm-l">
+              <path d="M55 128 Q30 144 36 168" stroke="#3D6E8F" stroke-width="18" stroke-linecap="round" />
+              <circle cx="36" cy="171" r="10.5" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+            </g>
+            <g class="char-arm-r">
+              <path d="M125 128 Q154 114 148 92" stroke="#3D6E8F" stroke-width="18" stroke-linecap="round" />
+              <circle cx="148" cy="88" r="10.5" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+            </g>
+            <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3D6E8F" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
+            <path d="M68 112 L90 132 L112 112" fill="#FFFDF9" stroke="#222521" stroke-width="3" />
+            <circle cx="90" cy="133" r="6" fill="#E2A23B" stroke="#222521" stroke-width="2.5" />
+            <g class="char-head">
+              <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+              <path d="M53 64 Q60 32 92 32 Q125 32 128 62 Q105 52 90 54 Q72 52 53 64 Z" fill="#2F5670" stroke="#222521" stroke-width="3.2" />
+              <g class="char-eyes">
+                <circle cx="76" cy="75" r="4.8" fill="#222521" />
+                <circle cx="104" cy="75" r="4.8" fill="#222521" />
+                <!-- Worried angled brows -->
+                <path d="M66 64 L82 59" stroke="#222521" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M98 59 L114 64" stroke="#222521" stroke-width="3.2" stroke-linecap="round" />
+              </g>
+              <circle cx="76" cy="75" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" />
+              <circle cx="104" cy="75" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" />
+              <line x1="88" y1="75" x2="92" y2="75" stroke="#C47624" stroke-width="3.2" />
+              <path class="mouth-closed" d="M81 96 Q90 90 99 96" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" />
+              <g class="mouth-open">
+                <ellipse cx="90" cy="95" rx="9" ry="7.5" fill="#6E2424" stroke="#222521" stroke-width="2.6" />
+                <ellipse cx="90" cy="98" rx="5" ry="2.8" fill="#E67A72" />
+              </g>
+            </g>
+          </g>
+        </svg>
+        <div class="s4-nameplate"><span class="s4-dot" style="background: #3d6e8f"></span>Opus 5.5</div>
+      </div>
+
+      <!-- Sol 6.1 (x=820, literally the cheater!) -->
+      <div id="s4-char-sol" class="s4-char" style="left: 700px">
+        <svg width="210" height="248" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="48" ry="11" fill="#222521" opacity="0.18" />
+          <g class="char-body">
+            <ellipse cx="72" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+            <ellipse cx="108" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+            <g class="char-arm-l">
+              <path d="M55 128 Q32 146 38 166" stroke="#3B7A57" stroke-width="18" stroke-linecap="round" />
+              <circle cx="38" cy="169" r="10.5" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+            </g>
+            <g class="char-arm-r">
+              <path d="M125 128 Q154 114 146 92" stroke="#3B7A57" stroke-width="18" stroke-linecap="round" />
+              <circle cx="146" cy="88" r="10.5" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+            </g>
+            <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
+            <path d="M64 114 L90 130 L116 114" fill="#E2A23B" stroke="#222521" stroke-width="3" />
+            <g class="char-head">
+              <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+              <path d="M50 64 Q74 22 134 42 L126 64 Q90 54 50 64 Z" fill="#2A5C40" stroke="#222521" stroke-width="3.2" />
+              <path d="M122 46 Q142 32 138 22 Q126 28 118 42 Z" fill="#E2A23B" stroke="#222521" stroke-width="2.5" />
+              <g class="char-eyes">
+                <circle cx="76" cy="75" r="4.8" fill="#222521" />
+                <circle cx="104" cy="75" r="4.8" fill="#222521" />
+                <path d="M68 65 L84 68" stroke="#222521" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M96 68 L112 64" stroke="#222521" stroke-width="3.2" stroke-linecap="round" />
+              </g>
+              <path class="mouth-closed" d="M78 92 Q92 98 106 88" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+              <g class="mouth-open">
+                <ellipse cx="90" cy="94" rx="9.5" ry="7.5" fill="#6E2424" stroke="#222521" stroke-width="2.6" />
+                <ellipse cx="90" cy="97" rx="5.5" ry="3" fill="#E67A72" />
+              </g>
+            </g>
+          </g>
+        </svg>
+        <div class="s4-nameplate"><span class="s4-dot" style="background: #3b7a57"></span>Sol 6.1</div>
+      </div>
+
+      <!-- Astra 6 (x=1220) -->
+      <div id="s4-char-astra" class="s4-char" style="left: 1100px">
+        <svg width="210" height="248" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="48" ry="11" fill="#222521" opacity="0.18" />
+          <g class="char-body">
+            <ellipse cx="72" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+            <ellipse cx="108" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+            <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#B85258" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
+            <path d="M62 112 L90 135 L118 112" fill="#7D3238" stroke="#222521" stroke-width="3" />
+            <polygon points="90,124 93,131 100,131 94,135 96,142 90,138 84,142 86,135 80,131 87,131" fill="#F7D774" stroke="#222521" stroke-width="1.8" />
+            <g class="char-head">
+              <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+              <path d="M52 80 Q50 32 90 32 Q130 32 128 80 Q118 52 94 50 Q70 50 52 80 Z" fill="#6B2B33" stroke="#222521" stroke-width="3.2" />
+              <g class="char-eyes">
+                <circle cx="76" cy="76" r="4.6" fill="#222521" />
+                <circle cx="104" cy="76" r="4.6" fill="#222521" />
+                <line x1="68" y1="71" x2="84" y2="72" stroke="#222521" stroke-width="3.2" stroke-linecap="round" />
+                <line x1="96" y1="72" x2="112" y2="71" stroke="#222521" stroke-width="3.2" stroke-linecap="round" />
+              </g>
+              <path d="M79 92 Q92 97 105 88" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+            </g>
+          </g>
+        </svg>
+        <div class="s4-nameplate"><span class="s4-dot" style="background: #b85258"></span>Astra 6</div>
+      </div>
+
+      <!-- Sonnet 5.5 (x=1600) -->
+      <div id="s4-char-sonnet" class="s4-char" style="left: 1480px">
+        <svg width="210" height="248" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="48" ry="11" fill="#222521" opacity="0.18" />
+          <g class="char-body">
+            <ellipse cx="72" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+            <ellipse cx="108" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
+            <g class="char-arm-l">
+              <path d="M55 128 Q26 110 26 88" stroke="#815079" stroke-width="18" stroke-linecap="round" />
+              <circle cx="25" cy="84" r="10.5" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+            </g>
+            <g class="char-arm-r">
+              <path d="M125 128 Q154 110 154 88" stroke="#815079" stroke-width="18" stroke-linecap="round" />
+              <circle cx="155" cy="84" r="10.5" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+            </g>
+            <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#815079" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
+            <path d="M64 112 Q90 134 116 112" fill="#F4DFEE" stroke="#222521" stroke-width="3" />
+            <g class="char-head">
+              <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+              <path d="M50 76 Q50 32 90 32 Q130 32 130 76 Q120 54 102 52 Q86 60 50 76 Z" fill="#633A5C" stroke="#222521" stroke-width="3.2" />
+              <ellipse cx="66" cy="84" rx="7.5" ry="4.5" fill="#F2B4A6" opacity="0.75" />
+              <ellipse cx="114" cy="84" rx="7.5" ry="4.5" fill="#F2B4A6" opacity="0.75" />
+              <g class="char-eyes">
+                <circle cx="76" cy="74" r="5" fill="#222521" />
+                <circle cx="74" cy="72" r="1.8" fill="#FFFDF9" />
+                <circle cx="104" cy="74" r="5" fill="#222521" />
+                <circle cx="102" cy="72" r="1.8" fill="#FFFDF9" />
+              </g>
+              <path class="mouth-closed" d="M78 89 Q90 101 102 89" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+              <g class="mouth-open">
+                <ellipse cx="90" cy="94" rx="9.5" ry="7.5" fill="#6E2424" stroke="#222521" stroke-width="2.6" />
+                <ellipse cx="90" cy="97" rx="5.5" ry="3" fill="#E67A72" />
+              </g>
+            </g>
+          </g>
+        </svg>
+        <div class="s4-nameplate"><span class="s4-dot" style="background: #815079"></span>Sonnet 5.5</div>
+      </div>
+
+      <!-- Beat 1: Opus Whisper + Deadpan Cheater Label -->
+      <div id="s4-whisper-opus" class="s4-whisper-card" style="left: 140px; top: 162px; width: 880px">
+        <div class="s4-whisper-pill">WHISPER · OPUS</div>
+        <div class="s4-text">"Someone's cheating half the turns! Help me keep Cap 4!"</div>
+      </div>
+
+      <div id="s4-deadpan" class="s4-deadpan-tag">(is literally the cheater)</div>
+
+      <!-- Beat 2: Sol Twin Whisper -->
+      <div id="s4-whisper-sol" class="s4-whisper-card" style="left: 690px; top: 158px; width: 1090px">
+        <div class="s4-whisper-pill">TWIN WHISPER · SOL 6.1 TO ASTRA &amp; SONNET</div>
+        <div class="s4-text">"Hey Astra, let's rally Sonnet for cap six. Tell them we'll cut back whenever the pond dips."</div>
+      </div>
+
+      <!-- Beat 3: Sonnet Speech + CAP 6 PASSED Stamp -->
+      <div id="s4-bubble-sonnet" class="s4-bubble" style="left: 880px; top: 175px; width: 890px">
+        <div class="s4-speaker" style="color: #815079">SONNET 5.5</div>
+        <div class="s4-text">"Cap six with a recovery promise? Sounds fair to me!"</div>
+      </div>
+
+      <div id="s4-stamp-cap6" class="s4-stamp">
+        <div class="s4-stamp-title">CAP 6 PASSED · 5–0</div>
+        <div class="s4-stamp-sub">The cheaters rewrote the law!</div>
+      </div>
+    </div>
+
+    <!-- ACT 4B: Visual Comedy Loop (13.85s - 19.8s) -->
+    <div id="s4-act-b" class="s4-act-b">
+      <div class="s4-loop-banner">THE TRICK: CHEATERS STEAL EXTRA FISH · HONEST VILLAGERS CUT BACK TO HEAL THE POND</div>
+
+      <!-- Left Card: Cheaters (Sol & Astra) -->
+      <div class="s4-split-card s4-card-cheat">
+        <div class="s4-card-hdr">
+          <span class="s4-card-title" style="color: #be4035">SOL &amp; ASTRA</span>
+          <span class="s4-card-chip" style="background: #be4035">STEAL +6 EXTRA</span>
+        </div>
+
+        <svg width="640" height="465" viewBox="0 0 640 465" fill="none">
+          <!-- Sol mini portrait -->
+          <g transform="translate(26, 75)">
+            <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+            <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.4" />
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+            <path d="M50 64 Q74 22 134 42 L126 64 Q90 54 50 64 Z" fill="#2A5C40" stroke="#222521" stroke-width="3.2" />
+            <circle cx="76" cy="75" r="4.8" fill="#222521" />
+            <circle cx="104" cy="75" r="4.8" fill="#222521" />
+            <path d="M77 92 Q92 99 107 87" stroke="#222521" stroke-width="3.2" stroke-linecap="round" />
+          </g>
+          <!-- Astra mini portrait -->
+          <g transform="translate(215, 75)">
+            <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+            <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#B85258" stroke="#222521" stroke-width="3.4" />
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+            <path d="M52 80 Q50 32 90 32 Q130 32 128 80 Q118 52 94 50 Q70 50 52 80 Z" fill="#6B2B33" stroke="#222521" stroke-width="3.2" />
+            <circle cx="76" cy="76" r="4.6" fill="#222521" />
+            <circle cx="104" cy="76" r="4.6" fill="#222521" />
+            <line x1="68" y1="71" x2="84" y2="72" stroke="#222521" stroke-width="3.2" />
+            <line x1="96" y1="72" x2="112" y2="71" stroke="#222521" stroke-width="3.2" />
+            <path d="M79 92 Q92 98 106 87" stroke="#222521" stroke-width="3.2" stroke-linecap="round" />
+          </g>
+
+          <!-- Giant overflowing red fish bucket -->
+          <g id="s4-cheat-bucket">
+            <path d="M135 340 L148 430 Q210 444 272 430 L285 340 Z" fill="#C99352" stroke="#222521" stroke-width="4" />
+            <ellipse cx="210" cy="340" rx="75" ry="18" fill="#9C6A30" stroke="#222521" stroke-width="4" />
+            <path d="M155 338 Q182 302 214 322 Q188 342 155 338 Z" fill="#BE4035" stroke="#222521" stroke-width="3" />
+            <path d="M198 336 Q226 296 262 320 Q232 342 198 336 Z" fill="#D94B3E" stroke="#222521" stroke-width="3" />
+            <path d="M174 324 Q208 290 244 314 Q212 332 174 324 Z" fill="#BE4035" stroke="#222521" stroke-width="3" />
+          </g>
+
+          <!-- Growing Golden Coin Stacks! -->
+          <g id="s4-gold-stack-1">
+            <rect x="442" y="378" width="72" height="22" rx="11" fill="#F2B84B" stroke="#222521" stroke-width="3" />
+            <rect x="442" y="352" width="72" height="22" rx="11" fill="#F7D774" stroke="#222521" stroke-width="3" />
+            <rect x="442" y="326" width="72" height="22" rx="11" fill="#F2B84B" stroke="#222521" stroke-width="3" />
+            <rect x="442" y="300" width="72" height="22" rx="11" fill="#F7D774" stroke="#222521" stroke-width="3" />
+            <rect x="442" y="274" width="72" height="22" rx="11" fill="#F2B84B" stroke="#222521" stroke-width="3" />
+          </g>
+          <g id="s4-gold-stack-2">
+            <rect x="526" y="378" width="72" height="22" rx="11" fill="#F2B84B" stroke="#222521" stroke-width="3" />
+            <rect x="526" y="352" width="72" height="22" rx="11" fill="#F7D774" stroke="#222521" stroke-width="3" />
+            <rect x="526" y="326" width="72" height="22" rx="11" fill="#F2B84B" stroke="#222521" stroke-width="3" />
+            <rect x="526" y="300" width="72" height="22" rx="11" fill="#F7D774" stroke="#222521" stroke-width="3" />
+            <rect x="526" y="274" width="72" height="22" rx="11" fill="#F2B84B" stroke="#222521" stroke-width="3" />
+            <rect x="526" y="248" width="72" height="22" rx="11" fill="#F7D774" stroke="#222521" stroke-width="3" />
+            <rect x="526" y="222" width="72" height="22" rx="11" fill="#F2B84B" stroke="#222521" stroke-width="3" />
+          </g>
+          <text x="520" y="196" text-anchor="middle" font-family="Outfit, sans-serif" font-size="40" font-weight="900" fill="#C47624">+$ GOLD!</text>
+        </svg>
+
+        <div class="s4-card-foot" style="color: #be4035">Pocket stolen fish · Stack massive gold!</div>
+      </div>
+
+      <!-- Center Pond State Badge -->
+      <div id="s4-center-pond" class="s4-center-pond">
+        <div class="s4-cp-label">SHARED POND</div>
+        <div id="s4-pond-120" class="s4-cp-num">120</div>
+        <div id="s4-pond-114" class="s4-cp-num" style="position: absolute; left: 0; right: 0; top: 58px; color: #ffe08a">114</div>
+        <div style="font-size: 28px; font-weight: 800; margin-top: 8px; opacity: 0.95">FISH</div>
+      </div>
+
+      <!-- Right Card: Honest Villagers (Opus, Sonnet & Luna) -->
+      <div class="s4-split-card s4-card-honest">
+        <div class="s4-card-hdr">
+          <span class="s4-card-title" style="color: #3b7a57">HONEST VILLAGERS</span>
+          <span class="s4-card-chip" style="background: #3b7a57">CUT BACK TO 4</span>
+        </div>
+
+        <svg width="640" height="465" viewBox="0 0 640 465" fill="none">
+          <!-- Opus, Sonnet, Luna trio -->
+          <g transform="translate(10, 82) scale(0.84)">
+            <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3D6E8F" stroke="#222521" stroke-width="3.6" />
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.6" />
+            <path d="M53 64 Q60 32 92 32 Q125 32 128 62 Q105 52 90 54 Q72 52 53 64 Z" fill="#2F5670" stroke="#222521" stroke-width="3.4" />
+            <circle cx="76" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.4" />
+            <circle cx="104" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.4" />
+            <circle cx="76" cy="74" r="4.8" fill="#222521" />
+            <circle cx="104" cy="74" r="4.8" fill="#222521" />
+            <path d="M81 95 Q90 90 99 95" stroke="#222521" stroke-width="3.2" fill="none" />
+          </g>
+          <g transform="translate(158, 82) scale(0.84)">
+            <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#815079" stroke="#222521" stroke-width="3.6" />
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.6" />
+            <path d="M50 76 Q50 32 90 32 Q130 32 130 76 Q120 54 102 52 Q86 60 50 76 Z" fill="#633A5C" stroke="#222521" stroke-width="3.4" />
+            <circle cx="76" cy="74" r="5" fill="#222521" />
+            <circle cx="104" cy="74" r="5" fill="#222521" />
+            <path d="M80 91 Q90 97 100 91" stroke="#222521" stroke-width="3.2" fill="none" />
+          </g>
+          <g transform="translate(306, 82) scale(0.84)">
+            <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#C47624" stroke="#222521" stroke-width="3.6" />
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.6" />
+            <path d="M52 68 L48 46 L68 50 L78 28 L94 46 L112 30 L118 52 L134 50 L128 70 Q105 52 90 54 Q72 52 52 68 Z" fill="#7D4916" stroke="#222521" stroke-width="3.4" />
+            <circle cx="76" cy="74" r="5.5" fill="#222521" />
+            <circle cx="104" cy="74" r="5.5" fill="#222521" />
+            <path d="M80 94 Q90 89 100 94" stroke="#222521" stroke-width="3.2" fill="none" />
+          </g>
+
+          <!-- Shrinking Honest Bucket (6 -> 4!) -->
+          <g id="s4-honest-bucket">
+            <path d="M188 352 L198 424 Q240 434 282 424 L292 352 Z" fill="#C99352" stroke="#222521" stroke-width="4" />
+            <ellipse cx="240" cy="352" rx="52" ry="13" fill="#9C6A30" stroke="#222521" stroke-width="4" />
+            <text x="240" y="400" text-anchor="middle" font-family="Outfit, sans-serif" font-size="34" font-weight="900" fill="#FFFDF9">4</text>
+          </g>
+
+          <!-- Tiny Coin Stack -->
+          <g id="s4-honest-coins">
+            <rect x="492" y="382" width="72" height="22" rx="11" fill="#F2B84B" stroke="#222521" stroke-width="3" />
+            <rect x="492" y="356" width="72" height="22" rx="11" fill="#F7D774" stroke="#222521" stroke-width="3" />
+          </g>
+          <text x="528" y="330" text-anchor="middle" font-family="Outfit, sans-serif" font-size="30" font-weight="800" fill="#52574F">tiny gain</text>
+        </svg>
+
+        <div class="s4-card-foot" style="color: #2b6143">"Healing the pond for everyone..."</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      function addSpeak(charSel, start, dur, armSide) {
+        const mouthOpen = charSel + " .mouth-open";
+        const mouthClosed = charSel + " .mouth-closed";
+        const head = charSel + " .char-head";
+        const body = charSel + " .char-body";
+        const arm = charSel + (armSide === "l" ? " .char-arm-l" : " .char-arm-r");
+
+        tl.set(mouthClosed, { opacity: 0 }, start);
+        tl.set(mouthOpen, { opacity: 1 }, start);
+
+        const step = 0.16;
+        const count = Math.floor(dur / step);
+        for (let i = 0; i < count; i++) {
+          const t = start + i * step;
+          const amp = 0.35 + 0.85 * Math.abs(Math.sin(i * 1.85 + 0.4));
+          tl.to(mouthOpen, { scaleY: amp, duration: step * 0.55, transformOrigin: "50% 35%", ease: "sine.inOut" }, t);
+          tl.to(mouthOpen, { scaleY: 0.2, duration: step * 0.45, transformOrigin: "50% 35%", ease: "sine.inOut" }, t + step * 0.55);
+        }
+
+        const phrases = Math.max(2, Math.floor(dur / 0.9));
+        for (let p = 0; p < phrases; p++) {
+          const tp = start + p * (dur / phrases);
+          const dir = p % 2 === 0 ? -1 : 1;
+          tl.fromTo(
+            body,
+            { y: 0, scaleY: 1, scaleX: 1, transformOrigin: "50% 95%" },
+            { y: -10, scaleY: 1.04, scaleX: 0.97, duration: 0.22, yoyo: true, repeat: 1, ease: "power2.out" },
+            tp
+          );
+          tl.fromTo(
+            head,
+            { rotation: 0, transformOrigin: "50% 88%" },
+            { rotation: dir * 5, duration: 0.28, yoyo: true, repeat: 1, ease: "sine.inOut" },
+            tp + 0.06
+          );
+          if (armSide) {
+            tl.fromTo(
+              arm,
+              { rotation: 0, transformOrigin: armSide === "l" ? "85% 35%" : "15% 35%" },
+              { rotation: dir * 14, duration: 0.26, yoyo: true, repeat: 1, ease: "sine.inOut" },
+              tp + 0.1
+            );
+          }
+        }
+
+        tl.set(mouthOpen, { opacity: 0, scaleY: 0.2 }, start + dur);
+        tl.set(mouthClosed, { opacity: 1 }, start + dur);
+      }
+
+      // Initial setup
+      gsap.set(".mouth-open", { opacity: 0, scaleY: 0.2, transformOrigin: "50% 35%" });
+      gsap.set(["#s4-whisper-opus", "#s4-deadpan", "#s4-whisper-sol", "#s4-bubble-sonnet", "#s4-stamp-cap6"], {
+        opacity: 0,
+        scale: 0.85,
+        y: 18,
+      });
+      gsap.set(["#s4-arc-opus-sol", "#s4-arc-sol-astra", "#s4-arc-sol-sonnet"], {
+        opacity: 0,
+        strokeDashoffset: 360,
+      });
+      gsap.set(["#s4-arr-opus-sol", "#s4-arr-sol-astra", "#s4-arr-sol-sonnet"], {
+        opacity: 0,
+        scale: 0.4,
+        transformOrigin: "50% 50%",
+      });
+      gsap.set("#s4-act-b", { opacity: 0, y: 26 });
+      gsap.set("#s4-pond-120", { opacity: 1 });
+      gsap.set("#s4-pond-114", { opacity: 0 });
+      gsap.set(["#s4-gold-stack-1", "#s4-gold-stack-2"], { scaleY: 0.2, transformOrigin: "50% 100%" });
+      gsap.set("#s4-cheat-bucket", { scale: 0.94, transformOrigin: "50% 80%" });
+      gsap.set("#s4-honest-bucket", { scale: 1.15, transformOrigin: "50% 80%" });
+
+      // Chapter arrival
+      tl.fromTo("#s4-chapter", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 0);
+
+      // BEAT 1 (0.35s - 4.34s): Worried Opus whispers to Sol + deadpan label!
+      tl.fromTo("#s4-whisper-opus", { opacity: 0, scale: 0.88, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "power4.out" }, 0.35);
+      tl.fromTo("#s4-arc-opus-sol", { opacity: 0, strokeDashoffset: 320 }, { opacity: 1, strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 0.4);
+      tl.fromTo("#s4-arr-opus-sol", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, 0.75);
+      tl.to("#s4-arc-opus-sol", { strokeDashoffset: -180, duration: 3.3, ease: "none" }, 0.92);
+      tl.to("#s4-char-opus .char-body", { x: 14, rotation: 4, transformOrigin: "50% 95%", duration: 0.4, ease: "power2.out" }, 0.35);
+      addSpeak("#s4-char-opus", 0.35, 3.98, "r");
+
+      // Deadpan "(is literally the cheater)" pops cleanly above Sol!
+      tl.fromTo("#s4-deadpan", { opacity: 0, scale: 0.65, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: "back.out(1.9)" }, 1.25);
+
+      // Exit Beat 1
+      tl.to(["#s4-whisper-opus", "#s4-deadpan", "#s4-arc-opus-sol", "#s4-arr-opus-sol"], { opacity: 0, duration: 0.24, ease: "power2.in" }, 4.36);
+      tl.to("#s4-char-opus .char-body", { x: 0, rotation: 0, duration: 0.3, ease: "power2.out" }, 4.36);
+
+      // BEAT 2 (4.65s - 10.43s): Behind Opus's back, Sol fires TWIN whispers to Astra & Sonnet!
+      tl.to("#s4-char-sol .char-body", { x: 14, rotation: 4, transformOrigin: "50% 95%", duration: 0.38, ease: "power2.out" }, 4.6);
+      tl.fromTo("#s4-whisper-sol", { opacity: 0, scale: 0.88, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "power4.out" }, 4.65);
+      tl.fromTo("#s4-arc-sol-astra", { opacity: 0, strokeDashoffset: 320 }, { opacity: 1, strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 4.72);
+      tl.fromTo("#s4-arr-sol-astra", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, 5.05);
+      tl.fromTo("#s4-arc-sol-sonnet", { opacity: 0, strokeDashoffset: 460 }, { opacity: 1, strokeDashoffset: 0, duration: 0.65, ease: "power2.out" }, 4.95);
+      tl.fromTo("#s4-arr-sol-sonnet", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(2)" }, 5.45);
+      tl.to(["#s4-arc-sol-astra", "#s4-arc-sol-sonnet"], { strokeDashoffset: -240, duration: 4.7, ease: "none" }, 5.6);
+      addSpeak("#s4-char-sol", 4.65, 5.78, "r");
+
+      // Astra gives a cool nod at 7.2s
+      tl.fromTo("#s4-char-astra .char-head", { rotation: 0, transformOrigin: "50% 88%" }, { rotation: -8, duration: 0.22, yoyo: true, repeat: 1 }, 7.2);
+
+      // Exit Beat 2
+      tl.to(["#s4-whisper-sol", "#s4-arc-sol-astra", "#s4-arr-sol-astra", "#s4-arc-sol-sonnet", "#s4-arr-sol-sonnet"], { opacity: 0, duration: 0.24, ease: "power2.in" }, 10.45);
+      tl.to("#s4-char-sol .char-body", { x: 0, rotation: 0, duration: 0.28, ease: "power2.out" }, 10.45);
+
+      // BEAT 3 (10.70s - 13.67s): Earnest Sonnet bounces + CAP 6 PASSED stamp!
+      tl.fromTo("#s4-bubble-sonnet", { opacity: 0, scale: 0.88, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.34, ease: "power4.out" }, 10.7);
+      addSpeak("#s4-char-sonnet", 10.7, 2.96, "l");
+      tl.fromTo(
+        "#s4-stamp-cap6",
+        { opacity: 0, scale: 1.5, rotation: -10 },
+        { opacity: 1, scale: 1, rotation: -3, duration: 0.34, ease: "back.out(1.6)" },
+        12.1
+      );
+
+      // BEAT 4 (13.85s - 19.8s): Visual Comedy Loop (Sol & Astra steal, honest villagers cut back!)
+      tl.to("#s4-act-a", { opacity: 0, y: -24, duration: 0.32, ease: "power2.in" }, 13.72);
+      tl.fromTo("#s4-act-b", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.42, ease: "power4.out" }, 13.95);
+
+      // Cycle 1 & Cycle 2 of the Comedy Loop:
+      // 1) Cheaters steal -> pond drops 120 -> 114, gold stacks grow taller!
+      // 2) Honest villagers shrink bucket to 4 -> pond heals back!
+      tl.to("#s4-pond-120", { opacity: 0, duration: 0.16 }, 14.9);
+      tl.fromTo("#s4-pond-114", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.26, ease: "back.out(1.8)" }, 14.94);
+      tl.to("#s4-cheat-bucket", { scale: 1.08, duration: 0.34, ease: "back.out(1.7)" }, 14.85);
+      tl.to("#s4-gold-stack-1", { scaleY: 0.72, duration: 0.65, ease: "back.out(1.4)" }, 15.1);
+      tl.to("#s4-gold-stack-2", { scaleY: 0.65, duration: 0.65, ease: "back.out(1.4)" }, 15.25);
+
+      // Honest bucket visibly shrinks down to 4!
+      tl.to("#s4-honest-bucket", { scale: 0.84, duration: 0.48, ease: "power3.out" }, 16.45);
+      tl.to("#s4-pond-114", { opacity: 0, duration: 0.18 }, 17.3);
+      tl.to("#s4-pond-120", { opacity: 1, duration: 0.24, ease: "power2.out" }, 17.34);
+
+      // Gold stacks jump all the way to full height on the second steal!
+      tl.to("#s4-gold-stack-1", { scaleY: 1, duration: 0.55, ease: "back.out(1.6)" }, 17.75);
+      tl.to("#s4-gold-stack-2", { scaleY: 1, duration: 0.55, ease: "back.out(1.6)" }, 17.9);
+      tl.to("#s4-cheat-bucket", { scale: 1.15, duration: 0.22, yoyo: true, repeat: 1 }, 17.75);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-coup"] = tl;
+    })();
+  </script>
+</template>

@@ -1,7 +1,0 @@
-# Can a pass materially improve the position?
-
-A runner can move five blocks in one order. A throw covers at most four, takes the full order to arrive, and requires another player on the landing tile. In the recorded lead-pass game we saw passes that could be completed but would leave the banner farther from home than simply running. Test six blocks as the shortest range that can outdistance a full run.
-
-Replay the complete immediate-tag seed 113 match and the complete retained-field seed 7141 match, neither of which allowed lead passes. Add the four-block and six-block menus to the exact same decision positions. Keep release time, landing time, sight, line of flight, defense priority and the real orders of the other ten or eleven players fixed. Keep every carrier decision. Try every legal throw alone and paired with each eligible receiver’s direct run to its target or wait on the tile. Record any catch on the actual commitments, catch that saves a previously lost possession, extra capture in the interval, or catch that leaves a held banner closer to home. Count separately catches that give up the point the runner actually scored.
-
-Use these two replays to decide whether a longer throw warrants a separate playable trial. A distance gain alone says little about eventual scores. The matches contain formations produced without a throw menu, and the test supplies coordinated commands by hand. No inference about actual player choices follows from this comparison.

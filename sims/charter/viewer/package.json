@@ -1,0 +1,19 @@
+{
+  "name": "@simulations/charter-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Standalone 2D Interactive Replay Viewer for CHARTER (charter.v1)",
+  "scripts": {
+    "dev": "vite --port 5191",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4191",
+    "typecheck": "tsc --noEmit",
+    "verify": "node scripts/verify.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}
