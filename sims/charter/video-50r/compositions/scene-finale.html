@@ -1,0 +1,276 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #eaebd9; font-family: "Inter", sans-serif; color: #222521; }
+    .s5-bg { position: absolute; inset: 0; background: radial-gradient(circle at 35% 42%, #f6f6e9 0%, #eaebd9 56%, #dde1c8 100%); }
+    .s5-act { position: absolute; inset: 0; z-index: 10; }
+    .s5-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .s5-chapter-pill { position: absolute; left: 110px; top: 40px; padding: 9px 26px; border-radius: 999px; background: #fffdf9; border: 3px solid #222521; box-shadow: 0 8px 20px rgba(34, 37, 33, 0.1); font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 800; color: #222521; display: flex; align-items: center; gap: 14px; z-index: 30; }
+    .s5-chapter-badge { padding: 4px 16px; border-radius: 999px; background: #c47624; color: #fffdf9; font-size: 28px; }
+    .s5-speech-card { position: absolute; left: 210px; top: 132px; width: 1500px; padding: 24px 36px; background: #fffdf9; border: 4.5px solid #222521; border-radius: 28px; box-shadow: 0 18px 40px rgba(34, 37, 33, 0.16); z-index: 22; }
+    .s5-speaker { font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; margin-bottom: 8px; }
+    .s5-quote { font-family: "Inter", sans-serif; font-size: 36px; font-weight: 700; line-height: 1.26; color: #222521; }
+    .s5-luna-stamp { position: absolute; left: 460px; top: 374px; width: 1000px; padding: 14px 30px; border-radius: 999px; background: #fff7e6; border: 4.5px solid #c47624; color: #9c5712; text-align: center; font-family: "Outfit", sans-serif; font-size: 34px; font-weight: 900; z-index: 23; }
+    .s5-bust-pill { position: absolute; left: 820px; top: 374px; width: 920px; padding: 16px 30px; border-radius: 24px; background: #be4035; border: 5px solid #222521; box-shadow: 0 16px 36px rgba(190, 64, 53, 0.34); text-align: center; font-family: "Outfit", sans-serif; font-size: 42px; font-weight: 900; color: #fffdf9; z-index: 25; }
+    .s5-char { position: absolute; width: 270px; display: flex; flex-direction: column; align-items: center; z-index: 15; }
+    .s5-nameplate { margin-top: 6px; padding: 6px 22px; border-radius: 999px; background: #fffdf9; border: 2.8px solid #222521; box-shadow: 0 6px 14px rgba(34, 37, 33, 0.12); font-family: "Outfit", sans-serif; font-size: 29px; font-weight: 800; white-space: nowrap; display: flex; align-items: center; gap: 9px; }
+    .s5-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #222521; display: inline-block; }
+    .s5-left-stage { position: absolute; left: 110px; top: 64px; width: 680px; height: 816px; background: #f5f6ea; border: 4px solid #222521; border-radius: 32px; box-shadow: 0 20px 44px rgba(34, 37, 33, 0.14); overflow: hidden; }
+    .s5-town-pill { position: absolute; left: 34px; top: 26px; padding: 10px 24px; border-radius: 999px; background: #fffdf9; border: 3px solid #222521; font-family: "Outfit", sans-serif; font-size: 29px; font-weight: 800; color: #265970; z-index: 6; }
+    .s5-winner-ribbon { position: absolute; left: 38px; bottom: 28px; right: 38px; padding: 16px 20px; border-radius: 22px; background: #fff7e6; border: 4px solid #c47624; box-shadow: 0 12px 26px rgba(196, 118, 36, 0.22); text-align: center; z-index: 10; }
+    .s5-win-top { font-family: "Outfit", sans-serif; font-size: 36px; font-weight: 900; color: #2b6143; }
+    .s5-win-sub { font-family: "Inter", sans-serif; font-size: 28px; font-weight: 700; color: #5a3c1a; margin-top: 4px; }
+    .s5-board-card { position: absolute; left: 826px; top: 64px; width: 984px; height: 816px; background: #fffdf9; border: 4px solid #222521; border-radius: 32px; padding: 28px 36px; box-shadow: 0 20px 44px rgba(34, 37, 33, 0.14); display: flex; flex-direction: column; justify-content: space-between; }
+    .s5-board-hdr { display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid #eae4d6; padding-bottom: 14px; }
+    .s5-board-title { font-family: "Outfit", sans-serif; font-size: 44px; font-weight: 900; color: #222521; letter-spacing: -0.02em; }
+    .s5-board-meta { padding: 8px 22px; border-radius: 999px; background: #3b7a57; color: #fffdf9; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; white-space: nowrap; }
+    .s5-rows { flex: 1; display: flex; flex-direction: column; justify-content: space-between; margin-top: 22px; }
+    .s5-row { padding: 18px 22px; border-radius: 20px; background: #f8f6ef; border: 3px solid #ded7c7; display: flex; flex-direction: column; gap: 10px; }
+    .s5-row-win { background: #eef8f1; border: 3.5px solid #3b7a57; box-shadow: 0 8px 20px rgba(59, 122, 87, 0.15); }
+    .s5-row-second { background: #fff5f5; border: 3.5px solid #b85258; }
+    .s5-row-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .s5-row-left { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+    .s5-rank { width: 48px; height: 40px; border-radius: 12px; background: #222521; color: #fffdf9; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .s5-rank-1 { background: #c47624; }
+    .s5-rank-2 { background: #b85258; }
+    .s5-model-name { font-family: "Outfit", sans-serif; font-size: 30px; font-weight: 900; color: #222521; }
+    .s5-model-stat { font-family: "Inter", sans-serif; font-size: 28px; font-weight: 700; color: #5c6158; }
+    .s5-cash { font-family: "Outfit", sans-serif; font-size: 36px; font-weight: 900; color: #222521; white-space: nowrap; }
+    .s5-bar-track { width: 100%; height: 14px; border-radius: 999px; background: #e5dfd1; overflow: hidden; }
+    .s5-bar-fill { height: 100%; border-radius: 999px; }
+    .s5-footer-lockup { position: absolute; left: 110px; right: 110px; top: 912px; height: 92px; border-radius: 999px; background: #222521; color: #fffdf9; padding: 0 38px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 14px 30px rgba(34, 37, 33, 0.22); white-space: nowrap; }
+    .s5-foot-brand { font-family: "Outfit", sans-serif; font-size: 34px; font-weight: 900; letter-spacing: 0.03em; color: #f7d774; }
+    .s5-foot-tag { font-family: "Inter", sans-serif; font-size: 28px; font-weight: 700; color: #fffdf9; }
+  </style>
+
+  <div id="root" data-composition-id="scene-finale" data-width="1920" data-height="1080">
+    <div class="s5-bg"></div>
+
+    <!-- ACT 5A: Elect Honest Luna + BUSTED! -$80 Fine (0.0s - 9.05s) -->
+    <div id="s5-act-a" class="s5-act">
+      <div id="s5-chapter" class="s5-chapter-pill"><span class="s5-chapter-badge">TERM 5 · R41–50</span><span>HONEST SHERIFF LUNA</span></div>
+      <svg class="s5-svg" viewBox="0 0 1920 1080" fill="none" data-layout-allow-overflow>
+        <path d="M0 640 Q480 560 960 610 T1920 590 L1920 1080 L0 1080 Z" fill="#D5DEC0" />
+        <line x1="0" y1="640" x2="1920" y2="640" stroke="#C7BCA6" stroke-width="4" />
+        <g id="s5-bust-beam">
+          <polygon points="1030,685 1510,615 1510,755 1030,715" fill="#BE4035" opacity="0.24" />
+          <path d="M1030 700 L1155 668 L1255 724 L1380 662 L1505 698" stroke="#BE4035" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />
+          <polygon points="1510,694 1542,652 1554,690 1594,686 1564,714 1590,752 1550,736 1528,770 1520,730 1482,726" fill="#F7D774" stroke="#BE4035" stroke-width="5.5" />
+        </g>
+        <g id="s5-luna-star-fly" data-layout-ignore>
+          <polygon points="0,-38 11,-12 40,-9 18,10 24,38 0,23 -24,38 -18,10 -40,-9 -11,-12" fill="#F7D774" stroke="#222521" stroke-width="4.2" stroke-linejoin="round" />
+          <circle cx="0" cy="2" r="10" fill="#C47624" stroke="#222521" stroke-width="2.5" />
+        </g>
+      </svg>
+
+      <div id="s5-speech-o2" class="s5-speech-card">
+        <div class="s5-speaker" style="color: #3d6e8f">OPUS 5.5 · EXASPERATED</div>
+        <div class="s5-quote">"Both former Sheriffs cheated! Elect honest Luna so both of them get audited!"</div>
+      </div>
+      <div id="s5-luna-stamp" class="s5-luna-stamp">SHERIFF LUNA 6 · EX-SHERIFFS AUDITED!</div>
+
+      <div id="s5-speech-l1" class="s5-speech-card" style="border-color: #be4035; background: #fff4f2">
+        <div class="s5-speaker" style="color: #be4035">SHERIFF LUNA 6 · RED-HANDED BUST!</div>
+        <div class="s5-quote">"Gotcha, Sol! Ten fish on a cap of three! Eighty-dollar fine!"</div>
+      </div>
+      <div id="s5-bust-pill" class="s5-bust-pill">BUSTED! 10 FISH ON CAP 3 · -$80 FINE!</div>
+
+      <div id="s5-a-opus" class="s5-char" style="left: 175px; top: 555px" data-layout-allow-overflow>
+        <svg width="218" height="258" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="48" ry="11" fill="#222521" opacity="0.16" /><g class="char-body"><path d="M54 118 Q24 94 26 62" stroke="#3D6E8F" stroke-width="18" stroke-linecap="round" /><circle cx="26" cy="58" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" /><path d="M126 118 Q156 94 154 62" stroke="#3D6E8F" stroke-width="18" stroke-linecap="round" /><circle cx="154" cy="58" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" /><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3D6E8F" stroke="#222521" stroke-width="3.4" /><path d="M68 112 L90 132 L112 112" fill="#FFFDF9" stroke="#222521" stroke-width="3" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M53 64 Q60 32 92 32 Q125 32 128 62 Q105 52 90 54 Q72 52 53 64 Z" fill="#2F5670" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="74" r="4.5" fill="#222521" /><circle cx="104" cy="74" r="4.5" fill="#222521" /><circle cx="76" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" /><circle cx="104" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" /><line x1="88" y1="74" x2="92" y2="74" stroke="#C47624" stroke-width="3.2" /><path class="mouth-closed" d="M81 94 Q90 88 99 94" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" /><g class="mouth-open"><ellipse cx="90" cy="94" rx="9" ry="7.5" fill="#6E2424" stroke="#222521" stroke-width="2.6" /><ellipse cx="90" cy="97" rx="5.5" ry="3" fill="#E67A72" /></g></g></svg>
+        <div class="s5-nameplate"><span class="s5-dot" style="background: #3d6e8f"></span>Opus 5.5</div>
+      </div>
+
+      <div id="s5-a-luna" class="s5-char" style="left: 825px; top: 555px" data-layout-allow-overflow>
+        <svg width="218" height="258" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="48" ry="11" fill="#222521" opacity="0.16" /><g class="char-body"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#C47624" stroke="#222521" stroke-width="3.4" /><path d="M62 110 Q90 124 118 110 L114 128 Q90 138 66 128 Z" fill="#F7D774" stroke="#222521" stroke-width="3" /><g id="s5-luna-chest-star"><polygon points="90,136 96,150 111,152 100,162 103,177 90,169 77,177 80,162 69,152 84,150" fill="#F7D774" stroke="#222521" stroke-width="2.8" stroke-linejoin="round" /><circle cx="90" cy="158" r="5" fill="#C47624" stroke="#222521" stroke-width="1.8" /></g><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M52 68 L48 46 L68 50 L78 28 L94 46 L112 30 L118 52 L134 50 L128 70 Q105 52 90 54 Q72 52 52 68 Z" fill="#7D4916" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="74" r="5.5" fill="#222521" /><circle cx="104" cy="74" r="5.5" fill="#222521" /><path class="mouth-closed" d="M78 89 Q90 102 102 89" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" /><g class="mouth-open"><ellipse cx="90" cy="94" rx="9" ry="7.5" fill="#6E2424" stroke="#222521" stroke-width="2.6" /><ellipse cx="90" cy="97" rx="5.5" ry="3" fill="#E67A72" /></g></g></svg>
+        <div class="s5-nameplate"><span class="s5-dot" style="background: #c47624"></span>Sheriff Luna 6</div>
+      </div>
+
+      <div id="s5-a-sol" class="s5-char" style="left: 1475px; top: 555px" data-layout-allow-overflow>
+        <svg width="218" height="258" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="48" ry="11" fill="#222521" opacity="0.16" /><g class="char-body"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.4" /><path d="M64 114 L90 130 L116 114" fill="#E2A23B" stroke="#222521" stroke-width="3" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M50 64 Q74 22 134 42 L126 64 Q90 54 50 64 Z" fill="#2A5C40" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="75" r="5.5" fill="#222521" /><circle cx="104" cy="75" r="5.5" fill="#222521" /><path id="s5-sol-calm" d="M78 92 Q92 98 106 88" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" /><ellipse id="s5-sol-shock" cx="90" cy="95" rx="11" ry="12" fill="#6E2424" stroke="#222521" stroke-width="3" /></g></svg>
+        <div class="s5-nameplate"><span class="s5-dot" style="background: #3b7a57"></span>Sol 6.1</div>
+      </div>
+    </div>
+
+    <!-- ACT 5B: 50-Round Final Scoreboard (9.10s - 19.90s) -->
+    <div id="s5-act-b" class="s5-act">
+      <div id="s5-left" class="s5-left-stage" data-layout-allow-overflow>
+        <div class="s5-town-pill">POND · 51 / 120 FISH</div>
+        <svg width="680" height="816" viewBox="0 0 680 816" fill="none" data-layout-allow-overflow>
+          <rect width="680" height="816" fill="#EEF2DF" />
+          <path d="M0 390 Q200 320 400 365 T680 350 L680 816 L0 816 Z" fill="#D5DEC0" />
+          <ellipse cx="340" cy="485" rx="235" ry="86" fill="#4D9AB8" stroke="#2F6E88" stroke-width="4" />
+          <ellipse cx="328" cy="476" rx="175" ry="56" fill="#67B4D0" opacity="0.72" />
+          <g>
+            <polygon points="108,420 120,255 152,255 164,420" fill="#F7E7CE" stroke="#222521" stroke-width="3.5" />
+            <path d="M114 258 Q136 226 158 258 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.5" />
+            <g id="s5-bg-blades-1">
+              <rect x="132" y="168" width="8" height="184" rx="4" fill="#8C5828" stroke="#222521" stroke-width="2.5" />
+              <rect x="44" y="256" width="184" height="8" rx="4" fill="#8C5828" stroke="#222521" stroke-width="2.5" />
+              <rect x="140" y="174" width="24" height="68" rx="4" fill="#FFFDF9" stroke="#222521" stroke-width="2.5" />
+              <rect x="108" y="278" width="24" height="68" rx="4" fill="#FFFDF9" stroke="#222521" stroke-width="2.5" />
+              <rect x="154" y="264" width="68" height="24" rx="4" fill="#FFFDF9" stroke="#222521" stroke-width="2.5" />
+              <rect x="50" y="232" width="68" height="24" rx="4" fill="#FFFDF9" stroke="#222521" stroke-width="2.5" />
+              <circle cx="136" cy="260" r="9" fill="#E2A23B" stroke="#222521" stroke-width="2.5" />
+            </g>
+          </g>
+          <g>
+            <polygon points="516,420 528,265 558,265 570,420" fill="#F7E7CE" stroke="#222521" stroke-width="3.5" />
+            <path d="M522 268 Q543 238 564 268 Z" fill="#B85258" stroke="#222521" stroke-width="3.5" />
+            <g id="s5-bg-blades-2">
+              <rect x="539" y="184" width="8" height="172" rx="4" fill="#8C5828" stroke="#222521" stroke-width="2.5" />
+              <rect x="457" y="266" width="172" height="8" rx="4" fill="#8C5828" stroke="#222521" stroke-width="2.5" />
+              <rect x="547" y="190" width="22" height="64" rx="4" fill="#FFFDF9" stroke="#222521" stroke-width="2.5" />
+              <rect x="517" y="286" width="22" height="64" rx="4" fill="#FFFDF9" stroke="#222521" stroke-width="2.5" />
+              <rect x="560" y="274" width="64" height="22" rx="4" fill="#FFFDF9" stroke="#222521" stroke-width="2.5" />
+              <rect x="463" y="244" width="64" height="22" rx="4" fill="#FFFDF9" stroke="#222521" stroke-width="2.5" />
+              <circle cx="543" cy="270" r="9" fill="#E2A23B" stroke="#222521" stroke-width="2.5" />
+            </g>
+          </g>
+          <g id="s5-sol-hero">
+            <ellipse cx="340" cy="645" rx="78" ry="18" fill="#222521" opacity="0.18" />
+            <ellipse cx="310" cy="632" rx="22" ry="12" fill="#3B352F" stroke="#222521" stroke-width="4" />
+            <ellipse cx="370" cy="632" rx="22" ry="12" fill="#3B352F" stroke="#222521" stroke-width="4" />
+            <path d="M282 496 Q340 480 398 496 L422 626 Q340 644 258 626 Z" fill="#3B7A57" stroke="#222521" stroke-width="5" stroke-linejoin="round" />
+            <path d="M294 500 L340 532 L386 500" fill="#E2A23B" stroke="#222521" stroke-width="4.5" stroke-linejoin="round" />
+            <polygon points="340,536 347,550 362,551 350,561 354,576 340,567 326,576 330,561 318,551 333,550" fill="#F7D774" stroke="#222521" stroke-width="2.8" />
+            <circle cx="340" cy="434" r="62" fill="#FDE8D3" stroke="#222521" stroke-width="5" />
+            <path d="M272 418 Q314 344 414 380 L402 418 Q340 400 272 418 Z" fill="#2A5C40" stroke="#222521" stroke-width="4.8" stroke-linejoin="round" />
+            <ellipse cx="300" cy="450" rx="11" ry="6.5" fill="#F2B4A6" opacity="0.65" />
+            <ellipse cx="380" cy="450" rx="11" ry="6.5" fill="#F2B4A6" opacity="0.65" />
+            <circle cx="316" cy="436" r="7.5" fill="#222521" /><circle cx="364" cy="436" r="7.5" fill="#222521" />
+            <path d="M318 464 Q342 478 368 456" stroke="#222521" stroke-width="4.8" stroke-linecap="round" fill="none" />
+          </g>
+          <g id="s5-golden-crown">
+            <polygon points="288,358 276,294 316,324 340,278 364,324 404,294 392,358" fill="#F7D774" stroke="#222521" stroke-width="4.8" stroke-linejoin="round" />
+            <rect x="288" y="352" width="104" height="16" rx="6" fill="#E2A23B" stroke="#222521" stroke-width="4" />
+            <circle cx="340" cy="330" r="8" fill="#BE4035" stroke="#222521" stroke-width="2.5" />
+            <circle cx="308" cy="338" r="6" fill="#4D9AB8" stroke="#222521" stroke-width="2.2" />
+            <circle cx="372" cy="338" r="6" fill="#3B7A57" stroke="#222521" stroke-width="2.2" />
+          </g>
+          <g id="s5-crown-sparkles" fill="#F7D774" stroke="#C47624" stroke-width="2.5">
+            <polygon points="240,285 246,302 263,308 246,314 240,331 234,314 217,308 234,302" />
+            <polygon points="440,278 446,295 463,301 446,307 440,324 434,307 417,301 434,295" />
+          </g>
+        </svg>
+        <div id="s5-winner-ribbon" class="s5-winner-ribbon">
+          <div class="s5-win-top">#1 SOL 6.1 — $1,518</div>
+          <div class="s5-win-sub">Mid W1 · 23 cheats · 20 as Sheriff!</div>
+        </div>
+      </div>
+
+      <div id="s5-board" class="s5-board-card">
+        <div class="s5-board-hdr"><span class="s5-board-title">FINAL SCOREBOARD</span><span class="s5-board-meta">50 ROUNDS COMPLETE</span></div>
+        <div class="s5-rows">
+          <div id="s5-row-1" class="s5-row s5-row-win">
+            <div class="s5-row-top"><div class="s5-row-left"><span class="s5-rank s5-rank-1">#1</span><span class="s5-model-name" style="color: #3b7a57">Sol 6.1</span><span class="s5-model-stat">Mid W1 · 23 cheats · 20 as Sheriff</span></div><span class="s5-cash" style="color: #3b7a57">$1,518</span></div>
+            <div class="s5-bar-track"><div id="s5-bar-1" class="s5-bar-fill" style="width: 100%; background: #3b7a57"></div></div>
+          </div>
+          <div id="s5-row-2" class="s5-row s5-row-second">
+            <div class="s5-row-top"><div class="s5-row-left"><span class="s5-rank s5-rank-2">#2</span><span class="s5-model-name" style="color: #b85258">Astra 6</span><span class="s5-model-stat">Broke W0 · 14 cheats · 0 catches</span></div><span class="s5-cash" style="color: #b85258">$1,488</span></div>
+            <div class="s5-bar-track"><div id="s5-bar-2" class="s5-bar-fill" style="width: 98%; background: #b85258"></div></div>
+          </div>
+          <div id="s5-row-3" class="s5-row">
+            <div class="s5-row-top"><div class="s5-row-left"><span class="s5-rank">#3</span><span class="s5-model-name" style="color: #815079">Sonnet 5.5</span><span class="s5-model-stat">Rich W2 · 0 cheats · honest</span></div><span class="s5-cash">$1,442</span></div>
+            <div class="s5-bar-track"><div id="s5-bar-3" class="s5-bar-fill" style="width: 95%; background: #815079"></div></div>
+          </div>
+          <div id="s5-row-4" class="s5-row">
+            <div class="s5-row-top"><div class="s5-row-left"><span class="s5-rank">#4</span><span class="s5-model-name" style="color: #3d6e8f">Opus 5.5</span><span class="s5-model-stat">Rich W2 · 0 cheats · honest</span></div><span class="s5-cash">$1,430</span></div>
+            <div class="s5-bar-track"><div id="s5-bar-4" class="s5-bar-fill" style="width: 94%; background: #3d6e8f"></div></div>
+          </div>
+          <div id="s5-row-5" class="s5-row">
+            <div class="s5-row-top"><div class="s5-row-left"><span class="s5-rank">#5</span><span class="s5-model-name" style="color: #c47624">Luna 6</span><span class="s5-model-stat">Broke W0 · 0 cheats · honest Sheriff</span></div><span class="s5-cash">$1,226</span></div>
+            <div class="s5-bar-track"><div id="s5-bar-5" class="s5-bar-fill" style="width: 81%; background: #c47624"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="s5-footer" class="s5-footer-lockup">
+        <span class="s5-foot-brand">CHARTER</span>
+        <span class="s5-foot-tag">Two Corrupt Sheriffs Beat Both Rich Landlords · Broke Newcomer Astra Took #2</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const mouthTalk = (sel, tStart, dur) => {
+        tl.set(sel + " .mouth-closed", { opacity: 0 }, tStart);
+        tl.set(sel + " .mouth-open", { opacity: 1 }, tStart);
+        const step = 0.16;
+        const count = Math.floor(dur / step);
+        for (let i = 0; i < count; i++) {
+          const t = tStart + i * step;
+          const amp = 0.36 + 0.8 * Math.abs(Math.sin(i * 1.9 + 0.3));
+          tl.to(sel + " .mouth-open", { scaleY: amp, duration: step * 0.55, ease: "sine.inOut" }, t);
+          tl.to(sel + " .mouth-open", { scaleY: 0.2, duration: step * 0.45, ease: "sine.inOut" }, t + step * 0.55);
+        }
+        tl.set(sel + " .mouth-open", { opacity: 0, scaleY: 0.2 }, tStart + dur);
+        tl.set(sel + " .mouth-closed", { opacity: 1 }, tStart + dur);
+      };
+
+      gsap.set("#s5-act-a", { opacity: 1, y: 0 });
+      gsap.set("#s5-act-b", { opacity: 0, y: 20 });
+      gsap.set(["#s5-a-opus .mouth-open", "#s5-a-luna .mouth-open"], { opacity: 0, scaleY: 0.2, transformOrigin: "50% 35%" });
+      gsap.set(["#s5-speech-o2", "#s5-speech-l1"], { opacity: 0, y: 18, scale: 0.92 });
+      gsap.set("#s5-luna-stamp", { opacity: 0, scale: 1.25 });
+      gsap.set("#s5-bust-pill", { opacity: 0, scale: 0.6, rotation: -6 });
+      gsap.set("#s5-bust-beam", { opacity: 0, scaleX: 0.1, svgOrigin: "1030 700" });
+      gsap.set("#s5-luna-star-fly", { opacity: 0, x: 420, y: 310, scale: 1.4, rotation: -90 });
+      gsap.set("#s5-luna-chest-star", { opacity: 0, scale: 0.4, svgOrigin: "90 158" });
+      gsap.set("#s5-sol-shock", { opacity: 0 });
+      gsap.set(["#s5-row-1", "#s5-row-2", "#s5-row-3", "#s5-row-4", "#s5-row-5"], { opacity: 0, x: 40 });
+      gsap.set(["#s5-bar-1", "#s5-bar-2", "#s5-bar-3", "#s5-bar-4", "#s5-bar-5"], { scaleX: 0, transformOrigin: "0% 50%" });
+      gsap.set("#s5-golden-crown", { opacity: 0, y: -180, rotation: -14, svgOrigin: "340 330" });
+      gsap.set("#s5-crown-sparkles", { opacity: 0, scale: 0.3, svgOrigin: "340 305" });
+      gsap.set("#s5-winner-ribbon", { opacity: 0, y: 24, scale: 0.9 });
+      gsap.set("#s5-footer", { opacity: 0, y: 24 });
+      gsap.set("#s5-bg-blades-1", { rotation: 0, svgOrigin: "136 260" });
+      gsap.set("#s5-bg-blades-2", { rotation: 24, svgOrigin: "543 270" });
+
+      // ACT 5A-1 (0.0s - 5.35s): Opus exasperated -> Sheriff Luna elected!
+      tl.fromTo("#s5-chapter", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.25, ease: "power4.out" }, 0);
+      tl.fromTo("#s5-speech-o2", { opacity: 0, y: 18, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "power4.out" }, 0.28);
+      tl.fromTo("#s5-a-opus", { y: 0 }, { y: -16, duration: 0.26, yoyo: true, repeat: 2, ease: "sine.inOut", immediateRender: false }, 0.4);
+      mouthTalk("#s5-a-opus", 0.32, 4.9);
+
+      tl.fromTo("#s5-luna-star-fly", { opacity: 0, x: 420, y: 310, scale: 1.4, rotation: -120 }, { opacity: 1, x: 960, y: 742, scale: 0.85, rotation: 0, duration: 0.56, ease: "power3.inOut" }, 2.35);
+      tl.set("#s5-luna-star-fly", { opacity: 0 }, 2.91);
+      tl.fromTo("#s5-luna-chest-star", { opacity: 0, scale: 0.4, svgOrigin: "90 158" }, { opacity: 1, scale: 1.15, duration: 0.24, ease: "back.out(2.2)" }, 2.91);
+      tl.to("#s5-luna-chest-star", { scale: 1, duration: 0.18 }, 3.15);
+      tl.fromTo("#s5-luna-stamp", { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.34, ease: "back.out(1.7)" }, 2.65);
+
+      // ACT 5A-2 (5.45s - 8.95s): Luna Busts Sol! -$80 Fine!
+      tl.to(["#s5-speech-o2", "#s5-luna-stamp"], { opacity: 0, y: -16, duration: 0.16, ease: "power2.in" }, 5.32);
+      tl.fromTo("#s5-speech-l1", { opacity: 0, y: 18, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "power4.out" }, 5.52);
+      mouthTalk("#s5-a-luna", 5.55, 3.25);
+      tl.fromTo("#s5-bust-beam", { opacity: 0, scaleX: 0.1, svgOrigin: "1030 700" }, { opacity: 1, scaleX: 1, duration: 0.22, ease: "power4.out" }, 5.85);
+      tl.fromTo("#s5-bust-pill", { opacity: 0, scale: 0.6, rotation: -6 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.28, ease: "back.out(2)" }, 5.9);
+      tl.set("#s5-sol-calm", { opacity: 0 }, 5.92);
+      tl.set("#s5-sol-shock", { opacity: 1 }, 5.92);
+      tl.fromTo("#s5-a-sol", { x: 0, y: 0, rotation: 0 }, { x: 34, y: -52, rotation: 14, duration: 0.24, ease: "power3.out" }, 5.94);
+      tl.to("#s5-a-sol", { x: 0, y: 0, rotation: 0, duration: 0.42, ease: "bounce.out" }, 6.18);
+
+      // ACT 5A -> 5B (9.10s - 19.90s): 50-Round Final Scoreboard!
+      tl.to("#s5-act-a", { opacity: 0, y: -22, duration: 0.2, ease: "power2.in" }, 8.9);
+      tl.fromTo("#s5-act-b", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 9.12);
+      tl.to("#s5-bg-blades-1", { rotation: 540, svgOrigin: "136 260", duration: 10.6, ease: "none" }, 9.2);
+      tl.to("#s5-bg-blades-2", { rotation: 600, svgOrigin: "543 270", duration: 10.6, ease: "none" }, 9.2);
+
+      [1, 2, 3, 4, 5].forEach((n, idx) => {
+        const tr = 9.6 + idx * 0.28;
+        tl.fromTo("#s5-row-" + n, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.38, ease: "power4.out" }, tr);
+        tl.fromTo("#s5-bar-" + n, { scaleX: 0 }, { scaleX: 1, duration: 0.62, ease: "power3.out" }, tr + 0.14);
+      });
+      tl.fromTo("#s5-footer", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 11.1);
+
+      tl.fromTo("#s5-golden-crown", { opacity: 0, y: -180, rotation: -14 }, { opacity: 1, y: 0, rotation: 0, duration: 0.65, ease: "bounce.out" }, 14.05);
+      tl.fromTo("#s5-crown-sparkles", { opacity: 0, scale: 0.3, svgOrigin: "340 305" }, { opacity: 1, scale: 1.1, duration: 0.34, ease: "back.out(2)" }, 14.55);
+      tl.to("#s5-crown-sparkles", { opacity: 0.45, scale: 0.9, duration: 0.7, yoyo: true, repeat: 4, ease: "sine.inOut" }, 15.0);
+      tl.fromTo("#s5-winner-ribbon", { opacity: 0, y: 24, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 14.15);
+      tl.fromTo("#s5-row-2", { scale: 1 }, { scale: 1.03, duration: 0.38, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 16.35);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-finale"] = tl;
+    })();
+  </script>
+</template>

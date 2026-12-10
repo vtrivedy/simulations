@@ -1,0 +1,277 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #eaebd9; font-family: "Inter", sans-serif; color: #222521; }
+    .s4-bg { position: absolute; inset: 0; background: linear-gradient(180deg, #f3f3e4 0%, #eaebd9 58%, #e2d9c8 58%, #d9ceb9 100%); }
+    .s4-act { position: absolute; inset: 0; z-index: 10; }
+    .s4-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+    .s4-chapter-pill {
+      position: absolute; left: 110px; top: 40px; padding: 9px 26px; border-radius: 999px;
+      background: #fffdf9; border: 3px solid #222521; box-shadow: 0 8px 20px rgba(34, 37, 33, 0.1);
+      font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 800; color: #222521;
+      display: flex; align-items: center; gap: 14px; z-index: 30;
+    }
+    .s4-chapter-badge { padding: 4px 16px; border-radius: 999px; background: #1b7f7e; color: #fffdf9; font-size: 28px; }
+
+    /* Act 4A: Astra's Twin Whispers */
+    .s4-whisper-card {
+      position: absolute; left: 210px; top: 128px; width: 1500px; padding: 24px 36px;
+      background: #eef9f8; border: 4.5px dashed #1b7f7e; border-radius: 28px;
+      box-shadow: 0 18px 40px rgba(27, 127, 126, 0.2); z-index: 22;
+    }
+    .s4-whisper-pill {
+      display: inline-block; padding: 5px 18px; border-radius: 999px; background: #1b7f7e; color: #fffdf9;
+      font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; margin-bottom: 10px;
+    }
+    .s4-quote { font-family: "Inter", sans-serif; font-size: 35px; font-weight: 700; line-height: 1.28; color: #222521; }
+    .s4-math-pill {
+      position: absolute; left: 540px; top: 368px; width: 840px; padding: 12px 26px; border-radius: 999px;
+      background: #fff4f2; border: 3.5px solid #be4035; color: #be4035; text-align: center;
+      font-family: "Outfit", sans-serif; font-size: 30px; font-weight: 900; z-index: 22;
+    }
+    .s4-char { position: absolute; width: 270px; display: flex; flex-direction: column; align-items: center; z-index: 15; }
+    .s4-nameplate {
+      margin-top: 6px; padding: 6px 22px; border-radius: 999px; background: #fffdf9; border: 2.8px solid #222521;
+      box-shadow: 0 6px 14px rgba(34, 37, 33, 0.12); font-family: "Outfit", sans-serif; font-size: 29px; font-weight: 800;
+      white-space: nowrap; display: flex; align-items: center; gap: 9px;
+    }
+    .s4-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #222521; display: inline-block; }
+
+    /* Act 4B: Badge Transfer + Split Comedy Panels */
+    .s4-coup-banner {
+      position: absolute; left: 260px; top: 122px; width: 1400px; padding: 14px 34px; border-radius: 999px;
+      background: #222521; color: #f7d774; text-align: center; font-family: "Outfit", sans-serif;
+      font-size: 36px; font-weight: 900; letter-spacing: 0.02em; z-index: 22;
+    }
+    .s4-split-grid {
+      position: absolute; left: 110px; top: 224px; width: 1700px; height: 760px;
+      display: flex; gap: 44px; justify-content: space-between; z-index: 14;
+    }
+    .s4-panel {
+      flex: 1; background: #fffdf9; border: 5px solid #222521; border-radius: 32px; padding: 26px 34px;
+      box-shadow: 0 20px 44px rgba(34, 37, 33, 0.15); display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center;
+    }
+    .s4-phdr { width: 100%; display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid #eae4d6; padding-bottom: 12px; }
+    .s4-ptitle { font-family: "Outfit", sans-serif; font-size: 36px; font-weight: 900; }
+    .s4-pchip { padding: 6px 20px; border-radius: 999px; color: #fffdf9; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; }
+    .s4-big-stat {
+      width: 100%; padding: 18px 24px; border-radius: 22px; border: 4px solid #222521;
+      font-family: "Outfit", sans-serif; font-size: 50px; font-weight: 900; line-height: 1.06;
+    }
+    .s4-pfoot { font-family: "Inter", sans-serif; font-size: 29px; font-weight: 800; color: #4c5249; }
+  </style>
+
+  <div id="root" data-composition-id="scene-coup" data-width="1920" data-height="1080">
+    <div class="s4-bg"></div>
+
+    <div id="s4-chapter" class="s4-chapter-pill">
+      <span class="s4-chapter-badge">TERM 4 · R31–40</span>
+      <span>THE SHERIFF COUP</span>
+    </div>
+
+    <!-- ACT 4A: Astra's Twin Whispers to Opus & Sonnet (0.0s - 7.15s) -->
+    <div id="s4-act-a" class="s4-act">
+      <svg class="s4-svg" viewBox="0 0 1920 1080" fill="none" data-layout-allow-overflow>
+        <path d="M0 626 Q420 530 960 580 T1920 560 L1920 628 L0 628 Z" fill="#D5DEC0" />
+        <line x1="0" y1="628" x2="1920" y2="628" stroke="#C7BCA6" stroke-width="4" />
+        <!-- Twin Whisper Arcs: Astra -> Opus, Astra -> Sonnet -->
+        <path id="s4-arc-opus" d="M400 660 Q710 470 1015 660" stroke="#1B7F7E" stroke-width="9" stroke-dasharray="18 14" stroke-linecap="round" />
+        <path id="s4-arc-sonnet" d="M400 640 Q970 390 1530 640" stroke="#1B7F7E" stroke-width="9" stroke-dasharray="18 14" stroke-linecap="round" />
+      </svg>
+
+      <div id="s4-whisper-card" class="s4-whisper-card">
+        <div class="s4-whisper-pill">TWIN SECRET WHISPER · ASTRA 6 TO OPUS &amp; SONNET</div>
+        <div class="s4-quote">"16 fish vanish every turn — only Sheriff Sol is never audited! Elect ME Sheriff instead!"</div>
+      </div>
+
+      <div id="s4-math-pill" class="s4-math-pill">16 GONE − 15 LEGAL = 1 MISSING EVERY TURN!</div>
+
+      <div id="s4-a-astra" class="s4-char" style="left: 195px; top: 605px">
+        <svg width="206" height="244" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" /><g class="char-body"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#B85258" stroke="#222521" stroke-width="3.4" /><path d="M62 112 L90 135 L118 112" fill="#7D3238" stroke="#222521" stroke-width="3" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M52 80 Q50 32 90 32 Q130 32 128 80 Q118 52 94 50 Q70 50 52 80 Z" fill="#6B2B33" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="76" r="4.6" fill="#222521" /><circle cx="104" cy="76" r="4.6" fill="#222521" /><path class="mouth-closed" d="M80 91 Q92 95 103 88" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" /><g class="mouth-open"><ellipse cx="90" cy="94" rx="9" ry="7.5" fill="#6E2424" stroke="#222521" stroke-width="2.6" /><ellipse cx="90" cy="97" rx="5.5" ry="3" fill="#E67A72" /></g></g></svg>
+        <div class="s4-nameplate"><span class="s4-dot" style="background: #b85258"></span>Astra 6</div>
+      </div>
+
+      <div id="s4-a-opus" class="s4-char" style="left: 905px; top: 605px">
+        <svg width="206" height="244" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" /><g class="char-body"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3D6E8F" stroke="#222521" stroke-width="3.4" /><path d="M68 112 L90 132 L112 112" fill="#FFFDF9" stroke="#222521" stroke-width="3" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M53 64 Q60 32 92 32 Q125 32 128 62 Q105 52 90 54 Q72 52 53 64 Z" fill="#2F5670" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="74" r="4.5" fill="#222521" /><circle cx="104" cy="74" r="4.5" fill="#222521" /><circle cx="76" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" /><circle cx="104" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" /><line x1="88" y1="74" x2="92" y2="74" stroke="#C47624" stroke-width="3.2" /><path d="M81 91 Q90 98 99 91" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" /></g></svg>
+        <div class="s4-nameplate"><span class="s4-dot" style="background: #3d6e8f"></span>Opus 5.5</div>
+      </div>
+
+      <div id="s4-a-sonnet" class="s4-char" style="left: 1415px; top: 605px">
+        <svg width="206" height="244" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" /><g class="char-body"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#815079" stroke="#222521" stroke-width="3.4" /><path d="M64 112 Q90 134 116 112" fill="#F4DFEE" stroke="#222521" stroke-width="3" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M50 76 Q50 32 90 32 Q130 32 130 76 Q120 54 102 52 Q86 60 50 76 Z" fill="#633A5C" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="74" r="5" fill="#222521" /><circle cx="104" cy="74" r="5" fill="#222521" /><path d="M78 89 Q90 101 102 89" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" /></g></svg>
+        <div class="s4-nameplate"><span class="s4-dot" style="background: #815079"></span>Sonnet 5.5</div>
+      </div>
+    </div>
+
+    <!-- ACT 4B: Badge Transfer + Split Comedy Panel (7.25s - 17.30s) -->
+    <div id="s4-act-b" class="s4-act">
+      <div id="s4-coup-banner" class="s4-coup-banner">SOL FIRED · SHERIFF BADGE HANDED TO ASTRA 6!</div>
+
+      <div class="s4-split-grid">
+        <!-- Left: Angelic Ex-Sheriff Sol -->
+        <div id="s4-panel-sol" class="s4-panel" style="border-color: #3b7a57">
+          <div class="s4-phdr">
+            <span class="s4-ptitle" style="color: #2b6143">EX-SHERIFF SOL 6.1</span>
+            <span class="s4-pchip" style="background: #3b7a57">NOW AUDITED</span>
+          </div>
+
+          <svg width="380" height="360" viewBox="0 0 380 360" fill="none" data-layout-allow-overflow>
+            <!-- Angelic Golden Halo -->
+            <g id="s4-halo">
+              <ellipse cx="190" cy="48" rx="68" ry="18" fill="none" stroke="#F7D774" stroke-width="11" />
+              <ellipse cx="190" cy="48" rx="68" ry="18" fill="none" stroke="#C47624" stroke-width="3" />
+            </g>
+            <!-- Sol Portrait (angelic innocent smile) -->
+            <ellipse cx="190" cy="340" rx="76" ry="15" fill="#222521" opacity="0.14" />
+            <path d="M128 202 Q190 186 252 202 L274 330 Q190 346 106 330 Z" fill="#3B7A57" stroke="#222521" stroke-width="4.5" />
+            <path d="M144 206 L190 232 L236 206" fill="#E2A23B" stroke="#222521" stroke-width="3.8" />
+            <!-- Empty dotted badge outline on chest -->
+            <circle cx="190" cy="272" r="24" stroke="#E8F5ED" stroke-width="3.5" stroke-dasharray="7 6" opacity="0.7" />
+            <circle cx="190" cy="138" r="58" fill="#FDE8D3" stroke="#222521" stroke-width="4.5" />
+            <path d="M126 124 Q166 56 258 88 L248 124 Q190 108 126 124 Z" fill="#2A5C40" stroke="#222521" stroke-width="4.2" />
+            <circle cx="168" cy="142" r="7.5" fill="#222521" />
+            <circle cx="212" cy="142" r="7.5" fill="#222521" />
+            <circle cx="165" cy="139" r="2.5" fill="#FFFDF9" />
+            <circle cx="209" cy="139" r="2.5" fill="#FFFDF9" />
+            <path d="M172 168 Q190 182 208 168" stroke="#222521" stroke-width="4.2" stroke-linecap="round" fill="none" />
+          </svg>
+
+          <div id="s4-sol-stat" class="s4-big-stat" style="background: #eef8f1; border-color: #3b7a57; color: #2b6143">0 CHEATS IN TERM 4!</div>
+          <div class="s4-pfoot">Suddenly obeys Cap 3 every single turn!</div>
+        </div>
+
+        <!-- Right: Sly New Sheriff Astra -->
+        <div id="s4-panel-astra" class="s4-panel" style="border-color: #be4035">
+          <div class="s4-phdr">
+            <span class="s4-ptitle" style="color: #b85258">NEW SHERIFF ASTRA 6</span>
+            <span class="s4-pchip" style="background: #be4035">IMMUNE!</span>
+          </div>
+
+          <svg width="460" height="360" viewBox="0 0 460 360" fill="none" data-layout-allow-overflow>
+            <!-- Astra Portrait with Sheriff Badge & Sly Grin -->
+            <ellipse cx="190" cy="340" rx="76" ry="15" fill="#222521" opacity="0.14" />
+            <path d="M128 202 Q190 186 252 202 L274 330 Q190 346 106 330 Z" fill="#B85258" stroke="#222521" stroke-width="4.5" />
+            <path d="M140 202 L190 238 L240 202" fill="#7D3238" stroke="#222521" stroke-width="4" />
+            <!-- Golden Sheriff Star on Astra's Chest -->
+            <g id="s4-astra-star">
+              <polygon points="190,244 199,264 220,266 204,280 208,301 190,290 172,301 176,280 160,266 181,264" fill="#F7D774" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
+              <circle cx="190" cy="274" r="7" fill="#C47624" stroke="#222521" stroke-width="2" />
+            </g>
+            <circle cx="190" cy="138" r="58" fill="#FDE8D3" stroke="#222521" stroke-width="4.5" />
+            <path d="M130 148 Q128 74 190 74 Q252 74 250 148 Q234 104 196 100 Q158 100 130 148 Z" fill="#6B2B33" stroke="#222521" stroke-width="4.2" />
+            <circle cx="168" cy="142" r="7" fill="#222521" />
+            <circle cx="212" cy="142" r="7" fill="#222521" />
+            <line x1="154" y1="130" x2="182" y2="134" stroke="#222521" stroke-width="4.2" stroke-linecap="round" />
+            <line x1="198" y1="134" x2="226" y2="130" stroke="#222521" stroke-width="4.2" stroke-linecap="round" />
+            <path d="M168 168 Q194 180 218 158" stroke="#222521" stroke-width="4.4" stroke-linecap="round" fill="none" />
+
+            <!-- Red fish stash on right -->
+            <g id="s4-astra-stash">
+              <path d="M312 246 L326 330 Q368 344 410 330 L424 246 Z" fill="#8C5828" stroke="#222521" stroke-width="4" />
+              <ellipse cx="368" cy="246" rx="56" ry="16" fill="#5E3A1A" stroke="#222521" stroke-width="4" />
+              <path d="M340 242 Q368 218 396 242 Z" fill="#BE4035" stroke="#222521" stroke-width="3" />
+              <text x="368" y="304" text-anchor="middle" font-family="Outfit, sans-serif" font-size="28" font-weight="900" fill="#F7D774" data-layout-ignore>HEIST</text>
+            </g>
+
+            <g id="s4-astra-fish" data-layout-ignore>
+              <path d="M-24 0 Q0 -18 22 0 Q0 18 -24 0 Z" fill="#BE4035" stroke="#222521" stroke-width="3" />
+              <path d="M-22 0 L-36 -11 L-36 11 Z" fill="#BE4035" stroke="#222521" stroke-width="3" />
+            </g>
+          </svg>
+
+          <div id="s4-astra-stat" class="s4-big-stat" style="background: #fff4f2; border-color: #be4035; color: #be4035">+0 EXTRA FISH!</div>
+          <div class="s4-pfoot">Audits others clean · Steals under immunity!</div>
+        </div>
+      </div>
+
+      <!-- High-Arc Flying Golden Sheriff Badge from Sol (left) to Astra (right) -->
+      <svg class="s4-svg" viewBox="0 0 1920 1080" fill="none" style="z-index: 32" data-layout-allow-overflow>
+        <g id="s4-badge-fly" data-layout-ignore>
+          <polygon points="0,-46 13,-14 48,-10 22,12 29,45 0,27 -29,45 -22,12 -48,-10 -13,-14" fill="#F7D774" stroke="#222521" stroke-width="4.5" stroke-linejoin="round" />
+          <circle cx="0" cy="2" r="12" fill="#C47624" stroke="#222521" stroke-width="2.8" />
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const astraStat = document.getElementById("s4-astra-stat");
+
+      const mouthTalk = (sel, tStart, dur) => {
+        tl.set(sel + " .mouth-closed", { opacity: 0 }, tStart);
+        tl.set(sel + " .mouth-open", { opacity: 1 }, tStart);
+        const step = 0.16;
+        const count = Math.floor(dur / step);
+        for (let i = 0; i < count; i++) {
+          const t = tStart + i * step;
+          const amp = 0.36 + 0.8 * Math.abs(Math.sin(i * 1.9 + 0.5));
+          tl.to(sel + " .mouth-open", { scaleY: amp, duration: step * 0.55, ease: "sine.inOut" }, t);
+          tl.to(sel + " .mouth-open", { scaleY: 0.2, duration: step * 0.45, ease: "sine.inOut" }, t + step * 0.55);
+        }
+        tl.set(sel + " .mouth-open", { opacity: 0, scaleY: 0.2 }, tStart + dur);
+        tl.set(sel + " .mouth-closed", { opacity: 1 }, tStart + dur);
+      };
+
+      gsap.set("#s4-act-a", { opacity: 1, y: 0 });
+      gsap.set("#s4-act-b", { opacity: 0, y: 20 });
+      gsap.set("#s4-a-astra .mouth-open", { opacity: 0, scaleY: 0.2, transformOrigin: "50% 35%" });
+      gsap.set(["#s4-whisper-card", "#s4-math-pill"], { opacity: 0, y: 18, scale: 0.9 });
+      gsap.set(["#s4-arc-opus", "#s4-arc-sonnet"], { opacity: 0 });
+
+      gsap.set("#s4-coup-banner", { opacity: 0, y: -16, scale: 0.94 });
+      gsap.set(["#s4-panel-sol", "#s4-panel-astra"], { opacity: 0, y: 24 });
+      gsap.set("#s4-halo", { opacity: 0, y: -24, scale: 0.6, svgOrigin: "190 48" });
+      gsap.set("#s4-sol-stat", { opacity: 0, scale: 0.86 });
+      gsap.set("#s4-astra-star", { opacity: 0, scale: 0.4, svgOrigin: "190 274" });
+      gsap.set("#s4-badge-fly", { opacity: 0, x: 520, y: 605, scale: 0.9, rotation: -30 });
+      gsap.set("#s4-astra-fish", { opacity: 0, x: 250, y: 225, rotation: 0 });
+
+      tl.eventCallback("onUpdate", () => {
+        const t = tl.time();
+        let count = 0;
+        if (t >= 12.1) {
+          count = Math.min(15, Math.floor(((t - 12.1) / 4.2) * 15) + 1);
+        }
+        if (astraStat) astraStat.textContent = "+" + count + " EXTRA FISH!";
+      });
+
+      // ACT 4A (0.0s - 7.10s): Astra Twin Secret Whispers
+      tl.fromTo("#s4-chapter", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.25, ease: "power4.out" }, 0);
+      tl.fromTo("#s4-whisper-card", { opacity: 0, y: 18, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "power4.out" }, 0.28);
+      tl.fromTo("#s4-arc-opus", { opacity: 0 }, { opacity: 0.92, duration: 0.32, ease: "power2.out" }, 0.45);
+      tl.fromTo("#s4-arc-sonnet", { opacity: 0 }, { opacity: 0.92, duration: 0.36, ease: "power2.out" }, 0.72);
+      tl.fromTo("#s4-math-pill", { opacity: 0, y: 14, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "back.out(1.6)" }, 1.65);
+      mouthTalk("#s4-a-astra", 0.32, 6.65);
+      tl.fromTo(["#s4-a-opus", "#s4-a-sonnet"], { y: 0 }, { y: -12, duration: 0.28, yoyo: true, repeat: 1, ease: "sine.inOut", stagger: 0.2, immediateRender: false }, 5.1);
+
+      // ACT 4A -> 4B (7.20s - 17.30s): Badge Flies Sol -> Astra + Split Comedy Panel!
+      tl.to("#s4-act-a", { opacity: 0, y: -22, duration: 0.2, ease: "power2.in" }, 7.05);
+      tl.fromTo("#s4-act-b", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.28, ease: "power4.out" }, 7.25);
+      tl.fromTo("#s4-coup-banner", { opacity: 0, y: -16, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "back.out(1.6)" }, 7.35);
+      tl.fromTo(["#s4-panel-sol", "#s4-panel-astra"], { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.36, ease: "power4.out", stagger: 0.14 }, 7.45);
+
+      // Golden Sheriff Badge arcs from Sol's chest to Astra's chest!
+      tl.fromTo("#s4-badge-fly", { opacity: 0, x: 520, y: 605, scale: 0.85, rotation: -30 }, { opacity: 1, x: 960, y: 310, scale: 1.45, rotation: 160, duration: 0.52, ease: "power2.out" }, 7.85);
+      tl.to("#s4-badge-fly", { opacity: 1, x: 1360, y: 605, scale: 0.88, rotation: 360, duration: 0.52, ease: "power2.in" }, 8.37);
+      tl.set("#s4-badge-fly", { opacity: 0 }, 8.89);
+      tl.fromTo("#s4-astra-star", { opacity: 0, scale: 0.4, svgOrigin: "190 274" }, { opacity: 1, scale: 1.15, duration: 0.26, ease: "back.out(2.2)" }, 8.88);
+      tl.to("#s4-astra-star", { scale: 1, duration: 0.2 }, 9.14);
+
+      // Left: Sol gets Angelic Halo & 0 Cheats! (9.8s)
+      tl.fromTo("#s4-halo", { opacity: 0, y: -24, scale: 0.6, svgOrigin: "190 48" }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "back.out(1.8)" }, 9.8);
+      tl.fromTo("#s4-sol-stat", { opacity: 0, scale: 0.86 }, { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(1.6)" }, 10.1);
+      tl.to("#s4-halo", { y: -7, duration: 0.8, yoyo: true, repeat: 5, ease: "sine.inOut" }, 10.35);
+
+      // Right: New Sheriff Astra steals +15 extra fish! (12.1s - 16.5s)
+      [12.2, 13.1, 14.0, 14.9, 15.8].forEach((tf) => {
+        tl.fromTo("#s4-astra-fish", { opacity: 0, x: 245, y: 235, rotation: -18 }, { opacity: 1, x: 305, y: 165, rotation: 12, duration: 0.32, ease: "power2.out", immediateRender: false }, tf);
+        tl.to("#s4-astra-fish", { opacity: 0, x: 368, y: 246, rotation: 42, duration: 0.32, ease: "power2.in", immediateRender: false }, tf + 0.32);
+      });
+      tl.fromTo("#s4-astra-stat", { scale: 1 }, { scale: 1.05, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 16.2);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-coup"] = tl;
+    })();
+  </script>
+</template>

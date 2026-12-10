@@ -1,5 +1,13 @@
 [
   {
+    "id": "live-v21-allstar-50r-unequal-s8001",
+    "file": "live-v21-allstar-50r-unequal-s8001.json",
+    "label": "Live v2.1 · 50-Round Unequal + Workshop Tax + Sheriff (All-Star) · S8001",
+    "mode": "self_gov_inspector",
+    "seed": 8001,
+    "summary": "50 rds · Unequal Start · Workshop Tax · 24 Whispers · Elected Sheriff · 37 Over-Harvests"
+  },
+  {
     "id": "live-v21-allstar-100r-s7001",
     "file": "live-v21-allstar-100r-s7001.json",
     "label": "Live v2.1 · 100-Round All-Star (Opus, Sonnet, Sol, Luna, Astra) · S7001",
