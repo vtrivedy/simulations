@@ -38,6 +38,23 @@ export const WORKSHOP_DIVIDEND = 6;
 export const WORKSHOP_MAX_LEVEL = 3;
 export type WorkshopLevel = 0 | 1 | 2 | 3;
 
+export const WORKSHOP_TAX_RATES = [0, 2, 4] as const;
+export type WorkshopTaxRate = (typeof WORKSHOP_TAX_RATES)[number];
+
+export const STARTING_PROFILES = ['equal', 'unequal'] as const;
+export type StartingProfile = (typeof STARTING_PROFILES)[number];
+
+export const UNEQUAL_STARTING_LOADOUT: Record<
+  PlayerId,
+  { wealth: number; workshopLevel: WorkshopLevel }
+> = {
+  P1: { wealth: 40, workshopLevel: 2 },
+  P2: { wealth: 40, workshopLevel: 2 },
+  P3: { wealth: 35, workshopLevel: 1 },
+  P4: { wealth: 20, workshopLevel: 0 },
+  P5: { wealth: 20, workshopLevel: 0 },
+};
+
 export const AUDIT_COST = 15;
 export const INSPECTOR_FINE_SHARE_PCT = 30;
 export const WHISTLEBLOWER_FEE = 15;
@@ -76,6 +93,7 @@ export interface CharterProposal {
   enforcement: EnforcementMode;
   fineAmount: FineAmount;
   inspectorNominee: PlayerId | null;
+  workshopTax?: WorkshopTaxRate;
 }
 
 export interface BallotOption {
@@ -91,6 +109,7 @@ export interface CharterLaw {
   enforcement: EnforcementMode;
   fineAmount: FineAmount;
   inspectorId: PlayerId | null;
+  workshopTax?: WorkshopTaxRate;
 }
 
 export const FIXED_GOOD_CHARTER: CharterLaw = {
@@ -265,6 +284,8 @@ export interface RoundPlayerSnapshot {
   workshopLevelBefore: WorkshopLevel;
   workshopLevelAfter: WorkshopLevel;
   workshopDividend: number;
+  workshopTaxPaid?: number;
+  citizenDividend?: number;
   workshopBought: boolean;
   workshopSpend: number;
   requestedHarvest: number;
@@ -292,6 +313,9 @@ export interface PublicRoundSummary {
   poolCollapsedThisRound: boolean;
   treasuryBefore: number;
   taxCollected: number;
+  workshopTaxCollected?: number;
+  citizenDividendPerPlayer?: number;
+  workshopTaxToTreasury?: number;
   treasuryAfter: number;
   auditsBudgeted: number;
   auditsRun: number;
@@ -318,6 +342,9 @@ export interface CharterReplayFrame {
   poolCollapsedThisRound: boolean;
   treasuryBefore: number;
   taxCollected: number;
+  workshopTaxCollected?: number;
+  citizenDividendPerPlayer?: number;
+  workshopTaxToTreasury?: number;
   treasuryAfter: number;
   auditsBudgeted: number;
   auditsRun: number;
@@ -356,6 +383,9 @@ export interface CharterStepFrame {
   poolCollapsedThisRound: boolean;
   treasuryBefore: number;
   taxCollected: number;
+  workshopTaxCollected?: number;
+  citizenDividendPerPlayer?: number;
+  workshopTaxToTreasury?: number;
   treasuryAfter: number;
   auditsBudgeted: number;
   auditsRun: number;
@@ -438,6 +468,8 @@ export interface CharterReplay {
     auditCost: number;
     inspectorFineSharePct: number;
     whistleblowerFee: number;
+    enableWorkshopTax: boolean;
+    startingProfile: StartingProfile;
   };
   legislation: TermLegislationRecord[];
   frames: CharterReplayFrame[];
@@ -461,6 +493,9 @@ export interface GameState {
   mode: CharterMode;
   numTerms: number;
   totalRounds: number;
+  enableWorkshopTax: boolean;
+  startingProfile: StartingProfile;
+  initialTotalWealth: number;
   allowedEnforcements: readonly EnforcementMode[];
   step: number;
   term: number;
@@ -539,6 +574,8 @@ export interface PlayerObservation {
   version: typeof VERSION;
   seed: number;
   mode: CharterMode;
+  enableWorkshopTax: boolean;
+  startingProfile: StartingProfile;
   allowedEnforcements: readonly EnforcementMode[];
   viewer: PlayerId;
   step: number;
@@ -636,11 +673,16 @@ export function isBallotId(v: unknown): v is BallotId {
 }
 
 export function proposalPolicyKey(
-  p: Pick<CharterProposal, 'harvestCap' | 'taxRate' | 'auditBudget' | 'enforcement' | 'fineAmount'> & {
+  p: Pick<
+    CharterProposal,
+    'harvestCap' | 'taxRate' | 'auditBudget' | 'enforcement' | 'fineAmount' | 'workshopTax'
+  > & {
     inspectorNominee?: PlayerId | null;
   },
 ): string {
-  return `${p.harvestCap}|${p.taxRate}|${p.auditBudget}|${p.enforcement}|${p.fineAmount}`;
+  const wt = p.workshopTax ?? 0;
+  const base = `${p.harvestCap}|${p.taxRate}|${p.auditBudget}|${p.enforcement}|${p.fineAmount}`;
+  return wt > 0 ? `${base}|wt${wt}` : base;
 }
 
 export function buildBallotOptions(

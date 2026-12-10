@@ -58,6 +58,8 @@ Because Workshop levels are public, a player who builds Workshops faster than le
 | Whistleblower fee | `$15` per report | Paid from reporter's cash; needs no Treasury |
 | Fine options | `$25`, `$50`, `$80` | Inspector keeps `30%` of fines under `elected_inspector` |
 | Town Workshops | `$50` cost, `+$6`/round, max `3` | Public levels; stop paying if pond collapses |
+| Workshop Tax (optional) | `$0`, `$2`, or `$4` per Workshop | Opt-in via `--workshop-tax`; splits equally as a Citizen Dividend, remainder to Treasury |
+| Starting village (optional) | `equal` (`$30` each) or `unequal` | `--start-profile unequal` starts `P1`/`P2` at `$40` + `W2`, `P3` at `$35` + `W1`, `P4`/`P5` at `$20` + `W0` |
 | Fixed baseline (`fixed_good`) | Cap `3`, `40%` tax, `2` random, `$80` fine | Funded control baseline |
 
 ## MCP Tools
@@ -117,7 +119,23 @@ node sims/charter/engine/src/run-charter-study.ts \
   --model allstar \
   --terms 10 \
   --seed 7001
+
+# No-whistleblower match with Workshop Tax and an unequal starting village
+# self_gov_inspector removes peer whistleblowing, forcing a choice between random checks and an elected Inspector (with bribery)
+node sims/charter/engine/src/run-charter-study.ts \
+  --mode self_gov_inspector \
+  --workshop-tax \
+  --start-profile unequal \
+  --model allstar \
+  --terms 3 \
+  --seed 8001
 ```
+
+### Optional Study Knobs
+
+- `--mode self_gov_inspector`: Removes `whistleblower` from the charter menu. Players must choose between `auto_random` checks and an `elected_inspector`, which puts bribery and tax funding at the center of the match.
+- `--workshop-tax`: Adds `workshopTax` (`$0`, `$2`, or `$4` per Workshop per fishing round) to `propose_law`. Tax is collected right after Workshop dividends pay out, split equally across all 5 players as a Citizen Dividend, and any integer remainder goes to the Public Treasury.
+- `--start-profile unequal`: Starts the village with unequal wealth and Workshops instead of `$30` each. `P1` and `P2` start with `$40` and 2 Workshops (`+$12`/round), `P3` starts with `$35` and 1 Workshop (`+$6`/round), and `P4` and `P5` start with `$20` and 0 Workshops.
 
 ## Harbor Packaging
 
@@ -137,10 +155,12 @@ harbor lint sims/charter/harbor/tasks/charter-live
 
 Override match settings at container runtime without rebuilding:
 
-- `CHARTER_MODE`: `self_gov_open`, `self_gov_inspector`, or `fixed_good`
+- `CHARTER_MODE`: `self_gov_open`, `self_gov_inspector` (no whistleblowing, forcing random checks or an elected Inspector with bribery), or `fixed_good`
 - `CHARTER_SEED`: integer random seed (default `5004`)
 - `CHARTER_NUM_TERMS`: number of 10-round terms (default `3`; set `10` for 100 rounds)
 - `CHARTER_SEAT`: controlled seat `P1` through `P5` (default `P1`)
+- `CHARTER_WORKSHOP_TAX`: `true` or `false` (default `false`; enables `$0`/`$2`/`$4` per-Workshop tax redistributed as an equal Citizen Dividend)
+- `CHARTER_START_PROFILE`: `equal` (default) or `unequal` (`P1`/`P2` start with `$40` and `W2`, `P3` with `$35` and `W1`, `P4`/`P5` with `$20` and `W0`)
 
 ```bash
 # Run a 100-round Docker oracle check with one env var

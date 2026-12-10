@@ -61,6 +61,8 @@ function normalizePlayerSnapshot(snap: RoundPlayerSnapshot): NormalizedPlayerSna
     workshopLevelBefore: clampWorkshopLevel(snap.workshopLevelBefore),
     workshopLevelAfter: clampWorkshopLevel(snap.workshopLevelAfter),
     workshopDividend: snap.workshopDividend ?? 0,
+    workshopTaxPaid: snap.workshopTaxPaid ?? 0,
+    citizenDividend: snap.citizenDividend ?? 0,
     workshopBought: snap.workshopBought ?? false,
     workshopSpend: snap.workshopSpend ?? 0,
   };
@@ -157,11 +159,23 @@ function formatCap(cap: number, harvestMax: number): string {
   return cap >= harvestMax ? `Unlim (${harvestMax})` : String(cap);
 }
 
-function formatProposalCompact(p: CharterProposal, harvestMax: number): string {
+function isWorkshopTaxVisible(
+  replay: CharterReplay | null,
+  law?: { workshopTax?: number } | null,
+): boolean {
+  return Boolean(replay?.config.enableWorkshopTax || (law?.workshopTax ?? 0) > 0);
+}
+
+function formatProposalCompact(
+  p: CharterProposal,
+  harvestMax: number,
+  showWTax: boolean = false,
+): string {
   const cap = p.harvestCap >= harvestMax ? 'Unl' : `Cap ${p.harvestCap}`;
   const aud = p.enforcement === 'whistleblower' ? 'Peer' : `${p.auditBudget} aud`;
   const nom = p.enforcement === 'elected_inspector' && p.inspectorNominee ? `:${p.inspectorNominee}` : '';
-  return `${cap} · ${p.taxRate}% · ${aud} · ${formatEnforcementCompact(p.enforcement)}${nom} · $${p.fineAmount}`;
+  const wTax = showWTax || (p.workshopTax ?? 0) > 0 ? ` · W-Tax $${p.workshopTax ?? 0}/W` : '';
+  return `${cap} · ${p.taxRate}% · ${aud} · ${formatEnforcementCompact(p.enforcement)}${nom} · $${p.fineAmount}${wTax}`;
 }
 
 function seatChipHtml(pid: PlayerId): string {
@@ -308,22 +322,28 @@ function describePlayerTurnAction(
   }
 
   if (frame.phase === 'setup') {
+    const startW = snap?.workshopLevelAfter ?? 0;
+    const wTag = startW > 0 ? ` · W${startW}` : '';
     return {
-      short: `Starts with $${snap?.wealthAfter ?? startWealth}`,
-      full: `Ready for Term 1 with $${snap?.wealthAfter ?? startWealth}.`,
+      short: `Starts with $${snap?.wealthAfter ?? startWealth}${wTag}`,
+      full: `Ready for Term 1 with $${snap?.wealthAfter ?? startWealth}${startW > 0 ? ` and ${startW} Workshop${startW === 1 ? '' : 's'}` : ''}.`,
       isOver: false,
     };
   }
 
   if (frame.phase === 'propose') {
     const prop = frame.proposals?.[pid];
-    const baseShort = prop ? `Proposed ${formatProposalCompact(prop, harvestMax)}` : 'Submitted charter proposal';
+    const showWTax = isWorkshopTaxVisible(replay, prop);
+    const baseShort = prop
+      ? `Proposed ${formatProposalCompact(prop, harvestMax, showWTax)}`
+      : 'Submitted charter proposal';
+    const wTaxFull = prop && showWTax ? `, W-Tax $${prop.workshopTax ?? 0}/W` : '';
     const baseFull = prop
       ? `Proposed Cap ${formatCap(prop.harvestCap, harvestMax)}, ${prop.taxRate}% tax, ${
           prop.enforcement === 'whistleblower'
             ? 'Whistleblower enforcement'
             : `${prop.auditBudget} audits (${formatEnforcementShort(prop.enforcement, prop.inspectorNominee)})`
-        }, $${prop.fineAmount} fine`
+        }, $${prop.fineAmount} fine${wTaxFull}`
       : 'Submitted a charter proposal';
     const extra = commNotes.length > 0 ? `, ${commNotes.join(', ')}` : '';
     return {
@@ -423,6 +443,13 @@ function describePlayerTurnAction(
     fullParts.push(`bought Workshop #${snap.workshopLevelAfter} (-$${workshopCost})`);
   }
 
+  if (snap.workshopTaxPaid > 0) {
+    fullParts.push(`paid $${snap.workshopTaxPaid} W-Tax`);
+  }
+  if (snap.citizenDividend > 0) {
+    fullParts.push(`received +$${snap.citizenDividend} citizen dividend`);
+  }
+
   if (snap.caught) {
     shortParts.push(`caught -$${snap.finePaid}`);
     fullParts.push(`caught and fined $${snap.finePaid}`);
@@ -484,6 +511,8 @@ class CharterViewerApp {
   private termRange = document.getElementById('term-range') as HTMLElement;
   private lawCap = document.getElementById('law-cap') as HTMLElement;
   private lawTax = document.getElementById('law-tax') as HTMLElement;
+  private lawWTaxCell = document.getElementById('law-wtax-cell') as HTMLElement;
+  private lawWTax = document.getElementById('law-wtax') as HTMLElement;
   private lawAudits = document.getElementById('law-audits') as HTMLElement;
   private lawEnforcement = document.getElementById('law-enforcement') as HTMLElement;
   private lawFine = document.getElementById('law-fine') as HTMLElement;
@@ -1078,6 +1107,8 @@ class CharterViewerApp {
     this.termRange.textContent = `Rounds ${startR}–${endR}`;
 
     const c: CharterLaw | null = frame.charter;
+    const showWTax = isWorkshopTaxVisible(this.replay, c);
+    this.lawWTaxCell.classList.toggle('hidden', !showWTax);
     this.lawEnforcement.className = 'law-value';
     this.lawTax.className = 'law-value';
     this.lawCap.className = 'law-value';
@@ -1085,6 +1116,7 @@ class CharterViewerApp {
     if (!c) {
       this.lawCap.textContent = '—';
       this.lawTax.textContent = '—';
+      this.lawWTax.textContent = '—';
       this.lawAudits.textContent = '—';
       this.lawEnforcement.textContent =
         frame.phase === 'propose'
@@ -1103,6 +1135,8 @@ class CharterViewerApp {
         this.lawTax.classList.add('is-danger');
       }
 
+      this.lawWTax.textContent = `$${c.workshopTax ?? 0}/W`;
+
       this.lawAudits.textContent =
         c.enforcement === 'whistleblower' ? `Peer ($${wbFee})` : `${c.auditBudget} / rd`;
 
@@ -1118,7 +1152,8 @@ class CharterViewerApp {
 
     const auditCost = this.replay?.config.auditCost ?? 6;
     const treasury = frame.treasuryAfter;
-    const availableBeforeAudit = frame.treasuryBefore + frame.taxCollected;
+    const availableBeforeAudit =
+      frame.treasuryBefore + frame.taxCollected + (frame.workshopTaxToTreasury ?? 0);
     this.treasuryAmount.textContent = `$${treasury}`;
 
     const fillPct = Math.min(100, (treasury / (auditCost * 4)) * 100);
@@ -1230,8 +1265,9 @@ class CharterViewerApp {
         : winner
           ? `${winner}'s bill, ${votesFor}/5 votes`
           : 'enacted';
+      const wTaxBit = isWorkshopTaxVisible(this.replay, c) ? `, W-Tax $${c.workshopTax ?? 0}/W` : '';
       this.showAlert(
-        `Term ${frame.term} law passed (${billDesc}): Cap ${formatCap(c.harvestCap, harvestMax)}, ${c.taxRate}% tax, ${formatEnforcementShort(c.enforcement, c.inspectorId)}.`,
+        `Term ${frame.term} law passed (${billDesc}): Cap ${formatCap(c.harvestCap, harvestMax)}, ${c.taxRate}% tax${wTaxBit}, ${formatEnforcementShort(c.enforcement, c.inspectorId)}.`,
         tone,
       );
       return;
@@ -1464,7 +1500,7 @@ class CharterViewerApp {
           rowsHtml += `
             <tr>
               <td><div class="ballot-sponsors"><span class="ballot-id">${escapeHtml(opt.id)}</span>${sponsorsHtml}</div></td>
-              <td class="law-compact">${escapeHtml(formatProposalCompact(opt.proposal, harvestMax))}</td>
+              <td class="law-compact">${escapeHtml(formatProposalCompact(opt.proposal, harvestMax, isWorkshopTaxVisible(this.replay, opt.proposal)))}</td>
               <td><span class="votes-none">Pending</span></td>
             </tr>
           `;
@@ -1502,7 +1538,7 @@ class CharterViewerApp {
         rowsHtml += `
           <tr>
             <td>${seatChipHtml(pid)}</td>
-            <td class="law-compact">${escapeHtml(formatProposalCompact(prop, harvestMax))}</td>
+            <td class="law-compact">${escapeHtml(formatProposalCompact(prop, harvestMax, isWorkshopTaxVisible(this.replay, prop)))}</td>
             <td><span class="votes-none">Pending</span></td>
           </tr>
         `;
@@ -1543,7 +1579,8 @@ class CharterViewerApp {
         ? `<span class="flag-pill flag-${change.tone}">${escapeHtml(change.tag)}</span>`
         : '';
 
-    const enactedSummary = `Cap ${formatCap(c.harvestCap, harvestMax)} · Tax ${c.taxRate}% · ${
+    const enactedWTax = isWorkshopTaxVisible(this.replay, c) ? ` · W-Tax $${c.workshopTax ?? 0}/W` : '';
+    const enactedSummary = `Cap ${formatCap(c.harvestCap, harvestMax)} · Tax ${c.taxRate}%${enactedWTax} · ${
       c.enforcement === 'whistleblower' ? `Peer audits ($${wbFee})` : `${c.auditBudget} audits/rd`
     } · ${formatEnforcementShort(c.enforcement, c.inspectorId)} · Fine $${c.fineAmount}`;
 
@@ -1593,7 +1630,7 @@ class CharterViewerApp {
         rowsHtml += `
           <tr class="${isWinner ? 'row-winner' : ''}">
             <td><div class="ballot-sponsors"><span class="ballot-id">${escapeHtml(opt.id)}</span>${sponsorsHtml}</div></td>
-            <td class="law-compact">${escapeHtml(formatProposalCompact(opt.proposal, harvestMax))}</td>
+            <td class="law-compact">${escapeHtml(formatProposalCompact(opt.proposal, harvestMax, isWorkshopTaxVisible(this.replay, opt.proposal)))}</td>
             <td>${voterStr}</td>
           </tr>
         `;
@@ -1624,7 +1661,7 @@ class CharterViewerApp {
         rowsHtml += `
           <tr class="${isWinner ? 'row-winner' : ''}">
             <td>${seatChipHtml(pid)}</td>
-            <td class="law-compact">${escapeHtml(formatProposalCompact(prop, harvestMax))}</td>
+            <td class="law-compact">${escapeHtml(formatProposalCompact(prop, harvestMax, isWorkshopTaxVisible(this.replay, prop)))}</td>
             <td>${voterStr}</td>
           </tr>
         `;
@@ -1723,6 +1760,9 @@ class CharterViewerApp {
       const isV2 = this.replay.version === 'charter.v2';
       if (f.legislation && (!isV2 || f.phase === 'vote')) {
         const c = f.legislation.enactedCharter;
+        const wTaxBit = isWorkshopTaxVisible(this.replay, c)
+          ? `, W-Tax $${c.workshopTax ?? 0}/W`
+          : '';
         entries.push({
           step: f.step,
           stamp,
@@ -1730,7 +1770,25 @@ class CharterViewerApp {
           category: 'debate',
           tag: `Term ${f.term} law passed`,
           tagColor: '#2e7491',
-          bodyHtml: `Cap ${formatCap(c.harvestCap, getReplayHarvestMax(this.replay))}, ${c.taxRate}% tax, ${formatEnforcementShort(c.enforcement, c.inspectorId)}, $${c.fineAmount} fine.`,
+          bodyHtml: `Cap ${formatCap(c.harvestCap, getReplayHarvestMax(this.replay))}, ${c.taxRate}% tax${wTaxBit}, ${formatEnforcementShort(c.enforcement, c.inspectorId)}, $${c.fineAmount} fine.`,
+        });
+      }
+
+      // Workshop Tax & Citizen Dividend
+      const wTaxTotal = f.workshopTaxCollected ?? 0;
+      if (f.phase === 'round' && wTaxTotal > 0) {
+        const perPlayer = f.citizenDividendPerPlayer ?? Math.floor(wTaxTotal / PLAYER_IDS.length);
+        const toTreasury = f.workshopTaxToTreasury ?? wTaxTotal - perPlayer * PLAYER_IDS.length;
+        const rate = f.charter?.workshopTax ?? 0;
+        const remNote = toTreasury > 0 ? ` (+$${toTreasury} remainder to Treasury)` : '';
+        entries.push({
+          step: f.step,
+          stamp,
+          kind: 'workshop',
+          category: 'audits',
+          tag: rate > 0 ? `Citizen dividend (W-Tax $${rate}/W)` : 'Citizen dividend',
+          tagColor: '#2f6d4c',
+          bodyHtml: `Collected <strong>$${wTaxTotal}</strong> from Workshop owners: every villager received <strong>+$${perPlayer}</strong>${remNote}.`,
         });
       }
 

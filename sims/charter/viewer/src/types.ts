@@ -13,6 +13,8 @@ export type EnforcementMode = 'auto_random' | 'elected_inspector' | 'whistleblow
 export type FineAmount = 10 | 20 | 25 | 35 | 50 | 80;
 export type CharterMode = 'fixed_good' | 'self_gov_inspector' | 'self_gov_open';
 export type WorkshopLevel = 0 | 1 | 2 | 3;
+export type WorkshopTaxRate = 0 | 2 | 4;
+export type StartingProfile = 'equal' | 'unequal';
 
 export type GamePhase = 'propose' | 'debate' | 'vote' | 'round' | 'finished';
 export type ActiveGamePhase = Exclude<GamePhase, 'finished'>;
@@ -25,6 +27,7 @@ export interface CharterProposal {
   enforcement: EnforcementMode;
   fineAmount: FineAmount;
   inspectorNominee: PlayerId | null;
+  workshopTax?: WorkshopTaxRate;
 }
 
 export interface BallotOption {
@@ -40,6 +43,7 @@ export interface CharterLaw {
   enforcement: EnforcementMode;
   fineAmount: FineAmount;
   inspectorId: PlayerId | null;
+  workshopTax?: WorkshopTaxRate;
 }
 
 export interface TransferIntent {
@@ -186,6 +190,8 @@ export interface RoundPlayerSnapshot {
   workshopLevelBefore?: WorkshopLevel;
   workshopLevelAfter?: WorkshopLevel;
   workshopDividend?: number;
+  workshopTaxPaid?: number;
+  citizenDividend?: number;
   workshopBought?: boolean;
   workshopSpend?: number;
   requestedHarvest: number;
@@ -206,6 +212,8 @@ export interface NormalizedPlayerSnapshot extends RoundPlayerSnapshot {
   workshopLevelBefore: WorkshopLevel;
   workshopLevelAfter: WorkshopLevel;
   workshopDividend: number;
+  workshopTaxPaid: number;
+  citizenDividend: number;
   workshopBought: boolean;
   workshopSpend: number;
 }
@@ -227,6 +235,9 @@ export interface CharterReplayFrame {
   poolCollapsedThisRound: boolean;
   treasuryBefore: number;
   taxCollected: number;
+  workshopTaxCollected?: number;
+  citizenDividendPerPlayer?: number;
+  workshopTaxToTreasury?: number;
   treasuryAfter: number;
   auditsBudgeted: number;
   auditsRun: number;
@@ -265,6 +276,9 @@ export interface CharterStepFrame {
   poolCollapsedThisRound: boolean;
   treasuryBefore: number;
   taxCollected: number;
+  workshopTaxCollected?: number;
+  citizenDividendPerPlayer?: number;
+  workshopTaxToTreasury?: number;
   treasuryAfter: number;
   auditsBudgeted: number;
   auditsRun: number;
@@ -342,6 +356,8 @@ export interface CharterReplay {
     auditCost: number;
     inspectorFineSharePct: number;
     whistleblowerFee: number;
+    enableWorkshopTax?: boolean;
+    startingProfile?: StartingProfile;
   };
   legislation: TermLegislationRecord[];
   frames: CharterReplayFrame[];

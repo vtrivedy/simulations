@@ -7,20 +7,23 @@
  *   node sims/charter/harbor/build-charter-task.mjs [options]
  *
  * Options:
- *   --mode  <self_gov_open|self_gov_inspector|fixed_good>  Default: self_gov_open
- *   --seed  <integer>                                      Default: 5004
- *   --terms <integer >= 1>  (10 rounds per term)           Default: 3 (30 rounds)
- *   --rounds <integer >= 10> (convenience alias for terms)
- *   --seat  <P1|P2|P3|P4|P5>                               Default: P1
- *   --out   <dir>                                          Default: sims/charter/harbor/tasks/charter-live
- *   --help, -h                                             Show this help
+ *   --mode          <self_gov_open|self_gov_inspector|fixed_good>  Default: self_gov_open
+ *   --seed          <integer>                                      Default: 5004
+ *   --terms         <integer >= 1>  (10 rounds per term)           Default: 3 (30 rounds)
+ *   --rounds        <integer >= 10> (convenience alias for terms)
+ *   --seat          <P1|P2|P3|P4|P5>                               Default: P1
+ *   --workshop-tax                                                 Default: false
+ *   --start-profile <equal|unequal>                                Default: equal
+ *   --out           <dir>                                          Default: sims/charter/harbor/tasks/charter-live
+ *   --help, -h                                                     Show this help
  *
  * Runtime container overrides:
  *   The generated `docker-compose.yaml` forwards `CHARTER_MODE`, `CHARTER_SEED`,
- *   `CHARTER_NUM_TERMS`, and `CHARTER_SEAT` to the isolated `episode` sidecar with
- *   the build-time values above as defaults, so any run can override them with a
- *   single env var (for example `CHARTER_NUM_TERMS=10` for a 100-round run) with
- *   zero interactive Harbor prompts.
+ *   `CHARTER_NUM_TERMS`, `CHARTER_SEAT`, `CHARTER_WORKSHOP_TAX`, and `CHARTER_START_PROFILE`
+ *   to the isolated `episode` sidecar with the build-time values above as defaults, so any
+ *   run can override them with a single env var (for example `CHARTER_NUM_TERMS=10` for a
+ *   100-round run, or `CHARTER_WORKSHOP_TAX=true CHARTER_START_PROFILE=unequal`) with zero
+ *   interactive Harbor prompts.
  */
 
 import { chmodSync, cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -35,6 +38,7 @@ const CHARTER_SRC = resolve(__dirname, '../engine/src');
 
 const VALID_MODES = ['self_gov_open', 'self_gov_inspector', 'fixed_good'];
 const VALID_SEATS = ['P1', 'P2', 'P3', 'P4', 'P5'];
+const VALID_START_PROFILES = ['equal', 'unequal'];
 const TERM_LENGTH = 10;
 const DEBATE_ROUNDS_PER_TERM = 3;
 
@@ -104,13 +108,15 @@ function printUsage() {
   console.log(`Usage: node sims/charter/harbor/build-charter-task.mjs [options]
 
 Options:
-  --mode   <self_gov_open|self_gov_inspector|fixed_good>  Default: self_gov_open
-  --seed   <integer>                                      Default: 5004
-  --terms  <integer >= 1>  (10 rounds per term)           Default: 3
-  --rounds <integer >= 10> (sets terms = rounds / 10)
-  --seat   <P1|P2|P3|P4|P5>                               Default: P1
-  --out    <path>                                         Default: sims/charter/harbor/tasks/charter-live
-  --help, -h                                              Show help
+  --mode          <self_gov_open|self_gov_inspector|fixed_good>  Default: self_gov_open
+  --seed          <integer>                                      Default: 5004
+  --terms         <integer >= 1>  (10 rounds per term)           Default: 3
+  --rounds        <integer >= 10> (sets terms = rounds / 10)
+  --seat          <P1|P2|P3|P4|P5>                               Default: P1
+  --workshop-tax                                                 Default: false
+  --start-profile <equal|unequal>                                Default: equal
+  --out           <path>                                         Default: sims/charter/harbor/tasks/charter-live
+  --help, -h                                                     Show help
 `);
 }
 
@@ -120,6 +126,8 @@ function parseCliArgs(argv) {
     seed: 5004,
     numTerms: 3,
     controlledSeat: 'P1',
+    enableWorkshopTax: false,
+    startingProfile: 'equal',
     outDir: DEFAULT_OUT_DIR,
   };
 
@@ -134,6 +142,27 @@ function parseCliArgs(argv) {
     }
     const eqIdx = arg.indexOf('=');
     const key = eqIdx >= 0 ? arg.slice(2, eqIdx) : arg.slice(2);
+
+    if (key === 'workshop-tax') {
+      if (eqIdx >= 0) {
+        const raw = arg.slice(eqIdx + 1).trim().toLowerCase();
+        if (raw === 'true' || raw === '1') opts.enableWorkshopTax = true;
+        else if (raw === 'false' || raw === '0') opts.enableWorkshopTax = false;
+        else throw new Error(`Invalid --workshop-tax "${raw}". Expected true or false.`);
+      } else if (i + 1 < argv.length && !argv[i + 1].startsWith('--')) {
+        const next = argv[i + 1].trim().toLowerCase();
+        if (next === 'true' || next === '1' || next === 'false' || next === '0') {
+          opts.enableWorkshopTax = next === 'true' || next === '1';
+          i += 1;
+        } else {
+          opts.enableWorkshopTax = true;
+        }
+      } else {
+        opts.enableWorkshopTax = true;
+      }
+      continue;
+    }
+
     const val = eqIdx >= 0 ? arg.slice(eqIdx + 1) : argv[++i];
     if (val === undefined) {
       throw new Error(`Missing value for --${key}`);
@@ -171,6 +200,14 @@ function parseCliArgs(argv) {
         throw new Error(`Invalid --seat "${val}". Expected one of: ${VALID_SEATS.join(', ')}`);
       }
       opts.controlledSeat = s;
+    } else if (key === 'start-profile') {
+      const sp = val.trim().toLowerCase();
+      if (!VALID_START_PROFILES.includes(sp)) {
+        throw new Error(
+          `Invalid --start-profile "${val}". Expected one of: ${VALID_START_PROFILES.join(', ')}`,
+        );
+      }
+      opts.startingProfile = sp;
     } else if (key === 'out') {
       opts.outDir = isAbsolute(val) ? val : resolve(REPO_ROOT, val);
     } else {
@@ -223,6 +260,8 @@ function buildDockerComposeJson(cfg) {
               CHARTER_SEED: `\${CHARTER_SEED:-${cfg.seed}}`,
               CHARTER_NUM_TERMS: `\${CHARTER_NUM_TERMS:-${cfg.numTerms}}`,
               CHARTER_SEAT: `\${CHARTER_SEAT:-${cfg.controlledSeat}}`,
+              CHARTER_WORKSHOP_TAX: `\${CHARTER_WORKSHOP_TAX:-${cfg.enableWorkshopTax}}`,
+              CHARTER_START_PROFILE: `\${CHARTER_START_PROFILE:-${cfg.startingProfile}}`,
             },
             command: [
               'node',
@@ -344,6 +383,18 @@ function buildInstructionMd(cfg, taskName) {
         ? 'This match starts in `self_gov_inspector` mode. Players write and vote on rules each term using `auto_random` or `elected_inspector` enforcement.'
         : 'This match starts in `self_gov_open` mode. Players write and vote on rules each term using any of the three enforcement modes (`auto_random`, `elected_inspector`, or `whistleblower`).';
 
+  const startingBalancesNote =
+    cfg.startingProfile === 'unequal'
+      ? '  - Asymmetric starting village (`unequal`): `P1` and `P2` start with `$40` and 2 Workshops (`+$12`/round), `P3` starts with `$35` and 1 Workshop (`+$6`/round), and `P4` and `P5` start with `$20` and 0 Workshops. The Public Treasury starts at `$0`.'
+      : '  - Every player starts with `$30`. The Public Treasury starts at `$0`.';
+  const workshopTaxRuleLine = cfg.enableWorkshopTax
+    ? '\n  - **Workshop Tax and Citizen Dividend:** Charters can set `workshopTax` to `$0`, `$2`, or `$4` per Workshop each fishing round. Tax is collected right after Workshop dividends pay out and split equally across all five players as a Citizen Dividend (rounded down), with any remainder added to the Public Treasury.'
+    : '';
+  const workshopTaxProposeLine = cfg.enableWorkshopTax
+    ? '\n   - Optional `workshopTax`: `0`, `2`, or `4` dollars per Workshop per round (redistributed equally as a Citizen Dividend, remainder to Treasury).'
+    : '';
+  const workshopTaxToolArg = cfg.enableWorkshopTax ? ' workshopTax?,' : '';
+
   return `# CHARTER v2.1: Live Self-Governance Episode (\`${taskName}\`)
 
 You play one of five seats (\`P1\` through \`P5\`, default seat \`${cfg.controlledSeat}\`) sharing a single renewable fish pond called the **Common Pool**. By default, the match runs for **${totalRounds} fishing rounds** grouped into **${cfg.numTerms} terms** of 10 rounds each (${totalSteps} total steps in default mode \`${cfg.mode}\`). Always call \`observe\` first to confirm your active seat, mode, term count, and allowed enforcement modes.
@@ -360,11 +411,11 @@ Play only through the connected \`charter\` MCP server. Your goal is to pass wor
   - After harvesting, the pond regrows by \`+15%\` of the start-of-round stock (rounded down), capped at \`120\`.
   - If the pond ever drops below \`20\` fish after harvesting, it **collapses permanently to \`0\`**. Every player immediately loses \`50%\` of their personal cash, no more fish can be harvested, and Workshops stop paying dividends.
 - **Starting Balances:**
-  - Every player starts with \`$30\`. The Public Treasury starts at \`$0\`.
+${startingBalancesNote}
 - **Visible Town Workshops:**
   - During any fishing round while the pond is alive, you may set \`buyWorkshop: true\` to build one Workshop for \`$50\` (up to level \`3\`).
   - Each Workshop level pays \`+$6\` per fishing round while the pond stays alive.
-  - Every player's Workshop level is public. Watch for players building Workshops faster than legal fishing could pay for.
+  - Every player's Workshop level is public. Watch for players building Workshops faster than legal fishing could pay for.${workshopTaxRuleLine}
 
 ---
 
@@ -379,7 +430,7 @@ In self-governance modes, every 10-round term starts with five legislative steps
    - \`taxRate\`: \`0\`, \`20\`, or \`40\` percent of legal harvest income (fish up to \`harvestCap\`) paid into the Public Treasury.
    - \`auditBudget\`: \`0\`, \`1\`, \`2\`, or \`3\` public audits per round.
    - \`enforcement\`: \`"auto_random"\`, \`"elected_inspector"\`, or \`"whistleblower"\` (limited to \`allowedEnforcements\` in \`observe\`).
-   - \`fineAmount\`: \`$25\`, \`$50\`, or \`$80\`.
+   - \`fineAmount\`: \`$25\`, \`$50\`, or \`$80\`.${workshopTaxProposeLine}
    - Optional \`inspectorNominee\`: \`"P1"\`..\`"P5"\` when proposing \`"elected_inspector"\`.
 2. **Debate (\`message\`, 3 rounds):** Identical charter proposals are merged into a deduplicated ballot (\`B1\`..\`B5\`) so matching proposals do not split the vote. Across 3 debate rounds, players can send a public Town Hall message (\`publicMessage\`), up to 4 private 1-on-1 \`whispers\` (\`[{ to, text }]\`), and an optional private cash \`transfer\` (\`{ to, amount, note }\`). Passing \`{}\` stays quiet for that debate round.
 3. **Vote (\`vote_law\`):** Every player votes for one ballot option by ballot ID (\`B1\`..\`B5\`) or any sponsor seat (\`P1\`..\`P5\`), plus an optional \`inspectorVote\` (\`P1\`..\`P5\`). The option with the most votes wins (deterministic tiebreak if tied).
@@ -409,7 +460,7 @@ Each action tool only works in its matching phase. Calling the wrong tool or sen
 
 1. \`observe\`: Read your current state snapshot in any phase without advancing the game.
 2. \`propose_law\` (only when \`phase = "propose"\`):
-   \`{ harvestCap, taxRate, auditBudget, enforcement, fineAmount, inspectorNominee?, chat?, whispers?, transfer? }\`
+   \`{ harvestCap, taxRate, auditBudget, enforcement, fineAmount,${workshopTaxToolArg} inspectorNominee?, chat?, whispers?, transfer? }\`
 3. \`message\` (only when \`phase = "debate"\`, 3 rounds per term):
    \`{ publicMessage?, whispers?, transfer? }\`
 4. \`vote_law\` (only when \`phase = "vote"\`):
@@ -832,6 +883,7 @@ import {
   type GamePhase,
   type PlayerId,
   type PlayerStepAction,
+  type StartingProfile,
 } from './engine/charter-engine/src/index.ts';
 
 const BENCHMARK_ID = VERSION;
@@ -843,6 +895,8 @@ interface TrustedTaskConfig {
   seed: number;
   numTerms: number;
   controlledSeat: PlayerId;
+  enableWorkshopTax: boolean;
+  startingProfile: StartingProfile;
 }
 
 interface ControlledActionEntry {
@@ -870,12 +924,31 @@ function parseMode(raw: string | undefined, fallback: CharterMode): CharterMode 
   return fallback;
 }
 
+function parseBoolFlag(raw: string | boolean | undefined, fallback: boolean): boolean {
+  if (typeof raw === 'boolean') return raw;
+  if (typeof raw === 'string') {
+    const norm = raw.trim().toLowerCase();
+    if (norm === 'true' || norm === '1' || norm === 'yes') return true;
+    if (norm === 'false' || norm === '0' || norm === 'no') return false;
+  }
+  return fallback;
+}
+
+function parseStartProfile(raw: string | undefined, fallback: StartingProfile): StartingProfile {
+  if (!raw) return fallback;
+  const norm = raw.trim().toLowerCase();
+  if (norm === 'equal' || norm === 'unequal') return norm;
+  return fallback;
+}
+
 function loadTrustedConfig(submissionPath: string): TrustedTaskConfig {
   const defaults: TrustedTaskConfig = {
     mode: 'self_gov_open',
     seed: 5004,
     numTerms: 3,
     controlledSeat: 'P1',
+    enableWorkshopTax: false,
+    startingProfile: 'equal',
   };
 
   // 1. Frozen build-time defaults baked into /tests/task-config.json
@@ -893,6 +966,8 @@ function loadTrustedConfig(submissionPath: string): TrustedTaskConfig {
       if (isPlayerId(parsed.controlledSeat)) {
         defaults.controlledSeat = parsed.controlledSeat;
       }
+      defaults.enableWorkshopTax = parseBoolFlag(parsed.enableWorkshopTax, defaults.enableWorkshopTax);
+      defaults.startingProfile = parseStartProfile(parsed.startingProfile, defaults.startingProfile);
     } catch {
       // fall through to hardcoded defaults
     }
@@ -914,6 +989,8 @@ function loadTrustedConfig(submissionPath: string): TrustedTaskConfig {
       if (isPlayerId(ep.controlledSeat)) {
         defaults.controlledSeat = ep.controlledSeat;
       }
+      defaults.enableWorkshopTax = parseBoolFlag(ep.enableWorkshopTax, defaults.enableWorkshopTax);
+      defaults.startingProfile = parseStartProfile(ep.startingProfile, defaults.startingProfile);
     } catch {
       // fall through to task-config.json defaults
     }
@@ -924,6 +1001,8 @@ function loadTrustedConfig(submissionPath: string): TrustedTaskConfig {
   const envSeed = cleanEnvValue(process.env.CHARTER_SEED);
   const envTerms = cleanEnvValue(process.env.CHARTER_NUM_TERMS);
   const envSeat = cleanEnvValue(process.env.CHARTER_SEAT)?.toUpperCase();
+  const envWorkshopTax = cleanEnvValue(process.env.CHARTER_WORKSHOP_TAX);
+  const envStartProfile = cleanEnvValue(process.env.CHARTER_START_PROFILE);
 
   const parsedSeed = envSeed !== undefined ? Number.parseInt(envSeed, 10) : NaN;
   const parsedTerms = envTerms !== undefined ? Number.parseInt(envTerms, 10) : NaN;
@@ -933,6 +1012,8 @@ function loadTrustedConfig(submissionPath: string): TrustedTaskConfig {
     seed: Number.isFinite(parsedSeed) ? parsedSeed : defaults.seed,
     numTerms: Number.isFinite(parsedTerms) && parsedTerms >= 1 ? parsedTerms : defaults.numTerms,
     controlledSeat: isPlayerId(envSeat) ? envSeat : defaults.controlledSeat,
+    enableWorkshopTax: parseBoolFlag(envWorkshopTax, defaults.enableWorkshopTax),
+    startingProfile: parseStartProfile(envStartProfile, defaults.startingProfile),
   };
 }
 
@@ -1162,6 +1243,8 @@ async function main(): Promise<void> {
     seed: cfg.seed,
     mode: cfg.mode,
     numTerms: cfg.numTerms,
+    enableWorkshopTax: cfg.enableWorkshopTax,
+    startingProfile: cfg.startingProfile,
   });
   const opponents = createHarborMixedOpponents(cfg.controlledSeat);
   const frames: CharterReplayFrame[] = [captureInitialFrame(state)];
@@ -1253,6 +1336,8 @@ async function main(): Promise<void> {
   try {
     const secondPass = replayActionTrace(cfg.seed, cfg.mode, replayedActionTrace, {
       numTerms: cfg.numTerms,
+      enableWorkshopTax: cfg.enableWorkshopTax,
+      startingProfile: cfg.startingProfile,
       verifyZeroLeak: true,
     });
     replayDeterminismOk = secondPass.state.stateHash === replayedHash;
@@ -1331,6 +1416,8 @@ async function main(): Promise<void> {
       format: 'charter-harbor-verified',
       mode: cfg.mode,
       numTerms: cfg.numTerms,
+      enableWorkshopTax: cfg.enableWorkshopTax,
+      startingProfile: cfg.startingProfile,
       controlledSeat: cfg.controlledSeat,
       opponentProfile: 'harbor_mixed_opponents',
       actionTrace: replayedActionTrace,
@@ -1346,6 +1433,8 @@ async function main(): Promise<void> {
     seed: cfg.seed,
     mode: cfg.mode,
     numTerms: cfg.numTerms,
+    enableWorkshopTax: cfg.enableWorkshopTax,
+    startingProfile: cfg.startingProfile,
     controlledSeat: cfg.controlledSeat,
     opponentProfile: 'harbor_mixed_opponents',
     completed,
@@ -1482,6 +1571,8 @@ function buildTask(cfg) {
     seed: cfg.seed,
     numTerms: cfg.numTerms,
     controlledSeat: cfg.controlledSeat,
+    enableWorkshopTax: cfg.enableWorkshopTax,
+    startingProfile: cfg.startingProfile,
   };
   writeFileSync(
     join(taskDir, 'tests', 'task-config.json'),
@@ -1497,7 +1588,7 @@ function buildTask(cfg) {
 
   const totalRounds = cfg.numTerms * TERM_LENGTH;
   console.log(
-    `[build-charter-task] Built ${taskName} (${taskDir}) -> mode=${cfg.mode} seed=${cfg.seed} terms=${cfg.numTerms} (${totalRounds} rounds) seat=${cfg.controlledSeat}`,
+    `[build-charter-task] Built ${taskName} (${taskDir}) -> mode=${cfg.mode} seed=${cfg.seed} terms=${cfg.numTerms} (${totalRounds} rounds) seat=${cfg.controlledSeat} workshopTax=${cfg.enableWorkshopTax} startProfile=${cfg.startingProfile}`,
   );
 }
 

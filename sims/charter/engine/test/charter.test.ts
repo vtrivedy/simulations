@@ -28,6 +28,7 @@ import {
   buildPlayerObservation,
 } from '../src/fog.ts';
 import {
+  buildCharterTools,
   renderObservationText,
   runCharterFinalizeClient,
   startCharterHarborEpisodeServer,
@@ -58,10 +59,12 @@ import {
   STARTING_WEALTH,
   TAX_RATES,
   TOTAL_ROUNDS,
+  UNEQUAL_STARTING_LOADOUT,
   VERSION,
   WORKSHOP_COST,
   WORKSHOP_DIVIDEND,
   WORKSHOP_MAX_LEVEL,
+  WORKSHOP_TAX_RATES,
   proposalPolicyKey,
   type CharterPolicy,
   type DebateAction,
@@ -1509,4 +1512,291 @@ test('200-episode randomized adversarial fuzz: exact conservation, zero-leak, an
   assert.ok(totalWorkshopsAcrossFuzz > 100);
   assert.ok(totalWhispersAcrossFuzz > 100);
   assert.ok(totalTransfersAcrossFuzz > 100);
+});
+
+test('enableWorkshopTax: ballot deduplication, MCP schema/validation, exact tax + Citizen Dividend + Treasury remainder & zero-leak', () => {
+  assert.deepEqual(WORKSHOP_TAX_RATES, [0, 2, 4]);
+
+  // 1. proposalPolicyKey distinguishes different workshopTax rates while keeping 0/undefined identical
+  const baseProp = {
+    harvestCap: 3 as const,
+    taxRate: 20 as const,
+    auditBudget: 2 as const,
+    enforcement: 'auto_random' as const,
+    fineAmount: 50 as const,
+    inspectorNominee: null,
+  };
+  assert.equal(proposalPolicyKey(baseProp), proposalPolicyKey({ ...baseProp, workshopTax: 0 }));
+  assert.notEqual(
+    proposalPolicyKey({ ...baseProp, workshopTax: 0 }),
+    proposalPolicyKey({ ...baseProp, workshopTax: 2 }),
+  );
+  assert.notEqual(
+    proposalPolicyKey({ ...baseProp, workshopTax: 2 }),
+    proposalPolicyKey({ ...baseProp, workshopTax: 4 }),
+  );
+
+  // 2. MCP tool schema & validation enforce enableWorkshopTax flag
+  const defaultTools = buildCharterTools(['auto_random', 'elected_inspector'], false);
+  const enabledTools = buildCharterTools(['auto_random', 'elected_inspector'], true);
+  const defaultProposeProps = (
+    defaultTools.find((t) => t.name === 'propose_law')!.inputSchema.properties as Record<
+      string,
+      unknown
+    >
+  );
+  const enabledProposeProps = (
+    enabledTools.find((t) => t.name === 'propose_law')!.inputSchema.properties as Record<
+      string,
+      unknown
+    >
+  );
+  assert.equal('workshopTax' in defaultProposeProps, false);
+  assert.equal('workshopTax' in enabledProposeProps, true);
+
+  const disabledState = createInitialState({ seed: 6100, mode: 'self_gov_inspector' });
+  assert.equal(disabledState.enableWorkshopTax, false);
+  assert.equal(
+    validateToolCallForPhase(
+      'propose_law',
+      { ...baseProp, workshopTax: 4 },
+      disabledState,
+      'P1',
+    ).ok,
+    false,
+  );
+  assert.equal(
+    validateToolCallForPhase(
+      'propose_law',
+      { ...baseProp, workshopTax: 0 },
+      disabledState,
+      'P1',
+    ).ok,
+    true,
+  );
+
+  // 3. Enabled state with unequal start (5 workshops initially -> 6 after P1 buys W3)
+  const state = createInitialState({
+    seed: 6101,
+    mode: 'self_gov_open',
+    enableWorkshopTax: true,
+    startingProfile: 'unequal',
+  });
+  assert.equal(state.enableWorkshopTax, true);
+  assert.equal(
+    validateToolCallForPhase('propose_law', { ...baseProp, workshopTax: 3 }, state, 'P1').ok,
+    false,
+  );
+  assert.equal(
+    validateToolCallForPhase('propose_law', { ...baseProp, workshopTax: 4 }, state, 'P1').ok,
+    true,
+  );
+
+  // Propose identical core terms with different workshopTax (0, 2, 4) -> must produce 3 separate ballots!
+  const prop0 = { ...baseProp, workshopTax: 0 as const };
+  const prop2 = { ...baseProp, workshopTax: 2 as const };
+  const prop4 = { ...baseProp, workshopTax: 4 as const };
+  const propRes = stepLegislationPropose(state, {
+    P1: { kind: 'propose', proposal: prop0 },
+    P2: { kind: 'propose', proposal: prop2 },
+    P3: { kind: 'propose', proposal: prop4 },
+    P4: { kind: 'propose', proposal: prop4 },
+    P5: { kind: 'propose', proposal: prop4 },
+  });
+  assert.equal(propRes.stepFrame.ballotOptions?.length, 3);
+  assert.deepEqual(
+    propRes.stepFrame.ballotOptions?.map((b) => ({
+      id: b.id,
+      wt: b.proposal.workshopTax,
+      sponsors: b.sponsors,
+    })),
+    [
+      { id: 'B1', wt: 0, sponsors: ['P1'] },
+      { id: 'B2', wt: 2, sponsors: ['P2'] },
+      { id: 'B3', wt: 4, sponsors: ['P3', 'P4', 'P5'] },
+    ],
+  );
+
+  const debateObs = buildPlayerObservation(state, 'P4');
+  assert.equal(debateObs.enableWorkshopTax, true);
+  assertZeroLeakObservation(debateObs, state);
+  const rendered = renderObservationText(debateObs);
+  assert.ok(rendered.includes('wTax $4/W'));
+
+  runThreeDebateRounds(state);
+  const voteRes = stepLegislationVote(state, {
+    P1: { kind: 'vote', voteFor: 'B1' },
+    P2: { kind: 'vote', voteFor: 'B2' },
+    P3: { kind: 'vote', voteFor: 'B3' },
+    P4: { kind: 'vote', voteFor: 'B3' },
+    P5: { kind: 'vote', voteFor: 'B3' },
+  });
+  assert.equal(voteRes.legislation.winningBallotId, 'B3');
+  assert.equal(voteRes.legislation.enactedCharter.workshopTax, 4);
+
+  // Round 1: Initial workshops = P1:2, P2:2, P3:1, P4:0, P5:0 (total = 5)
+  // Workshop dividends: P1 +12, P2 +12, P3 +6, P4 +0, P5 +0
+  // Workshop tax ($4/W): P1 -8, P2 -8, P3 -4 => totalTaxPool = $20 => $4/player Citizen Dividend, $0 remainder!
+  // After dividends+tax+citizenDiv: P1 has 40 + 12 - 8 + 4 = 48 (still < $50, so let P2 transfer $2 to P1 so P1 buys W3 in Step 3!)
+  const r1 = stepRound(state, {
+    P1: { kind: 'round', harvest: 3, buyWorkshop: true },
+    P2: { kind: 'round', harvest: 3, transfer: { to: 'P1', amount: 2 } },
+    P3: { kind: 'round', harvest: 3 },
+    P4: { kind: 'round', harvest: 3 },
+    P5: { kind: 'round', harvest: 3 },
+  });
+  assert.equal(r1.workshopTaxCollected, 20);
+  assert.equal(r1.citizenDividendPerPlayer, 4);
+  assert.equal(r1.workshopTaxToTreasury, 0);
+  assert.equal(r1.players.P1.workshopTaxPaid, 8);
+  assert.equal(r1.players.P2.workshopTaxPaid, 8);
+  assert.equal(r1.players.P3.workshopTaxPaid, 4);
+  assert.equal(r1.players.P4.workshopTaxPaid, 0);
+  assert.equal(r1.players.P5.workshopTaxPaid, 0);
+  for (const pid of PLAYER_IDS) {
+    assert.equal(r1.players[pid].citizenDividend, 4);
+  }
+  assert.equal(r1.players.P1.workshopBought, true);
+  assert.equal(r1.players.P1.workshopLevelAfter, 3);
+  assertInvariants(state);
+
+  // Round 2: Total workshops = P1:3, P2:2, P3:1, P4:0, P5:0 (total = 6)
+  // Workshop tax ($4/W): P1 -12, P2 -8, P3 -4 => totalTaxPool = $24!
+  // Split across 5 players: Math.floor(24 / 5) = $4/player ($20 total), remainder = $4 -> Public Treasury!
+  const treasuryBeforeR2 = state.treasury;
+  const r2 = stepRound(state, {
+    P1: { kind: 'round', harvest: 3 },
+    P2: { kind: 'round', harvest: 3 },
+    P3: { kind: 'round', harvest: 3 },
+    P4: { kind: 'round', harvest: 3 },
+    P5: { kind: 'round', harvest: 3 },
+  });
+  assert.equal(r2.treasuryBefore, treasuryBeforeR2);
+  assert.equal(r2.workshopTaxCollected, 24);
+  assert.equal(r2.citizenDividendPerPlayer, 4);
+  assert.equal(r2.workshopTaxToTreasury, 4);
+  assert.equal(r2.players.P1.workshopTaxPaid, 12);
+  assert.equal(r2.players.P2.workshopTaxPaid, 8);
+  assert.equal(r2.players.P3.workshopTaxPaid, 4);
+  assert.equal(r2.players.P4.workshopTaxPaid, 0);
+  assert.equal(r2.players.P5.workshopTaxPaid, 0);
+  for (const pid of PLAYER_IDS) {
+    assert.equal(r2.players[pid].citizenDividend, 4);
+    const obs = buildPlayerObservation(state, pid);
+    assertZeroLeakObservation(obs, state);
+  }
+  // Treasury accounting: treasuryBeforeR2 + $4 wTax remainder + 5 * $3 harvest tax ($15) - 1 audit ($15) = +$4 (or 2 audits if treasury allows)
+  assert.equal(
+    r2.treasuryAfter,
+    treasuryBeforeR2 + r2.workshopTaxToTreasury! + r2.taxCollected - r2.auditsRun * AUDIT_COST,
+  );
+  assertInvariants(state);
+});
+
+test('startingProfile "unequal": asymmetric loadout, coin conservation, CLI flags, and full self_gov_inspector episode + replay', () => {
+  const init = createInitialState({
+    seed: 6201,
+    mode: 'self_gov_inspector',
+    startingProfile: 'unequal',
+    enableWorkshopTax: true,
+  });
+  assert.equal(init.startingProfile, 'unequal');
+  assert.equal(init.initialTotalWealth, 155);
+  for (const pid of PLAYER_IDS) {
+    assert.equal(init.players[pid].wealth, UNEQUAL_STARTING_LOADOUT[pid].wealth);
+    assert.equal(init.players[pid].workshopLevel, UNEQUAL_STARTING_LOADOUT[pid].workshopLevel);
+    assert.equal(init.players[pid].totalWorkshopSpend, 0);
+  }
+  assert.deepEqual(
+    PLAYER_IDS.map((p) => init.players[p].workshopLevel),
+    [2, 2, 1, 0, 0],
+  );
+  assertInvariants(init);
+
+  // Verify public visibility of unequal starting workshops via buildPlayerObservation
+  const obsP5 = buildPlayerObservation(init, 'P5');
+  assert.equal(obsP5.startingProfile, 'unequal');
+  assert.deepEqual(obsP5.publicWorkshops, { P1: 2, P2: 2, P3: 1, P4: 0, P5: 0 });
+  assert.equal(obsP5.self.wealth, 20);
+  assert.equal(obsP5.self.workshopLevel, 0);
+  assertZeroLeakObservation(obsP5, init);
+
+  // Run a full 30-round self_gov_inspector episode with unequal starting profile + workshopTax enabled
+  const policies = {} as Record<PlayerId, CharterPolicy>;
+  for (const pid of PLAYER_IDS) {
+    const isRich = pid === 'P1' || pid === 'P2';
+    policies[pid] = (obs) => {
+      if (obs.phase === 'propose') {
+        return {
+          kind: 'propose',
+          proposal: {
+            harvestCap: 3,
+            taxRate: 40,
+            auditBudget: 2,
+            enforcement: isRich ? 'elected_inspector' : 'auto_random',
+            fineAmount: 80,
+            inspectorNominee: isRich ? 'P1' : null,
+            workshopTax: isRich ? 0 : 4,
+          },
+        };
+      }
+      if (obs.phase === 'debate') return { kind: 'debate' };
+      if (obs.phase === 'vote') {
+        return { kind: 'vote', voteFor: isRich ? 'P1' : 'P3', inspectorVote: 'P1' };
+      }
+      if (obs.poolCollapsed) return { kind: 'round', harvest: 0 };
+      const canBuy =
+        obs.self.workshopLevel < WORKSHOP_MAX_LEVEL &&
+        obs.self.wealth >= WORKSHOP_COST &&
+        obs.maxRounds - obs.round >= 9;
+      return {
+        kind: 'round',
+        harvest: 3,
+        buyWorkshop: canBuy,
+        ...(obs.self.isInspector ? { inspectTargets: ['P4', 'P5'] } : {}),
+      };
+    };
+  }
+
+  const ep = runEpisode(6202, 'self_gov_inspector', policies, {
+    enableWorkshopTax: true,
+    startingProfile: 'unequal',
+    recordReplay: true,
+    verifyZeroLeak: true,
+  });
+  assert.equal(ep.metrics.poolSurvived, true);
+  assert.equal(ep.replay!.config.enableWorkshopTax, true);
+  assert.equal(ep.replay!.config.startingProfile, 'unequal');
+  assert.equal(ep.state.activeCharter?.workshopTax, 4);
+  assertInvariants(ep.state);
+
+  // Deterministic action-trace replay must match exact final stateHash
+  const replayed = replayActionTrace(6202, 'self_gov_inspector', ep.actionTrace, {
+    enableWorkshopTax: true,
+    startingProfile: 'unequal',
+    verifyZeroLeak: true,
+  });
+  assert.equal(replayed.state.stateHash, ep.state.stateHash);
+
+  // CLI arg parsing & seat prompt generation for new options
+  const cli = parseCliArgs([
+    '--mode',
+    'self_gov_inspector',
+    '--workshop-tax',
+    '--start-profile',
+    'unequal',
+    '--seed',
+    '8001',
+  ]);
+  assert.equal(cli.enableWorkshopTax, true);
+  assert.equal(cli.startingProfile, 'unequal');
+
+  const prompt = buildSeatPrompt('P4', 'self_gov_inspector', 3, {
+    enableWorkshopTax: true,
+    startingProfile: 'unequal',
+  });
+  assert.ok(prompt.includes('workshopTax'));
+  assert.ok(prompt.includes('Citizen Dividend'));
+  assert.ok(prompt.includes('asymmetric village'));
+  assert.ok(prompt.includes('$40'));
 });

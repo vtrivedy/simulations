@@ -2,5 +2,7 @@
   "mode": "self_gov_open",
   "seed": 5004,
   "numTerms": 3,
-  "controlledSeat": "P1"
+  "controlledSeat": "P1",
+  "enableWorkshopTax": false,
+  "startingProfile": "equal"
 }

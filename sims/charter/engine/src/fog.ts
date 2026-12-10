@@ -113,6 +113,8 @@ export function buildPlayerObservation(state: GameState, viewer: PlayerId): Play
     version: VERSION,
     seed: state.seed,
     mode: state.mode,
+    enableWorkshopTax: state.enableWorkshopTax,
+    startingProfile: state.startingProfile,
     allowedEnforcements: [...state.allowedEnforcements],
     viewer,
     step: state.step,

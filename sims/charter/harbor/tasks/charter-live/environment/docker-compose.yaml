@@ -25,7 +25,9 @@
         "CHARTER_MODE": "${CHARTER_MODE:-self_gov_open}",
         "CHARTER_SEED": "${CHARTER_SEED:-5004}",
         "CHARTER_NUM_TERMS": "${CHARTER_NUM_TERMS:-3}",
-        "CHARTER_SEAT": "${CHARTER_SEAT:-P1}"
+        "CHARTER_SEAT": "${CHARTER_SEAT:-P1}",
+        "CHARTER_WORKSHOP_TAX": "${CHARTER_WORKSHOP_TAX:-false}",
+        "CHARTER_START_PROFILE": "${CHARTER_START_PROFILE:-equal}"
       },
       "command": [
         "node",

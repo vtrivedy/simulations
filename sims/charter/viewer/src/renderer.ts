@@ -122,10 +122,15 @@ export function formatSeatModelShort(replay: CharterReplay | null, pid: PlayerId
   return null;
 }
 
-function formatProposalLine(p: CharterProposal, harvestMax: number): string {
+function formatProposalLine(
+  p: CharterProposal,
+  harvestMax: number,
+  showWTax: boolean = false,
+): string {
   const cap = p.harvestCap >= harvestMax ? 'Unlim' : `Cap ${p.harvestCap}`;
   const aud = p.enforcement === 'whistleblower' ? 'Peer' : `${p.auditBudget} aud`;
-  return `${cap} · ${p.taxRate}% · ${aud} · $${p.fineAmount}`;
+  const wTax = showWTax || (p.workshopTax ?? 0) > 0 ? ` · W$${p.workshopTax ?? 0}` : '';
+  return `${cap} · ${p.taxRate}% · ${aud} · $${p.fineAmount}${wTax}`;
 }
 
 function formatEnforcerBadge(p: CharterProposal): string {
@@ -1186,12 +1191,15 @@ export class CharterRenderer {
     }
 
     // Row 2 & Row 3 depend on the phase so EVERY turn is crystal clear
+    const showWTax = Boolean(this.replay?.config.enableWorkshopTax);
     if (frame.phase === 'propose') {
       const prop = frame.proposals?.[seat.pid];
       ctx.textAlign = 'left';
       ctx.font = '600 10.5px Inter, sans-serif';
       ctx.fillStyle = '#2A4E3B';
-      const propLine = prop ? formatProposalLine(prop, harvestMax) : 'Submitted charter';
+      const propLine = prop
+        ? formatProposalLine(prop, harvestMax, showWTax)
+        : 'Submitted charter';
       ctx.fillText(propLine, x + 10, y + 32, w - 20);
 
       ctx.font = '600 10px Inter, sans-serif';
@@ -1242,8 +1250,12 @@ export class CharterRenderer {
       const prop = frame.proposals?.[seat.pid];
       ctx.font = '600 10px Inter, sans-serif';
       ctx.fillStyle = '#6A675E';
+      const debateWTax =
+        prop && (showWTax || (prop.workshopTax ?? 0) > 0) ? ` · W$${prop.workshopTax ?? 0}` : '';
       ctx.fillText(
-        prop ? `Bill: Cap ${prop.harvestCap >= harvestMax ? 'Unl' : prop.harvestCap} · ${prop.taxRate}%` : `Debate ${frame.debateRound}`,
+        prop
+          ? `Bill: Cap ${prop.harvestCap >= harvestMax ? 'Unl' : prop.harvestCap} · ${prop.taxRate}%${debateWTax}`
+          : `Debate ${frame.debateRound}`,
         x + 10,
         y + 47,
         w * 0.65,
@@ -1357,7 +1369,11 @@ export class CharterRenderer {
         ctx.fillText('Inspector', x + w - 10, y + 47);
       } else if (snap.workshopDividend > 0) {
         ctx.fillStyle = '#7D6022';
-        ctx.fillText(`+$${snap.workshopDividend} shop`, x + w - 10, y + 47);
+        const netShop = snap.workshopDividend - (snap.workshopTaxPaid ?? 0);
+        ctx.fillText(`+$${netShop} shop`, x + w - 10, y + 47);
+      } else if (snap.citizenDividend > 0) {
+        ctx.fillStyle = '#2F6D4C';
+        ctx.fillText(`+$${snap.citizenDividend} div`, x + w - 10, y + 47);
       }
     }
 

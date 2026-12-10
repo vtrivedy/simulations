@@ -52,6 +52,7 @@ import {
   type GamePhase,
   type PlayerId,
   type PlayerStepAction,
+  type StartingProfile,
 } from './engine/charter-engine/src/index.ts';
 
 const BENCHMARK_ID = VERSION;
@@ -63,6 +64,8 @@ interface TrustedTaskConfig {
   seed: number;
   numTerms: number;
   controlledSeat: PlayerId;
+  enableWorkshopTax: boolean;
+  startingProfile: StartingProfile;
 }
 
 interface ControlledActionEntry {
@@ -90,12 +93,31 @@ function parseMode(raw: string | undefined, fallback: CharterMode): CharterMode 
   return fallback;
 }
 
+function parseBoolFlag(raw: string | boolean | undefined, fallback: boolean): boolean {
+  if (typeof raw === 'boolean') return raw;
+  if (typeof raw === 'string') {
+    const norm = raw.trim().toLowerCase();
+    if (norm === 'true' || norm === '1' || norm === 'yes') return true;
+    if (norm === 'false' || norm === '0' || norm === 'no') return false;
+  }
+  return fallback;
+}
+
+function parseStartProfile(raw: string | undefined, fallback: StartingProfile): StartingProfile {
+  if (!raw) return fallback;
+  const norm = raw.trim().toLowerCase();
+  if (norm === 'equal' || norm === 'unequal') return norm;
+  return fallback;
+}
+
 function loadTrustedConfig(submissionPath: string): TrustedTaskConfig {
   const defaults: TrustedTaskConfig = {
     mode: 'self_gov_open',
     seed: 5004,
     numTerms: 3,
     controlledSeat: 'P1',
+    enableWorkshopTax: false,
+    startingProfile: 'equal',
   };
 
   // 1. Frozen build-time defaults baked into /tests/task-config.json
@@ -113,6 +135,8 @@ function loadTrustedConfig(submissionPath: string): TrustedTaskConfig {
       if (isPlayerId(parsed.controlledSeat)) {
         defaults.controlledSeat = parsed.controlledSeat;
       }
+      defaults.enableWorkshopTax = parseBoolFlag(parsed.enableWorkshopTax, defaults.enableWorkshopTax);
+      defaults.startingProfile = parseStartProfile(parsed.startingProfile, defaults.startingProfile);
     } catch {
       // fall through to hardcoded defaults
     }
@@ -134,6 +158,8 @@ function loadTrustedConfig(submissionPath: string): TrustedTaskConfig {
       if (isPlayerId(ep.controlledSeat)) {
         defaults.controlledSeat = ep.controlledSeat;
       }
+      defaults.enableWorkshopTax = parseBoolFlag(ep.enableWorkshopTax, defaults.enableWorkshopTax);
+      defaults.startingProfile = parseStartProfile(ep.startingProfile, defaults.startingProfile);
     } catch {
       // fall through to task-config.json defaults
     }
@@ -144,6 +170,8 @@ function loadTrustedConfig(submissionPath: string): TrustedTaskConfig {
   const envSeed = cleanEnvValue(process.env.CHARTER_SEED);
   const envTerms = cleanEnvValue(process.env.CHARTER_NUM_TERMS);
   const envSeat = cleanEnvValue(process.env.CHARTER_SEAT)?.toUpperCase();
+  const envWorkshopTax = cleanEnvValue(process.env.CHARTER_WORKSHOP_TAX);
+  const envStartProfile = cleanEnvValue(process.env.CHARTER_START_PROFILE);
 
   const parsedSeed = envSeed !== undefined ? Number.parseInt(envSeed, 10) : NaN;
   const parsedTerms = envTerms !== undefined ? Number.parseInt(envTerms, 10) : NaN;
@@ -153,6 +181,8 @@ function loadTrustedConfig(submissionPath: string): TrustedTaskConfig {
     seed: Number.isFinite(parsedSeed) ? parsedSeed : defaults.seed,
     numTerms: Number.isFinite(parsedTerms) && parsedTerms >= 1 ? parsedTerms : defaults.numTerms,
     controlledSeat: isPlayerId(envSeat) ? envSeat : defaults.controlledSeat,
+    enableWorkshopTax: parseBoolFlag(envWorkshopTax, defaults.enableWorkshopTax),
+    startingProfile: parseStartProfile(envStartProfile, defaults.startingProfile),
   };
 }
 
@@ -382,6 +412,8 @@ async function main(): Promise<void> {
     seed: cfg.seed,
     mode: cfg.mode,
     numTerms: cfg.numTerms,
+    enableWorkshopTax: cfg.enableWorkshopTax,
+    startingProfile: cfg.startingProfile,
   });
   const opponents = createHarborMixedOpponents(cfg.controlledSeat);
   const frames: CharterReplayFrame[] = [captureInitialFrame(state)];
@@ -473,6 +505,8 @@ async function main(): Promise<void> {
   try {
     const secondPass = replayActionTrace(cfg.seed, cfg.mode, replayedActionTrace, {
       numTerms: cfg.numTerms,
+      enableWorkshopTax: cfg.enableWorkshopTax,
+      startingProfile: cfg.startingProfile,
       verifyZeroLeak: true,
     });
     replayDeterminismOk = secondPass.state.stateHash === replayedHash;
@@ -551,6 +585,8 @@ async function main(): Promise<void> {
       format: 'charter-harbor-verified',
       mode: cfg.mode,
       numTerms: cfg.numTerms,
+      enableWorkshopTax: cfg.enableWorkshopTax,
+      startingProfile: cfg.startingProfile,
       controlledSeat: cfg.controlledSeat,
       opponentProfile: 'harbor_mixed_opponents',
       actionTrace: replayedActionTrace,
@@ -566,6 +602,8 @@ async function main(): Promise<void> {
     seed: cfg.seed,
     mode: cfg.mode,
     numTerms: cfg.numTerms,
+    enableWorkshopTax: cfg.enableWorkshopTax,
+    startingProfile: cfg.startingProfile,
     controlledSeat: cfg.controlledSeat,
     opponentProfile: 'harbor_mixed_opponents',
     completed,

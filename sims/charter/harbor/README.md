@@ -36,25 +36,29 @@ node sims/charter/harbor/build-charter-task.mjs
 harbor lint sims/charter/harbor/tasks/charter-live
 ```
 
-You can also customize build-time defaults:
+You can also customize build-time defaults (for example, `self_gov_inspector` removes whistleblowing to force random checks or an elected Inspector with bribery, `--workshop-tax` turns on per-Workshop wealth taxation and Citizen Dividends, and `--start-profile unequal` starts with an asymmetric village):
 
 ```bash
 node sims/charter/harbor/build-charter-task.mjs \
-  --mode self_gov_open \
+  --mode self_gov_inspector \
+  --workshop-tax \
+  --start-profile unequal \
   --seed 7001 \
   --terms 10 \
   --seat P1 \
-  --out sims/charter/harbor/tasks/charter-100r
+  --out sims/charter/harbor/tasks/charter-custom
 ```
 
 ## Runtime Overrides
 
 Override task settings without rebuilding by setting environment variables:
 
-- `CHARTER_MODE`: `self_gov_open`, `self_gov_inspector`, or `fixed_good`
+- `CHARTER_MODE`: `self_gov_open`, `self_gov_inspector` (no whistleblowing, forcing random checks or an elected Inspector with bribery), or `fixed_good`
 - `CHARTER_SEED`: integer random seed
 - `CHARTER_NUM_TERMS`: number of 10-round terms (`3` = 30 rounds, `10` = 100 rounds)
 - `CHARTER_SEAT`: controlled seat (`P1` through `P5`)
+- `CHARTER_WORKSHOP_TAX`: `true` or `false` (default `false`; enables `$0`, `$2`, or `$4` per-Workshop tax redistributed equally as a Citizen Dividend, remainder to Treasury)
+- `CHARTER_START_PROFILE`: `equal` (default, `$30` each) or `unequal` (`P1`/`P2`: `$40` and `W2`, `P3`: `$35` and `W1`, `P4`/`P5`: `$20` and `W0`)
 
 ## Verify and Run
 

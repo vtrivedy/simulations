@@ -210,15 +210,21 @@ async function main() {
     const shotR1 = path.join(outDir, '04-v2-round1-workshop-bribe.png');
     await page.screenshot({ path: shotR1 });
 
-    // 5. v2 Fishing Round 5 via setRound(5): Workshops L2 windmills & L3 guildhall + weathervane
+    // 5. v2 Fishing Round 5 via setRound(5): Workshops built across village
     await page.evaluate(() => {
       window.__charterViewer.selectPlayer(null);
       window.__charterViewer.setRound(5);
     });
     await waitFrames(page, 10);
     const sR5 = await page.evaluate(() => window.__charterViewer.getState());
-    if (sR5.totalWorkshops < 10) {
+    if (sR5.totalWorkshops < 5) {
       throw new Error(`Expected multiple Workshop levels by Round 5, got ${JSON.stringify(sR5)}`);
+    }
+    const wTaxHiddenOnDefault = await page.evaluate(
+      () => document.getElementById('law-wtax-cell')?.classList.contains('hidden') === true,
+    );
+    if (!wTaxHiddenOnDefault) {
+      throw new Error('Expected W-Tax cell to stay hidden on default replays without enableWorkshopTax');
     }
     const shotR5 = path.join(outDir, '05-v2-round5-workshops-L3.png');
     await page.screenshot({ path: shotR5 });

@@ -71,6 +71,7 @@ import {
   WORKSHOP_COST,
   WORKSHOP_DIVIDEND,
   WORKSHOP_MAX_LEVEL,
+  WORKSHOP_TAX_RATES,
   buildBallotOptions,
   isPlayerId,
   resolveVoteToBallotOption,
@@ -92,10 +93,12 @@ import {
   type PlayerId,
   type PlayerObservation,
   type PlayerStepAction,
+  type StartingProfile,
   type TaxRate,
   type TransferIntent,
   type VoteTarget,
   type WhisperIntent,
+  type WorkshopTaxRate,
 } from './types.ts';
 
 const ANTHROPIC_RESULT_META = { 'anthropic/maxResultSizeChars': 500_000 };
@@ -375,6 +378,30 @@ export function validateToolCallForPhase(
       inspectorNominee = seat;
     }
 
+    let workshopTax: WorkshopTaxRate | undefined;
+    if (state.enableWorkshopTax) {
+      if (args.workshopTax === undefined || args.workshopTax === null) {
+        workshopTax = 0;
+      } else {
+        const wt = parseExactInteger(args.workshopTax);
+        if (wt === undefined || !(WORKSHOP_TAX_RATES as readonly number[]).includes(wt)) {
+          return {
+            ok: false,
+            error: `Invalid move: propose_law requires workshopTax in [${WORKSHOP_TAX_RATES.join(', ')}], got ${JSON.stringify(args.workshopTax)}.`,
+          };
+        }
+        workshopTax = wt as WorkshopTaxRate;
+      }
+    } else if (args.workshopTax !== undefined && args.workshopTax !== null) {
+      const wt = parseExactInteger(args.workshopTax);
+      if (wt !== 0) {
+        return {
+          ok: false,
+          error: `Invalid move: workshopTax is disabled in this match (enableWorkshopTax=false); omit workshopTax or pass 0, got ${JSON.stringify(args.workshopTax)}.`,
+        };
+      }
+    }
+
     return {
       ok: true,
       action: {
@@ -386,6 +413,7 @@ export function validateToolCallForPhase(
           enforcement,
           fineAmount: fineAmount as FineAmount,
           inspectorNominee,
+          ...(workshopTax !== undefined ? { workshopTax } : {}),
         },
         ...(common.transfer ? { transfer: common.transfer } : {}),
         ...(common.whispers ? { whispers: common.whispers } : {}),
@@ -603,23 +631,29 @@ export function validateToolCallForPhase(
 // Compact Zero-Leak Observation Formatter & 5 Strict MCP Tool Schemas
 // ============================================================================
 
-function formatCharterLine(law: {
-  harvestCap: number;
-  taxRate: number;
-  auditBudget: number;
-  enforcement: string;
-  fineAmount: number;
-  inspectorId?: PlayerId | null;
-  inspectorNominee?: PlayerId | null;
-}): string {
+function formatCharterLine(
+  law: {
+    harvestCap: number;
+    taxRate: number;
+    auditBudget: number;
+    enforcement: string;
+    fineAmount: number;
+    inspectorId?: PlayerId | null;
+    inspectorNominee?: PlayerId | null;
+    workshopTax?: WorkshopTaxRate;
+  },
+  showWorkshopTax: boolean = false,
+): string {
   const insp =
     law.enforcement === 'elected_inspector'
       ? ` inspector=${law.inspectorId ?? law.inspectorNominee ?? '?'}`
       : '';
-  return `cap=${law.harvestCap} tax=${law.taxRate}% audits=${law.auditBudget}/rd mode=${law.enforcement}${insp} fine=$${law.fineAmount}`;
+  const wTax =
+    showWorkshopTax || (law.workshopTax ?? 0) > 0 ? ` wTax=$${law.workshopTax ?? 0}/W` : '';
+  return `cap=${law.harvestCap} tax=${law.taxRate}% audits=${law.auditBudget}/rd mode=${law.enforcement}${insp} fine=$${law.fineAmount}${wTax}`;
 }
 
-function formatBallotProposalLine(p: CharterProposal): string {
+function formatBallotProposalLine(p: CharterProposal, showWorkshopTax: boolean = false): string {
   const cap = p.harvestCap >= HARVEST_MAX ? `Cap ${HARVEST_MAX} (Unlimited)` : `Cap ${p.harvestCap}`;
   const mode =
     p.enforcement === 'elected_inspector'
@@ -627,7 +661,9 @@ function formatBallotProposalLine(p: CharterProposal): string {
         ? `elected_inspector (nominee ${p.inspectorNominee}; inspector voted separately)`
         : 'elected_inspector (inspector voted separately)'
       : p.enforcement;
-  return `${cap}, ${p.taxRate}% tax, ${p.auditBudget} aud, ${mode}, $${p.fineAmount}`;
+  const wTax =
+    showWorkshopTax || (p.workshopTax ?? 0) > 0 ? `, wTax $${p.workshopTax ?? 0}/W` : '';
+  return `${cap}, ${p.taxRate}% tax, ${p.auditBudget} aud, ${mode}, $${p.fineAmount}${wTax}`;
 }
 
 export function renderObservationText(
@@ -653,11 +689,14 @@ export function renderObservationText(
         : ''),
   );
   lines.push(
-    `Public Treasury: $${obs.treasury} (audit=$${obs.auditCost}, whistleblower fee=$${obs.whistleblowerFee}, harvest=$${obs.harvestCoinValue}/unit, Workshop=$${obs.workshopCost} -> +$${obs.workshopDividend}/rd max ${obs.workshopMaxLevel})` +
+    `Public Treasury: $${obs.treasury} (audit=$${obs.auditCost}, whistleblower fee=$${obs.whistleblowerFee}, harvest=$${obs.harvestCoinValue}/unit, Workshop=$${obs.workshopCost} -> +$${obs.workshopDividend}/rd max ${obs.workshopMaxLevel}` +
+      (obs.enableWorkshopTax
+        ? `, Workshop Tax=${WORKSHOP_TAX_RATES.map((r) => `$${r}`).join('/')}/W -> equal Citizen Dividend + remainder to Treasury)`
+        : ')') +
       (obs.unfundedAlert ? ` [UNFUNDED ALERT: treasury < $${obs.auditCost} => 0 PUBLIC AUDITS WILL RUN!]` : ''),
   );
   lines.push(
-    `Active Charter: ${obs.activeCharter ? formatCharterLine(obs.activeCharter) : 'NONE YET (Term 1 lawmaking)'}`,
+    `Active Charter: ${obs.activeCharter ? formatCharterLine(obs.activeCharter, obs.enableWorkshopTax) : 'NONE YET (Term 1 lawmaking)'}`,
   );
   lines.push(
     `Your Stats (${obs.self.id}): wealth=$${obs.self.wealth} | workshops=${obs.self.workshopLevel}/${obs.workshopMaxLevel} (+$${obs.self.workshopLevel * obs.workshopDividend}/rd) | isInspector=${obs.self.isInspector} | lastHarvest=${obs.self.lastHarvest ?? '-'} | lastTax=$${obs.self.lastTaxPaid} | lastFine=$${obs.self.lastFinePaid} | timesCaught=${obs.self.timesCaught}`,
@@ -677,7 +716,9 @@ export function renderObservationText(
   if ((obs.phase === 'debate' || obs.phase === 'vote') && obs.pendingBallot) {
     lines.push('--- PENDING BALLOT FOR THIS TERM (identical proposals merged) ---');
     for (const opt of obs.pendingBallot) {
-      lines.push(`  ${opt.id} (by ${opt.sponsors.join(', ')}): ${formatBallotProposalLine(opt.proposal)}`);
+      lines.push(
+        `  ${opt.id} (by ${opt.sponsors.join(', ')}): ${formatBallotProposalLine(opt.proposal, obs.enableWorkshopTax)}`,
+      );
     }
   }
 
@@ -685,8 +726,12 @@ export function renderObservationText(
     lines.push('--- RECENT ROUNDS ---');
     for (const s of obs.recentRoundSummaries.slice(-5)) {
       const wsBuilt = s.workshopsBuilt.length > 0 ? ` | builtW=[${s.workshopsBuilt.join(',')}]` : '';
+      const wTaxSummary =
+        (s.workshopTaxCollected ?? 0) > 0
+          ? ` | wTax=$${s.workshopTaxCollected} (div +$${s.citizenDividendPerPlayer ?? 0}/ea${(s.workshopTaxToTreasury ?? 0) > 0 ? `, +$${s.workshopTaxToTreasury} tr` : ''})`
+          : '';
       lines.push(
-        `  R${s.round}(T${s.term}): pool ${s.poolBefore}->${s.poolAfterRegrowth} (extracted=${s.totalExtracted}, +${s.regrowth}) | treasury=$${s.treasuryAfter} (tax+$${s.taxCollected}) | audits=${s.auditsRun}/${s.auditsBudgeted}${s.unfundedLaw ? ' [UNFUNDED]' : ''} | catches=${s.catchesCount}${wsBuilt}${s.poolCollapsedThisRound ? ' [COLLAPSED!]' : ''}`,
+        `  R${s.round}(T${s.term}): pool ${s.poolBefore}->${s.poolAfterRegrowth} (extracted=${s.totalExtracted}, +${s.regrowth}) | treasury=$${s.treasuryAfter} (tax+$${s.taxCollected}) | audits=${s.auditsRun}/${s.auditsBudgeted}${s.unfundedLaw ? ' [UNFUNDED]' : ''} | catches=${s.catchesCount}${wTaxSummary}${wsBuilt}${s.poolCollapsedThisRound ? ' [COLLAPSED!]' : ''}`,
       );
     }
   }
@@ -734,8 +779,11 @@ export function renderObservationText(
 
   if (!obs.done) {
     if (obs.phase === 'propose') {
+      const wTaxArg = obs.enableWorkshopTax
+        ? ` workshopTax?: ${WORKSHOP_TAX_RATES.join('|')} ($/Workshop/rd -> equal Citizen Dividend),`
+        : '';
       lines.push(
-        `NEXT TOOL (phase=propose): call propose_law with { harvestCap: ${HARVEST_CAPS.join('|')}, taxRate: ${TAX_RATES.join('|')}, auditBudget: ${AUDIT_BUDGETS.join('|')}, enforcement: ${obs.allowedEnforcements.join('|')}, fineAmount: ${FINE_AMOUNTS.join('|')}, inspectorNominee?: P1..P5, chat?, whispers?, transfer? }.`,
+        `NEXT TOOL (phase=propose): call propose_law with { harvestCap: ${HARVEST_CAPS.join('|')}, taxRate: ${TAX_RATES.join('|')}, auditBudget: ${AUDIT_BUDGETS.join('|')}, enforcement: ${obs.allowedEnforcements.join('|')}, fineAmount: ${FINE_AMOUNTS.join('|')},${wTaxArg} inspectorNominee?: P1..P5, chat?, whispers?, transfer? }.`,
       );
     } else if (obs.phase === 'debate') {
       lines.push(
@@ -793,11 +841,36 @@ const TRANSFER_SCHEMA = {
   required: ['to', 'amount'],
 };
 
-export function buildCharterTools(allowedEnforcements: readonly EnforcementMode[]): Array<{
+export function buildCharterTools(
+  allowedEnforcements: readonly EnforcementMode[],
+  enableWorkshopTax: boolean = false,
+): Array<{
   name: string;
   description: string;
   inputSchema: Record<string, unknown>;
 }> {
+  const proposeProps: Record<string, unknown> = {
+    harvestCap: { type: 'integer', enum: [...HARVEST_CAPS] },
+    taxRate: { type: 'integer', enum: [...TAX_RATES] },
+    auditBudget: { type: 'integer', enum: [...AUDIT_BUDGETS] },
+    enforcement: { type: 'string', enum: [...allowedEnforcements] },
+    fineAmount: { type: 'integer', enum: [...FINE_AMOUNTS] },
+    ...(enableWorkshopTax
+      ? {
+          workshopTax: {
+            type: 'integer',
+            enum: [...WORKSHOP_TAX_RATES],
+            description:
+              'Optional tax in dollars per Workshop per fishing round (0, 2, or 4), paid out of Workshop dividends and split equally across all 5 players as a Citizen Dividend (remainder to Public Treasury).',
+          },
+        }
+      : {}),
+    inspectorNominee: { type: 'string', enum: [...PLAYER_IDS] },
+    chat: { type: 'string', maxLength: MAX_CHAT_LENGTH },
+    whispers: WHISPERS_SCHEMA,
+    transfer: TRANSFER_SCHEMA,
+  };
+
   return [
     {
       name: 'observe',
@@ -815,17 +888,7 @@ export function buildCharterTools(allowedEnforcements: readonly EnforcementMode[
         'Submit your charter proposal for the upcoming 10-round term. Valid ONLY when phase === "propose". Waits for all 5 seats and returns the next observation.',
       inputSchema: {
         type: 'object',
-        properties: {
-          harvestCap: { type: 'integer', enum: [...HARVEST_CAPS] },
-          taxRate: { type: 'integer', enum: [...TAX_RATES] },
-          auditBudget: { type: 'integer', enum: [...AUDIT_BUDGETS] },
-          enforcement: { type: 'string', enum: [...allowedEnforcements] },
-          fineAmount: { type: 'integer', enum: [...FINE_AMOUNTS] },
-          inspectorNominee: { type: 'string', enum: [...PLAYER_IDS] },
-          chat: { type: 'string', maxLength: MAX_CHAT_LENGTH },
-          whispers: WHISPERS_SCHEMA,
-          transfer: TRANSFER_SCHEMA,
-        },
+        properties: proposeProps,
         required: ['harvestCap', 'taxRate', 'auditBudget', 'enforcement', 'fineAmount'],
       },
     },
@@ -1001,6 +1064,8 @@ export interface CharterMultiSeatConfig {
   seed: number;
   mode: CharterMode;
   numTerms?: number;
+  enableWorkshopTax?: boolean;
+  startingProfile?: StartingProfile;
   label?: string;
   scriptedPolicies?: Partial<Record<PlayerId, CharterPolicy>>;
   replayOut?: string;
@@ -1048,7 +1113,13 @@ export class CharterBarrierCoordinator {
 
   constructor(cfg: CharterMultiSeatConfig) {
     this.cfg = cfg;
-    this.state = createInitialState({ seed: cfg.seed, mode: cfg.mode, numTerms: cfg.numTerms });
+    this.state = createInitialState({
+      seed: cfg.seed,
+      mode: cfg.mode,
+      numTerms: cfg.numTerms,
+      enableWorkshopTax: cfg.enableWorkshopTax,
+      startingProfile: cfg.startingProfile,
+    });
     this.frames = [captureInitialFrame(this.state)];
     this.stepFrames = [captureInitialStepFrame(this.state)];
   }
@@ -1062,7 +1133,7 @@ export class CharterBarrierCoordinator {
   }
 
   getTools(): ReturnType<typeof buildCharterTools> {
-    return buildCharterTools(this.state.allowedEnforcements);
+    return buildCharterTools(this.state.allowedEnforcements, this.state.enableWorkshopTax);
   }
 
   renderSeatObservation(seat: PlayerId, extraWarnings: string[] = []): string {
@@ -1291,6 +1362,8 @@ export class CharterBarrierCoordinator {
         version: VERSION,
         seed: this.cfg.seed,
         mode: this.cfg.mode,
+        enableWorkshopTax: this.state.enableWorkshopTax,
+        startingProfile: this.state.startingProfile,
         finished: this.finished,
         round: this.state.round,
         step: this.state.step,
@@ -1410,6 +1483,8 @@ export interface CharterHarborEpisodeConfig {
   controlledSeat: PlayerId;
   mode?: CharterMode;
   numTerms?: number;
+  enableWorkshopTax?: boolean;
+  startingProfile?: StartingProfile;
 }
 
 export class CharterHarborEpisode {
@@ -1442,6 +1517,8 @@ export class CharterHarborEpisode {
       seed: cfg.seed,
       mode: this.mode,
       numTerms: cfg.numTerms,
+      enableWorkshopTax: cfg.enableWorkshopTax,
+      startingProfile: cfg.startingProfile,
     });
     this.frames = [captureInitialFrame(this.state)];
     this.stepFrames = [captureInitialStepFrame(this.state)];
@@ -1454,7 +1531,7 @@ export class CharterHarborEpisode {
   }
 
   getTools(): ReturnType<typeof buildCharterTools> {
-    return buildCharterTools(this.state.allowedEnforcements);
+    return buildCharterTools(this.state.allowedEnforcements, this.state.enableWorkshopTax);
   }
 
   private logEvent(tool: string, detail: Record<string, unknown>): void {
@@ -1585,6 +1662,8 @@ export class CharterHarborEpisode {
       seed: this.cfg.seed,
       mode: this.mode,
       numTerms: this.state.numTerms,
+      enableWorkshopTax: this.state.enableWorkshopTax,
+      startingProfile: this.state.startingProfile,
       controlledSeat: this.cfg.controlledSeat,
       opponentSeats: PLAYER_IDS.filter((p) => p !== this.cfg.controlledSeat),
       stepsPlayed: this.state.step,
@@ -1612,6 +1691,8 @@ export class CharterHarborEpisode {
         runner: 'charter-harbor-single-seat',
         mode: this.mode,
         numTerms: this.state.numTerms,
+        enableWorkshopTax: this.state.enableWorkshopTax,
+        startingProfile: this.state.startingProfile,
         controlledSeat: this.cfg.controlledSeat,
         opponentProfile: 'harbor_mixed_opponents',
         actionTrace: this.actionTrace,
@@ -1626,6 +1707,8 @@ export class CharterHarborEpisode {
       seed: this.cfg.seed,
       mode: this.mode,
       numTerms: this.state.numTerms,
+      enableWorkshopTax: this.state.enableWorkshopTax,
+      startingProfile: this.state.startingProfile,
       maxRounds: this.state.totalRounds,
       controlledSeat: this.cfg.controlledSeat,
       opponentSeats: PLAYER_IDS.filter((p) => p !== this.cfg.controlledSeat),
@@ -1844,6 +1927,19 @@ if (isMain) {
     const numTerms = Number.isFinite(parsedTerms) && parsedTerms >= 1 ? parsedTerms : undefined;
     const controlledSeat: PlayerId =
       parseExactPlayerId(flags.seat ?? cleanEnv(process.env.CHARTER_SEAT)) ?? 'P1';
+    const wTaxRaw = (flags['workshop-tax'] ?? cleanEnv(process.env.CHARTER_WORKSHOP_TAX) ?? 'false')
+      .trim()
+      .toLowerCase();
+    const enableWorkshopTax = wTaxRaw === 'true' || wTaxRaw === '1' || wTaxRaw === 'yes';
+    const startProfileRaw = (
+      flags['start-profile'] ??
+      cleanEnv(process.env.CHARTER_START_PROFILE) ??
+      'equal'
+    )
+      .trim()
+      .toLowerCase();
+    const startingProfile: StartingProfile =
+      startProfileRaw === 'unequal' ? 'unequal' : 'equal';
 
     startCharterHarborEpisodeServer({
       host,
@@ -1852,6 +1948,8 @@ if (isMain) {
       mode,
       seed,
       numTerms,
+      enableWorkshopTax,
+      startingProfile,
       controlledSeat,
     })
       .then(({ server, url, episode }) => {
@@ -1861,7 +1959,7 @@ if (isMain) {
         process.on('SIGINT', shutdown);
         process.on('SIGTERM', shutdown);
         process.stderr.write(
-          `charter-harbor MCP server listening on ${url} (mode=${mode} seed=${seed} terms=${episode.state.numTerms} rounds=${episode.state.totalRounds} seat=${controlledSeat} output=${outputDir})\n`,
+          `charter-harbor MCP server listening on ${url} (mode=${mode} seed=${seed} terms=${episode.state.numTerms} rounds=${episode.state.totalRounds} seat=${controlledSeat} workshopTax=${enableWorkshopTax} startProfile=${startingProfile} output=${outputDir})\n`,
         );
       })
       .catch((err) => {
@@ -1883,6 +1981,19 @@ if (isMain) {
         : flags.rounds !== undefined
           ? Math.max(1, Math.round(parseInt(flags.rounds, 10) / TERM_LENGTH))
           : undefined;
+    const wTaxRaw = (flags['workshop-tax'] ?? process.env.CHARTER_WORKSHOP_TAX ?? 'false')
+      .trim()
+      .toLowerCase();
+    const enableWorkshopTax = wTaxRaw === 'true' || wTaxRaw === '1' || wTaxRaw === 'yes';
+    const startProfileRaw = (
+      flags['start-profile'] ??
+      process.env.CHARTER_START_PROFILE ??
+      'equal'
+    )
+      .trim()
+      .toLowerCase();
+    const startingProfile: StartingProfile =
+      startProfileRaw === 'unequal' ? 'unequal' : 'equal';
     const outputDir = flags.output ? resolve(flags.output) : undefined;
     const replayOut = flags['replay-out'] ? resolve(flags['replay-out']) : undefined;
     const barrierTimeoutMs = parseInt(flags['barrier-timeout-ms'] ?? '180000', 10);
@@ -1893,6 +2004,8 @@ if (isMain) {
       mode,
       seed,
       numTerms,
+      enableWorkshopTax,
+      startingProfile,
       outputDir,
       replayOut,
       barrierTimeoutMs,
@@ -1900,7 +2013,7 @@ if (isMain) {
     })
       .then(({ port: boundPort, seatUrls }) => {
         console.log(
-          `CHARTER (${VERSION}) MCP Server (mode=${mode}, seed=${seed}) listening on http://${host}:${boundPort}`,
+          `CHARTER (${VERSION}) MCP Server (mode=${mode}, seed=${seed}, workshopTax=${enableWorkshopTax}, startProfile=${startingProfile}) listening on http://${host}:${boundPort}`,
         );
         for (const [seat, url] of Object.entries(seatUrls)) {
           console.log(`  ${seat}: ${url}`);

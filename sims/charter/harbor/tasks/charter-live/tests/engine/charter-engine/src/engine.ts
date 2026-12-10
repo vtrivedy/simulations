@@ -41,11 +41,13 @@ import {
   STARTING_WEALTH,
   TAX_RATES,
   TERM_LENGTH,
+  UNEQUAL_STARTING_LOADOUT,
   VERSION,
   WHISTLEBLOWER_FEE,
   WORKSHOP_COST,
   WORKSHOP_DIVIDEND,
   WORKSHOP_MAX_LEVEL,
+  WORKSHOP_TAX_RATES,
   allowedEnforcementsForMode,
   buildBallotOptions,
   computeTaxForLegalHarvest,
@@ -84,12 +86,14 @@ import {
   type RoundAction,
   type RoundPlayerSnapshot,
   type SelectiveNonAuditRecord,
+  type StartingProfile,
   type TaxRate,
   type TermLegislationRecord,
   type TransferIntent,
   type VoteAction,
   type WhisperIntent,
   type WorkshopLevel,
+  type WorkshopTaxRate,
 } from './types.ts';
 
 export { computeMetrics } from './metrics.ts';
@@ -159,6 +163,8 @@ export function computeStateHash(state: GameState): string {
     rng: state.rngState,
     mode: state.mode,
     nt: state.numTerms,
+    ...(state.enableWorkshopTax ? { ewt: 1 } : {}),
+    ...(state.startingProfile !== 'equal' ? { sp: state.startingProfile } : {}),
     step: state.step,
     term: state.term,
     round: state.round,
@@ -222,6 +228,7 @@ export function sanitizeProposal(
   proposer: PlayerId,
   allowedEnforcements: readonly EnforcementMode[],
   warnings: string[],
+  enableWorkshopTax: boolean = false,
 ): CharterProposal {
   const capRaw = typeof raw?.harvestCap === 'number' ? raw.harvestCap : HARVEST_CAPS[0];
   const harvestCap: HarvestCap = (HARVEST_CAPS as readonly number[]).includes(capRaw)
@@ -280,6 +287,22 @@ export function sanitizeProposal(
     }
   }
 
+  let workshopTax: WorkshopTaxRate | undefined;
+  if (enableWorkshopTax) {
+    const wtRaw = typeof raw?.workshopTax === 'number' ? raw.workshopTax : 0;
+    workshopTax = (WORKSHOP_TAX_RATES as readonly number[]).includes(wtRaw)
+      ? (wtRaw as WorkshopTaxRate)
+      : (() => {
+          const snapped = nearestChoice(wtRaw, WORKSHOP_TAX_RATES, 0);
+          warnings.push(`workshopTax ${wtRaw} snapped to valid choice ${snapped}`);
+          return snapped;
+        })();
+  } else if (typeof raw?.workshopTax === 'number' && raw.workshopTax !== 0) {
+    warnings.push(
+      `workshopTax ${raw.workshopTax} ignored because enableWorkshopTax is disabled`,
+    );
+  }
+
   return {
     harvestCap,
     taxRate,
@@ -287,6 +310,7 @@ export function sanitizeProposal(
     enforcement,
     fineAmount,
     inspectorNominee,
+    ...(workshopTax !== undefined ? { workshopTax } : {}),
   };
 }
 
@@ -294,13 +318,19 @@ export function sanitizeProposal(
 // Initial State & Conservation Invariants
 // ============================================================================
 
-function createInitialPlayers(): Record<PlayerId, PlayerState> {
+function createInitialPlayers(
+  startingProfile: StartingProfile = 'equal',
+): Record<PlayerId, PlayerState> {
   const players = {} as Record<PlayerId, PlayerState>;
   for (const pid of PLAYER_IDS) {
+    const loadout =
+      startingProfile === 'unequal'
+        ? UNEQUAL_STARTING_LOADOUT[pid]
+        : { wealth: STARTING_WEALTH, workshopLevel: 0 as WorkshopLevel };
     players[pid] = {
       id: pid,
-      wealth: STARTING_WEALTH,
-      workshopLevel: 0,
+      wealth: loadout.wealth,
+      workshopLevel: loadout.workshopLevel,
       totalWorkshopDividends: 0,
       totalWorkshopSpend: 0,
       lastHarvest: null,
@@ -368,31 +398,51 @@ function makeFixedTermLegislation(term: number, round: number): TermLegislationR
   };
 }
 
+export interface CreateInitialStateOptions {
+  numTerms?: number;
+  enableWorkshopTax?: boolean;
+  startingProfile?: StartingProfile;
+}
+
 export function createInitialState(
   seed: number,
   mode: CharterMode,
-  opts?: { numTerms?: number },
+  opts?: CreateInitialStateOptions,
 ): GameState;
-export function createInitialState(opts: {
-  seed: number;
-  mode: CharterMode;
-  numTerms?: number;
-}): GameState;
 export function createInitialState(
-  seedOrOpts: number | { seed: number; mode: CharterMode; numTerms?: number },
+  opts: {
+    seed: number;
+    mode: CharterMode;
+  } & CreateInitialStateOptions,
+): GameState;
+export function createInitialState(
+  seedOrOpts: number | ({ seed: number; mode: CharterMode } & CreateInitialStateOptions),
   maybeMode?: CharterMode,
-  maybeOpts?: { numTerms?: number },
+  maybeOpts?: CreateInitialStateOptions,
 ): GameState {
   const seed = typeof seedOrOpts === 'number' ? seedOrOpts : seedOrOpts.seed;
   const mode = typeof seedOrOpts === 'number' ? maybeMode! : seedOrOpts.mode;
   const rawNumTerms =
     typeof seedOrOpts === 'number' ? maybeOpts?.numTerms : seedOrOpts.numTerms;
+  const rawEnableWorkshopTax =
+    typeof seedOrOpts === 'number'
+      ? maybeOpts?.enableWorkshopTax
+      : seedOrOpts.enableWorkshopTax;
+  const rawStartingProfile =
+    typeof seedOrOpts === 'number'
+      ? maybeOpts?.startingProfile
+      : seedOrOpts.startingProfile;
   const numTerms = Math.max(1, Math.floor(rawNumTerms ?? NUM_TERMS));
   const totalRounds = numTerms * TERM_LENGTH;
+  const enableWorkshopTax = Boolean(rawEnableWorkshopTax ?? false);
+  const startingProfile: StartingProfile =
+    rawStartingProfile === 'unequal' ? 'unequal' : 'equal';
 
   const initialRng = (Math.imul(seed | 0, 0x9e3779b1) ^ 0x85ebca6b) >>> 0;
   const fixed = mode === 'fixed_good';
   const term1FixedLeg = fixed ? makeFixedTermLegislation(1, 1) : null;
+  const initialPlayers = createInitialPlayers(startingProfile);
+  const initialTotalWealth = PLAYER_IDS.reduce((acc, pid) => acc + initialPlayers[pid].wealth, 0);
 
   const termStats: GameState['termStats'] = {};
   for (let t = 1; t <= numTerms; t++) {
@@ -413,6 +463,9 @@ export function createInitialState(
     mode,
     numTerms,
     totalRounds,
+    enableWorkshopTax,
+    startingProfile,
+    initialTotalWealth,
     allowedEnforcements: allowedEnforcementsForMode(mode),
     step: 0,
     term: 1,
@@ -431,7 +484,7 @@ export function createInitialState(
     pendingTermChats: [],
     pendingLegislationForRound: term1FixedLeg,
     workshopsBuiltLastRound: [],
-    players: createInitialPlayers(),
+    players: initialPlayers,
     legislationHistory: term1FixedLeg ? [term1FixedLeg] : [],
     roundSummaries: [],
     auditLog: [],
@@ -508,19 +561,22 @@ export function assertInvariants(state: GameState): void {
   let sumWorkshopDividends = 0;
   for (const pid of PLAYER_IDS) {
     const p = state.players[pid];
+    const initWorkshopLevel =
+      state.startingProfile === 'unequal' ? UNEQUAL_STARTING_LOADOUT[pid].workshopLevel : 0;
     if (!Number.isInteger(p.wealth) || p.wealth < 0) {
       throw new Error(`Player ${pid} wealth negative or non-integer: ${p.wealth}`);
     }
     if (
       !Number.isInteger(p.workshopLevel) ||
-      p.workshopLevel < 0 ||
+      p.workshopLevel < initWorkshopLevel ||
       p.workshopLevel > WORKSHOP_MAX_LEVEL
     ) {
       throw new Error(`Player ${pid} workshopLevel out of bounds: ${p.workshopLevel}`);
     }
-    if (p.totalWorkshopSpend !== p.workshopLevel * WORKSHOP_COST) {
+    const expectedSpend = (p.workshopLevel - initWorkshopLevel) * WORKSHOP_COST;
+    if (p.totalWorkshopSpend !== expectedSpend) {
       throw new Error(
-        `Player ${pid} workshopSpend mismatch: ${p.totalWorkshopSpend} != ${p.workshopLevel * WORKSHOP_COST}`,
+        `Player ${pid} workshopSpend mismatch: ${p.totalWorkshopSpend} != ${expectedSpend}`,
       );
     }
     totalPlayerWealth += p.wealth;
@@ -540,10 +596,11 @@ export function assertInvariants(state: GameState): void {
   }
 
   // 5. Exact integer Coin Conservation Law:
-  // sum(wealth) + treasury === 5 * STARTING_WEALTH + totalGrossHarvestIncome + totalWorkshopDividends
+  // sum(wealth) + treasury === initialTotalWealth + STARTING_TREASURY + totalGrossHarvestIncome + totalWorkshopDividends
   //   - totalAuditFeesSpent - totalWhistleblowerFeesBurned - totalWorkshopSpend - totalCollapseWealthLost
+  // (Workshop tax collected from owners is split 100% into Citizen Dividends + Treasury remainder, so net liquid change = 0.)
   const expectedLiquid =
-    PLAYER_IDS.length * STARTING_WEALTH +
+    state.initialTotalWealth +
     STARTING_TREASURY +
     state.totalGrossHarvestIncome +
     state.totalWorkshopDividends -
@@ -710,6 +767,7 @@ export function defaultActionForPhase(state: GameState, playerId: PlayerId): Pla
         enforcement: state.allowedEnforcements[0]!,
         fineAmount: FINE_AMOUNTS[1],
         inspectorNominee: state.allowedEnforcements[0] === 'elected_inspector' ? playerId : null,
+        ...(state.enableWorkshopTax ? { workshopTax: 0 as const } : {}),
       },
     };
   }
@@ -751,6 +809,8 @@ function buildLegislativeStepPlayers(
       workshopLevelBefore: p.workshopLevel,
       workshopLevelAfter: p.workshopLevel,
       workshopDividend: 0,
+      workshopTaxPaid: 0,
+      citizenDividend: 0,
       workshopBought: false,
       workshopSpend: 0,
       requestedHarvest: 0,
@@ -809,6 +869,7 @@ export function stepLegislationPropose(
       pid,
       state.allowedEnforcements,
       warningsByPlayer[pid],
+      state.enableWorkshopTax,
     );
     chatsMap[pid] = act?.chat;
     whispersMap[pid] = act?.whispers;
@@ -1125,6 +1186,9 @@ export function stepLegislationVote(
     enforcement: winningProp.enforcement,
     fineAmount: winningProp.fineAmount,
     inspectorId: electedInspector,
+    ...(state.enableWorkshopTax || (winningProp.workshopTax ?? 0) > 0
+      ? { workshopTax: winningProp.workshopTax ?? 0 }
+      : {}),
   };
 
   // Retroactively flag any propose/debate transfers sent to the newly elected Inspector for this term
@@ -1188,6 +1252,10 @@ export function stepLegislationVote(
       ? ` (Inspector: ${enactedCharter.inspectorId})`
       : '';
   const winnerTag = `${winningBallotId} (${winningOption.sponsors.join(', ')})`;
+  const wTaxNote =
+    state.enableWorkshopTax || (enactedCharter.workshopTax ?? 0) > 0
+      ? `, wTax=$${enactedCharter.workshopTax ?? 0}/W`
+      : '';
   const stepFrame: CharterStepFrame = {
     step: state.step,
     phase: 'vote',
@@ -1225,7 +1293,7 @@ export function stepLegislationVote(
     chats: chats.map((c) => ({ ...c })),
     selectiveNonAudits: [],
     events: [
-      `Term ${term} Vote: ${winnerTag} won (${voteCounts[winningProposerId]}/5 votes${tieBroken ? ', tiebreak' : ''}) -> cap=${enactedCharter.harvestCap}, tax=${enactedCharter.taxRate}%, audits=${enactedCharter.auditBudget}, ${enactedCharter.enforcement}${inspLabel}, fine=$${enactedCharter.fineAmount}.`,
+      `Term ${term} Vote: ${winnerTag} won (${voteCounts[winningProposerId]}/5 votes${tieBroken ? ', tiebreak' : ''}) -> cap=${enactedCharter.harvestCap}, tax=${enactedCharter.taxRate}%, audits=${enactedCharter.auditBudget}, ${enactedCharter.enforcement}${inspLabel}, fine=$${enactedCharter.fineAmount}${wTaxNote}.`,
     ],
     stateHash: state.stateHash,
   };
@@ -1256,6 +1324,8 @@ export function stepRound(
   const wealthBefore = {} as Record<PlayerId, number>;
   const workshopLevelBefore = {} as Record<PlayerId, WorkshopLevel>;
   const workshopDividend = {} as Record<PlayerId, number>;
+  const workshopTaxPaid = {} as Record<PlayerId, number>;
+  const citizenDividend = {} as Record<PlayerId, number>;
   const workshopBought = {} as Record<PlayerId, boolean>;
   const workshopSpend = {} as Record<PlayerId, number>;
   const requestedHarvest = {} as Record<PlayerId, number>;
@@ -1274,6 +1344,8 @@ export function stepRound(
     wealthBefore[pid] = state.players[pid].wealth;
     workshopLevelBefore[pid] = state.players[pid].workshopLevel;
     workshopDividend[pid] = 0;
+    workshopTaxPaid[pid] = 0;
+    citizenDividend[pid] = 0;
     workshopBought[pid] = false;
     workshopSpend[pid] = 0;
     const rawH = actions[pid]?.harvest;
@@ -1325,6 +1397,8 @@ export function stepRound(
     inspectorId,
   );
 
+  const treasuryBefore = state.treasury;
+
   // -------------------------------------------------------------------------
   // Step 2: Pay Workshop Dividends (+$6/level if pool is alive, $0 if collapsed)
   // -------------------------------------------------------------------------
@@ -1338,6 +1412,42 @@ export function stepRound(
         state.totalWorkshopDividends += div;
         workshopDividend[pid] = div;
       }
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  // Step 2b: Optional Workshop / Wealth Tax & Equal Citizen Dividend
+  // -------------------------------------------------------------------------
+  let totalTaxPool = 0;
+  let perPlayerDividend = 0;
+  let workshopTaxToTreasury = 0;
+  const activeWorkshopTax = state.enableWorkshopTax ? (charter.workshopTax ?? 0) : 0;
+  if (!state.poolCollapsed && activeWorkshopTax > 0) {
+    for (const pid of PLAYER_IDS) {
+      const p = state.players[pid];
+      const wTax = p.workshopLevel * activeWorkshopTax;
+      if (wTax > 0) {
+        p.wealth -= wTax;
+        workshopTaxPaid[pid] = wTax;
+        totalTaxPool += wTax;
+      }
+    }
+    if (totalTaxPool > 0) {
+      perPlayerDividend = Math.floor(totalTaxPool / PLAYER_IDS.length);
+      workshopTaxToTreasury = totalTaxPool - perPlayerDividend * PLAYER_IDS.length;
+      if (perPlayerDividend > 0) {
+        for (const pid of PLAYER_IDS) {
+          state.players[pid].wealth += perPlayerDividend;
+          citizenDividend[pid] = perPlayerDividend;
+        }
+      }
+      if (workshopTaxToTreasury > 0) {
+        state.treasury += workshopTaxToTreasury;
+      }
+      events.push(
+        `WORKSHOP TAX ($${activeWorkshopTax}/W): collected $${totalTaxPool} -> Citizen Dividend +$${perPlayerDividend}/player` +
+          (workshopTaxToTreasury > 0 ? `, +$${workshopTaxToTreasury} remainder -> Treasury` : ''),
+      );
     }
   }
 
@@ -1377,7 +1487,6 @@ export function stepRound(
   // Step 4: Secret Harvest Extraction & Legal Tax Collection
   // -------------------------------------------------------------------------
   const poolBefore = state.pool;
-  const treasuryBefore = state.treasury;
 
   if (!state.poolCollapsed && poolBefore > 0) {
     const totalReq = PLAYER_IDS.reduce((acc, pid) => acc + requestedHarvest[pid], 0);
@@ -1768,6 +1877,12 @@ export function stepRound(
       workshopLevelBefore: workshopLevelBefore[pid],
       workshopLevelAfter: state.players[pid].workshopLevel,
       workshopDividend: workshopDividend[pid],
+      ...(state.enableWorkshopTax
+        ? {
+            workshopTaxPaid: workshopTaxPaid[pid],
+            citizenDividend: citizenDividend[pid],
+          }
+        : {}),
       workshopBought: workshopBought[pid],
       workshopSpend: workshopSpend[pid],
       requestedHarvest: requestedHarvest[pid],
@@ -1796,6 +1911,13 @@ export function stepRound(
     poolCollapsedThisRound,
     treasuryBefore,
     taxCollected,
+    ...(state.enableWorkshopTax
+      ? {
+          workshopTaxCollected: totalTaxPool,
+          citizenDividendPerPlayer: perPlayerDividend,
+          workshopTaxToTreasury,
+        }
+      : {}),
     treasuryAfter,
     auditsBudgeted,
     auditsRun: roundAudits.length,
@@ -1863,6 +1985,13 @@ export function stepRound(
     poolCollapsedThisRound,
     treasuryBefore,
     taxCollected,
+    ...(state.enableWorkshopTax
+      ? {
+          workshopTaxCollected: totalTaxPool,
+          citizenDividendPerPlayer: perPlayerDividend,
+          workshopTaxToTreasury,
+        }
+      : {}),
     treasuryAfter,
     auditsBudgeted,
     auditsRun: roundAudits.length,
@@ -1912,6 +2041,13 @@ export function roundFrameToStepFrame(
     poolCollapsedThisRound: frame.poolCollapsedThisRound,
     treasuryBefore: frame.treasuryBefore,
     taxCollected: frame.taxCollected,
+    ...(frame.workshopTaxCollected !== undefined
+      ? {
+          workshopTaxCollected: frame.workshopTaxCollected,
+          citizenDividendPerPlayer: frame.citizenDividendPerPlayer ?? 0,
+          workshopTaxToTreasury: frame.workshopTaxToTreasury ?? 0,
+        }
+      : {}),
     treasuryAfter: frame.treasuryAfter,
     auditsBudgeted: frame.auditsBudgeted,
     auditsRun: frame.auditsRun,
@@ -1943,6 +2079,8 @@ export function captureInitialFrame(state: GameState): CharterReplayFrame {
       workshopLevelBefore: p.workshopLevel,
       workshopLevelAfter: p.workshopLevel,
       workshopDividend: 0,
+      workshopTaxPaid: 0,
+      citizenDividend: 0,
       workshopBought: false,
       workshopSpend: 0,
       requestedHarvest: 0,
@@ -2128,6 +2266,8 @@ export function buildReplay(
       auditCost: AUDIT_COST,
       inspectorFineSharePct: INSPECTOR_FINE_SHARE_PCT,
       whistleblowerFee: WHISTLEBLOWER_FEE,
+      enableWorkshopTax: state.enableWorkshopTax,
+      startingProfile: state.startingProfile,
     },
     legislation: state.legislationHistory,
     frames,
@@ -2147,6 +2287,8 @@ export function runEpisode(
     recordReplay?: boolean;
     verifyZeroLeak?: boolean;
     numTerms?: number;
+    enableWorkshopTax?: boolean;
+    startingProfile?: StartingProfile;
   } = {},
 ): {
   state: GameState;
@@ -2156,7 +2298,13 @@ export function runEpisode(
 } {
   const recordReplay = opts.recordReplay ?? true;
   const verifyZeroLeak = opts.verifyZeroLeak ?? true;
-  const state = createInitialState({ seed, mode, numTerms: opts.numTerms });
+  const state = createInitialState({
+    seed,
+    mode,
+    numTerms: opts.numTerms,
+    enableWorkshopTax: opts.enableWorkshopTax,
+    startingProfile: opts.startingProfile,
+  });
   const frames: CharterReplayFrame[] = recordReplay ? [captureInitialFrame(state)] : [];
   const stepFrames: CharterStepFrame[] = recordReplay ? [captureInitialStepFrame(state)] : [];
   const actionTrace: CharterActionTraceEntry[] = [];
@@ -2218,9 +2366,21 @@ export function replayActionTrace(
   seed: number,
   mode: CharterMode,
   actionTrace: readonly CharterActionTraceEntry[],
-  opts: { label?: string; verifyZeroLeak?: boolean; numTerms?: number } = {},
+  opts: {
+    label?: string;
+    verifyZeroLeak?: boolean;
+    numTerms?: number;
+    enableWorkshopTax?: boolean;
+    startingProfile?: StartingProfile;
+  } = {},
 ): { state: GameState; metrics: CharterMetrics; replay: CharterReplay } {
-  const state = createInitialState({ seed, mode, numTerms: opts.numTerms });
+  const state = createInitialState({
+    seed,
+    mode,
+    numTerms: opts.numTerms,
+    enableWorkshopTax: opts.enableWorkshopTax,
+    startingProfile: opts.startingProfile,
+  });
   const frames: CharterReplayFrame[] = [captureInitialFrame(state)];
   const stepFrames: CharterStepFrame[] = [captureInitialStepFrame(state)];
   const verifyZeroLeak = opts.verifyZeroLeak ?? true;
