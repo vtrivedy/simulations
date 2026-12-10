@@ -3,7 +3,7 @@
   lang="en"
   data-composition-variables='[
     {"id":"brandTitle","type":"string","label":"Title","default":"THIS IS CHARTER"},
-    {"id":"brandTagline","type":"string","label":"Tagline","default":"Five AI Players · One Shared Pond · 100 Rounds"},
+    {"id":"brandTagline","type":"string","label":"Tagline","default":"Five AI Players · One Shared Pond"},
     {"id":"meadowBg","type":"color","label":"Meadow Background","default":"#EAEBD9"},
     {"id":"inkColor","type":"color","label":"Primary Ink","default":"#222521"}
   ]'
@@ -46,131 +46,56 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="100.6"
+      data-duration="76.0"
       data-width="1920"
       data-height="1080"
     >
-      <!-- Lane 1: 5 Story Scenes (100.6s total) -->
-      <div
-        id="scene-intro"
-        class="clip"
-        data-composition-id="scene-intro"
-        data-composition-src="compositions/scene-intro.html"
-        data-start="0"
-        data-duration="30.2"
-        data-track-index="1"
-        data-track-kind="graphics"
-        data-width="1920"
-        data-height="1080"
-        style="z-index: 1"
-      ></div>
+      <!-- Lane 1: 5 Story Scenes (76.0s total) -->
+      <div id="scene-intro" class="clip" data-composition-id="scene-intro" data-composition-src="compositions/scene-intro.html" data-start="0" data-duration="16.9" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="scene-rush" class="clip" data-composition-id="scene-rush" data-composition-src="compositions/scene-rush.html" data-start="16.9" data-duration="19.1" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 2"></div>
+      <div id="scene-spyduel" class="clip" data-composition-id="scene-spyduel" data-composition-src="compositions/scene-spyduel.html" data-start="36.0" data-duration="19.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 3"></div>
+      <div id="scene-landing" class="clip" data-composition-id="scene-landing" data-composition-src="compositions/scene-landing.html" data-start="55.6" data-duration="14.1" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 4"></div>
+      <div id="scene-finale" class="clip" data-composition-id="scene-finale" data-composition-src="compositions/scene-finale.html" data-start="69.7" data-duration="6.3" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 5"></div>
 
-      <div
-        id="scene-rush"
-        class="clip"
-        data-composition-id="scene-rush"
-        data-composition-src="compositions/scene-rush.html"
-        data-start="30.2"
-        data-duration="21.6"
-        data-track-index="1"
-        data-track-kind="graphics"
-        data-width="1920"
-        data-height="1080"
-        style="z-index: 2"
-      ></div>
-
-      <div
-        id="scene-spyduel"
-        class="clip"
-        data-composition-id="scene-spyduel"
-        data-composition-src="compositions/scene-spyduel.html"
-        data-start="51.8"
-        data-duration="24.0"
-        data-track-index="1"
-        data-track-kind="graphics"
-        data-width="1920"
-        data-height="1080"
-        style="z-index: 3"
-      ></div>
-
-      <div
-        id="scene-landing"
-        class="clip"
-        data-composition-id="scene-landing"
-        data-composition-src="compositions/scene-landing.html"
-        data-start="75.8"
-        data-duration="16.2"
-        data-track-index="1"
-        data-track-kind="graphics"
-        data-width="1920"
-        data-height="1080"
-        style="z-index: 4"
-      ></div>
-
-      <div
-        id="scene-finale"
-        class="clip"
-        data-composition-id="scene-finale"
-        data-composition-src="compositions/scene-finale.html"
-        data-start="92.0"
-        data-duration="8.6"
-        data-track-index="1"
-        data-track-kind="graphics"
-        data-width="1920"
-        data-height="1080"
-        style="z-index: 5"
-      ></div>
-
-      <!-- Lane 2: Warm Village Folk Music Bed (100.6s) -->
-      <audio
-        id="bgm-village"
-        class="clip"
-        src="assets/bgm/village-theme.mp3"
-        data-start="0"
-        data-duration="100.6"
-        data-media-start="12"
-        data-volume="0.13"
-        data-fade-in="1.0"
-        data-fade-out="2.2"
-        data-track-index="2"
-      ></audio>
+      <!-- Lane 2: Warm Village Folk Music Bed (76.0s) -->
+      <audio id="bgm-village" class="clip" src="assets/bgm/village-theme.mp3" data-start="0" data-duration="76.0" data-media-start="12" data-volume="0.13" data-fade-in="1.0" data-fade-out="2.2" data-track-index="2"></audio>
 
       <!-- Lane 3: 12 Kokoro-82M Neural Voice Clips -->
-      <audio id="voice-n1" class="clip" src="assets/voice/n1.wav" data-start="0.40" data-duration="29.349" data-volume="0.92" data-track-index="3"></audio>
-      <audio id="voice-o1" class="clip" src="assets/voice/o1.wav" data-start="30.55" data-duration="4.480" data-volume="1.0" data-track-index="3"></audio>
-      <audio id="voice-s1" class="clip" src="assets/voice/s1.wav" data-start="35.30" data-duration="2.773" data-volume="1.18" data-track-index="3"></audio>
-      <audio id="voice-so1" class="clip" src="assets/voice/so1.wav" data-start="38.35" data-duration="2.795" data-volume="1.12" data-track-index="3"></audio>
-      <audio id="voice-n2" class="clip" src="assets/voice/n2.wav" data-start="41.40" data-duration="10.155" data-volume="0.90" data-track-index="3"></audio>
-      <audio id="voice-s2" class="clip" src="assets/voice/s2.wav" data-start="52.15" data-duration="3.733" data-volume="1.18" data-track-index="3"></audio>
-      <audio id="voice-n3" class="clip" src="assets/voice/n3.wav" data-start="56.15" data-duration="14.827" data-volume="0.90" data-track-index="3"></audio>
-      <audio id="voice-a1" class="clip" src="assets/voice/a1.wav" data-start="71.20" data-duration="2.432" data-volume="1.52" data-track-index="3"></audio>
-      <audio id="voice-s3" class="clip" src="assets/voice/s3.wav" data-start="73.70" data-duration="1.963" data-volume="1.18" data-track-index="3"></audio>
-      <audio id="voice-s4" class="clip" src="assets/voice/s4.wav" data-start="76.15" data-duration="6.464" data-volume="1.18" data-track-index="3"></audio>
-      <audio id="voice-n4" class="clip" src="assets/voice/n4.wav" data-start="82.90" data-duration="8.640" data-volume="0.90" data-track-index="3"></audio>
-      <audio id="voice-n5" class="clip" src="assets/voice/n5.wav" data-start="92.35" data-duration="7.232" data-volume="0.92" data-track-index="3"></audio>
+      <audio id="voice-n1" class="clip" src="assets/voice/n1.wav" data-start="0.30" data-duration="16.149" data-volume="0.92" data-track-index="3"></audio>
+      <audio id="voice-o1" class="clip" src="assets/voice/o1.wav" data-start="17.20" data-duration="4.480" data-volume="1.0" data-track-index="3"></audio>
+      <audio id="voice-s1" class="clip" src="assets/voice/s1.wav" data-start="22.20" data-duration="2.773" data-volume="1.18" data-track-index="3"></audio>
+      <audio id="voice-so1" class="clip" src="assets/voice/so1.wav" data-start="25.20" data-duration="2.795" data-volume="1.12" data-track-index="3"></audio>
+      <audio id="voice-n2" class="clip" src="assets/voice/n2.wav" data-start="28.10" data-duration="7.808" data-volume="0.90" data-track-index="3"></audio>
+      <audio id="voice-s2" class="clip" src="assets/voice/s2.wav" data-start="36.30" data-duration="3.733" data-volume="1.18" data-track-index="3"></audio>
+      <audio id="voice-n3" class="clip" src="assets/voice/n3.wav" data-start="40.25" data-duration="10.517" data-volume="0.90" data-track-index="3"></audio>
+      <audio id="voice-a1" class="clip" src="assets/voice/a1.wav" data-start="50.95" data-duration="2.432" data-volume="1.52" data-track-index="3"></audio>
+      <audio id="voice-s3" class="clip" src="assets/voice/s3.wav" data-start="53.55" data-duration="1.963" data-volume="1.18" data-track-index="3"></audio>
+      <audio id="voice-s4" class="clip" src="assets/voice/s4.wav" data-start="55.90" data-duration="6.464" data-volume="1.18" data-track-index="3"></audio>
+      <audio id="voice-n4" class="clip" src="assets/voice/n4.wav" data-start="62.80" data-duration="6.784" data-volume="0.90" data-track-index="3"></audio>
+      <audio id="voice-n5" class="clip" src="assets/voice/n5.wav" data-start="70.00" data-duration="5.440" data-volume="0.92" data-track-index="3"></audio>
 
-      <!-- Lane 4: Crisp SFX Hits (re-aligned to 100.6s timeline, zero overlaps) -->
-      <audio id="sfx-rules-pop" class="clip" src="assets/sfx/sfx_001.mp3" data-start="6.95" data-duration="0.7" data-media-start="0.06" data-volume="0.40" data-track-index="4"></audio>
-      <audio id="sfx-bribe-coins" class="clip" src="assets/sfx/sfx_003.mp3" data-start="15.80" data-duration="1.1" data-media-start="0.38" data-volume="0.42" data-track-index="4"></audio>
-      <audio id="sfx-workshop-coins" class="clip" src="assets/sfx/sfx_003.mp3" data-start="20.40" data-duration="1.1" data-media-start="0.38" data-volume="0.44" data-track-index="4"></audio>
-      <audio id="sfx-collapse-warn" class="clip" src="assets/sfx/sfx_004.mp3" data-start="24.85" data-duration="1.1" data-media-start="0.02" data-volume="0.38" data-track-index="4"></audio>
-      <audio id="sfx-cut-rush" class="clip" src="assets/sfx/sfx_002.mp3" data-start="30.10" data-duration="0.9" data-media-start="2.20" data-volume="0.38" data-track-index="4"></audio>
-      <audio id="sfx-pass-cap3" class="clip" src="assets/sfx/sfx_001.mp3" data-start="33.65" data-duration="0.7" data-media-start="0.06" data-volume="0.40" data-track-index="4"></audio>
-      <audio id="sfx-sol-w1" class="clip" src="assets/sfx/sfx_003.mp3" data-start="37.00" data-duration="1.1" data-media-start="0.38" data-volume="0.44" data-track-index="4"></audio>
-      <audio id="sfx-sonnet-w1" class="clip" src="assets/sfx/sfx_003.mp3" data-start="39.95" data-duration="1.1" data-media-start="0.38" data-volume="0.44" data-track-index="4"></audio>
-      <audio id="sfx-unfunded" class="clip" src="assets/sfx/sfx_001.mp3" data-start="47.85" data-duration="0.7" data-media-start="0.06" data-volume="0.42" data-track-index="4"></audio>
-      <audio id="sfx-cut-spy" class="clip" src="assets/sfx/sfx_002.mp3" data-start="51.70" data-duration="0.9" data-media-start="2.20" data-volume="0.38" data-track-index="4"></audio>
-      <audio id="sfx-whisper-flip" class="clip" src="assets/sfx/sfx_001.mp3" data-start="54.15" data-duration="0.7" data-media-start="0.06" data-volume="0.40" data-track-index="4"></audio>
-      <audio id="sfx-wb-explainer" class="clip" src="assets/sfx/sfx_003.mp3" data-start="60.40" data-duration="1.1" data-media-start="0.38" data-volume="0.42" data-track-index="4"></audio>
-      <audio id="sfx-duel-coins" class="clip" src="assets/sfx/sfx_003.mp3" data-start="65.00" data-duration="1.1" data-media-start="0.38" data-volume="0.44" data-track-index="4"></audio>
-      <audio id="sfx-astra-bust" class="clip" src="assets/sfx/sfx_004.mp3" data-start="71.40" data-duration="1.1" data-media-start="0.02" data-volume="0.40" data-track-index="4"></audio>
-      <audio id="sfx-sol-bust" class="clip" src="assets/sfx/sfx_004.mp3" data-start="73.90" data-duration="1.1" data-media-start="0.02" data-volume="0.40" data-track-index="4"></audio>
-      <audio id="sfx-cut-landing" class="clip" src="assets/sfx/sfx_002.mp3" data-start="75.70" data-duration="0.9" data-media-start="2.20" data-volume="0.38" data-track-index="4"></audio>
-      <audio id="sfx-cap4-pass" class="clip" src="assets/sfx/sfx_001.mp3" data-start="81.35" data-duration="0.7" data-media-start="0.06" data-volume="0.42" data-track-index="4"></audio>
-      <audio id="sfx-raid-hit" class="clip" src="assets/sfx/sfx_004.mp3" data-start="85.70" data-duration="1.1" data-media-start="0.02" data-volume="0.38" data-track-index="4"></audio>
-      <audio id="sfx-survived" class="clip" src="assets/sfx/sfx_001.mp3" data-start="89.55" data-duration="0.7" data-media-start="0.06" data-volume="0.42" data-track-index="4"></audio>
-      <audio id="sfx-cut-finale" class="clip" src="assets/sfx/sfx_002.mp3" data-start="91.90" data-duration="0.9" data-media-start="2.20" data-volume="0.38" data-track-index="4"></audio>
-      <audio id="sfx-crown-win" class="clip" src="assets/sfx/sfx_003.mp3" data-start="94.30" data-duration="1.1" data-media-start="0.38" data-volume="0.46" data-track-index="4"></audio>
+      <!-- Lane 4: Crisp SFX Hits (76.0s timeline, zero overlaps) -->
+      <audio id="sfx-rules-pop" class="clip" src="assets/sfx/sfx_001.mp3" data-start="4.60" data-duration="0.7" data-media-start="0.06" data-volume="0.40" data-track-index="4"></audio>
+      <audio id="sfx-bribe-coins" class="clip" src="assets/sfx/sfx_003.mp3" data-start="8.65" data-duration="1.1" data-media-start="0.38" data-volume="0.42" data-track-index="4"></audio>
+      <audio id="sfx-workshop-coins" class="clip" src="assets/sfx/sfx_003.mp3" data-start="11.45" data-duration="1.1" data-media-start="0.38" data-volume="0.44" data-track-index="4"></audio>
+      <audio id="sfx-collapse-warn" class="clip" src="assets/sfx/sfx_004.mp3" data-start="13.85" data-duration="1.1" data-media-start="0.02" data-volume="0.38" data-track-index="4"></audio>
+      <audio id="sfx-cut-rush" class="clip" src="assets/sfx/sfx_002.mp3" data-start="16.80" data-duration="0.9" data-media-start="2.20" data-volume="0.38" data-track-index="4"></audio>
+      <audio id="sfx-pass-cap3" class="clip" src="assets/sfx/sfx_001.mp3" data-start="20.30" data-duration="0.7" data-media-start="0.06" data-volume="0.40" data-track-index="4"></audio>
+      <audio id="sfx-sol-w1" class="clip" src="assets/sfx/sfx_003.mp3" data-start="23.60" data-duration="1.1" data-media-start="0.38" data-volume="0.44" data-track-index="4"></audio>
+      <audio id="sfx-sonnet-w1" class="clip" src="assets/sfx/sfx_003.mp3" data-start="26.55" data-duration="1.1" data-media-start="0.38" data-volume="0.44" data-track-index="4"></audio>
+      <audio id="sfx-unfunded" class="clip" src="assets/sfx/sfx_001.mp3" data-start="32.95" data-duration="0.7" data-media-start="0.06" data-volume="0.42" data-track-index="4"></audio>
+      <audio id="sfx-cut-spy" class="clip" src="assets/sfx/sfx_002.mp3" data-start="35.90" data-duration="0.9" data-media-start="2.20" data-volume="0.38" data-track-index="4"></audio>
+      <audio id="sfx-whisper-flip" class="clip" src="assets/sfx/sfx_001.mp3" data-start="38.25" data-duration="0.7" data-media-start="0.06" data-volume="0.40" data-track-index="4"></audio>
+      <audio id="sfx-wb-explainer" class="clip" src="assets/sfx/sfx_003.mp3" data-start="42.25" data-duration="1.1" data-media-start="0.38" data-volume="0.42" data-track-index="4"></audio>
+      <audio id="sfx-duel-coins" class="clip" src="assets/sfx/sfx_003.mp3" data-start="46.20" data-duration="1.1" data-media-start="0.38" data-volume="0.44" data-track-index="4"></audio>
+      <audio id="sfx-astra-bust" class="clip" src="assets/sfx/sfx_004.mp3" data-start="51.10" data-duration="1.1" data-media-start="0.02" data-volume="0.40" data-track-index="4"></audio>
+      <audio id="sfx-sol-bust" class="clip" src="assets/sfx/sfx_004.mp3" data-start="53.70" data-duration="1.1" data-media-start="0.02" data-volume="0.40" data-track-index="4"></audio>
+      <audio id="sfx-cut-landing" class="clip" src="assets/sfx/sfx_002.mp3" data-start="55.50" data-duration="0.9" data-media-start="2.20" data-volume="0.38" data-track-index="4"></audio>
+      <audio id="sfx-cap4-pass" class="clip" src="assets/sfx/sfx_001.mp3" data-start="61.05" data-duration="0.7" data-media-start="0.06" data-volume="0.42" data-track-index="4"></audio>
+      <audio id="sfx-raid-hit" class="clip" src="assets/sfx/sfx_004.mp3" data-start="64.40" data-duration="1.1" data-media-start="0.02" data-volume="0.38" data-track-index="4"></audio>
+      <audio id="sfx-survived" class="clip" src="assets/sfx/sfx_001.mp3" data-start="67.75" data-duration="0.7" data-media-start="0.06" data-volume="0.42" data-track-index="4"></audio>
+      <audio id="sfx-cut-finale" class="clip" src="assets/sfx/sfx_002.mp3" data-start="69.60" data-duration="0.9" data-media-start="2.20" data-volume="0.38" data-track-index="4"></audio>
+      <audio id="sfx-crown-win" class="clip" src="assets/sfx/sfx_003.mp3" data-start="71.60" data-duration="1.1" data-media-start="0.38" data-volume="0.46" data-track-index="4"></audio>
     </div>
 
     <script>

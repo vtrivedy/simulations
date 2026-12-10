@@ -747,16 +747,16 @@
       tl.to("#s2-act-b", { opacity: 0, y: -24, duration: 0.24, ease: "power2.in" }, 10.95);
       tl.fromTo("#s2-act-c", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 11.15);
 
-      // ACT 2C (11.20s - 21.60s): W1 Rush Summary + Round 4 $14/15 Unfunded Audits!
+      // ACT 2C (11.20s - 19.10s): W1 Rush Summary + Round 4 $14/15 Unfunded Audits!
       gsap.set(["#s2-rr-1", "#s2-rr-2", "#s2-rr-3", "#s2-rr-4"], { opacity: 0, x: -24 });
-      tl.fromTo("#s2-card-rush", { opacity: 0, x: -34 }, { opacity: 1, x: 0, duration: 0.42, ease: "power4.out" }, 11.25);
+      tl.fromTo("#s2-card-rush", { opacity: 0, x: -34 }, { opacity: 1, x: 0, duration: 0.38, ease: "power4.out" }, 11.2);
       ["#s2-rr-1", "#s2-rr-2", "#s2-rr-3", "#s2-rr-4"].forEach((sel, idx) => {
-        tl.fromTo(sel, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.36, ease: "power3.out" }, 11.55 + idx * 0.78);
+        tl.fromTo(sel, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.32, ease: "power3.out" }, 11.4 + idx * 0.58);
       });
-      tl.fromTo("#s2-card-treasury", { opacity: 0, x: 34 }, { opacity: 1, x: 0, duration: 0.42, ease: "power4.out" }, 15.4);
-      tl.fromTo("#s2-tr-fill", { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: "power2.out" }, 16.0);
-      tl.fromTo("#s2-unfunded-stamp", { opacity: 0, scale: 1.4, rotation: -5 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.36, ease: "back.out(1.8)" }, 17.65);
-      tl.fromTo("#s2-unfunded-stamp", { scale: 1 }, { scale: 1.04, duration: 0.45, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 19.6);
+      tl.fromTo("#s2-card-treasury", { opacity: 0, x: 34 }, { opacity: 1, x: 0, duration: 0.38, ease: "power4.out" }, 14.1);
+      tl.fromTo("#s2-tr-fill", { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: "power2.out" }, 14.6);
+      tl.fromTo("#s2-unfunded-stamp", { opacity: 0, scale: 1.4, rotation: -5 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.36, ease: "back.out(1.8)" }, 16.0);
+      tl.fromTo("#s2-unfunded-stamp", { scale: 1 }, { scale: 1.04, duration: 0.4, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 17.5);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["scene-rush"] = tl;

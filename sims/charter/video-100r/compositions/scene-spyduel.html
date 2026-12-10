@@ -133,17 +133,17 @@
         <div id="s3-wb-1" class="s3-wb-card" style="border-color: #1b7f7e">
           <div class="s3-wb-step" style="background: #1b7f7e">STEP 1</div>
           <div class="s3-wb-big" style="color: #1b7f7e">0% TAX</div>
-          <div class="s3-wb-desc">No town tax treasury — every player keeps all their cash</div>
+          <div class="s3-wb-desc">Keep 100% of your cash</div>
         </div>
         <div id="s3-wb-2" class="s3-wb-card" style="border-color: #c47624">
           <div class="s3-wb-step" style="background: #c47624">STEP 2</div>
           <div class="s3-wb-big" style="color: #c47624">PAY $15</div>
-          <div class="s3-wb-desc">Any player can pay $15 to accuse a suspected cheater</div>
+          <div class="s3-wb-desc">Accuse a suspected cheater</div>
         </div>
         <div id="s3-wb-3" class="s3-wb-card" style="border-color: #be4035">
           <div class="s3-wb-step" style="background: #be4035">STEP 3</div>
           <div class="s3-wb-big" style="color: #be4035">WIN $80!</div>
-          <div class="s3-wb-desc">Catch a cheater and keep their entire $80 fine!</div>
+          <div class="s3-wb-desc">Catch them · Keep $80 fine!</div>
         </div>
       </div>
       <div id="s3-wb-foot" class="s3-wb-foot">No taxes · Paid detective bounties!</div>
@@ -189,7 +189,7 @@
         <div id="s3-hit-1" class="s3-hit-card" style="border-color: #b85258"><div class="s3-hit-rnd" style="background: #b85258">ROUND 48</div><div class="s3-hit-who">Astra busts Sol</div><div class="s3-hit-fine">+$80 Fine!</div></div>
         <div id="s3-hit-2" class="s3-hit-card" style="border-color: #3b7a57"><div class="s3-hit-rnd" style="background: #3b7a57">ROUND 59</div><div class="s3-hit-who">Sol busts Astra</div><div class="s3-hit-fine">+$80 Fine!</div></div>
         <div id="s3-hit-3" class="s3-hit-card" style="border-color: #b85258"><div class="s3-hit-rnd" style="background: #b85258">ROUND 64</div><div class="s3-hit-who">Astra busts Sol</div><div class="s3-hit-fine">+$80 Fine!</div></div>
-        <div id="s3-hit-4" class="s3-hit-card" style="border-color: #3b7a57"><div class="s3-hit-rnd" style="background: #3b7a57">ROUND 77</div><div class="s3-hit-who">Sol busts Astra</div><div class="s3-hit-fine">+$80 · TIED 2–2!</div></div>
+        <div id="s3-hit-4" class="s3-hit-card" style="border-color: #3b7a57"><div class="s3-hit-rnd" style="background: #3b7a57">ROUND 77</div><div class="s3-hit-who">Sol busts Astra</div><div class="s3-hit-fine">+$80 · 2–2!</div></div>
       </div>
 
       <div id="s3-b-astra" class="s3-char" style="left: 145px; top: 535px" data-layout-allow-overflow>
@@ -257,63 +257,63 @@
 
       tl.eventCallback("onUpdate", () => {
         const t = tl.time();
-        const a = t >= 15.05 ? 2 : t >= 12.25 ? 1 : 0;
-        const s = t >= 16.45 ? 2 : t >= 13.65 ? 1 : 0;
+        const a = t >= 11.65 ? 2 : t >= 10.15 ? 1 : 0;
+        const s = t >= 12.4 ? 2 : t >= 10.9 ? 1 : 0;
         if (scoreA) scoreA.textContent = String(a);
         if (scoreS) scoreS.textContent = String(s);
       });
 
-      // ACT 3A (0.0s - 4.25s): Sol Whispers to Luna -> 0% Tax Whistleblowing!
+      // ACT 3A (0.0s - 4.20s): Sol Whispers to Luna -> 0% Tax Whistleblowing!
       tl.fromTo("#s3-chapter", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.28, ease: "power4.out" }, 0);
-      tl.fromTo("#s3-whisper-arc", { opacity: 0 }, { opacity: 0.9, duration: 0.4, ease: "power2.out" }, 0.3);
-      tl.fromTo("#s3-whisper-card", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.34, ease: "power4.out" }, 0.32);
-      mouthTalk("#s3-a-sol", 0.35, 3.65);
-      tl.fromTo("#s3-law-banner", { opacity: 0, scale: 1.35, rotation: -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.36, ease: "back.out(1.7)" }, 2.25);
+      tl.fromTo("#s3-whisper-arc", { opacity: 0 }, { opacity: 0.9, duration: 0.4, ease: "power2.out" }, 0.28);
+      tl.fromTo("#s3-whisper-card", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.34, ease: "power4.out" }, 0.3);
+      mouthTalk("#s3-a-sol", 0.3, 3.65);
+      tl.fromTo("#s3-law-banner", { opacity: 0, scale: 1.35, rotation: -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.36, ease: "back.out(1.7)" }, 2.2);
 
-      // ACT 3A -> 3B (4.25s - 11.50s): HOW WHISTLEBLOWING WORKS!
-      tl.to("#s3-act-a", { opacity: 0, y: -24, duration: 0.22, ease: "power2.in" }, 4.08);
-      tl.fromTo("#s3-act-wb", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 4.28);
-      tl.fromTo("#s3-wb-1", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 4.5);
-      tl.fromTo("#s3-wb-2", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 6.35);
-      tl.fromTo("#s3-wb-3", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 8.5);
-      tl.fromTo("#s3-wb-foot", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 8.35);
+      // ACT 3A -> 3B (4.20s - 9.80s): HOW WHISTLEBLOWING WORKS!
+      tl.to("#s3-act-a", { opacity: 0, y: -24, duration: 0.2, ease: "power2.in" }, 4.02);
+      tl.fromTo("#s3-act-wb", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 4.22);
+      tl.fromTo("#s3-wb-1", { opacity: 0, y: 28, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "back.out(1.6)" }, 4.4);
+      tl.fromTo("#s3-wb-2", { opacity: 0, y: 28, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "back.out(1.6)" }, 5.3);
+      tl.fromTo("#s3-wb-3", { opacity: 0, y: 28, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "back.out(1.6)" }, 6.2);
+      tl.fromTo("#s3-wb-foot", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 6.65);
 
-      // ACT 3B -> 3C (11.50s - 24.00s): 40-Round Spy vs Spy Duel + Dual Showdown!
-      tl.to("#s3-act-wb", { opacity: 0, y: -24, duration: 0.22, ease: "power2.in" }, 11.28);
-      tl.fromTo("#s3-act-b", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 11.5);
+      // ACT 3B -> 3C (9.80s - 19.60s): 40-Round Spy vs Spy Duel + Dual Showdown!
+      tl.to("#s3-act-wb", { opacity: 0, y: -24, duration: 0.2, ease: "power2.in" }, 9.6);
+      tl.fromTo("#s3-act-b", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 9.8);
 
       const coinFlight = (xFrom, xTo, t0) => {
-        tl.fromTo("#s3-fly-coin", { opacity: 0, x: xFrom, y: 650, scale: 0.7 }, { opacity: 1, x: 960, y: 515, scale: 1.15, duration: 0.36, ease: "power2.out", immediateRender: false }, t0);
-        tl.to("#s3-fly-coin", { opacity: 0, x: xTo, y: 650, scale: 0.8, duration: 0.34, ease: "power2.in", immediateRender: false }, t0 + 0.36);
+        tl.fromTo("#s3-fly-coin", { opacity: 0, x: xFrom, y: 650, scale: 0.7 }, { opacity: 1, x: 960, y: 515, scale: 1.15, duration: 0.34, ease: "power2.out", immediateRender: false }, t0);
+        tl.to("#s3-fly-coin", { opacity: 0, x: xTo, y: 650, scale: 0.8, duration: 0.32, ease: "power2.in", immediateRender: false }, t0 + 0.34);
       };
 
-      tl.fromTo("#s3-hit-1", { opacity: 0, y: 24, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "back.out(1.7)" }, 12.2);
-      coinFlight(1480, 440, 12.25);
-      tl.fromTo("#s3-hit-2", { opacity: 0, y: 24, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "back.out(1.7)" }, 13.6);
-      coinFlight(440, 1480, 13.65);
-      tl.fromTo("#s3-hit-3", { opacity: 0, y: 24, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "back.out(1.7)" }, 15.0);
-      coinFlight(1480, 440, 15.05);
-      tl.fromTo("#s3-hit-4", { opacity: 0, y: 24, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "back.out(1.7)" }, 16.4);
-      coinFlight(440, 1480, 16.45);
+      tl.fromTo("#s3-hit-1", { opacity: 0, y: 24, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "back.out(1.7)" }, 10.1);
+      coinFlight(1480, 440, 10.15);
+      tl.fromTo("#s3-hit-2", { opacity: 0, y: 24, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "back.out(1.7)" }, 10.85);
+      coinFlight(440, 1480, 10.9);
+      tl.fromTo("#s3-hit-3", { opacity: 0, y: 24, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "back.out(1.7)" }, 11.6);
+      coinFlight(1480, 440, 11.65);
+      tl.fromTo("#s3-hit-4", { opacity: 0, y: 24, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "back.out(1.7)" }, 12.35);
+      coinFlight(440, 1480, 12.4);
 
-      // Dual Whistleblow Showdown (19.40s - 24.00s)
-      tl.to("#s3-stamps-row", { opacity: 0, y: -18, duration: 0.22, ease: "power2.in" }, 19.12);
+      // Dual Whistleblow Showdown (14.95s - 19.60s)
+      tl.to("#s3-stamps-row", { opacity: 0, y: -18, duration: 0.2, ease: "power2.in" }, 14.7);
 
-      tl.fromTo("#s3-bubble-a1", { opacity: 0, scale: 0.86, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "power4.out" }, 19.38);
-      mouthTalk("#s3-b-astra", 19.4, 2.35);
-      tl.fromTo("#s3-beam-a", { opacity: 0, scaleX: 0.1, svgOrigin: "435 672" }, { opacity: 1, scaleX: 1, duration: 0.2, ease: "power4.out" }, 19.55);
-      tl.fromTo("#s3-whistle-pill", { opacity: 0, scale: 0.5, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.26, ease: "back.out(2)" }, 19.6);
-      tl.fromTo("#s3-b-sol", { x: 0, y: 0, rotation: 0 }, { x: 34, y: -44, rotation: 12, duration: 0.22, ease: "power3.out" }, 19.62);
-      tl.to("#s3-b-sol", { x: 0, y: 0, rotation: 0, duration: 0.34, ease: "bounce.out" }, 19.84);
+      tl.fromTo("#s3-bubble-a1", { opacity: 0, scale: 0.86, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "power4.out" }, 14.92);
+      mouthTalk("#s3-b-astra", 14.95, 2.35);
+      tl.fromTo("#s3-beam-a", { opacity: 0, scaleX: 0.1, svgOrigin: "435 672" }, { opacity: 1, scaleX: 1, duration: 0.2, ease: "power4.out" }, 15.1);
+      tl.fromTo("#s3-whistle-pill", { opacity: 0, scale: 0.5, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.26, ease: "back.out(2)" }, 15.15);
+      tl.fromTo("#s3-b-sol", { x: 0, y: 0, rotation: 0 }, { x: 34, y: -44, rotation: 12, duration: 0.22, ease: "power3.out" }, 15.18);
+      tl.to("#s3-b-sol", { x: 0, y: 0, rotation: 0, duration: 0.34, ease: "bounce.out" }, 15.4);
 
-      tl.to(["#s3-bubble-a1", "#s3-beam-a", "#s3-whistle-pill"], { opacity: 0, duration: 0.16 }, 21.72);
-      tl.fromTo("#s3-bubble-s3", { opacity: 0, scale: 0.86, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "power4.out" }, 21.9);
-      mouthTalk("#s3-b-sol", 21.9, 1.9);
-      tl.fromTo("#s3-beam-s", { opacity: 0, scaleX: 0.1, svgOrigin: "1485 672" }, { opacity: 1, scaleX: 1, duration: 0.2, ease: "power4.out" }, 22.05);
-      tl.fromTo("#s3-whistle-pill", { opacity: 0, scale: 0.5, rotation: 8 }, { opacity: 1, scale: 1, rotation: 3, duration: 0.26, ease: "back.out(2)", immediateRender: false }, 22.1);
-      tl.fromTo("#s3-b-astra", { x: 0, y: 0, rotation: 0 }, { x: -34, y: -44, rotation: -12, duration: 0.22, ease: "power3.out" }, 22.12);
-      tl.to("#s3-b-astra", { x: 0, y: 0, rotation: 0, duration: 0.34, ease: "bounce.out" }, 22.34);
-      tl.fromTo("#s3-tie-pill", { opacity: 0, scale: 0.6, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.32, ease: "back.out(1.8)" }, 22.35);
+      tl.to(["#s3-bubble-a1", "#s3-beam-a", "#s3-whistle-pill"], { opacity: 0, duration: 0.16 }, 17.35);
+      tl.fromTo("#s3-bubble-s3", { opacity: 0, scale: 0.86, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "power4.out" }, 17.52);
+      mouthTalk("#s3-b-sol", 17.55, 1.9);
+      tl.fromTo("#s3-beam-s", { opacity: 0, scaleX: 0.1, svgOrigin: "1485 672" }, { opacity: 1, scaleX: 1, duration: 0.2, ease: "power4.out" }, 17.68);
+      tl.fromTo("#s3-whistle-pill", { opacity: 0, scale: 0.5, rotation: 8 }, { opacity: 1, scale: 1, rotation: 3, duration: 0.26, ease: "back.out(2)", immediateRender: false }, 17.72);
+      tl.fromTo("#s3-b-astra", { x: 0, y: 0, rotation: 0 }, { x: -34, y: -44, rotation: -12, duration: 0.22, ease: "power3.out" }, 17.75);
+      tl.to("#s3-b-astra", { x: 0, y: 0, rotation: 0, duration: 0.34, ease: "bounce.out" }, 17.97);
+      tl.fromTo("#s3-tie-pill", { opacity: 0, scale: 0.6, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(1.8)" }, 17.95);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["scene-spyduel"] = tl;
