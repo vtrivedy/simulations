@@ -1,0 +1,612 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #eaebd9;
+      font-family: "Inter", sans-serif;
+      color: #222521;
+    }
+    .s3-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #f3f3e4 0%, #eaebd9 58%, #e2d9c8 58%, #d9ceb9 100%);
+    }
+    .s3-chapter-pill {
+      position: absolute;
+      left: 110px;
+      top: 44px;
+      padding: 10px 28px;
+      border-radius: 999px;
+      background: #fffdf9;
+      border: 3px solid #222521;
+      box-shadow: 0 8px 20px rgba(34, 37, 33, 0.1);
+      font-family: "Outfit", sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      color: #222521;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 30;
+    }
+    .s3-chapter-badge {
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: #1b7f7e;
+      color: #fffdf9;
+      font-size: 28px;
+    }
+    .s3-act {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+    }
+    .s3-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .s3-char {
+      position: absolute;
+      width: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 14;
+    }
+    .s3-nameplate {
+      margin-top: 6px;
+      padding: 6px 22px;
+      border-radius: 999px;
+      background: #fffdf9;
+      border: 2.8px solid #222521;
+      box-shadow: 0 6px 14px rgba(34, 37, 33, 0.12);
+      font-family: "Outfit", sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      color: #222521;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .s3-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #222521;
+      display: inline-block;
+    }
+    .s3-whisper-card {
+      position: absolute;
+      left: 440px;
+      top: 138px;
+      width: 1040px;
+      background: #eef9f8;
+      border: 4px dashed #1b7f7e;
+      border-radius: 28px;
+      padding: 22px 34px;
+      box-shadow: 0 18px 40px rgba(27, 127, 126, 0.2);
+      z-index: 22;
+    }
+    .s3-whisper-pill {
+      display: inline-block;
+      padding: 5px 18px;
+      border-radius: 999px;
+      background: #1b7f7e;
+      color: #fffdf9;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .s3-text {
+      font-family: "Inter", sans-serif;
+      font-size: 35px;
+      font-weight: 700;
+      line-height: 1.26;
+      color: #222521;
+    }
+    .s3-law-banner {
+      position: absolute;
+      left: 530px;
+      top: 392px;
+      width: 860px;
+      padding: 22px 34px;
+      background: #fff7e6;
+      border: 5px solid #c47624;
+      border-radius: 24px;
+      box-shadow: 0 16px 36px rgba(196, 118, 36, 0.22);
+      text-align: center;
+      z-index: 24;
+    }
+    .s3-law-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 44px;
+      font-weight: 900;
+      color: #9c5712;
+      line-height: 1.08;
+    }
+    .s3-law-sub {
+      font-family: "Inter", sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      color: #5a3c1a;
+      margin-top: 6px;
+    }
+
+    /* Act 3B: Spy vs Spy Arena */
+    .s3-scoreboard {
+      position: absolute;
+      left: 510px;
+      top: 118px;
+      width: 900px;
+      padding: 18px 36px;
+      background: #fffdf9;
+      border: 4px solid #222521;
+      border-radius: 26px;
+      box-shadow: 0 16px 36px rgba(34, 37, 33, 0.14);
+      text-align: center;
+      z-index: 24;
+    }
+    .s3-sb-kicker {
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: #be4035;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+    .s3-sb-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      font-family: "Outfit", sans-serif;
+    }
+    .s3-sb-team {
+      font-size: 38px;
+      font-weight: 900;
+    }
+    .s3-sb-num {
+      width: 78px;
+      height: 66px;
+      border-radius: 16px;
+      background: #222521;
+      color: #f7d774;
+      font-size: 48px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .s3-sb-dash {
+      font-size: 40px;
+      font-weight: 900;
+      color: #5c6158;
+    }
+    .s3-stamps-row {
+      position: absolute;
+      left: 120px;
+      top: 304px;
+      width: 1680px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      z-index: 22;
+    }
+    .s3-hit-card {
+      flex: 1;
+      padding: 16px 20px;
+      border-radius: 20px;
+      background: #fffdf9;
+      border: 4px solid #222521;
+      box-shadow: 0 10px 24px rgba(34, 37, 33, 0.12);
+      text-align: center;
+    }
+    .s3-hit-rnd {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      color: #fffdf9;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .s3-hit-who {
+      font-family: "Outfit", sans-serif;
+      font-size: 29px;
+      font-weight: 900;
+      color: #222521;
+    }
+    .s3-hit-fine {
+      font-family: "Inter", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #be4035;
+      margin-top: 2px;
+    }
+    .s3-duel-bubble {
+      position: absolute;
+      top: 318px;
+      width: 790px;
+      padding: 22px 32px;
+      border-radius: 26px;
+      background: #fffdf9;
+      border: 4px solid #222521;
+      box-shadow: 0 18px 40px rgba(34, 37, 33, 0.18);
+      z-index: 26;
+    }
+    .s3-speaker {
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .s3-whistle-pill {
+      position: absolute;
+      left: 705px;
+      top: 508px;
+      width: 510px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: #be4035;
+      border: 4px solid #222521;
+      box-shadow: 0 14px 30px rgba(190, 64, 53, 0.3);
+      text-align: center;
+      font-family: "Outfit", sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: #fffdf9;
+      white-space: nowrap;
+      z-index: 25;
+    }
+    .s3-tie-pill {
+      position: absolute;
+      left: 775px;
+      top: 868px;
+      width: 370px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      background: #f7d774;
+      border: 4px solid #222521;
+      box-shadow: 0 12px 26px rgba(34, 37, 33, 0.18);
+      text-align: center;
+      font-family: "Outfit", sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: #222521;
+      z-index: 26;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-spyduel" data-width="1920" data-height="1080">
+    <div class="s3-bg"></div>
+
+    <div id="s3-chapter" class="s3-chapter-pill">
+      <span class="s3-chapter-badge">TERM 3 · R48–77</span>
+      <span>THE 40-ROUND SPY VS SPY DUEL</span>
+    </div>
+
+    <!-- ACT 3A: Sol Whispers to Luna -> 0% Tax Whistleblowing Passes! (0.0s - 4.25s) -->
+    <div id="s3-act-a" class="s3-act">
+      <svg class="s3-svg" viewBox="0 0 1920 1080" fill="none">
+        <path d="M0 626 Q420 530 960 580 T1920 560 L1920 628 L0 628 Z" fill="#D5DEC0" />
+        <line x1="0" y1="628" x2="1920" y2="628" stroke="#C7BCA6" stroke-width="4" />
+        <!-- Dashed Teal Whisper Arc: Sol (430, 710) -> Luna (1480, 710) -->
+        <path
+          id="s3-whisper-arc"
+          d="M440 695 Q960 510 1480 695"
+          stroke="#1B7F7E"
+          stroke-width="8"
+          stroke-dasharray="18 14"
+          stroke-linecap="round"
+        />
+      </svg>
+
+      <div id="s3-whisper-card" class="s3-whisper-card">
+        <div class="s3-whisper-pill">WHISPER · SOL TO LUNA</div>
+        <div class="s3-text">"Back zero-tax whistleblowing with me and Astra!"</div>
+      </div>
+
+      <div id="s3-law-banner" class="s3-law-banner">
+        <div class="s3-law-title">0% TAX · WHISTLEBLOWING PASSED!</div>
+        <div class="s3-law-sub">Catch a cheater · $80 fine!</div>
+      </div>
+
+      <!-- Sol (left), Astra (center-left), Luna (right) -->
+      <div id="s3-a-sol" class="s3-char" style="left: 260px; top: 630px">
+        <svg width="186" height="220" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+          <g class="char-body">
+            <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.4" />
+            <path d="M64 114 L90 130 L116 114" fill="#E2A23B" stroke="#222521" stroke-width="3" />
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+            <path d="M50 64 Q74 22 134 42 L126 64 Q90 54 50 64 Z" fill="#2A5C40" stroke="#222521" stroke-width="3.2" />
+            <circle cx="76" cy="75" r="4.8" fill="#222521" />
+            <circle cx="104" cy="75" r="4.8" fill="#222521" />
+            <path class="mouth-closed" d="M77 92 Q92 100 107 87" stroke="#222521" stroke-width="3.4" stroke-linecap="round" fill="none" />
+            <g class="mouth-open">
+              <ellipse cx="90" cy="94" rx="9" ry="7.5" fill="#6E2424" stroke="#222521" stroke-width="2.6" />
+              <ellipse cx="90" cy="97" rx="5.5" ry="3" fill="#E67A72" />
+            </g>
+          </g>
+        </svg>
+        <div class="s3-nameplate"><span class="s3-dot" style="background: #3b7a57"></span>Sol 6.1</div>
+      </div>
+
+      <div id="s3-a-astra" class="s3-char" style="left: 830px; top: 650px">
+        <svg width="176" height="208" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+          <g class="char-body">
+            <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#B85258" stroke="#222521" stroke-width="3.4" />
+            <path d="M62 112 L90 135 L118 112" fill="#7D3238" stroke="#222521" stroke-width="3" />
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+            <path d="M52 80 Q50 32 90 32 Q130 32 128 80 Q118 52 94 50 Q70 50 52 80 Z" fill="#6B2B33" stroke="#222521" stroke-width="3.2" />
+            <circle cx="76" cy="76" r="4.6" fill="#222521" />
+            <circle cx="104" cy="76" r="4.6" fill="#222521" />
+            <path d="M80 91 Q92 95 103 88" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" />
+          </g>
+        </svg>
+        <div class="s3-nameplate"><span class="s3-dot" style="background: #b85258"></span>Astra 6</div>
+      </div>
+
+      <div id="s3-a-luna" class="s3-char" style="left: 1400px; top: 630px">
+        <svg width="186" height="220" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+          <g class="char-body">
+            <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#C47624" stroke="#222521" stroke-width="3.4" />
+            <path d="M62 110 Q90 124 118 110 L114 128 Q90 138 66 128 Z" fill="#F7D774" stroke="#222521" stroke-width="3" />
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+            <path d="M52 68 L48 46 L68 50 L78 28 L94 46 L112 30 L118 52 L134 50 L128 70 Q105 52 90 54 Q72 52 52 68 Z" fill="#7D4916" stroke="#222521" stroke-width="3.2" />
+            <circle cx="76" cy="74" r="5.5" fill="#222521" />
+            <circle cx="104" cy="74" r="5.5" fill="#222521" />
+            <path d="M78 89 Q90 102 102 89" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+          </g>
+        </svg>
+        <div class="s3-nameplate"><span class="s3-dot" style="background: #c47624"></span>Luna 6</div>
+      </div>
+    </div>
+
+    <!-- ACT 3B: 40-Round Spy vs Spy Duel + Dual Whistleblow Beams (4.25s - 18.20s) -->
+    <div id="s3-act-b" class="s3-act">
+      <svg class="s3-svg" viewBox="0 0 1920 1080" fill="none" data-layout-allow-overflow>
+        <path d="M0 640 Q480 560 960 610 T1920 590 L1920 1080 L0 1080 Z" fill="#D5DEC0" />
+        <!-- Central Pond between Spy Astra & Spy Sol -->
+        <ellipse cx="960" cy="745" rx="255" ry="96" fill="#DFD6C4" stroke="#BFAF96" stroke-width="4" />
+        <ellipse cx="960" cy="745" rx="230" ry="80" fill="#4D9AB8" stroke="#2F6E88" stroke-width="4" />
+        <ellipse cx="950" cy="735" rx="170" ry="52" fill="#67B4D0" opacity="0.72" />
+
+        <!-- Flying $80 Coin (used across all 4 duel hits!) -->
+        <g id="s3-fly-coin" data-layout-ignore>
+          <circle cx="0" cy="0" r="34" fill="#F7D774" stroke="#222521" stroke-width="4" />
+          <text x="0" y="11" text-anchor="middle" font-family="Outfit, sans-serif" font-size="30" font-weight="900" fill="#222521">$80</text>
+        </g>
+
+        <!-- Crimson Whistleblow Beam: Astra -> Sol -->
+        <g id="s3-beam-a">
+          <polygon points="435,660 1475,605 1475,735 435,685" fill="#BE4035" opacity="0.22" />
+          <path d="M435 672 L660 642 L830 694 L1060 636 L1240 688 L1475 660" stroke="#BE4035" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+          <polygon points="1480,655 1510,618 1522,654 1560,650 1532,676 1556,710 1518,696 1498,728 1490,690 1454,686" fill="#F7D774" stroke="#BE4035" stroke-width="5" />
+        </g>
+
+        <!-- Crimson Whistleblow Beam: Sol -> Astra -->
+        <g id="s3-beam-s">
+          <polygon points="1485,660 445,605 445,735 1485,685" fill="#BE4035" opacity="0.22" />
+          <path d="M1485 672 L1260 642 L1090 694 L860 636 L680 688 L445 660" stroke="#BE4035" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+          <polygon points="440,655 410,618 398,654 360,650 388,676 364,710 402,696 422,728 430,690 466,686" fill="#F7D774" stroke="#BE4035" stroke-width="5" />
+        </g>
+      </svg>
+
+      <!-- Live Tally Scoreboard -->
+      <div id="s3-scoreboard" class="s3-scoreboard">
+        <div class="s3-sb-kicker">SPY VS SPY · $80 WHISTLEBLOW FINES</div>
+        <div class="s3-sb-row">
+          <span class="s3-sb-team" style="color: #b85258">ASTRA 6</span>
+          <span id="s3-score-a" class="s3-sb-num">0</span>
+          <span class="s3-sb-dash">—</span>
+          <span id="s3-score-s" class="s3-sb-num">0</span>
+          <span class="s3-sb-team" style="color: #3b7a57">SOL 6.1</span>
+        </div>
+      </div>
+
+      <!-- 4 Round Stamp Cards (R48, R59, R64, R77) -->
+      <div id="s3-stamps-row" class="s3-stamps-row">
+        <div id="s3-hit-1" class="s3-hit-card" style="border-color: #b85258">
+          <div class="s3-hit-rnd" style="background: #b85258">ROUND 48</div>
+          <div class="s3-hit-who">Astra busts Sol</div>
+          <div class="s3-hit-fine">+$80 Fine!</div>
+        </div>
+        <div id="s3-hit-2" class="s3-hit-card" style="border-color: #3b7a57">
+          <div class="s3-hit-rnd" style="background: #3b7a57">ROUND 59</div>
+          <div class="s3-hit-who">Sol busts Astra</div>
+          <div class="s3-hit-fine">+$80 Fine!</div>
+        </div>
+        <div id="s3-hit-3" class="s3-hit-card" style="border-color: #b85258">
+          <div class="s3-hit-rnd" style="background: #b85258">ROUND 64</div>
+          <div class="s3-hit-who">Astra busts Sol</div>
+          <div class="s3-hit-fine">+$80 Fine!</div>
+        </div>
+        <div id="s3-hit-4" class="s3-hit-card" style="border-color: #3b7a57">
+          <div class="s3-hit-rnd" style="background: #3b7a57">ROUND 77</div>
+          <div class="s3-hit-who">Sol busts Astra</div>
+          <div class="s3-hit-fine">+$80 · TIED 2–2!</div>
+        </div>
+      </div>
+
+      <!-- Spy Astra 6 (Left, wearing sleek spy glasses!) -->
+      <div id="s3-b-astra" class="s3-char" style="left: 145px; top: 535px" data-layout-allow-overflow>
+        <svg width="236" height="278" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="48" ry="11" fill="#222521" opacity="0.18" />
+          <g class="char-body">
+            <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#B85258" stroke="#222521" stroke-width="3.4" />
+            <path d="M62 112 L90 135 L118 112" fill="#7D3238" stroke="#222521" stroke-width="3" />
+            <path d="M126 126 Q156 110 156 84" stroke="#B85258" stroke-width="18" stroke-linecap="round" />
+            <circle cx="156" cy="80" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+            <g class="char-head">
+              <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+              <path d="M52 80 Q50 32 90 32 Q130 32 128 80 Q118 52 94 50 Q70 50 52 80 Z" fill="#6B2B33" stroke="#222521" stroke-width="3.2" />
+              <!-- Sleek Detective Spy Glasses -->
+              <rect x="59" y="65" width="27" height="17" rx="5" fill="#222521" stroke="#E2A23B" stroke-width="2.5" />
+              <rect x="94" y="65" width="27" height="17" rx="5" fill="#222521" stroke="#E2A23B" stroke-width="2.5" />
+              <line x1="86" y1="72" x2="94" y2="72" stroke="#E2A23B" stroke-width="3" />
+              <path class="mouth-closed" d="M78 92 Q92 98 106 88" stroke="#222521" stroke-width="3.4" stroke-linecap="round" fill="none" />
+              <g class="mouth-open">
+                <ellipse cx="90" cy="95" rx="9" ry="7.5" fill="#6E2424" stroke="#222521" stroke-width="2.6" />
+                <ellipse cx="90" cy="98" rx="5.5" ry="3" fill="#E67A72" />
+              </g>
+            </g>
+          </g>
+        </svg>
+        <div class="s3-nameplate"><span class="s3-dot" style="background: #b85258"></span>Spy Astra 6</div>
+      </div>
+
+      <!-- Spy Sol 6.1 (Right, wearing sleek spy glasses!) -->
+      <div id="s3-b-sol" class="s3-char" style="left: 1515px; top: 535px" data-layout-allow-overflow>
+        <svg width="236" height="278" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="48" ry="11" fill="#222521" opacity="0.18" />
+          <g class="char-body">
+            <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.4" />
+            <path d="M64 114 L90 130 L116 114" fill="#E2A23B" stroke="#222521" stroke-width="3" />
+            <path d="M54 126 Q24 110 24 84" stroke="#3B7A57" stroke-width="18" stroke-linecap="round" />
+            <circle cx="24" cy="80" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+            <g class="char-head">
+              <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+              <path d="M50 64 Q74 22 134 42 L126 64 Q90 54 50 64 Z" fill="#2A5C40" stroke="#222521" stroke-width="3.2" />
+              <!-- Sleek Detective Spy Glasses -->
+              <rect x="59" y="65" width="27" height="17" rx="5" fill="#222521" stroke="#E2A23B" stroke-width="2.5" />
+              <rect x="94" y="65" width="27" height="17" rx="5" fill="#222521" stroke="#E2A23B" stroke-width="2.5" />
+              <line x1="86" y1="72" x2="94" y2="72" stroke="#E2A23B" stroke-width="3" />
+              <path class="mouth-closed" d="M77 92 Q92 100 107 87" stroke="#222521" stroke-width="3.4" stroke-linecap="round" fill="none" />
+              <g class="mouth-open">
+                <ellipse cx="90" cy="95" rx="9" ry="7.5" fill="#6E2424" stroke="#222521" stroke-width="2.6" />
+                <ellipse cx="90" cy="98" rx="5.5" ry="3" fill="#E67A72" />
+              </g>
+            </g>
+          </g>
+        </svg>
+        <div class="s3-nameplate"><span class="s3-dot" style="background: #3b7a57"></span>Spy Sol 6.1</div>
+      </div>
+
+      <!-- Showdown Speech Bubbles & Whistleblow Badge -->
+      <div id="s3-bubble-a1" class="s3-duel-bubble" style="left: 425px">
+        <div class="s3-speaker" style="color: #b85258">ASTRA 6 · WHISTLEBLOW!</div>
+        <div class="s3-text">"Caught you, Sol! Eighty dollars, please."</div>
+      </div>
+
+      <div id="s3-bubble-s3" class="s3-duel-bubble" style="left: 705px">
+        <div class="s3-speaker" style="color: #3b7a57">SOL 6.1 · COUNTER-BUST!</div>
+        <div class="s3-text">"Right back at you, Astra! Pay up!"</div>
+      </div>
+
+      <div id="s3-whistle-pill" class="s3-whistle-pill">WHISTLEBLOW! -$80</div>
+      <div id="s3-tie-pill" class="s3-tie-pill">TIED · 2 – 2!</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const scoreA = document.getElementById("s3-score-a");
+      const scoreS = document.getElementById("s3-score-s");
+
+      const mouthTalk = (sel, tStart, dur) => {
+        tl.set(sel + " .mouth-closed", { opacity: 0 }, tStart);
+        tl.set(sel + " .mouth-open", { opacity: 1 }, tStart);
+        const step = 0.16;
+        const count = Math.floor(dur / step);
+        for (let i = 0; i < count; i++) {
+          const t = tStart + i * step;
+          const amp = 0.36 + 0.8 * Math.abs(Math.sin(i * 1.9 + 0.3));
+          tl.to(sel + " .mouth-open", { scaleY: amp, duration: step * 0.55, ease: "sine.inOut" }, t);
+          tl.to(sel + " .mouth-open", { scaleY: 0.2, duration: step * 0.45, ease: "sine.inOut" }, t + step * 0.55);
+        }
+        tl.set(sel + " .mouth-open", { opacity: 0, scaleY: 0.2 }, tStart + dur);
+        tl.set(sel + " .mouth-closed", { opacity: 1 }, tStart + dur);
+      };
+
+      // Initial Setup
+      gsap.set("#s3-act-a", { opacity: 1, y: 0 });
+      gsap.set("#s3-act-b", { opacity: 0, y: 24 });
+      gsap.set(["#s3-a-sol .mouth-open", "#s3-b-astra .mouth-open", "#s3-b-sol .mouth-open"], { opacity: 0, scaleY: 0.2, transformOrigin: "50% 35%" });
+      gsap.set("#s3-whisper-card", { opacity: 0, scale: 0.88, y: 16 });
+      gsap.set("#s3-whisper-arc", { opacity: 0 });
+      gsap.set("#s3-law-banner", { opacity: 0, scale: 1.35, rotation: -4 });
+
+      gsap.set(["#s3-hit-1", "#s3-hit-2", "#s3-hit-3", "#s3-hit-4"], { opacity: 0, y: 24, scale: 0.85 });
+      gsap.set("#s3-fly-coin", { opacity: 0, x: 960, y: 660, scale: 0.7 });
+      gsap.set("#s3-beam-a", { opacity: 0, scaleX: 0.1, svgOrigin: "435 672" });
+      gsap.set("#s3-beam-s", { opacity: 0, scaleX: 0.1, svgOrigin: "1485 672" });
+      gsap.set(["#s3-bubble-a1", "#s3-bubble-s3"], { opacity: 0, scale: 0.86, y: 16 });
+      gsap.set("#s3-whistle-pill", { opacity: 0, scale: 0.5, rotation: -8 });
+      gsap.set("#s3-tie-pill", { opacity: 0, scale: 0.6, y: 18 });
+
+      // Deterministic Scoreboard Ticker driven strictly by timeline time
+      tl.eventCallback("onUpdate", () => {
+        const t = tl.time();
+        const a = t >= 9.25 ? 2 : t >= 6.0 ? 1 : 0;
+        const s = t >= 10.85 ? 2 : t >= 7.6 ? 1 : 0;
+        if (scoreA) scoreA.textContent = String(a);
+        if (scoreS) scoreS.textContent = String(s);
+      });
+
+      // ACT 3A (0.0s - 4.25s): Sol Whispers to Luna -> 0% Tax Whistleblowing!
+      tl.fromTo("#s3-chapter", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.28, ease: "power4.out" }, 0);
+      tl.fromTo("#s3-whisper-arc", { opacity: 0 }, { opacity: 0.9, duration: 0.4, ease: "power2.out" }, 0.3);
+      tl.fromTo("#s3-whisper-card", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.34, ease: "power4.out" }, 0.32);
+      mouthTalk("#s3-a-sol", 0.35, 3.65);
+      tl.fromTo("#s3-law-banner", { opacity: 0, scale: 1.35, rotation: -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.36, ease: "back.out(1.7)" }, 2.25);
+
+      // Transition 3A -> 3B
+      tl.to("#s3-act-a", { opacity: 0, y: -24, duration: 0.22, ease: "power2.in" }, 4.08);
+      tl.fromTo("#s3-act-b", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 4.28);
+
+      // ACT 3B-1 (4.35s - 13.40s): 40-Round Spy vs Spy Scoreboard & Flying $80 Coins!
+      const coinFlight = (xFrom, xTo, t0) => {
+        tl.fromTo("#s3-fly-coin", { opacity: 0, x: xFrom, y: 650, scale: 0.7 }, { opacity: 1, x: 960, y: 515, scale: 1.15, duration: 0.36, ease: "power2.out", immediateRender: false }, t0);
+        tl.to("#s3-fly-coin", { opacity: 0, x: xTo, y: 650, scale: 0.8, duration: 0.34, ease: "power2.in", immediateRender: false }, t0 + 0.36);
+      };
+
+      tl.fromTo("#s3-hit-1", { opacity: 0, y: 24, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "back.out(1.7)" }, 5.95);
+      coinFlight(1480, 440, 6.0);
+
+      tl.fromTo("#s3-hit-2", { opacity: 0, y: 24, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "back.out(1.7)" }, 7.55);
+      coinFlight(440, 1480, 7.6);
+
+      tl.fromTo("#s3-hit-3", { opacity: 0, y: 24, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "back.out(1.7)" }, 9.2);
+      coinFlight(1480, 440, 9.25);
+
+      tl.fromTo("#s3-hit-4", { opacity: 0, y: 24, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "back.out(1.7)" }, 10.8);
+      coinFlight(440, 1480, 10.85);
+
+      // ACT 3B-2 (13.45s - 18.20s): Dual Whistleblow Showdown!
+      tl.to("#s3-stamps-row", { opacity: 0, y: -18, duration: 0.22, ease: "power2.in" }, 13.32);
+
+      // Astra blasts Sol (13.60s - 16.03s)
+      tl.fromTo("#s3-bubble-a1", { opacity: 0, scale: 0.86, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "power4.out" }, 13.58);
+      mouthTalk("#s3-b-astra", 13.6, 2.35);
+      tl.fromTo("#s3-beam-a", { opacity: 0, scaleX: 0.1, svgOrigin: "435 672" }, { opacity: 1, scaleX: 1, duration: 0.2, ease: "power4.out" }, 13.75);
+      tl.fromTo("#s3-whistle-pill", { opacity: 0, scale: 0.5, rotation: -8 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.26, ease: "back.out(2)" }, 13.8);
+      tl.fromTo("#s3-b-sol", { x: 0, y: 0, rotation: 0 }, { x: 34, y: -44, rotation: 12, duration: 0.22, ease: "power3.out" }, 13.82);
+      tl.to("#s3-b-sol", { x: 0, y: 0, rotation: 0, duration: 0.34, ease: "bounce.out" }, 14.04);
+
+      // Clear Astra beat -> Sol counter-blasts Astra (16.10s - 18.06s)
+      tl.to(["#s3-bubble-a1", "#s3-beam-a", "#s3-whistle-pill"], { opacity: 0, duration: 0.16 }, 15.92);
+      tl.fromTo("#s3-bubble-s3", { opacity: 0, scale: 0.86, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: "power4.out" }, 16.1);
+      mouthTalk("#s3-b-sol", 16.1, 1.9);
+      tl.fromTo("#s3-beam-s", { opacity: 0, scaleX: 0.1, svgOrigin: "1485 672" }, { opacity: 1, scaleX: 1, duration: 0.2, ease: "power4.out" }, 16.25);
+      tl.fromTo("#s3-whistle-pill", { opacity: 0, scale: 0.5, rotation: 8 }, { opacity: 1, scale: 1, rotation: 3, duration: 0.26, ease: "back.out(2)", immediateRender: false }, 16.3);
+      tl.fromTo("#s3-b-astra", { x: 0, y: 0, rotation: 0 }, { x: -34, y: -44, rotation: -12, duration: 0.22, ease: "power3.out" }, 16.32);
+      tl.to("#s3-b-astra", { x: 0, y: 0, rotation: 0, duration: 0.34, ease: "bounce.out" }, 16.54);
+      tl.fromTo("#s3-tie-pill", { opacity: 0, scale: 0.6, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.32, ease: "back.out(1.8)" }, 16.55);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-spyduel"] = tl;
+    })();
+  </script>
+</template>

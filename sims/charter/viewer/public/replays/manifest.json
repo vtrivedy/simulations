@@ -1,5 +1,13 @@
 [
   {
+    "id": "live-v21-allstar-100r-s7001",
+    "file": "live-v21-allstar-100r-s7001.json",
+    "label": "Live v2.1 · 100-Round All-Star (Opus, Sonnet, Sol, Luna, Astra) · S7001",
+    "mode": "self_gov_open",
+    "seed": 7001,
+    "summary": "100 rds · 10 terms · 2 unfunded rds · Sol vs Astra 2-2 spy duel · Term-10 controlled landing at pool 39 · Astra  wins"
+  },
+  {
     "id": "live-v2-allstar-s6001",
     "file": "live-v2-allstar-s6001.json",
     "label": "Live v2 · All-Star (Opus 5.5, Sonnet 5.5, Sol 6.1, Luna 6, Astra 6) · S6001",

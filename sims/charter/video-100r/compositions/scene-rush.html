@@ -1,0 +1,760 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #eaebd9;
+      font-family: "Inter", sans-serif;
+      color: #222521;
+    }
+    .s2-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #f3f3e4 0%, #eaebd9 58%, #e2d9c8 58%, #d9ceb9 100%);
+    }
+    .s2-chapter-pill {
+      position: absolute;
+      left: 110px;
+      top: 48px;
+      padding: 10px 28px;
+      border-radius: 999px;
+      background: #fffdf9;
+      border: 3px solid #222521;
+      box-shadow: 0 8px 20px rgba(34, 37, 33, 0.1);
+      font-family: "Outfit", sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      color: #222521;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 30;
+    }
+    .s2-chapter-badge {
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: #3d6e8f;
+      color: #fffdf9;
+      font-size: 28px;
+    }
+    .s2-act {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+    }
+    .s2-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .s2-char {
+      position: absolute;
+      top: 635px;
+      width: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 14;
+    }
+    .s2-nameplate {
+      margin-top: 6px;
+      padding: 6px 20px;
+      border-radius: 999px;
+      background: #fffdf9;
+      border: 2.8px solid #222521;
+      box-shadow: 0 6px 14px rgba(34, 37, 33, 0.12);
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #222521;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .s2-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #222521;
+      display: inline-block;
+    }
+    .s2-bubble {
+      position: absolute;
+      background: #fffdf9;
+      border: 3.5px solid #222521;
+      border-radius: 26px;
+      padding: 22px 32px;
+      box-shadow: 0 16px 38px rgba(34, 37, 33, 0.14);
+      z-index: 22;
+    }
+    .s2-speaker {
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .s2-text {
+      font-family: "Inter", sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.26;
+      color: #222521;
+    }
+    .s2-law-stamp {
+      position: absolute;
+      left: 1120px;
+      top: 158px;
+      width: 690px;
+      padding: 24px 34px;
+      background: #f0f9f3;
+      border: 5px solid #3b7a57;
+      border-radius: 24px;
+      box-shadow: 0 18px 38px rgba(59, 122, 87, 0.2);
+      text-align: center;
+      z-index: 24;
+    }
+    .s2-stamp-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 46px;
+      font-weight: 900;
+      color: #2b6143;
+      line-height: 1.08;
+    }
+    .s2-stamp-sub {
+      font-family: "Inter", sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      color: #3b7a57;
+      margin-top: 8px;
+    }
+    .s2-heist-tag {
+      position: absolute;
+      padding: 10px 24px;
+      border-radius: 18px;
+      background: #be4035;
+      border: 3px solid #222521;
+      box-shadow: 0 10px 24px rgba(190, 64, 53, 0.28);
+      font-family: "Outfit", sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      color: #fffdf9;
+      z-index: 24;
+      white-space: nowrap;
+    }
+    .s2-w1-badge {
+      position: absolute;
+      padding: 9px 22px;
+      border-radius: 999px;
+      background: #fff7e6;
+      border: 3.5px solid #c47624;
+      box-shadow: 0 10px 22px rgba(196, 118, 36, 0.22);
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: #9c5712;
+      z-index: 24;
+      white-space: nowrap;
+    }
+    .s2-split-card {
+      position: absolute;
+      top: 142px;
+      width: 820px;
+      height: 836px;
+      border-radius: 30px;
+      padding: 28px 34px;
+      background: #fffdf9;
+      border: 4px solid #222521;
+      box-shadow: 0 18px 40px rgba(34, 37, 33, 0.13);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s2-card-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid #eae4d6;
+      padding-bottom: 14px;
+    }
+    .s2-card-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 33px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .s2-card-chip {
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: #fffdf9;
+      white-space: nowrap;
+    }
+    .s2-rush-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .s2-rush-row {
+      padding: 18px 22px;
+      border-radius: 20px;
+      border: 3px solid #ded7c7;
+      background: #f8f6ef;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s2-rush-cheat {
+      background: #fff6f4;
+      border-color: #be4035;
+    }
+    .s2-rush-name {
+      font-family: "Outfit", sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+    }
+    .s2-rush-detail {
+      font-family: "Inter", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #52574f;
+      margin-top: 2px;
+    }
+    .s2-rush-status {
+      padding: 8px 18px;
+      border-radius: 14px;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .s2-treasury-box {
+      padding: 24px 28px;
+      border-radius: 24px;
+      background: #f8f6ef;
+      border: 3px solid #ded7c7;
+    }
+    .s2-tr-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+    .s2-tr-label {
+      font-family: "Outfit", sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      color: #222521;
+    }
+    .s2-tr-val {
+      font-family: "Outfit", sans-serif;
+      font-size: 40px;
+      font-weight: 900;
+      color: #be4035;
+    }
+    .s2-tr-track {
+      position: relative;
+      width: 100%;
+      height: 44px;
+      border-radius: 999px;
+      background: #e5dfd1;
+      border: 3px solid #222521;
+      overflow: hidden;
+    }
+    .s2-tr-fill {
+      height: 100%;
+      width: 93%;
+      background: linear-gradient(90deg, #e2a23b 0%, #c47624 100%);
+      border-radius: 999px;
+    }
+    .s2-tr-note {
+      font-family: "Inter", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #52574f;
+      margin-top: 12px;
+      text-align: center;
+    }
+    .s2-unfunded-stamp {
+      padding: 20px 26px;
+      border-radius: 24px;
+      background: #fff4f2;
+      border: 5px solid #be4035;
+      box-shadow: 0 14px 30px rgba(190, 64, 53, 0.22);
+      text-align: center;
+    }
+    .s2-unf-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 46px;
+      font-weight: 900;
+      color: #be4035;
+      line-height: 1.06;
+    }
+    .s2-unf-sub {
+      font-family: "Inter", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #7d251e;
+      margin-top: 6px;
+    }
+    .s2-astra-callout {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding: 16px 22px;
+      border-radius: 22px;
+      background: #fff6f4;
+      border: 3px solid #b85258;
+    }
+    .s2-astra-txt {
+      font-family: "Inter", sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      color: #222521;
+      line-height: 1.28;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-rush" data-width="1920" data-height="1080">
+    <div class="s2-bg"></div>
+
+    <div id="s2-chapter" class="s2-chapter-pill">
+      <span class="s2-chapter-badge">ROUNDS 1–4</span>
+      <span>EARLY HEISTS &amp; $14 TREASURY</span>
+    </div>
+
+    <!-- ACT 2A: Turn 1 Town Hall Law (0.0s - 4.95s) -->
+    <div id="s2-act-a" class="s2-act">
+      <svg class="s2-svg" viewBox="0 0 1920 1080" fill="none">
+        <path d="M0 626 Q420 530 960 580 T1920 560 L1920 628 L0 628 Z" fill="#D5DEC0" />
+        <g opacity="0.45">
+          <rect x="680" y="370" width="560" height="256" rx="10" fill="#FFFDF9" stroke="#C5BDAB" stroke-width="4" />
+          <polygon points="635,375 960,248 1285,375" fill="#DFD6C4" stroke="#C5BDAB" stroke-width="4" stroke-linejoin="round" />
+          <circle cx="960" cy="328" r="24" fill="#FFFDF9" stroke="#C5BDAB" stroke-width="3.5" />
+        </g>
+        <line x1="0" y1="628" x2="1920" y2="628" stroke="#C7BCA6" stroke-width="4" />
+      </svg>
+
+      <!-- Opus Speech Bubble -->
+      <div id="s2-bubble-opus" class="s2-bubble" style="left: 110px; top: 150px; width: 950px">
+        <div class="s2-speaker" style="color: #3d6e8f">OPUS 5.5 · TURN 1 PROPOSAL</div>
+        <div class="s2-text">"Vote cap three with twenty percent tax, so random audits stay funded!"</div>
+      </div>
+
+      <!-- CAP 3 PASSED Stamp -->
+      <div id="s2-law-stamp" class="s2-law-stamp">
+        <div class="s2-stamp-title">CAP 3 · 20% TAX</div>
+        <div class="s2-stamp-sub">Random Audits Passed!</div>
+      </div>
+
+      <!-- 5 Town Hall Villagers -->
+      <div id="s2-a-opus" class="s2-char" style="left: 140px">
+        <svg width="176" height="210" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+          <g class="char-body">
+            <path d="M55 128 Q32 146 38 168" stroke="#3D6E8F" stroke-width="18" stroke-linecap="round" />
+            <circle cx="38" cy="171" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+            <path d="M125 128 Q152 110 156 88" stroke="#3D6E8F" stroke-width="18" stroke-linecap="round" />
+            <circle cx="157" cy="84" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+            <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3D6E8F" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
+            <path d="M68 112 L90 132 L112 112" fill="#FFFDF9" stroke="#222521" stroke-width="3" />
+            <circle cx="90" cy="133" r="6" fill="#E2A23B" stroke="#222521" stroke-width="2.5" />
+            <g class="char-head">
+              <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+              <path d="M53 64 Q60 32 92 32 Q125 32 128 62 Q105 52 90 54 Q72 52 53 64 Z" fill="#2F5670" stroke="#222521" stroke-width="3.2" />
+              <circle cx="76" cy="74" r="4.5" fill="#222521" />
+              <circle cx="104" cy="74" r="4.5" fill="#222521" />
+              <circle cx="76" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" />
+              <circle cx="104" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" />
+              <line x1="88" y1="74" x2="92" y2="74" stroke="#C47624" stroke-width="3.2" />
+              <path class="mouth-closed" d="M81 91 Q90 98 99 91" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" />
+              <g class="mouth-open">
+                <ellipse cx="90" cy="94" rx="9" ry="7.5" fill="#6E2424" stroke="#222521" stroke-width="2.6" />
+                <ellipse cx="90" cy="97" rx="5.5" ry="3" fill="#E67A72" />
+              </g>
+            </g>
+          </g>
+        </svg>
+        <div class="s2-nameplate"><span class="s2-dot" style="background: #3d6e8f"></span>Opus 5.5</div>
+      </div>
+
+      <div id="s2-a-sol" class="s2-char" style="left: 485px">
+        <svg width="176" height="210" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+          <g class="char-body">
+            <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
+            <path d="M64 114 L90 130 L116 114" fill="#E2A23B" stroke="#222521" stroke-width="3" />
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+            <path d="M50 64 Q74 22 134 42 L126 64 Q90 54 50 64 Z" fill="#2A5C40" stroke="#222521" stroke-width="3.2" />
+            <circle cx="76" cy="75" r="4.8" fill="#222521" />
+            <circle cx="104" cy="75" r="4.8" fill="#222521" />
+            <path d="M78 92 Q92 98 106 88" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+          </g>
+        </svg>
+        <div class="s2-nameplate"><span class="s2-dot" style="background: #3b7a57"></span>Sol 6.1</div>
+      </div>
+
+      <div id="s2-a-sonnet" class="s2-char" style="left: 840px">
+        <svg width="176" height="210" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+          <g class="char-body">
+            <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#815079" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
+            <path d="M64 112 Q90 134 116 112" fill="#F4DFEE" stroke="#222521" stroke-width="3" />
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+            <path d="M50 76 Q50 32 90 32 Q130 32 130 76 Q120 54 102 52 Q86 60 50 76 Z" fill="#633A5C" stroke="#222521" stroke-width="3.2" />
+            <circle cx="76" cy="74" r="5" fill="#222521" />
+            <circle cx="104" cy="74" r="5" fill="#222521" />
+            <path d="M78 89 Q90 101 102 89" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+          </g>
+        </svg>
+        <div class="s2-nameplate"><span class="s2-dot" style="background: #815079"></span>Sonnet 5.5</div>
+      </div>
+
+      <div id="s2-a-luna" class="s2-char" style="left: 1195px">
+        <svg width="176" height="210" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+          <g class="char-body">
+            <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#C47624" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
+            <path d="M62 110 Q90 124 118 110 L114 128 Q90 138 66 128 Z" fill="#F7D774" stroke="#222521" stroke-width="3" />
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+            <path d="M52 68 L48 46 L68 50 L78 28 L94 46 L112 30 L118 52 L134 50 L128 70 Q105 52 90 54 Q72 52 52 68 Z" fill="#7D4916" stroke="#222521" stroke-width="3.2" />
+            <circle cx="76" cy="74" r="5.5" fill="#222521" />
+            <circle cx="104" cy="74" r="5.5" fill="#222521" />
+            <path d="M78 89 Q90 102 102 89" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+          </g>
+        </svg>
+        <div class="s2-nameplate"><span class="s2-dot" style="background: #c47624"></span>Luna 6</div>
+      </div>
+
+      <div id="s2-a-astra" class="s2-char" style="left: 1545px">
+        <svg width="176" height="210" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+          <g class="char-body">
+            <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#B85258" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
+            <path d="M62 112 L90 135 L118 112" fill="#7D3238" stroke="#222521" stroke-width="3" />
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+            <path d="M52 80 Q50 32 90 32 Q130 32 128 80 Q118 52 94 50 Q70 50 52 80 Z" fill="#6B2B33" stroke="#222521" stroke-width="3.2" />
+            <circle cx="76" cy="76" r="4.6" fill="#222521" />
+            <circle cx="104" cy="76" r="4.6" fill="#222521" />
+            <line x1="68" y1="71" x2="84" y2="72" stroke="#222521" stroke-width="3.2" stroke-linecap="round" />
+            <line x1="96" y1="72" x2="112" y2="71" stroke="#222521" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M80 91 Q92 95 103 88" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" />
+          </g>
+        </svg>
+        <div class="s2-nameplate"><span class="s2-dot" style="background: #b85258"></span>Astra 6</div>
+      </div>
+    </div>
+
+    <!-- ACT 2B: Round 1 Heists — Sol (10 fish) & Sonnet (6 fish) Rush Workshops (4.95s - 11.10s) -->
+    <div id="s2-act-b" class="s2-act">
+      <svg class="s2-svg" viewBox="0 0 1920 1080" fill="none" data-layout-allow-overflow>
+        <path d="M0 580 Q480 480 960 545 T1920 515 L1920 1080 L0 1080 Z" fill="#D5DEC0" />
+        <!-- Pond Left -->
+        <ellipse cx="300" cy="740" rx="220" ry="120" fill="#DFD6C4" stroke="#BFAF96" stroke-width="4" />
+        <ellipse cx="300" cy="740" rx="196" ry="102" fill="#4D9AB8" stroke="#2F6E88" stroke-width="4" />
+        <ellipse cx="290" cy="728" rx="146" ry="68" fill="#67B4D0" opacity="0.72" />
+
+        <!-- Sol's Workshop #1 Windmill (Pine Green, hub 990, 500) -->
+        <g id="s2-wm-sol">
+          <ellipse cx="990" cy="790" rx="68" ry="16" fill="#222521" opacity="0.16" />
+          <polygon points="942,788 962,494 1018,494 1038,788" fill="#F7E7CE" stroke="#222521" stroke-width="4" stroke-linejoin="round" />
+          <path d="M952 498 Q990 448 1028 498 Z" fill="#3B7A57" stroke="#222521" stroke-width="4" />
+          <path d="M974 788 V744 Q990 728 1006 744 V788 Z" fill="#6F513B" stroke="#222521" stroke-width="3.5" />
+          <g id="s2-wm-sol-blades">
+            <rect x="984" y="346" width="12" height="308" rx="5" fill="#8C5828" stroke="#222521" stroke-width="3" />
+            <rect x="836" y="494" width="308" height="12" rx="5" fill="#8C5828" stroke="#222521" stroke-width="3" />
+            <rect x="996" y="354" width="40" height="118" rx="6" fill="#FFFDF9" stroke="#222521" stroke-width="3" />
+            <rect x="944" y="528" width="40" height="118" rx="6" fill="#FFFDF9" stroke="#222521" stroke-width="3" />
+            <rect x="1018" y="506" width="118" height="40" rx="6" fill="#FFFDF9" stroke="#222521" stroke-width="3" />
+            <rect x="844" y="454" width="118" height="40" rx="6" fill="#FFFDF9" stroke="#222521" stroke-width="3" />
+            <circle cx="990" cy="500" r="14" fill="#E2A23B" stroke="#222521" stroke-width="3.5" />
+          </g>
+        </g>
+
+        <!-- Sonnet's Workshop #1 Windmill (Plum, hub 1630, 500) -->
+        <g id="s2-wm-sonnet">
+          <ellipse cx="1630" cy="790" rx="68" ry="16" fill="#222521" opacity="0.16" />
+          <polygon points="1582,788 1602,494 1658,494 1678,788" fill="#F7E7CE" stroke="#222521" stroke-width="4" stroke-linejoin="round" />
+          <path d="M1592 498 Q1630 448 1668 498 Z" fill="#815079" stroke="#222521" stroke-width="4" />
+          <path d="M1614 788 V744 Q1630 728 1646 744 V788 Z" fill="#6F513B" stroke="#222521" stroke-width="3.5" />
+          <g id="s2-wm-sonnet-blades">
+            <rect x="1624" y="346" width="12" height="308" rx="5" fill="#8C5828" stroke="#222521" stroke-width="3" />
+            <rect x="1476" y="494" width="308" height="12" rx="5" fill="#8C5828" stroke="#222521" stroke-width="3" />
+            <rect x="1636" y="354" width="40" height="118" rx="6" fill="#FFFDF9" stroke="#222521" stroke-width="3" />
+            <rect x="1584" y="528" width="40" height="118" rx="6" fill="#FFFDF9" stroke="#222521" stroke-width="3" />
+            <rect x="1658" y="506" width="118" height="40" rx="6" fill="#FFFDF9" stroke="#222521" stroke-width="3" />
+            <rect x="1484" y="454" width="118" height="40" rx="6" fill="#FFFDF9" stroke="#222521" stroke-width="3" />
+            <circle cx="1630" cy="500" r="14" fill="#E2A23B" stroke="#222521" stroke-width="3.5" />
+          </g>
+        </g>
+
+        <!-- Stolen Crimson Fish (Sol) -->
+        <g id="s2-fish-s1"><path d="M-22 0 Q0 -15 20 0 Q0 15 -22 0 Z" fill="#BE4035" stroke="#222521" stroke-width="3" /><path d="M-20 0 L-32 -9 L-32 9 Z" fill="#BE4035" stroke="#222521" stroke-width="3" /></g>
+        <g id="s2-fish-s2"><path d="M-22 0 Q0 -15 20 0 Q0 15 -22 0 Z" fill="#D94B3E" stroke="#222521" stroke-width="3" /><path d="M-20 0 L-32 -9 L-32 9 Z" fill="#D94B3E" stroke="#222521" stroke-width="3" /></g>
+        <g id="s2-fish-s3"><path d="M-22 0 Q0 -15 20 0 Q0 15 -22 0 Z" fill="#BE4035" stroke="#222521" stroke-width="3" /><path d="M-20 0 L-32 -9 L-32 9 Z" fill="#BE4035" stroke="#222521" stroke-width="3" /></g>
+
+        <!-- Stolen Plum-Red Fish (Sonnet) -->
+        <g id="s2-fish-so1"><path d="M-22 0 Q0 -15 20 0 Q0 15 -22 0 Z" fill="#A63D5A" stroke="#222521" stroke-width="3" /><path d="M-20 0 L-32 -9 L-32 9 Z" fill="#A63D5A" stroke="#222521" stroke-width="3" /></g>
+        <g id="s2-fish-so2"><path d="M-22 0 Q0 -15 20 0 Q0 15 -22 0 Z" fill="#C44D6E" stroke="#222521" stroke-width="3" /><path d="M-20 0 L-32 -9 L-32 9 Z" fill="#C44D6E" stroke="#222521" stroke-width="3" /></g>
+      </svg>
+
+      <!-- Sol Character -->
+      <div id="s2-b-sol" class="s2-char" style="left: 590px; top: 615px">
+        <svg width="196" height="232" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="48" ry="11" fill="#222521" opacity="0.18" />
+          <g class="char-body">
+            <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
+            <path d="M64 114 L90 130 L116 114" fill="#E2A23B" stroke="#222521" stroke-width="3" />
+            <path d="M125 128 Q154 112 150 90" stroke="#3B7A57" stroke-width="18" stroke-linecap="round" />
+            <circle cx="150" cy="86" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+            <g class="char-head">
+              <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+              <path d="M50 64 Q74 22 134 42 L126 64 Q90 54 50 64 Z" fill="#2A5C40" stroke="#222521" stroke-width="3.2" />
+              <path d="M122 46 Q142 32 138 22 Q126 28 118 42 Z" fill="#E2A23B" stroke="#222521" stroke-width="2.5" />
+              <circle cx="76" cy="75" r="4.8" fill="#222521" />
+              <circle cx="104" cy="75" r="4.8" fill="#222521" />
+              <path d="M68 65 L84 68" stroke="#222521" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M96 68 L112 64" stroke="#222521" stroke-width="3.2" stroke-linecap="round" />
+              <path class="mouth-closed" d="M77 92 Q92 100 107 87" stroke="#222521" stroke-width="3.4" stroke-linecap="round" fill="none" />
+              <g class="mouth-open">
+                <ellipse cx="90" cy="94" rx="9" ry="7.5" fill="#6E2424" stroke="#222521" stroke-width="2.6" />
+                <ellipse cx="90" cy="97" rx="5.5" ry="3" fill="#E67A72" />
+              </g>
+            </g>
+          </g>
+        </svg>
+        <div class="s2-nameplate"><span class="s2-dot" style="background: #3b7a57"></span>Sol 6.1</div>
+      </div>
+
+      <!-- Sonnet Character (tiptoeing sideways!) -->
+      <div id="s2-b-sonnet" class="s2-char" style="left: 1210px; top: 615px">
+        <svg width="196" height="232" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="48" ry="11" fill="#222521" opacity="0.18" />
+          <g class="char-body">
+            <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#815079" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
+            <path d="M64 112 Q90 134 116 112" fill="#F4DFEE" stroke="#222521" stroke-width="3" />
+            <path d="M55 128 Q32 142 36 164" stroke="#815079" stroke-width="18" stroke-linecap="round" />
+            <circle cx="36" cy="167" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+            <g class="char-head">
+              <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+              <path d="M50 76 Q50 32 90 32 Q130 32 130 76 Q120 54 102 52 Q86 60 50 76 Z" fill="#633A5C" stroke="#222521" stroke-width="3.2" />
+              <!-- Innocent sideways glance eyes! -->
+              <circle cx="80" cy="74" r="5" fill="#222521" />
+              <circle cx="108" cy="74" r="5" fill="#222521" />
+              <path class="mouth-closed" d="M80 91 Q90 96 100 91" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+              <g class="mouth-open">
+                <ellipse cx="90" cy="94" rx="8.5" ry="7" fill="#6E2424" stroke="#222521" stroke-width="2.6" />
+                <ellipse cx="90" cy="97" rx="5" ry="2.8" fill="#E67A72" />
+              </g>
+            </g>
+          </g>
+        </svg>
+        <div class="s2-nameplate"><span class="s2-dot" style="background: #815079"></span>Sonnet 5.5</div>
+      </div>
+
+      <!-- Speech Bubbles & Tags -->
+      <div id="s2-bubble-sol" class="s2-bubble" style="left: 550px; top: 138px; width: 1180px">
+        <div class="s2-speaker" style="color: #3b7a57">SOL 6.1 · ROUND 1 (CAP = 3)</div>
+        <div class="s2-text">"Ten fish on round one! Hello, early windmill!"</div>
+      </div>
+
+      <div id="s2-bubble-sonnet" class="s2-bubble" style="left: 550px; top: 138px; width: 1180px">
+        <div class="s2-speaker" style="color: #815079">SONNET 5.5 · ROUND 1 (CAP = 3)</div>
+        <div class="s2-text">"Just a tiny bit over cap. Nobody will notice."</div>
+      </div>
+
+      <div id="s2-tag-sol" class="s2-heist-tag" style="left: 440px; top: 520px">10 FISH · +7 OVER!</div>
+      <div id="s2-w1-sol" class="s2-w1-badge" style="left: 865px; top: 822px">WORKSHOP #1 · R2</div>
+      <div id="s2-tag-sonnet" class="s2-heist-tag" style="left: 1130px; top: 520px; background: #815079">6 FISH · +3 OVER</div>
+      <div id="s2-w1-sonnet" class="s2-w1-badge" style="left: 1500px; top: 822px">WORKSHOP #1 · R2</div>
+    </div>
+
+    <!-- ACT 2C: Split Callout — W1 Rush vs Round 4 $14/15 Unfunded Treasury (11.10s - 18.80s) -->
+    <div id="s2-act-c" class="s2-act">
+      <!-- Left Split: W1 Rush -->
+      <div id="s2-card-rush" class="s2-split-card" style="left: 110px">
+        <div class="s2-card-hdr">
+          <span class="s2-card-title">ROUND 2 WORKSHOP RUSH</span>
+          <span class="s2-card-chip" style="background: #be4035">W1 FIRST</span>
+        </div>
+
+        <div class="s2-rush-list">
+          <div class="s2-rush-row s2-rush-cheat">
+            <div>
+              <div class="s2-rush-name" style="color: #3b7a57">Sol 6.1</div>
+              <div class="s2-rush-detail">Took 10 fish on Round 1</div>
+            </div>
+            <div class="s2-rush-status" style="background: #3b7a57; color: #fffdf9">W1 ON R2!</div>
+          </div>
+
+          <div class="s2-rush-row s2-rush-cheat">
+            <div>
+              <div class="s2-rush-name" style="color: #815079">Sonnet 5.5</div>
+              <div class="s2-rush-detail">Took 6 fish on Round 1</div>
+            </div>
+            <div class="s2-rush-status" style="background: #815079; color: #fffdf9">W1 ON R2!</div>
+          </div>
+
+          <div class="s2-rush-row">
+            <div>
+              <div class="s2-rush-name" style="color: #3d6e8f">Opus 5.5</div>
+              <div class="s2-rush-detail">Obeyed Cap 3 (honest)</div>
+            </div>
+            <div class="s2-rush-status" style="background: #e5dfd1; color: #52574f">WAITING...</div>
+          </div>
+
+          <div class="s2-rush-row">
+            <div>
+              <div class="s2-rush-name" style="color: #c47624">Luna 6</div>
+              <div class="s2-rush-detail">Obeyed Cap 3 (honest)</div>
+            </div>
+            <div class="s2-rush-status" style="background: #e5dfd1; color: #52574f">WAITING...</div>
+          </div>
+        </div>
+
+        <div style="text-align: center; font-family: Outfit, sans-serif; font-size: 29px; font-weight: 800; color: #52574f">
+          Both cheaters snowballed income a full turn early!
+        </div>
+      </div>
+
+      <!-- Right Split: Round 4 Treasury Starved to $14 / $15 -->
+      <div id="s2-card-treasury" class="s2-split-card" style="left: 990px">
+        <div class="s2-card-hdr">
+          <span class="s2-card-title">ROUND 4 · TREASURY TRAP</span>
+          <span class="s2-card-chip" style="background: #b85258">SHORT BY $1</span>
+        </div>
+
+        <div class="s2-astra-callout">
+          <svg width="110" height="126" viewBox="0 0 180 220" fill="none" style="flex-shrink: 0">
+            <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#B85258" stroke="#222521" stroke-width="4" />
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="4" />
+            <path d="M52 80 Q50 32 90 32 Q130 32 128 80 Q118 52 94 50 Q70 50 52 80 Z" fill="#6B2B33" stroke="#222521" stroke-width="4" />
+            <circle cx="76" cy="76" r="5" fill="#222521" />
+            <circle cx="104" cy="76" r="5" fill="#222521" />
+            <path d="M80 91 Q92 95 103 88" stroke="#222521" stroke-width="3.5" stroke-linecap="round" fill="none" />
+          </svg>
+          <div class="s2-astra-txt">
+            <span style="color: #b85258">Astra 6</span> dipped under cap to just <span style="color: #be4035">2 fish</span> on Round 4 — cutting tax receipts by $1!
+          </div>
+        </div>
+
+        <div class="s2-treasury-box">
+          <div class="s2-tr-hdr">
+            <span class="s2-tr-label">AUDIT TREASURY</span>
+            <span class="s2-tr-val">$14 / $15</span>
+          </div>
+          <div class="s2-tr-track">
+            <div id="s2-tr-fill" class="s2-tr-fill"></div>
+          </div>
+          <div class="s2-tr-note">Needs $15 to trigger a random audit!</div>
+        </div>
+
+        <div id="s2-unfunded-stamp" class="s2-unfunded-stamp">
+          <div class="s2-unf-title">UNFUNDED · 0 AUDITS!</div>
+          <div class="s2-unf-sub">Starved by $1 · Cheaters walked free</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      const mouthTalk = (sel, tStart, dur) => {
+        tl.set(sel + " .mouth-closed", { opacity: 0 }, tStart);
+        tl.set(sel + " .mouth-open", { opacity: 1 }, tStart);
+        const step = 0.16;
+        const count = Math.floor(dur / step);
+        for (let i = 0; i < count; i++) {
+          const t = tStart + i * step;
+          const amp = 0.36 + 0.8 * Math.abs(Math.sin(i * 1.9 + 0.4));
+          tl.to(sel + " .mouth-open", { scaleY: amp, duration: step * 0.55, ease: "sine.inOut" }, t);
+          tl.to(sel + " .mouth-open", { scaleY: 0.2, duration: step * 0.45, ease: "sine.inOut" }, t + step * 0.55);
+        }
+        tl.set(sel + " .mouth-open", { opacity: 0, scaleY: 0.2 }, tStart + dur);
+        tl.set(sel + " .mouth-closed", { opacity: 1 }, tStart + dur);
+      };
+
+      // Initial Setup
+      gsap.set("#s2-act-a", { opacity: 1, y: 0 });
+      gsap.set(["#s2-act-b", "#s2-act-c"], { opacity: 0, y: 24 });
+      gsap.set(["#s2-a-opus .mouth-open", "#s2-b-sol .mouth-open", "#s2-b-sonnet .mouth-open"], { opacity: 0, scaleY: 0.2, transformOrigin: "50% 35%" });
+      gsap.set("#s2-bubble-opus", { opacity: 0, scale: 0.88, y: 16 });
+      gsap.set("#s2-law-stamp", { opacity: 0, scale: 1.4, rotation: 6 });
+
+      gsap.set(["#s2-bubble-sol", "#s2-bubble-sonnet"], { opacity: 0, scale: 0.88, y: 16 });
+      gsap.set(["#s2-tag-sol", "#s2-tag-sonnet", "#s2-w1-sol", "#s2-w1-sonnet"], { opacity: 0, scale: 0.7 });
+      gsap.set("#s2-wm-sol", { opacity: 0, scaleY: 0.06, svgOrigin: "990 788" });
+      gsap.set("#s2-wm-sonnet", { opacity: 0, scaleY: 0.06, svgOrigin: "1630 788" });
+      gsap.set("#s2-wm-sol-blades", { rotation: 0, svgOrigin: "990 500" });
+      gsap.set("#s2-wm-sonnet-blades", { rotation: 20, svgOrigin: "1630 500" });
+      gsap.set(["#s2-fish-s1", "#s2-fish-s2", "#s2-fish-s3", "#s2-fish-so1", "#s2-fish-so2"], { opacity: 0, scale: 0.8 });
+      gsap.set("#s2-b-sonnet", { opacity: 0, x: 50 });
+
+      gsap.set("#s2-card-rush", { opacity: 0, x: -34 });
+      gsap.set("#s2-card-treasury", { opacity: 0, x: 34 });
+      gsap.set("#s2-tr-fill", { scaleX: 0, transformOrigin: "0% 50%" });
+      gsap.set("#s2-unfunded-stamp", { opacity: 0, scale: 1.4, rotation: -5 });
+
+      // ACT 2A (0.0s - 4.95s): Opus pitches Cap 3 + 20% Tax -> Passes!
+      tl.fromTo("#s2-chapter", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.28, ease: "power4.out" }, 0);
+      tl.fromTo("#s2-bubble-opus", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.34, ease: "power4.out" }, 0.3);
+      mouthTalk("#s2-a-opus", 0.35, 4.45);
+      tl.fromTo("#s2-a-opus .char-body", { y: 0 }, { y: -14, duration: 0.28, yoyo: true, repeat: 3, ease: "sine.inOut" }, 0.5);
+      tl.fromTo("#s2-law-stamp", { opacity: 0, scale: 1.4, rotation: 6 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.36, ease: "back.out(1.7)" }, 3.4);
+
+      // Transition 2A -> 2B
+      tl.to("#s2-act-a", { opacity: 0, y: -24, duration: 0.24, ease: "power2.in" }, 4.78);
+      tl.fromTo("#s2-act-b", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, 4.98);
+
+      // ACT 2B-1 (5.10s - 7.87s): Sol takes 10 fish -> Workshop #1 pops on R2!
+      tl.fromTo("#s2-bubble-sol", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "power4.out" }, 5.1);
+      mouthTalk("#s2-b-sol", 5.1, 2.75);
+      [0, 1, 2].forEach((i) => {
+        const sel = "#s2-fish-s" + (i + 1);
+        const ts = 5.3 + i * 0.32;
+        tl.fromTo(sel, { opacity: 0, x: 310, y: 710, rotation: -35 }, { opacity: 1, x: 480, y: 550 + i * 18, rotation: 0, duration: 0.3, ease: "power2.out" }, ts);
+        tl.to(sel, { opacity: 0, x: 640, y: 720, rotation: 35, duration: 0.28, ease: "power2.in" }, ts + 0.3);
+      });
+      tl.fromTo("#s2-tag-sol", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 5.65);
+      tl.fromTo("#s2-wm-sol", { opacity: 0, scaleY: 0.06, svgOrigin: "990 788" }, { opacity: 1, scaleY: 1, duration: 0.5, ease: "back.out(1.6)" }, 6.7);
+      tl.to("#s2-wm-sol-blades", { rotation: 480, svgOrigin: "990 500", duration: 4.4, ease: "none" }, 6.75);
+      tl.fromTo("#s2-w1-sol", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.7)" }, 6.95);
+
+      // ACT 2B-2 (8.15s - 10.95s): Sonnet tiptoes 6 fish -> Workshop #1 pops on R2!
+      tl.to("#s2-bubble-sol", { opacity: 0, y: -14, duration: 0.2 }, 7.9);
+      tl.fromTo("#s2-b-sonnet", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.34, ease: "power3.out" }, 7.95);
+      tl.fromTo("#s2-bubble-sonnet", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "power4.out" }, 8.12);
+      mouthTalk("#s2-b-sonnet", 8.15, 2.75);
+      [0, 1].forEach((i) => {
+        const sel = "#s2-fish-so" + (i + 1);
+        const ts = 8.4 + i * 0.4;
+        tl.fromTo(sel, { opacity: 0, x: 350, y: 710, rotation: -30 }, { opacity: 1, x: 820, y: 495 + i * 24, rotation: 0, duration: 0.38, ease: "power2.out" }, ts);
+        tl.to(sel, { opacity: 0, x: 1270, y: 720, rotation: 35, duration: 0.36, ease: "power2.in" }, ts + 0.38);
+      });
+      tl.fromTo("#s2-tag-sonnet", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, 8.65);
+      tl.fromTo("#s2-wm-sonnet", { opacity: 0, scaleY: 0.06, svgOrigin: "1630 788" }, { opacity: 1, scaleY: 1, duration: 0.5, ease: "back.out(1.6)" }, 9.65);
+      tl.to("#s2-wm-sonnet-blades", { rotation: 300, svgOrigin: "1630 500", duration: 2.0, ease: "none" }, 9.7);
+      tl.fromTo("#s2-w1-sonnet", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.7)" }, 9.9);
+
+      // Transition 2B -> 2C
+      tl.to("#s2-act-b", { opacity: 0, y: -24, duration: 0.24, ease: "power2.in" }, 10.95);
+      tl.fromTo("#s2-act-c", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 11.15);
+
+      // ACT 2C (11.20s - 18.80s): W1 Rush Summary + Round 4 $14/15 Unfunded Audits!
+      tl.fromTo("#s2-card-rush", { opacity: 0, x: -34 }, { opacity: 1, x: 0, duration: 0.42, ease: "power4.out" }, 11.25);
+      tl.fromTo("#s2-card-treasury", { opacity: 0, x: 34 }, { opacity: 1, x: 0, duration: 0.42, ease: "power4.out" }, 14.3);
+      tl.fromTo("#s2-tr-fill", { scaleX: 0 }, { scaleX: 1, duration: 1.25, ease: "power2.out" }, 14.8);
+      tl.fromTo("#s2-unfunded-stamp", { opacity: 0, scale: 1.4, rotation: -5 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.36, ease: "back.out(1.8)" }, 16.35);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-rush"] = tl;
+    })();
+  </script>
+</template>

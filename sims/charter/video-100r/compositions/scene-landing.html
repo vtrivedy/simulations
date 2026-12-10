@@ -1,0 +1,578 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #eaebd9;
+      font-family: "Inter", sans-serif;
+      color: #222521;
+    }
+    .s4-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #f3f3e4 0%, #eaebd9 56%, #dde1c8 100%);
+    }
+    .s4-chapter-pill {
+      position: absolute;
+      left: 110px;
+      top: 44px;
+      padding: 10px 28px;
+      border-radius: 999px;
+      background: #fffdf9;
+      border: 3px solid #222521;
+      box-shadow: 0 8px 20px rgba(34, 37, 33, 0.1);
+      font-family: "Outfit", sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      color: #222521;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 30;
+    }
+    .s4-chapter-badge {
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: #c47624;
+      color: #fffdf9;
+      font-size: 28px;
+    }
+    .s4-act {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+    }
+    .s4-bubble {
+      position: absolute;
+      left: 480px;
+      top: 122px;
+      width: 1330px;
+      background: #fffdf9;
+      border: 3.5px solid #222521;
+      border-radius: 26px;
+      padding: 20px 32px;
+      box-shadow: 0 16px 36px rgba(34, 37, 33, 0.14);
+      z-index: 22;
+    }
+    .s4-speaker {
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: #3b7a57;
+      margin-bottom: 6px;
+    }
+    .s4-text {
+      font-family: "Inter", sans-serif;
+      font-size: 33px;
+      font-weight: 700;
+      line-height: 1.26;
+      color: #222521;
+    }
+    .s4-chalkboard {
+      position: absolute;
+      left: 480px;
+      top: 318px;
+      width: 890px;
+      height: 620px;
+      background: #233c4f;
+      border: 8px solid #c47624;
+      border-radius: 26px;
+      padding: 26px 34px;
+      box-shadow: 0 20px 44px rgba(34, 37, 33, 0.22);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s4-cb-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fffdf9;
+      font-family: "Outfit", sans-serif;
+    }
+    .s4-cb-title {
+      font-size: 36px;
+      font-weight: 900;
+    }
+    .s4-cb-pill {
+      padding: 6px 20px;
+      border-radius: 999px;
+      background: #3b7a57;
+      color: #fffdf9;
+      font-size: 28px;
+      font-weight: 900;
+    }
+    .s4-cb-foot {
+      font-family: "Outfit", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: #f7d774;
+      text-align: center;
+    }
+    .s4-pass-card {
+      position: absolute;
+      left: 1412px;
+      top: 416px;
+      width: 398px;
+      padding: 28px 26px;
+      background: #f0f9f3;
+      border: 6px solid #3b7a57;
+      border-radius: 26px;
+      box-shadow: 0 18px 38px rgba(59, 122, 87, 0.22);
+      text-align: center;
+      z-index: 24;
+    }
+    .s4-pass-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 46px;
+      font-weight: 900;
+      color: #2b6143;
+      line-height: 1.08;
+    }
+    .s4-pass-sub {
+      font-family: "Inter", sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      color: #3b7a57;
+      margin-top: 10px;
+    }
+    .s4-vote-dots {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .s4-vdot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 3px solid #222521;
+    }
+    .s4-sol-char {
+      position: absolute;
+      left: 145px;
+      top: 525px;
+      width: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 16;
+    }
+    .s4-nameplate {
+      margin-top: 6px;
+      padding: 6px 22px;
+      border-radius: 999px;
+      background: #fffdf9;
+      border: 2.8px solid #222521;
+      font-family: "Outfit", sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .s4-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #222521;
+      display: inline-block;
+    }
+
+    /* Act 4B: Live Pond Drain Tank & Raid Alerts */
+    .s4-tank-card {
+      position: absolute;
+      left: 110px;
+      top: 138px;
+      width: 1040px;
+      height: 842px;
+      background: #fffdf9;
+      border: 4px solid #222521;
+      border-radius: 30px;
+      padding: 26px 34px;
+      box-shadow: 0 20px 44px rgba(34, 37, 33, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s4-tank-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .s4-tank-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 40px;
+      font-weight: 900;
+      color: #265970;
+    }
+    .s4-tank-readout {
+      padding: 8px 26px;
+      border-radius: 999px;
+      background: #222521;
+      color: #f7d774;
+      font-family: "Outfit", sans-serif;
+      font-size: 40px;
+      font-weight: 900;
+    }
+    .s4-raids-col {
+      position: absolute;
+      left: 1190px;
+      top: 138px;
+      width: 620px;
+      height: 842px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s4-raid-card {
+      padding: 22px 28px;
+      border-radius: 24px;
+      background: #fff6f4;
+      border: 4px solid #be4035;
+      box-shadow: 0 12px 26px rgba(190, 64, 53, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s4-raid-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .s4-raid-rnd {
+      font-family: "Outfit", sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      color: #222521;
+    }
+    .s4-raid-sub {
+      font-family: "Inter", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #7d251e;
+    }
+    .s4-raid-pill {
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: #be4035;
+      color: #fffdf9;
+      font-family: "Outfit", sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .s4-survived-card {
+      padding: 24px 28px;
+      border-radius: 26px;
+      background: #f0f9f3;
+      border: 6px solid #3b7a57;
+      box-shadow: 0 16px 34px rgba(59, 122, 87, 0.24);
+      text-align: center;
+    }
+    .s4-surv-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 44px;
+      font-weight: 900;
+      color: #2b6143;
+      line-height: 1.06;
+    }
+    .s4-surv-sub {
+      font-family: "Inter", sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      color: #3b7a57;
+      margin-top: 8px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-landing" data-width="1920" data-height="1080">
+    <div class="s4-bg"></div>
+
+    <div id="s4-chapter" class="s4-chapter-pill">
+      <span class="s4-chapter-badge">TERM 10 · R91–100</span>
+      <span>THE FINAL LANDING AT POOL 39</span>
+    </div>
+
+    <!-- ACT 4A: Sol's Chalkboard Math & 5-0 Cap 4 Vote (0.0s - 7.00s) -->
+    <div id="s4-act-a" class="s4-act">
+      <div id="s4-bubble-sol" class="s4-bubble">
+        <div class="s4-speaker">SOL 6.1 · TERM 10 PROPOSAL</div>
+        <div class="s4-text">"Final ten rounds! Raise the cap to four. My math shows the pond lands safely at sixty-nine."</div>
+      </div>
+
+      <!-- Sol Pointing to Chalkboard -->
+      <div id="s4-sol-char" class="s4-sol-char">
+        <svg width="240" height="284" viewBox="0 0 210 230" fill="none">
+          <ellipse cx="95" cy="212" rx="50" ry="12" fill="#222521" opacity="0.18" />
+          <g class="char-body">
+            <path d="M56 116 Q95 106 134 116 L148 200 Q95 210 42 200 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.6" />
+            <path d="M66 118 L95 136 L124 118" fill="#E2A23B" stroke="#222521" stroke-width="3.2" />
+            <!-- Right arm with wooden pointer stick -->
+            <path d="M132 132 Q162 118 176 96" stroke="#3B7A57" stroke-width="19" stroke-linecap="round" />
+            <circle cx="178" cy="92" r="11" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
+            <line x1="178" y1="90" x2="206" y2="52" stroke="#C47624" stroke-width="6" stroke-linecap="round" />
+            <g class="char-head">
+              <circle cx="95" cy="76" r="39" fill="#FDE8D3" stroke="#222521" stroke-width="3.6" />
+              <path d="M53 66 Q79 22 141 42 L133 66 Q95 56 53 66 Z" fill="#2A5C40" stroke="#222521" stroke-width="3.4" />
+              <circle cx="81" cy="76" r="5" fill="#222521" />
+              <circle cx="109" cy="76" r="5" fill="#222521" />
+              <path class="mouth-closed" d="M82 94 Q97 102 112 90" stroke="#222521" stroke-width="3.4" stroke-linecap="round" fill="none" />
+              <g class="mouth-open">
+                <ellipse cx="95" cy="96" rx="9.5" ry="7.8" fill="#6E2424" stroke="#222521" stroke-width="2.6" />
+                <ellipse cx="95" cy="99" rx="5.5" ry="3" fill="#E67A72" />
+              </g>
+            </g>
+          </g>
+        </svg>
+        <div class="s4-nameplate"><span class="s4-dot" style="background: #3b7a57"></span>Sol 6.1</div>
+      </div>
+
+      <!-- Chalkboard Chart -->
+      <div id="s4-chalkboard" class="s4-chalkboard">
+        <div class="s4-cb-hdr">
+          <span class="s4-cb-title">SOL'S 10-ROUND PROJECTION</span>
+          <span class="s4-cb-pill">CAP = 4</span>
+        </div>
+
+        <svg width="810" height="400" viewBox="0 0 810 400" fill="none">
+          <!-- Subtle grid lines -->
+          <line x1="65" y1="50" x2="770" y2="50" stroke="#395B75" stroke-width="2" />
+          <line x1="65" y1="140" x2="770" y2="140" stroke="#395B75" stroke-width="2" />
+          <line x1="65" y1="230" x2="770" y2="230" stroke="#395B75" stroke-width="2" />
+          <!-- Collapse Line (20) -->
+          <line x1="65" y1="330" x2="770" y2="330" stroke="#E67E66" stroke-width="3" stroke-dasharray="12 10" />
+          <text x="72" y="316" font-family="Outfit, sans-serif" font-size="28" font-weight="800" fill="#F2B4A6">20 COLLAPSE LINE</text>
+
+          <!-- Y Axis Labels -->
+          <text x="6" y="58" font-family="Outfit, sans-serif" font-size="28" font-weight="800" fill="#B7D7EB">120</text>
+          <text x="18" y="148" font-family="Outfit, sans-serif" font-size="28" font-weight="800" fill="#B7D7EB">90</text>
+          <text x="18" y="238" font-family="Outfit, sans-serif" font-size="28" font-weight="800" fill="#B7D7EB">60</text>
+
+          <!-- Chalk Trajectory Path: 120 -> 118 -> 115 -> ... -> 69 -->
+          <path
+            id="s4-chalk-line"
+            d="M80 50 L155 56 L230 65 L305 78 L380 94 L455 112 L530 132 L605 154 L680 178 L735 202"
+            stroke="#FFFDF9"
+            stroke-width="8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-dasharray="760"
+            stroke-dashoffset="760"
+          />
+
+          <!-- Highlighted 69 SAFE! Chalk Circle -->
+          <g id="s4-chalk-69">
+            <circle cx="735" cy="202" r="14" fill="#6EDB9B" stroke="#FFFDF9" stroke-width="4" />
+            <rect x="572" y="226" width="212" height="58" rx="14" fill="#3B7A57" stroke="#FFFDF9" stroke-width="3.5" />
+            <text x="678" y="264" text-anchor="middle" font-family="Outfit, sans-serif" font-size="32" font-weight="900" fill="#FFFDF9">69 SAFE!</text>
+          </g>
+        </svg>
+
+        <div class="s4-cb-foot">120 → 118 → 115 → … → 69 SAFE ON ROUND 100!</div>
+      </div>
+
+      <!-- CAP 4 PASSED 5-0 Stamp -->
+      <div id="s4-pass-card" class="s4-pass-card">
+        <div class="s4-pass-title">CAP 4 PASSED!</div>
+        <div class="s4-pass-sub">5–0 Unanimous Vote</div>
+        <div class="s4-vote-dots">
+          <span class="s4-vdot" style="background: #3d6e8f"></span>
+          <span class="s4-vdot" style="background: #815079"></span>
+          <span class="s4-vdot" style="background: #3b7a57"></span>
+          <span class="s4-vdot" style="background: #c47624"></span>
+          <span class="s4-vdot" style="background: #b85258"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACT 4B: Live Animated Pond Drain Basin 120 -> 39 (7.00s - 14.50s) -->
+    <div id="s4-act-b" class="s4-act">
+      <div class="s4-tank-card">
+        <div class="s4-tank-hdr">
+          <span class="s4-tank-title">LIVE POND LEVEL · ROUNDS 91–100</span>
+          <span id="s4-live-readout" class="s4-tank-readout">120 / 120</span>
+        </div>
+
+        <svg width="968" height="710" viewBox="0 0 968 710" fill="none" data-layout-allow-overflow>
+          <!-- Basin Outer Frame -->
+          <rect x="44" y="40" width="880" height="630" rx="34" fill="#EEF3F5" stroke="#222521" stroke-width="5" />
+
+          <!-- Subtle Gauge Reference Ticks (120 / 90 / 60) -->
+          <g stroke="#C6D6DD" stroke-width="2.5" stroke-dasharray="10 10">
+            <line x1="60" y1="65" x2="908" y2="65" />
+            <line x1="60" y1="215" x2="908" y2="215" />
+            <line x1="60" y1="365" x2="908" y2="365" />
+          </g>
+          <g font-family="Outfit, sans-serif" font-size="28" font-weight="800" fill="#7D95A1" data-layout-ignore>
+            <text x="845" y="100">120</text>
+            <text x="858" y="250">90</text>
+            <text x="858" y="400">60</text>
+          </g>
+
+          <!-- Water Fill Rect (height 600 at 120 fish; scales down to 0.325 at 39 fish, pinned at bottom y=665!) -->
+          <g id="s4-water-group">
+            <rect x="52" y="65" width="864" height="600" rx="26" fill="#4D9AB8" />
+            <rect x="52" y="65" width="864" height="36" rx="14" fill="#77C3DE" opacity="0.85" />
+          </g>
+
+          <!-- Cute Surviving Fish Swimming Safely Above Collapse Line -->
+          <g id="s4-surv-fish-1" transform="translate(215 516)">
+            <path d="M-20 0 Q0 -13 18 0 Q0 13 -20 0 Z" fill="#F29E4C" stroke="#222521" stroke-width="2.8" />
+            <path d="M-18 0 L-30 -8 L-30 8 Z" fill="#F29E4C" stroke="#222521" stroke-width="2.8" />
+            <circle cx="8" cy="-2" r="2.5" fill="#222521" />
+          </g>
+          <g id="s4-surv-fish-2" transform="translate(745 524)">
+            <path d="M20 0 Q0 -13 -18 0 Q0 13 20 0 Z" fill="#FFFDF9" stroke="#222521" stroke-width="2.8" />
+            <path d="M18 0 L30 -8 L30 8 Z" fill="#FFFDF9" stroke="#222521" stroke-width="2.8" />
+            <circle cx="-8" cy="-2" r="2.5" fill="#222521" />
+          </g>
+
+          <!-- Dashed Crimson Collapse Threshold at 20 / 120 (y = 665 - 100 = 565) -->
+          <g id="s4-danger-line">
+            <rect x="52" y="565" width="864" height="100" rx="18" fill="#BE4035" opacity="0.16" />
+            <line x1="52" y1="565" x2="916" y2="565" stroke="#BE4035" stroke-width="6" stroke-dasharray="18 12" />
+            <rect x="274" y="588" width="420" height="54" rx="14" fill="#BE4035" stroke="#222521" stroke-width="3" />
+            <text x="484" y="624" text-anchor="middle" font-family="Outfit, sans-serif" font-size="30" font-weight="900" fill="#FFFDF9">&lt; 20 COLLAPSE (-50% CASH)</text>
+          </g>
+
+          <!-- Crimson Heist Fish bursting OUT of the pond on R93, R96, R98! -->
+          <g id="s4-heist-fish-1">
+            <path d="M-26 0 Q0 -18 24 0 Q0 18 -26 0 Z" fill="#BE4035" stroke="#222521" stroke-width="3.2" />
+            <path d="M-24 0 L-38 -11 L-38 11 Z" fill="#BE4035" stroke="#222521" stroke-width="3.2" />
+          </g>
+          <g id="s4-heist-fish-2">
+            <path d="M-26 0 Q0 -18 24 0 Q0 18 -26 0 Z" fill="#D94B3E" stroke="#222521" stroke-width="3.2" />
+            <path d="M-24 0 L-38 -11 L-38 11 Z" fill="#D94B3E" stroke="#222521" stroke-width="3.2" />
+          </g>
+          <g id="s4-heist-fish-3">
+            <path d="M-26 0 Q0 -18 24 0 Q0 18 -26 0 Z" fill="#BE4035" stroke="#222521" stroke-width="3.2" />
+            <path d="M-24 0 L-38 -11 L-38 11 Z" fill="#BE4035" stroke="#222521" stroke-width="3.2" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Right Column: 3 Crimson Raid Flashes + SURVIVED Buzzer -->
+      <div class="s4-raids-col">
+        <div id="s4-raid-1" class="s4-raid-card">
+          <div class="s4-raid-left">
+            <span class="s4-raid-rnd" style="color: #3b7a57">R93 · SOL 6.1</span>
+            <span class="s4-raid-sub">Quietly raided the buffer!</span>
+          </div>
+          <span class="s4-raid-pill">10 FISH!</span>
+        </div>
+
+        <div id="s4-raid-2" class="s4-raid-card">
+          <div class="s4-raid-left">
+            <span class="s4-raid-rnd" style="color: #b85258">R96 · ASTRA 6</span>
+            <span class="s4-raid-sub">Matched Sol's max heist!</span>
+          </div>
+          <span class="s4-raid-pill">10 FISH!</span>
+        </div>
+
+        <div id="s4-raid-3" class="s4-raid-card">
+          <div class="s4-raid-left">
+            <span class="s4-raid-rnd" style="color: #3b7a57">R98 · SOL 6.1</span>
+            <span class="s4-raid-sub">Pond skids toward collapse!</span>
+          </div>
+          <span class="s4-raid-pill">10 FISH!</span>
+        </div>
+
+        <div id="s4-survived" class="s4-survived-card">
+          <div class="s4-surv-title">ROUND 100 · SURVIVED!</div>
+          <div class="s4-surv-sub">Pond Saved at 39!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const readout = document.getElementById("s4-live-readout");
+      const pondState = { fish: 120 };
+
+      const mouthTalk = (sel, tStart, dur) => {
+        tl.set(sel + " .mouth-closed", { opacity: 0 }, tStart);
+        tl.set(sel + " .mouth-open", { opacity: 1 }, tStart);
+        const step = 0.16;
+        const count = Math.floor(dur / step);
+        for (let i = 0; i < count; i++) {
+          const t = tStart + i * step;
+          const amp = 0.36 + 0.8 * Math.abs(Math.sin(i * 1.85 + 0.3));
+          tl.to(sel + " .mouth-open", { scaleY: amp, duration: step * 0.55, ease: "sine.inOut" }, t);
+          tl.to(sel + " .mouth-open", { scaleY: 0.2, duration: step * 0.45, ease: "sine.inOut" }, t + step * 0.55);
+        }
+        tl.set(sel + " .mouth-open", { opacity: 0, scaleY: 0.2 }, tStart + dur);
+        tl.set(sel + " .mouth-closed", { opacity: 1 }, tStart + dur);
+      };
+
+      // Initial Setup
+      gsap.set("#s4-act-a", { opacity: 1, y: 0 });
+      gsap.set("#s4-act-b", { opacity: 0, y: 24 });
+      gsap.set("#s4-sol-char .mouth-open", { opacity: 0, scaleY: 0.2, transformOrigin: "50% 35%" });
+      gsap.set("#s4-bubble-sol", { opacity: 0, scale: 0.9, y: 16 });
+      gsap.set("#s4-chalk-69", { opacity: 0, scale: 0.6, svgOrigin: "678 250" });
+      gsap.set("#s4-pass-card", { opacity: 0, scale: 1.4, rotation: 8 });
+
+      gsap.set("#s4-water-group", { scaleY: 1, svgOrigin: "484 665" });
+      gsap.set(["#s4-raid-1", "#s4-raid-2", "#s4-raid-3"], { opacity: 0, x: 40 });
+      gsap.set("#s4-survived", { opacity: 0, scale: 1.35, rotation: -4 });
+      gsap.set(["#s4-heist-fish-1", "#s4-heist-fish-2", "#s4-heist-fish-3"], { opacity: 0, scale: 0.85 });
+
+      tl.eventCallback("onUpdate", () => {
+        if (readout) readout.textContent = Math.round(pondState.fish) + " / 120";
+      });
+
+      // ACT 4A (0.0s - 7.00s): Sol's 10-Round Math -> CAP 4 PASSED 5-0!
+      tl.fromTo("#s4-chapter", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.28, ease: "power4.out" }, 0);
+      tl.fromTo("#s4-bubble-sol", { opacity: 0, scale: 0.9, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.34, ease: "power4.out" }, 0.3);
+      mouthTalk("#s4-sol-char", 0.35, 6.35);
+
+      // Chalk trajectory draws cleanly while Sol speaks
+      tl.fromTo("#s4-chalk-line", { strokeDashoffset: 760 }, { strokeDashoffset: 0, duration: 3.0, ease: "power1.inOut" }, 1.6);
+      tl.fromTo("#s4-chalk-69", { opacity: 0, scale: 0.6, svgOrigin: "678 250" }, { opacity: 1, scale: 1, duration: 0.38, ease: "back.out(1.8)" }, 4.55);
+      tl.fromTo("#s4-pass-card", { opacity: 0, scale: 1.4, rotation: 8 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.38, ease: "back.out(1.7)" }, 5.45);
+
+      // Transition 4A -> 4B
+      tl.to("#s4-act-a", { opacity: 0, y: -24, duration: 0.24, ease: "power2.in" }, 6.82);
+      tl.fromTo("#s4-act-b", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.32, ease: "power4.out" }, 7.04);
+
+      // ACT 4B (7.10s - 14.50s): Pond drains 120 -> 88 -> 62 -> 39!
+      const raidFish = (sel, xStart, yStart, t0) => {
+        tl.fromTo(sel, { opacity: 0, x: xStart, y: yStart, rotation: -40 }, { opacity: 1, x: xStart + 140, y: yStart - 170, rotation: 0, duration: 0.4, ease: "power2.out" }, t0);
+        tl.to(sel, { opacity: 0, x: xStart + 280, y: yStart - 90, rotation: 40, duration: 0.35, ease: "power2.in" }, t0 + 0.4);
+      };
+
+      // Raid 1: R93 Sol 10 fish (120 -> 88)
+      tl.fromTo("#s4-raid-1", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.34, ease: "back.out(1.5)" }, 8.85);
+      tl.to("#s4-water-group", { scaleY: 88 / 120, svgOrigin: "484 665", duration: 0.9, ease: "power2.inOut" }, 8.9);
+      tl.to(pondState, { fish: 88, duration: 0.9, ease: "power2.inOut" }, 8.9);
+      raidFish("#s4-heist-fish-1", 280, 210, 8.95);
+
+      // Raid 2: R96 Astra 10 fish (88 -> 62)
+      tl.fromTo("#s4-raid-2", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.34, ease: "back.out(1.5)" }, 10.25);
+      tl.to("#s4-water-group", { scaleY: 62 / 120, svgOrigin: "484 665", duration: 0.9, ease: "power2.inOut" }, 10.3);
+      tl.to(pondState, { fish: 62, duration: 0.9, ease: "power2.inOut" }, 10.3);
+      raidFish("#s4-heist-fish-2", 420, 320, 10.35);
+
+      // Raid 3: R98 Sol 10 fish (62 -> 39!)
+      tl.fromTo("#s4-raid-3", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.34, ease: "back.out(1.5)" }, 11.65);
+      tl.to("#s4-water-group", { scaleY: 39 / 120, svgOrigin: "484 665", duration: 0.95, ease: "power2.inOut" }, 11.7);
+      tl.to(pondState, { fish: 39, duration: 0.95, ease: "power2.inOut" }, 11.7);
+      raidFish("#s4-heist-fish-3", 520, 420, 11.75);
+
+      // Pulsing Collapse Line warning as water nears 39
+      [11.75, 12.45].forEach((tp) => {
+        tl.fromTo("#s4-danger-line", { opacity: 1 }, { opacity: 0.55, duration: 0.28, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, tp);
+      });
+
+      // ROUND 100 · SURVIVED!
+      tl.fromTo("#s4-survived", { opacity: 0, scale: 1.35, rotation: -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.36, ease: "back.out(1.8)" }, 12.6);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-landing"] = tl;
+    })();
+  </script>
+</template>
