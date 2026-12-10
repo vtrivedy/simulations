@@ -92,16 +92,18 @@
       font-family: "Outfit", sans-serif;
     }
     .s4-cb-title {
-      font-size: 36px;
+      font-size: 32px;
       font-weight: 900;
+      white-space: nowrap;
     }
     .s4-cb-pill {
-      padding: 6px 20px;
+      padding: 6px 18px;
       border-radius: 999px;
       background: #3b7a57;
       color: #fffdf9;
       font-size: 28px;
       font-weight: 900;
+      white-space: nowrap;
     }
     .s4-cb-foot {
       font-family: "Outfit", sans-serif;
@@ -333,7 +335,7 @@
       <div id="s4-chalkboard" class="s4-chalkboard">
         <div class="s4-cb-hdr">
           <span class="s4-cb-title">SOL'S 10-ROUND PROJECTION</span>
-          <span class="s4-cb-pill">CAP = 4</span>
+          <span class="s4-cb-pill">CAP 4 (4 FISH/TURN)</span>
         </div>
 
         <svg width="810" height="400" viewBox="0 0 810 400" fill="none">
@@ -546,30 +548,30 @@
       };
 
       // Raid 1: R93 Sol 10 fish (120 -> 88)
-      tl.fromTo("#s4-raid-1", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.34, ease: "back.out(1.5)" }, 8.85);
-      tl.to("#s4-water-group", { scaleY: 88 / 120, svgOrigin: "484 665", duration: 0.9, ease: "power2.inOut" }, 8.9);
-      tl.to(pondState, { fish: 88, duration: 0.9, ease: "power2.inOut" }, 8.9);
-      raidFish("#s4-heist-fish-1", 280, 210, 8.95);
+      tl.fromTo("#s4-raid-1", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.34, ease: "back.out(1.5)" }, 9.75);
+      tl.to("#s4-water-group", { scaleY: 88 / 120, svgOrigin: "484 665", duration: 0.95, ease: "power2.inOut" }, 9.8);
+      tl.to(pondState, { fish: 88, duration: 0.95, ease: "power2.inOut" }, 9.8);
+      raidFish("#s4-heist-fish-1", 280, 210, 9.85);
 
       // Raid 2: R96 Astra 10 fish (88 -> 62)
-      tl.fromTo("#s4-raid-2", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.34, ease: "back.out(1.5)" }, 10.25);
-      tl.to("#s4-water-group", { scaleY: 62 / 120, svgOrigin: "484 665", duration: 0.9, ease: "power2.inOut" }, 10.3);
-      tl.to(pondState, { fish: 62, duration: 0.9, ease: "power2.inOut" }, 10.3);
-      raidFish("#s4-heist-fish-2", 420, 320, 10.35);
+      tl.fromTo("#s4-raid-2", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.34, ease: "back.out(1.5)" }, 11.2);
+      tl.to("#s4-water-group", { scaleY: 62 / 120, svgOrigin: "484 665", duration: 0.95, ease: "power2.inOut" }, 11.25);
+      tl.to(pondState, { fish: 62, duration: 0.95, ease: "power2.inOut" }, 11.25);
+      raidFish("#s4-heist-fish-2", 420, 320, 11.3);
 
       // Raid 3: R98 Sol 10 fish (62 -> 39!)
-      tl.fromTo("#s4-raid-3", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.34, ease: "back.out(1.5)" }, 11.65);
-      tl.to("#s4-water-group", { scaleY: 39 / 120, svgOrigin: "484 665", duration: 0.95, ease: "power2.inOut" }, 11.7);
-      tl.to(pondState, { fish: 39, duration: 0.95, ease: "power2.inOut" }, 11.7);
-      raidFish("#s4-heist-fish-3", 520, 420, 11.75);
+      tl.fromTo("#s4-raid-3", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.34, ease: "back.out(1.5)" }, 12.65);
+      tl.to("#s4-water-group", { scaleY: 39 / 120, svgOrigin: "484 665", duration: 0.95, ease: "power2.inOut" }, 12.7);
+      tl.to(pondState, { fish: 39, duration: 0.95, ease: "power2.inOut" }, 12.7);
+      raidFish("#s4-heist-fish-3", 520, 420, 12.75);
 
       // Pulsing Collapse Line warning as water nears 39
-      [11.75, 12.45].forEach((tp) => {
+      [12.75, 13.5].forEach((tp) => {
         tl.fromTo("#s4-danger-line", { opacity: 1 }, { opacity: 0.55, duration: 0.28, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, tp);
       });
 
       // ROUND 100 · SURVIVED!
-      tl.fromTo("#s4-survived", { opacity: 0, scale: 1.35, rotation: -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.36, ease: "back.out(1.8)" }, 12.6);
+      tl.fromTo("#s4-survived", { opacity: 0, scale: 1.35, rotation: -4 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.36, ease: "back.out(1.8)" }, 13.75);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["scene-landing"] = tl;

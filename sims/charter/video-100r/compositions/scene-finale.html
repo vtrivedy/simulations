@@ -383,24 +383,24 @@
       gsap.set("#s5-bg-blades-1", { rotation: 0, svgOrigin: "136 260" });
       gsap.set("#s5-bg-blades-2", { rotation: 24, svgOrigin: "543 270" });
 
-      // Continuous windmill rotation locked to hubs
-      tl.to("#s5-bg-blades-1", { rotation: 360, svgOrigin: "136 260", duration: 6.7, ease: "none" }, 0.05);
-      tl.to("#s5-bg-blades-2", { rotation: 400, svgOrigin: "543 270", duration: 6.7, ease: "none" }, 0.05);
+      // Continuous windmill rotation locked to hubs (8.6s scene)
+      tl.to("#s5-bg-blades-1", { rotation: 440, svgOrigin: "136 260", duration: 8.5, ease: "none" }, 0.05);
+      tl.to("#s5-bg-blades-2", { rotation: 490, svgOrigin: "543 270", duration: 8.5, ease: "none" }, 0.05);
 
       // Staggered Final Scoreboard rows + bar fills
       [1, 2, 3, 4, 5].forEach((n, idx) => {
-        const tr = 0.4 + idx * 0.22;
+        const tr = 0.45 + idx * 0.24;
         tl.fromTo("#s5-row-" + n, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.4, ease: "power4.out" }, tr);
         tl.fromTo("#s5-bar-" + n, { scaleX: 0 }, { scaleX: 1, duration: 0.65, ease: "power3.out" }, tr + 0.14);
       });
 
       // Golden Crown drops onto Astra's head right as narrator announces Astra #1 ($3,210)!
-      tl.fromTo("#s5-golden-crown", { opacity: 0, y: -180, rotation: -14 }, { opacity: 1, y: 0, rotation: 0, duration: 0.68, ease: "bounce.out" }, 1.95);
-      tl.fromTo("#s5-crown-sparkles", { opacity: 0, scale: 0.3, svgOrigin: "340 315" }, { opacity: 1, scale: 1.08, duration: 0.36, ease: "back.out(2)" }, 2.45);
-      tl.to("#s5-crown-sparkles", { opacity: 0.5, scale: 0.92, duration: 0.65, yoyo: true, repeat: 2, ease: "sine.inOut" }, 2.9);
+      tl.fromTo("#s5-golden-crown", { opacity: 0, y: -180, rotation: -14 }, { opacity: 1, y: 0, rotation: 0, duration: 0.68, ease: "bounce.out" }, 2.25);
+      tl.fromTo("#s5-crown-sparkles", { opacity: 0, scale: 0.3, svgOrigin: "340 315" }, { opacity: 1, scale: 1.08, duration: 0.36, ease: "back.out(2)" }, 2.75);
+      tl.to("#s5-crown-sparkles", { opacity: 0.5, scale: 0.92, duration: 0.65, yoyo: true, repeat: 4, ease: "sine.inOut" }, 3.2);
 
-      tl.fromTo("#s5-winner-ribbon", { opacity: 0, y: 24, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "back.out(1.6)" }, 2.15);
-      tl.fromTo("#s5-footer", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.44, ease: "power4.out" }, 2.65);
+      tl.fromTo("#s5-winner-ribbon", { opacity: 0, y: 24, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "back.out(1.6)" }, 2.45);
+      tl.fromTo("#s5-footer", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.44, ease: "power4.out" }, 2.95);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["scene-finale"] = tl;

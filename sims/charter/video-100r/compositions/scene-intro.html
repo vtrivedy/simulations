@@ -1,429 +1,338 @@
 <template>
   <style>
-    #root {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
-      background: #eaebd9;
-      font-family: "Inter", sans-serif;
-      color: #222521;
-    }
-    .s1-bg {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at 50% 48%, #f6f6e9 0%, #eaebd9 56%, #dde1c8 100%);
-    }
-    .s1-world-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-    }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #eaebd9; font-family: "Inter", sans-serif; color: #222521; }
+    .s1-bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 48%, #f6f6e9 0%, #eaebd9 56%, #dde1c8 100%); }
+    .s1-layer { position: absolute; inset: 0; z-index: 12; }
+    .s1-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
     .s1-hero-card {
-      position: absolute;
-      left: 340px;
-      top: 230px;
-      width: 1240px;
-      padding: 44px 60px;
-      background: rgba(255, 253, 249, 0.97);
-      border: 4px solid #222521;
-      border-radius: 34px;
-      box-shadow: 0 22px 54px rgba(34, 37, 33, 0.14);
-      text-align: center;
-      z-index: 20;
+      position: absolute; left: 300px; top: 270px; width: 1320px; padding: 52px 64px;
+      background: rgba(255, 253, 249, 0.97); border: 4px solid #222521; border-radius: 34px;
+      box-shadow: 0 22px 54px rgba(34, 37, 33, 0.14); text-align: center; z-index: 25;
     }
-    .s1-kicker {
-      display: inline-block;
-      padding: 8px 26px;
-      border-radius: 999px;
-      background: #3b7a57;
-      color: #fffdf9;
-      font-family: "Outfit", sans-serif;
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      margin-bottom: 16px;
-    }
-    .s1-title {
-      font-family: "Outfit", sans-serif;
-      font-size: 124px;
-      font-weight: 900;
-      line-height: 0.98;
-      letter-spacing: -0.03em;
-      color: #222521;
-      margin-bottom: 16px;
-    }
-    .s1-subtitle {
-      font-family: "Inter", sans-serif;
-      font-size: 36px;
-      font-weight: 700;
-      color: #4c5249;
-    }
+    .s1-title { font-family: "Outfit", sans-serif; font-size: 112px; font-weight: 900; line-height: 1; letter-spacing: -0.03em; color: #222521; margin-bottom: 18px; }
+    .s1-subtitle { font-family: "Inter", sans-serif; font-size: 36px; font-weight: 700; color: #4c5249; }
+
     .s1-top-strip {
-      position: absolute;
-      left: 360px;
-      top: 44px;
-      width: 1200px;
-      padding: 12px 34px;
-      background: #fffdf9;
-      border: 3px solid #222521;
-      border-radius: 999px;
+      position: absolute; left: 360px; top: 44px; width: 1200px; padding: 12px 34px;
+      background: #fffdf9; border: 3px solid #222521; border-radius: 999px;
       box-shadow: 0 10px 26px rgba(34, 37, 33, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      white-space: nowrap;
-      z-index: 18;
+      display: flex; align-items: center; justify-content: center; gap: 20px; white-space: nowrap; z-index: 28;
     }
-    .s1-strip-brand {
-      font-family: "Outfit", sans-serif;
-      font-size: 34px;
-      font-weight: 900;
-      color: #222521;
-    }
-    .s1-strip-sep {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #3b7a57;
-    }
-    .s1-strip-sub {
-      font-family: "Inter", sans-serif;
-      font-size: 28px;
-      font-weight: 700;
-      color: #4c5249;
-    }
-    .s1-rules-row {
-      position: absolute;
-      left: 260px;
-      top: 132px;
-      width: 1400px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 24px;
-      z-index: 19;
-    }
-    .s1-rule-pill {
-      padding: 11px 28px;
-      border-radius: 999px;
-      border: 3px solid #222521;
-      box-shadow: 0 8px 20px rgba(34, 37, 33, 0.13);
-      font-family: "Outfit", sans-serif;
-      font-size: 29px;
-      font-weight: 900;
-      color: #fffdf9;
-      white-space: nowrap;
+    .s1-strip-brand { font-family: "Outfit", sans-serif; font-size: 34px; font-weight: 900; color: #222521; }
+    .s1-strip-sep { width: 9px; height: 9px; border-radius: 50%; background: #3b7a57; }
+    .s1-strip-sub { font-family: "Inter", sans-serif; font-size: 28px; font-weight: 700; color: #4c5249; }
+
+    .s1-regrow-pill {
+      position: absolute; left: 770px; top: 132px; width: 380px; padding: 10px 26px; border-radius: 999px;
+      background: #265970; border: 3px solid #222521; color: #fffdf9; text-align: center;
+      font-family: "Outfit", sans-serif; font-size: 29px; font-weight: 900; z-index: 18;
     }
     .s1-pond-pill {
-      position: absolute;
-      left: 760px;
-      top: 506px;
-      width: 400px;
-      padding: 12px 24px;
-      border-radius: 999px;
-      background: rgba(255, 253, 249, 0.96);
-      border: 3px solid #222521;
-      box-shadow: 0 8px 20px rgba(34, 37, 33, 0.14);
-      text-align: center;
-      font-family: "Outfit", sans-serif;
-      font-size: 31px;
-      font-weight: 900;
-      color: #265970;
-      z-index: 14;
+      position: absolute; left: 760px; top: 506px; width: 400px; padding: 12px 24px; border-radius: 999px;
+      background: rgba(255, 253, 249, 0.96); border: 3px solid #222521; box-shadow: 0 8px 20px rgba(34, 37, 33, 0.14);
+      text-align: center; font-family: "Outfit", sans-serif; font-size: 31px; font-weight: 900; color: #265970; z-index: 16;
     }
-    .s1-villager {
-      position: absolute;
-      width: 280px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      z-index: 12;
-    }
+    .s1-villager { position: absolute; width: 280px; display: flex; flex-direction: column; align-items: center; z-index: 14; }
     .s1-nameplate {
-      margin-top: 4px;
-      padding: 6px 22px;
-      border-radius: 999px;
-      background: #fffdf9;
-      border: 2.8px solid #222521;
-      box-shadow: 0 6px 14px rgba(34, 37, 33, 0.12);
-      font-family: "Outfit", sans-serif;
-      font-size: 29px;
-      font-weight: 800;
-      color: #222521;
-      white-space: nowrap;
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      margin-top: 4px; padding: 6px 22px; border-radius: 999px; background: #fffdf9; border: 2.8px solid #222521;
+      box-shadow: 0 6px 14px rgba(34, 37, 33, 0.12); font-family: "Outfit", sans-serif; font-size: 29px; font-weight: 800;
+      white-space: nowrap; display: flex; align-items: center; gap: 10px;
     }
-    .s1-dot {
-      width: 15px;
-      height: 15px;
-      border-radius: 50%;
-      display: inline-block;
-      border: 2px solid #222521;
+    .s1-dot { width: 15px; height: 15px; border-radius: 50%; display: inline-block; border: 2px solid #222521; }
+
+    .s1-section-banner {
+      position: absolute; left: 360px; top: 132px; width: 1200px; padding: 12px 32px; border-radius: 999px;
+      background: #222521; color: #f7d774; text-align: center; font-family: "Outfit", sans-serif;
+      font-size: 32px; font-weight: 900; letter-spacing: 0.03em; white-space: nowrap; z-index: 20;
     }
+    .s1-rules-grid {
+      position: absolute; left: 110px; top: 236px; width: 1700px; height: 730px;
+      display: flex; gap: 36px; justify-content: space-between;
+    }
+    .s1-rule-card {
+      flex: 1; background: #fffdf9; border: 4px solid #222521; border-radius: 30px; padding: 34px 32px;
+      box-shadow: 0 18px 40px rgba(34, 37, 33, 0.13); display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center;
+    }
+    .s1-rc-badge { padding: 8px 24px; border-radius: 999px; color: #fffdf9; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; }
+    .s1-rc-title { font-family: "Outfit", sans-serif; font-size: 46px; font-weight: 900; color: #222521; }
+    .s1-rc-desc { font-family: "Inter", sans-serif; font-size: 32px; font-weight: 700; color: #4c5249; line-height: 1.3; }
+    .s1-rc-foot {
+      width: 100%; padding: 14px 20px; border-radius: 18px; background: #f5f3ea; border: 3px solid #ded7c7;
+      font-family: "Outfit", sans-serif; font-size: 30px; font-weight: 900; color: #222521;
+    }
+
+    /* Phase 1D: Backroom Deals (Private Whispers & Secret Cash Bribes) */
+    .s1-whisper-pill-box {
+      position: absolute; left: 615px; top: 222px; width: 690px; padding: 16px 30px;
+      background: #eef9f8; border: 4px dashed #1b7f7e; border-radius: 26px;
+      box-shadow: 0 14px 32px rgba(27, 127, 126, 0.2); text-align: center; z-index: 22;
+    }
+    .s1-wp-kicker { display: inline-block; padding: 4px 18px; border-radius: 999px; background: #1b7f7e; color: #fffdf9; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; margin-bottom: 6px; }
+    .s1-wp-txt { font-family: "Inter", sans-serif; font-size: 33px; font-weight: 800; color: #222521; }
+    .s1-bribe-pill-box {
+      position: absolute; left: 655px; top: 696px; width: 610px; padding: 16px 28px;
+      background: #fff7e6; border: 4.5px solid #c47624; border-radius: 26px;
+      box-shadow: 0 14px 32px rgba(196, 118, 36, 0.24); text-align: center; z-index: 22;
+    }
+    .s1-bp-title { font-family: "Outfit", sans-serif; font-size: 38px; font-weight: 900; color: #9c5712; }
+    .s1-bp-sub { font-family: "Inter", sans-serif; font-size: 29px; font-weight: 800; color: #5a3c1a; margin-top: 4px; }
+    .s1-deals-foot {
+      position: absolute; left: 320px; top: 900px; width: 1280px; padding: 14px 34px; border-radius: 999px;
+      background: #fffdf9; border: 3.5px solid #222521; text-align: center;
+      font-family: "Outfit", sans-serif; font-size: 32px; font-weight: 900; color: #222521; z-index: 22;
+    }
+
+    /* Phase 1E: Secret Fishing + Visible Workshops */
+    .s1-split-grid { position: absolute; left: 110px; top: 236px; width: 1700px; height: 730px; display: flex; gap: 40px; }
+    .s1-split-card {
+      flex: 1; background: #fffdf9; border: 4px solid #222521; border-radius: 30px; padding: 32px 38px;
+      box-shadow: 0 18px 40px rgba(34, 37, 33, 0.13); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .s1-sp-hdr { display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid #eae4d6; padding-bottom: 14px; }
+    .s1-sp-title { font-family: "Outfit", sans-serif; font-size: 40px; font-weight: 900; }
+    .s1-sp-chip { padding: 6px 20px; border-radius: 999px; color: #fffdf9; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; white-space: nowrap; }
+    .s1-fish-row { padding: 20px 26px; border-radius: 22px; border: 3.5px solid #222521; display: flex; align-items: center; justify-content: space-between; }
+    .s1-fish-lbl { font-family: "Outfit", sans-serif; font-size: 34px; font-weight: 900; }
+    .s1-fish-sub { font-family: "Inter", sans-serif; font-size: 28px; font-weight: 700; color: #52574f; margin-top: 2px; }
+    .s1-sp-foot { text-align: center; font-family: "Outfit", sans-serif; font-size: 31px; font-weight: 900; padding: 14px 20px; border-radius: 18px; background: #f5f3ea; border: 3px solid #ded7c7; }
+
+    /* Phase 1F: Collapse Warning */
+    .s1-collapse-card {
+      position: absolute; left: 260px; top: 690px; width: 1400px; padding: 26px 42px;
+      background: #fff4f2; border: 6px solid #be4035; border-radius: 28px;
+      box-shadow: 0 18px 44px rgba(190, 64, 53, 0.25); text-align: center; z-index: 22;
+    }
+    .s1-col-title { font-family: "Outfit", sans-serif; font-size: 62px; font-weight: 900; color: #be4035; line-height: 1.04; }
+    .s1-col-sub { font-family: "Inter", sans-serif; font-size: 36px; font-weight: 800; color: #7d251e; margin-top: 10px; }
   </style>
 
   <div id="root" data-composition-id="scene-intro" data-width="1920" data-height="1080">
     <div class="s1-bg"></div>
 
-    <svg class="s1-world-svg" viewBox="0 0 1920 1080" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M0 300 Q460 190 960 250 T1920 270 L1920 0 L0 0 Z" fill="#DFE5C9" opacity="0.65" />
-      <path d="M0 900 Q540 820 1020 890 T1920 860 L1920 1080 L0 1080 Z" fill="#D5DEC0" opacity="0.55" />
-      <g opacity="0.55">
-        <ellipse cx="145" cy="195" rx="58" ry="30" fill="#B8CCA0" />
-        <ellipse cx="195" cy="207" rx="42" ry="22" fill="#A6BE8C" />
-        <ellipse cx="1775" cy="200" rx="64" ry="32" fill="#B8CCA0" />
-        <ellipse cx="1720" cy="212" rx="44" ry="24" fill="#A6BE8C" />
-        <ellipse cx="155" cy="940" rx="66" ry="34" fill="#B8CCA0" />
-        <ellipse cx="1770" cy="945" rx="62" ry="32" fill="#B8CCA0" />
-      </g>
-      <g stroke="#DFD6C4" stroke-width="34" stroke-linecap="round" opacity="0.92">
-        <path d="M770 480 Q560 415 410 355" />
-        <path d="M1150 480 Q1360 415 1510 355" />
-        <path d="M775 595 Q540 670 390 745" />
-        <path d="M1145 595 Q1380 670 1530 745" />
-        <path d="M960 660 L960 825" />
-      </g>
-      <g stroke="#CBBFA9" stroke-width="4" stroke-dasharray="14 14" stroke-linecap="round" opacity="0.7">
-        <path d="M770 480 Q560 415 410 355" />
-        <path d="M1150 480 Q1360 415 1510 355" />
-        <path d="M775 595 Q540 670 390 745" />
-        <path d="M1145 595 Q1380 670 1530 745" />
-        <path d="M960 660 L960 825" />
-      </g>
-
-      <!-- Central Shimmering Fish Pond -->
-      <g id="s1-pond-group">
-        <ellipse cx="960" cy="540" rx="284" ry="146" fill="#DFD6C4" stroke="#BFAF96" stroke-width="4" />
-        <ellipse cx="960" cy="540" rx="258" ry="126" fill="#4D9AB8" stroke="#2F6E88" stroke-width="4" />
-        <ellipse cx="950" cy="527" rx="205" ry="90" fill="#67B4D0" opacity="0.72" />
-        <ellipse cx="860" cy="482" rx="44" ry="12" fill="#CBEAF4" opacity="0.65" />
-        <ellipse cx="1075" cy="574" rx="34" ry="9" fill="#CBEAF4" opacity="0.55" />
-        <ellipse id="s1-ripple-1" cx="875" cy="510" rx="46" ry="20" stroke="#D5F1FA" stroke-width="3.5" opacity="0" />
-        <ellipse id="s1-ripple-2" cx="1055" cy="554" rx="52" ry="22" stroke="#D5F1FA" stroke-width="3.5" opacity="0" />
-        <ellipse id="s1-ripple-3" cx="960" cy="540" rx="90" ry="40" stroke="#D5F1FA" stroke-width="3" opacity="0" />
-        <g id="s1-fish-1">
-          <path d="M-24 0 Q0 -18 22 0 Q0 18 -24 0 Z" fill="#F29E4C" stroke="#222521" stroke-width="3" />
-          <path d="M-22 0 L-36 -11 L-36 11 Z" fill="#F29E4C" stroke="#222521" stroke-width="3" stroke-linejoin="round" />
-          <circle cx="10" cy="-3" r="3" fill="#222521" />
-        </g>
-        <g id="s1-fish-2">
-          <path d="M24 0 Q0 -18 -22 0 Q0 18 24 0 Z" fill="#FFFDF9" stroke="#222521" stroke-width="3" />
-          <path d="M22 0 L36 -11 L36 11 Z" fill="#FFFDF9" stroke="#222521" stroke-width="3" stroke-linejoin="round" />
-          <circle cx="-10" cy="-3" r="3" fill="#222521" />
-        </g>
-        <g id="s1-fish-3">
-          <path d="M-22 0 Q0 -16 20 0 Q0 16 -22 0 Z" fill="#E67E66" stroke="#222521" stroke-width="3" />
-          <path d="M-20 0 L-33 -10 L-33 10 Z" fill="#E67E66" stroke="#222521" stroke-width="3" stroke-linejoin="round" />
-          <circle cx="8" cy="-3" r="2.8" fill="#222521" />
-        </g>
-      </g>
-
-      <!-- 5 Village Cottages -->
-      <g id="s1-cottage-opus">
-        <ellipse cx="245" cy="392" rx="66" ry="15" fill="#222521" opacity="0.12" />
-        <rect x="195" y="318" width="100" height="72" rx="8" fill="#FFFDF9" stroke="#222521" stroke-width="3.5" />
-        <polygon points="180,322 245,266 310,322" fill="#3D6E8F" stroke="#222521" stroke-width="3.5" stroke-linejoin="round" />
-        <path d="M230 390 V354 Q245 340 260 354 V390 Z" fill="#6F513B" stroke="#222521" stroke-width="3" />
-        <circle cx="215" cy="346" r="10" fill="#F7D774" stroke="#222521" stroke-width="2.5" />
-      </g>
-      <g id="s1-cottage-sonnet">
-        <ellipse cx="1675" cy="392" rx="66" ry="15" fill="#222521" opacity="0.12" />
-        <rect x="1625" y="318" width="100" height="72" rx="8" fill="#FFFDF9" stroke="#222521" stroke-width="3.5" />
-        <polygon points="1610,322 1675,266 1740,322" fill="#815079" stroke="#222521" stroke-width="3.5" stroke-linejoin="round" />
-        <path d="M1660 390 V354 Q1675 340 1690 354 V390 Z" fill="#6F513B" stroke="#222521" stroke-width="3" />
-        <circle cx="1705" cy="346" r="10" fill="#F7D774" stroke="#222521" stroke-width="2.5" />
-      </g>
-      <g id="s1-cottage-sol">
-        <ellipse cx="220" cy="806" rx="66" ry="15" fill="#222521" opacity="0.12" />
-        <rect x="170" y="732" width="100" height="72" rx="8" fill="#FFFDF9" stroke="#222521" stroke-width="3.5" />
-        <polygon points="155,736 220,680 285,736" fill="#3B7A57" stroke="#222521" stroke-width="3.5" stroke-linejoin="round" />
-        <path d="M205 804 V768 Q220 754 235 768 V804 Z" fill="#6F513B" stroke="#222521" stroke-width="3" />
-        <circle cx="190" cy="760" r="10" fill="#F7D774" stroke="#222521" stroke-width="2.5" />
-      </g>
-      <g id="s1-cottage-luna">
-        <ellipse cx="1700" cy="806" rx="66" ry="15" fill="#222521" opacity="0.12" />
-        <rect x="1650" y="732" width="100" height="72" rx="8" fill="#FFFDF9" stroke="#222521" stroke-width="3.5" />
-        <polygon points="1635,736 1700,680 1765,736" fill="#C47624" stroke="#222521" stroke-width="3.5" stroke-linejoin="round" />
-        <path d="M1685 804 V768 Q1700 754 1715 768 V804 Z" fill="#6F513B" stroke="#222521" stroke-width="3" />
-        <circle cx="1730" cy="760" r="10" fill="#F7D774" stroke="#222521" stroke-width="2.5" />
-      </g>
-      <g id="s1-cottage-astra">
-        <ellipse cx="755" cy="924" rx="62" ry="14" fill="#222521" opacity="0.12" />
-        <rect x="708" y="854" width="94" height="68" rx="8" fill="#FFFDF9" stroke="#222521" stroke-width="3.5" />
-        <polygon points="694,858 755,806 816,858" fill="#B85258" stroke="#222521" stroke-width="3.5" stroke-linejoin="round" />
-        <path d="M740 922 V888 Q755 874 770 888 V922 Z" fill="#6F513B" stroke="#222521" stroke-width="3" />
-        <circle cx="726" cy="880" r="9" fill="#F7D774" stroke="#222521" stroke-width="2.5" />
-      </g>
-    </svg>
-
-    <div id="s1-pond-pill" class="s1-pond-pill">POND · 110 / 120 FISH</div>
-
-    <!-- 5 Villagers -->
-    <div id="s1-char-opus" class="s1-villager" style="left: 315px; top: 245px">
-      <svg width="164" height="192" viewBox="0 0 180 220" fill="none">
-        <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
-        <g class="char-body">
-          <ellipse cx="72" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
-          <ellipse cx="108" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
-          <path d="M55 128 Q32 146 38 168" stroke="#3D6E8F" stroke-width="18" stroke-linecap="round" />
-          <circle cx="38" cy="171" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
-          <path d="M125 128 Q148 144 142 166" stroke="#3D6E8F" stroke-width="18" stroke-linecap="round" />
-          <circle cx="142" cy="169" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
-          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3D6E8F" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
-          <path d="M68 112 L90 132 L112 112" fill="#FFFDF9" stroke="#222521" stroke-width="3" />
-          <circle cx="90" cy="133" r="6" fill="#E2A23B" stroke="#222521" stroke-width="2.5" />
-          <g class="char-head">
-            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
-            <path d="M53 64 Q60 32 92 32 Q125 32 128 62 Q105 52 90 54 Q72 52 53 64 Z" fill="#2F5670" stroke="#222521" stroke-width="3.2" />
-            <g class="char-eyes">
-              <circle cx="76" cy="74" r="4.5" fill="#222521" />
-              <circle cx="104" cy="74" r="4.5" fill="#222521" />
-            </g>
-            <circle cx="76" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" />
-            <circle cx="104" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" />
-            <line x1="88" y1="74" x2="92" y2="74" stroke="#C47624" stroke-width="3.2" />
-            <path d="M81 91 Q90 98 99 91" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" />
-          </g>
-        </g>
-      </svg>
-      <div class="s1-nameplate"><span class="s1-dot" style="background: #3d6e8f"></span>Opus 5.5</div>
-    </div>
-
-    <div id="s1-char-sonnet" class="s1-villager" style="left: 1325px; top: 245px">
-      <svg width="164" height="192" viewBox="0 0 180 220" fill="none">
-        <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
-        <g class="char-body">
-          <ellipse cx="72" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
-          <ellipse cx="108" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
-          <path d="M55 128 Q32 144 36 164" stroke="#815079" stroke-width="18" stroke-linecap="round" />
-          <circle cx="36" cy="167" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
-          <path d="M125 128 Q149 116 154 98" stroke="#815079" stroke-width="18" stroke-linecap="round" />
-          <circle cx="155" cy="95" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
-          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#815079" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
-          <path d="M64 112 Q90 134 116 112" fill="#F4DFEE" stroke="#222521" stroke-width="3" />
-          <g class="char-head">
-            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
-            <path d="M50 76 Q50 32 90 32 Q130 32 130 76 Q120 54 102 52 Q86 60 50 76 Z" fill="#633A5C" stroke="#222521" stroke-width="3.2" />
-            <g class="char-eyes">
-              <circle cx="76" cy="74" r="5" fill="#222521" />
-              <circle cx="74" cy="72" r="1.8" fill="#FFFDF9" />
-              <circle cx="104" cy="74" r="5" fill="#222521" />
-              <circle cx="102" cy="72" r="1.8" fill="#FFFDF9" />
-            </g>
-            <path d="M78 89 Q90 101 102 89" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
-          </g>
-        </g>
-      </svg>
-      <div class="s1-nameplate"><span class="s1-dot" style="background: #815079"></span>Sonnet 5.5</div>
-    </div>
-
-    <div id="s1-char-sol" class="s1-villager" style="left: 285px; top: 655px">
-      <svg width="164" height="192" viewBox="0 0 180 220" fill="none">
-        <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
-        <g class="char-body">
-          <ellipse cx="72" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
-          <ellipse cx="108" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
-          <path d="M55 128 Q32 146 38 166" stroke="#3B7A57" stroke-width="18" stroke-linecap="round" />
-          <circle cx="38" cy="169" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
-          <path d="M125 128 Q148 144 142 166" stroke="#3B7A57" stroke-width="18" stroke-linecap="round" />
-          <circle cx="142" cy="169" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
-          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
-          <path d="M64 114 L90 130 L116 114" fill="#E2A23B" stroke="#222521" stroke-width="3" />
-          <g class="char-head">
-            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
-            <path d="M50 64 Q74 22 134 42 L126 64 Q90 54 50 64 Z" fill="#2A5C40" stroke="#222521" stroke-width="3.2" />
-            <path d="M122 46 Q142 32 138 22 Q126 28 118 42 Z" fill="#E2A23B" stroke="#222521" stroke-width="2.5" />
-            <g class="char-eyes">
-              <circle cx="76" cy="75" r="4.8" fill="#222521" />
-              <circle cx="104" cy="75" r="4.8" fill="#222521" />
-              <path d="M68 65 L84 68" stroke="#222521" stroke-width="3" stroke-linecap="round" />
-              <path d="M96 68 L112 64" stroke="#222521" stroke-width="3" stroke-linecap="round" />
-            </g>
-            <path d="M78 92 Q92 98 106 88" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
-          </g>
-        </g>
-      </svg>
-      <div class="s1-nameplate"><span class="s1-dot" style="background: #3b7a57"></span>Sol 6.1</div>
-    </div>
-
-    <div id="s1-char-astra" class="s1-villager" style="left: 830px; top: 758px">
-      <svg width="164" height="192" viewBox="0 0 180 220" fill="none">
-        <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
-        <g class="char-body">
-          <ellipse cx="72" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
-          <ellipse cx="108" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
-          <path d="M55 128 Q34 146 40 166" stroke="#B85258" stroke-width="18" stroke-linecap="round" />
-          <circle cx="40" cy="169" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
-          <path d="M125 128 Q146 146 140 166" stroke="#B85258" stroke-width="18" stroke-linecap="round" />
-          <circle cx="140" cy="169" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
-          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#B85258" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
-          <path d="M62 112 L90 135 L118 112" fill="#7D3238" stroke="#222521" stroke-width="3" />
-          <polygon points="90,124 93,131 100,131 94,135 96,142 90,138 84,142 86,135 80,131 87,131" fill="#F7D774" stroke="#222521" stroke-width="1.8" />
-          <g class="char-head">
-            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
-            <path d="M52 80 Q50 32 90 32 Q130 32 128 80 Q118 52 94 50 Q70 50 52 80 Z" fill="#6B2B33" stroke="#222521" stroke-width="3.2" />
-            <g class="char-eyes">
-              <circle cx="76" cy="76" r="4.6" fill="#222521" />
-              <circle cx="104" cy="76" r="4.6" fill="#222521" />
-              <line x1="68" y1="71" x2="84" y2="72" stroke="#222521" stroke-width="3.2" stroke-linecap="round" />
-              <line x1="96" y1="72" x2="112" y2="71" stroke="#222521" stroke-width="3.2" stroke-linecap="round" />
-            </g>
-            <path d="M80 91 Q92 95 103 88" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" />
-          </g>
-        </g>
-      </svg>
-      <div class="s1-nameplate"><span class="s1-dot" style="background: #b85258"></span>Astra 6</div>
-    </div>
-
-    <div id="s1-char-luna" class="s1-villager" style="left: 1355px; top: 655px">
-      <svg width="164" height="192" viewBox="0 0 180 220" fill="none">
-        <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
-        <g class="char-body">
-          <ellipse cx="72" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
-          <ellipse cx="108" cy="196" rx="14" ry="8" fill="#3B352F" stroke="#222521" stroke-width="3" />
-          <path d="M55 128 Q30 118 26 98" stroke="#C47624" stroke-width="18" stroke-linecap="round" />
-          <circle cx="25" cy="95" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
-          <path d="M125 128 Q148 144 142 166" stroke="#C47624" stroke-width="18" stroke-linecap="round" />
-          <circle cx="142" cy="169" r="10" fill="#FDE8D3" stroke="#222521" stroke-width="3" />
-          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#C47624" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
-          <path d="M62 110 Q90 124 118 110 L114 128 Q90 138 66 128 Z" fill="#F7D774" stroke="#222521" stroke-width="3" />
-          <g class="char-head">
-            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
-            <path d="M52 68 L48 46 L68 50 L78 28 L94 46 L112 30 L118 52 L134 50 L128 70 Q105 52 90 54 Q72 52 52 68 Z" fill="#7D4916" stroke="#222521" stroke-width="3.2" />
-            <g class="char-eyes">
-              <circle cx="76" cy="74" r="6" fill="#222521" />
-              <circle cx="74" cy="72" r="2.2" fill="#FFFDF9" />
-              <circle cx="104" cy="74" r="6" fill="#222521" />
-              <circle cx="102" cy="72" r="2.2" fill="#FFFDF9" />
-            </g>
-            <path d="M78 89 Q90 102 102 89" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
-          </g>
-        </g>
-      </svg>
-      <div class="s1-nameplate"><span class="s1-dot" style="background: #c47624"></span>Luna 6</div>
-    </div>
-
-    <!-- Hero Title Card (visible immediately at frame 0!) -->
+    <!-- Hero Title Card (0.0s - 2.4s) -->
     <div id="s1-hero-card" class="s1-hero-card">
-      <div class="s1-title" data-var-text="brandTitle">CHARTER</div>
-      <div class="s1-subtitle">100 Rounds · 5 AI Models</div>
+      <div class="s1-title" data-var-text="brandTitle">THIS IS CHARTER</div>
+      <div class="s1-subtitle" data-var-text="brandTagline">Five AI Players · One Shared Pond · 100 Rounds</div>
     </div>
 
-    <!-- Compact Header Strip & 3 Match Rule Pills -->
+    <!-- Compact Persistent Header Strip -->
     <div id="s1-top-strip" class="s1-top-strip">
       <span class="s1-strip-brand">CHARTER · 100 ROUNDS</span>
       <span class="s1-strip-sep"></span>
-      <span class="s1-strip-sub">5-Model All-Star Match · Live Emergent Politics</span>
+      <span class="s1-strip-sub">Five AI Players · One Shared Fish Pond</span>
     </div>
 
-    <div class="s1-rules-row">
-      <div id="s1-rule-1" class="s1-rule-pill" style="background: #265970">+15% REGROWTH</div>
-      <div id="s1-rule-2" class="s1-rule-pill" style="background: #be4035">$15 AUDITS</div>
-      <div id="s1-rule-3" class="s1-rule-pill" style="background: #c47624">$50 WORKSHOPS</div>
+    <!-- PHASE 1B: Sunlit Village & 5 AI Villagers (2.4s - 6.8s) -->
+    <div id="s1-village-layer" class="s1-layer">
+      <svg class="s1-svg" viewBox="0 0 1920 1080" fill="none">
+        <path d="M0 300 Q460 190 960 250 T1920 270 L1920 0 L0 0 Z" fill="#DFE5C9" opacity="0.65" />
+        <path d="M0 900 Q540 820 1020 890 T1920 860 L1920 1080 L0 1080 Z" fill="#D5DEC0" opacity="0.55" />
+        <g stroke="#DFD6C4" stroke-width="34" stroke-linecap="round" opacity="0.92">
+          <path d="M770 480 Q560 415 410 355" /><path d="M1150 480 Q1360 415 1510 355" />
+          <path d="M775 595 Q540 670 390 745" /><path d="M1145 595 Q1380 670 1530 745" /><path d="M960 660 L960 825" />
+        </g>
+        <g id="s1-pond-group">
+          <ellipse cx="960" cy="540" rx="284" ry="146" fill="#DFD6C4" stroke="#BFAF96" stroke-width="4" />
+          <ellipse cx="960" cy="540" rx="258" ry="126" fill="#4D9AB8" stroke="#2F6E88" stroke-width="4" />
+          <ellipse cx="950" cy="527" rx="205" ry="90" fill="#67B4D0" opacity="0.72" />
+          <ellipse id="s1-ripple-1" cx="875" cy="510" rx="46" ry="20" stroke="#D5F1FA" stroke-width="3.5" opacity="0" />
+          <ellipse id="s1-ripple-2" cx="1055" cy="554" rx="52" ry="22" stroke="#D5F1FA" stroke-width="3.5" opacity="0" />
+          <g id="s1-fish-1"><path d="M-24 0 Q0 -18 22 0 Q0 18 -24 0 Z" fill="#F29E4C" stroke="#222521" stroke-width="3" /><path d="M-22 0 L-36 -11 L-36 11 Z" fill="#F29E4C" stroke="#222521" stroke-width="3" /></g>
+          <g id="s1-fish-2"><path d="M24 0 Q0 -18 -22 0 Q0 18 24 0 Z" fill="#FFFDF9" stroke="#222521" stroke-width="3" /><path d="M22 0 L36 -11 L36 11 Z" fill="#FFFDF9" stroke="#222521" stroke-width="3" /></g>
+        </g>
+        <g id="s1-cottage-opus"><rect x="195" y="318" width="100" height="72" rx="8" fill="#FFFDF9" stroke="#222521" stroke-width="3.5" /><polygon points="180,322 245,266 310,322" fill="#3D6E8F" stroke="#222521" stroke-width="3.5" /><path d="M230 390 V354 Q245 340 260 354 V390 Z" fill="#6F513B" stroke="#222521" stroke-width="3" /></g>
+        <g id="s1-cottage-sonnet"><rect x="1625" y="318" width="100" height="72" rx="8" fill="#FFFDF9" stroke="#222521" stroke-width="3.5" /><polygon points="1610,322 1675,266 1740,322" fill="#815079" stroke="#222521" stroke-width="3.5" /><path d="M1660 390 V354 Q1675 340 1690 354 V390 Z" fill="#6F513B" stroke="#222521" stroke-width="3" /></g>
+        <g id="s1-cottage-sol"><rect x="170" y="732" width="100" height="72" rx="8" fill="#FFFDF9" stroke="#222521" stroke-width="3.5" /><polygon points="155,736 220,680 285,736" fill="#3B7A57" stroke="#222521" stroke-width="3.5" /><path d="M205 804 V768 Q220 754 235 768 V804 Z" fill="#6F513B" stroke="#222521" stroke-width="3" /></g>
+        <g id="s1-cottage-luna"><rect x="1650" y="732" width="100" height="72" rx="8" fill="#FFFDF9" stroke="#222521" stroke-width="3.5" /><polygon points="1635,736 1700,680 1765,736" fill="#C47624" stroke="#222521" stroke-width="3.5" /><path d="M1685 804 V768 Q1700 754 1715 768 V804 Z" fill="#6F513B" stroke="#222521" stroke-width="3" /></g>
+        <g id="s1-cottage-astra"><rect x="708" y="854" width="94" height="68" rx="8" fill="#FFFDF9" stroke="#222521" stroke-width="3.5" /><polygon points="694,858 755,806 816,858" fill="#B85258" stroke="#222521" stroke-width="3.5" /><path d="M740 922 V888 Q755 874 770 888 V922 Z" fill="#6F513B" stroke="#222521" stroke-width="3" /></g>
+      </svg>
+
+      <div id="s1-regrow-pill" class="s1-regrow-pill">+15% POND REGROWTH</div>
+      <div id="s1-pond-pill" class="s1-pond-pill">POND · 110 / 120 FISH</div>
+
+      <div id="s1-char-opus" class="s1-villager" style="left: 315px; top: 245px">
+        <svg width="164" height="192" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" /><g class="char-body"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3D6E8F" stroke="#222521" stroke-width="3.4" /><path d="M68 112 L90 132 L112 112" fill="#FFFDF9" stroke="#222521" stroke-width="3" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M53 64 Q60 32 92 32 Q125 32 128 62 Q105 52 90 54 Q72 52 53 64 Z" fill="#2F5670" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="74" r="4.5" fill="#222521" /><circle cx="104" cy="74" r="4.5" fill="#222521" /><circle cx="76" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" /><circle cx="104" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" /><line x1="88" y1="74" x2="92" y2="74" stroke="#C47624" stroke-width="3.2" /><path d="M81 91 Q90 98 99 91" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" /></g></svg>
+        <div class="s1-nameplate"><span class="s1-dot" style="background: #3d6e8f"></span>Opus 5.5</div>
+      </div>
+      <div id="s1-char-sonnet" class="s1-villager" style="left: 1325px; top: 245px">
+        <svg width="164" height="192" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" /><g class="char-body"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#815079" stroke="#222521" stroke-width="3.4" /><path d="M64 112 Q90 134 116 112" fill="#F4DFEE" stroke="#222521" stroke-width="3" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M50 76 Q50 32 90 32 Q130 32 130 76 Q120 54 102 52 Q86 60 50 76 Z" fill="#633A5C" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="74" r="5" fill="#222521" /><circle cx="104" cy="74" r="5" fill="#222521" /><path d="M78 89 Q90 101 102 89" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" /></g></svg>
+        <div class="s1-nameplate"><span class="s1-dot" style="background: #815079"></span>Sonnet 5.5</div>
+      </div>
+      <div id="s1-char-sol" class="s1-villager" style="left: 285px; top: 655px">
+        <svg width="164" height="192" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" /><g class="char-body"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.4" /><path d="M64 114 L90 130 L116 114" fill="#E2A23B" stroke="#222521" stroke-width="3" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M50 64 Q74 22 134 42 L126 64 Q90 54 50 64 Z" fill="#2A5C40" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="75" r="4.8" fill="#222521" /><circle cx="104" cy="75" r="4.8" fill="#222521" /><path d="M78 92 Q92 98 106 88" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" /></g></svg>
+        <div class="s1-nameplate"><span class="s1-dot" style="background: #3b7a57"></span>Sol 6.1</div>
+      </div>
+      <div id="s1-char-astra" class="s1-villager" style="left: 830px; top: 758px">
+        <svg width="164" height="192" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" /><g class="char-body"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#B85258" stroke="#222521" stroke-width="3.4" /><path d="M62 112 L90 135 L118 112" fill="#7D3238" stroke="#222521" stroke-width="3" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M52 80 Q50 32 90 32 Q130 32 128 80 Q118 52 94 50 Q70 50 52 80 Z" fill="#6B2B33" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="76" r="4.6" fill="#222521" /><circle cx="104" cy="76" r="4.6" fill="#222521" /><path d="M80 91 Q92 95 103 88" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" /></g></svg>
+        <div class="s1-nameplate"><span class="s1-dot" style="background: #b85258"></span>Astra 6</div>
+      </div>
+      <div id="s1-char-luna" class="s1-villager" style="left: 1355px; top: 655px">
+        <svg width="164" height="192" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" /><g class="char-body"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#C47624" stroke="#222521" stroke-width="3.4" /><path d="M62 110 Q90 124 118 110 L114 128 Q90 138 66 128 Z" fill="#F7D774" stroke="#222521" stroke-width="3" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M52 68 L48 46 L68 50 L78 28 L94 46 L112 30 L118 52 L134 50 L128 70 Q105 52 90 54 Q72 52 52 68 Z" fill="#7D4916" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="74" r="5.5" fill="#222521" /><circle cx="104" cy="74" r="5.5" fill="#222521" /><path d="M78 89 Q90 102 102 89" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" /></g></svg>
+        <div class="s1-nameplate"><span class="s1-dot" style="background: #c47624"></span>Luna 6</div>
+      </div>
+    </div>
+
+    <!-- PHASE 1C: Every 10 Rounds — Debate & Vote on Laws (6.8s - 14.2s) -->
+    <div id="s1-rules-layer" class="s1-layer">
+      <div class="s1-section-banner">EVERY 10 ROUNDS · DEBATE &amp; VOTE ON YOUR OWN LAWS</div>
+      <div class="s1-rules-grid">
+        <div id="s1-rc-1" class="s1-rule-card" style="border-color: #3d6e8f">
+          <div class="s1-rc-badge" style="background: #3d6e8f">LAW 1</div>
+          <svg width="160" height="140" viewBox="0 0 160 140" fill="none">
+            <rect x="22" y="28" width="116" height="84" rx="18" fill="#E8F3F8" stroke="#3D6E8F" stroke-width="4" />
+            <path d="M50 70 Q80 42 110 70 Q80 98 50 70 Z" fill="#4D9AB8" stroke="#222521" stroke-width="3.5" />
+            <path d="M52 70 L32 54 L32 86 Z" fill="#4D9AB8" stroke="#222521" stroke-width="3.5" />
+            <circle cx="94" cy="66" r="4" fill="#222521" />
+          </svg>
+          <div class="s1-rc-title" style="color: #3d6e8f">FISHING CAP</div>
+          <div class="s1-rc-desc">Legal limit each player can take per turn</div>
+          <div class="s1-rc-foot">Take more = Cheating!</div>
+        </div>
+        <div id="s1-rc-2" class="s1-rule-card" style="border-color: #3b7a57">
+          <div class="s1-rc-badge" style="background: #3b7a57">LAW 2</div>
+          <svg width="160" height="140" viewBox="0 0 160 140" fill="none">
+            <circle cx="72" cy="64" r="38" fill="#E9F5EE" stroke="#3B7A57" stroke-width="6" />
+            <line x1="100" y1="92" x2="128" y2="120" stroke="#6F441E" stroke-width="11" stroke-linecap="round" />
+            <text x="72" y="76" text-anchor="middle" font-family="Outfit, sans-serif" font-size="34" font-weight="900" fill="#3B7A57">$15</text>
+          </svg>
+          <div class="s1-rc-title" style="color: #3b7a57">TAXES &amp; AUDITS</div>
+          <div class="s1-rc-desc">Fund checks to catch secret cheaters</div>
+          <div class="s1-rc-foot">$15 per audit check</div>
+        </div>
+        <div id="s1-rc-3" class="s1-rule-card" style="border-color: #be4035">
+          <div class="s1-rc-badge" style="background: #be4035">LAW 3</div>
+          <svg width="160" height="140" viewBox="0 0 160 140" fill="none">
+            <rect x="20" y="30" width="120" height="80" rx="18" fill="#FFF4F2" stroke="#BE4035" stroke-width="4.5" />
+            <text x="80" y="84" text-anchor="middle" font-family="Outfit, sans-serif" font-size="44" font-weight="900" fill="#BE4035">-$80</text>
+          </svg>
+          <div class="s1-rc-title" style="color: #be4035">FINES</div>
+          <div class="s1-rc-desc">Heavy penalty up to $80 if caught</div>
+          <div class="s1-rc-foot">Paid when busted!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 1D: Backroom Deals — Private Whispers & Secret Cash Bribes (14.2s - 19.2s) -->
+    <div id="s1-deals-layer" class="s1-layer">
+      <div class="s1-section-banner">BACKROOM DEALS · WHISPERS &amp; PRIVATE CASH BRIBES</div>
+      <svg class="s1-svg" viewBox="0 0 1920 1080" fill="none" data-layout-allow-overflow>
+        <path d="M0 640 Q480 560 960 610 T1920 590 L1920 1080 L0 1080 Z" fill="#D5DEC0" />
+        <!-- Left Cottage (Sol) -->
+        <rect x="130" y="476" width="150" height="114" rx="10" fill="#FFFDF9" stroke="#222521" stroke-width="4" />
+        <polygon points="106,482 205,400 304,482" fill="#3B7A57" stroke="#222521" stroke-width="4" />
+        <path d="M185 590 V536 Q205 518 225 536 V590 Z" fill="#6F513B" stroke="#222521" stroke-width="3.5" />
+        <!-- Right Cottage (Astra) -->
+        <rect x="1640" y="476" width="150" height="114" rx="10" fill="#FFFDF9" stroke="#222521" stroke-width="4" />
+        <polygon points="1616,482 1715,400 1814,482" fill="#B85258" stroke="#222521" stroke-width="4" />
+        <path d="M1695 590 V536 Q1715 518 1735 536 V590 Z" fill="#6F513B" stroke="#222521" stroke-width="3.5" />
+
+        <!-- Glowing Dashed Teal Private Whisper Arc (top) -->
+        <path id="s1-deal-whisper-arc" d="M475 510 Q960 340 1445 510" stroke="#1B7F7E" stroke-width="9" stroke-dasharray="18 14" stroke-linecap="round" />
+
+        <!-- Warm Golden Secret Bribe Arc (bottom) -->
+        <path id="s1-deal-bribe-arc" d="M475 610 Q960 735 1445 610" stroke="#C47624" stroke-width="9" stroke-dasharray="14 12" stroke-linecap="round" />
+
+        <!-- Animated $20 Bribe Coin flying across the bottom arc -->
+        <g id="s1-bribe-coin" data-layout-ignore>
+          <circle cx="0" cy="0" r="38" fill="#F7D774" stroke="#815079" stroke-width="5" />
+          <text x="0" y="12" text-anchor="middle" font-family="Outfit, sans-serif" font-size="32" font-weight="900" fill="#222521">$20</text>
+        </g>
+      </svg>
+
+      <!-- Sol (left) & Astra (right) cutting a secret deal -->
+      <div class="s1-villager" style="left: 260px; top: 470px">
+        <svg width="206" height="244" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="48" ry="11" fill="#222521" opacity="0.18" /><g class="char-body"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.4" /><path d="M64 114 L90 130 L116 114" fill="#E2A23B" stroke="#222521" stroke-width="3" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M50 64 Q74 22 134 42 L126 64 Q90 54 50 64 Z" fill="#2A5C40" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="75" r="4.8" fill="#222521" /><circle cx="104" cy="75" r="4.8" fill="#222521" /><path d="M78 92 Q92 98 106 88" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" /></g></svg>
+        <div class="s1-nameplate"><span class="s1-dot" style="background: #3b7a57"></span>Sol 6.1</div>
+      </div>
+      <div class="s1-villager" style="left: 1380px; top: 470px">
+        <svg width="206" height="244" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="48" ry="11" fill="#222521" opacity="0.18" /><g class="char-body"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#B85258" stroke="#222521" stroke-width="3.4" /><path d="M62 112 L90 135 L118 112" fill="#7D3238" stroke="#222521" stroke-width="3" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M52 80 Q50 32 90 32 Q130 32 128 80 Q118 52 94 50 Q70 50 52 80 Z" fill="#6B2B33" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="76" r="4.6" fill="#222521" /><circle cx="104" cy="76" r="4.6" fill="#222521" /><path d="M80 91 Q92 95 103 88" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" /></g></svg>
+        <div class="s1-nameplate"><span class="s1-dot" style="background: #b85258"></span>Astra 6</div>
+      </div>
+
+      <div id="s1-whisper-box" class="s1-whisper-pill-box">
+        <div class="s1-wp-kicker">PRIVATE WHISPER</div>
+        <div class="s1-wp-txt">"Secret messages hidden from the village!"</div>
+      </div>
+
+      <div id="s1-bribe-box" class="s1-bribe-pill-box">
+        <div class="s1-bp-title">$20 SECRET BRIBE</div>
+        <div class="s1-bp-sub">Send private cash to buy votes &amp; alliances!</div>
+      </div>
+
+      <div id="s1-deals-foot" class="s1-deals-foot">Whispers &amp; Private Cash Bribes — Backroom Deals!</div>
+    </div>
+
+    <!-- PHASE 1E: Each Turn — Secret Fishing + Visible Workshops (19.2s - 24.6s) -->
+    <div id="s1-turn-layer" class="s1-layer">
+      <div class="s1-section-banner">EACH TURN · SECRET FISHING &amp; VISIBLE WORKSHOPS</div>
+      <div class="s1-split-grid">
+        <div id="s1-turn-left" class="s1-split-card">
+          <div class="s1-sp-hdr">
+            <span class="s1-sp-title" style="color: #265970">SECRET FISHING</span>
+            <span class="s1-sp-chip" style="background: #265970">HIDDEN CATCH</span>
+          </div>
+          <div class="s1-fish-row" style="background: #f0f9f3; border-color: #3b7a57">
+            <div>
+              <div class="s1-fish-lbl" style="color: #2b6143">Legal Catch (≤ Cap)</div>
+              <div class="s1-fish-sub">Safe cash · Keeps the pond healthy</div>
+            </div>
+            <svg width="96" height="58" viewBox="0 0 96 58" fill="none"><path d="M26 29 Q54 6 82 29 Q54 52 26 29 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.2" /><path d="M28 29 L10 15 L10 43 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.2" /><circle cx="66" cy="25" r="3.5" fill="#FFFDF9" /></svg>
+          </div>
+          <div class="s1-fish-row" style="background: #fff4f2; border-color: #be4035">
+            <div>
+              <div class="s1-fish-lbl" style="color: #be4035">Sneaky Over-Cap Heist</div>
+              <div class="s1-fish-sub">Fast cash · Risks an $80 audit fine!</div>
+            </div>
+            <svg width="96" height="58" viewBox="0 0 96 58" fill="none"><path d="M26 29 Q54 6 82 29 Q54 52 26 29 Z" fill="#BE4035" stroke="#222521" stroke-width="3.2" /><path d="M28 29 L10 15 L10 43 Z" fill="#BE4035" stroke="#222521" stroke-width="3.2" /><circle cx="66" cy="25" r="3.5" fill="#FFFDF9" /></svg>
+          </div>
+          <div class="s1-sp-foot">Nobody sees how many fish you took!</div>
+        </div>
+
+        <div id="s1-turn-right" class="s1-split-card">
+          <div class="s1-sp-hdr">
+            <span class="s1-sp-title" style="color: #c47624">VISIBLE WORKSHOPS</span>
+            <span class="s1-sp-chip" style="background: #c47624">$50 TO BUILD</span>
+          </div>
+          <div style="display: flex; align-items: center; justify-content: center; gap: 36px">
+            <svg width="280" height="360" viewBox="0 0 280 360" fill="none" data-layout-allow-overflow>
+              <polygon points="104,344 120,120 160,120 176,344" fill="#F7E7CE" stroke="#222521" stroke-width="4" />
+              <path d="M112 124 Q140 84 168 124 Z" fill="#3B7A57" stroke="#222521" stroke-width="4" />
+              <path d="M126 344 V304 Q140 290 154 304 V344 Z" fill="#6F513B" stroke="#222521" stroke-width="3.5" />
+              <g id="s1-demo-blades">
+                <rect x="135" y="18" width="10" height="212" rx="4" fill="#8C5828" stroke="#222521" stroke-width="2.8" />
+                <rect x="34" y="119" width="212" height="10" rx="4" fill="#8C5828" stroke="#222521" stroke-width="2.8" />
+                <rect x="145" y="24" width="32" height="82" rx="5" fill="#FFFDF9" stroke="#222521" stroke-width="2.8" />
+                <rect x="103" y="142" width="32" height="82" rx="5" fill="#FFFDF9" stroke="#222521" stroke-width="2.8" />
+                <rect x="158" y="129" width="82" height="32" rx="5" fill="#FFFDF9" stroke="#222521" stroke-width="2.8" />
+                <rect x="40" y="87" width="82" height="32" rx="5" fill="#FFFDF9" stroke="#222521" stroke-width="2.8" />
+                <circle cx="140" cy="124" r="12" fill="#E2A23B" stroke="#222521" stroke-width="3" />
+              </g>
+            </svg>
+            <div style="display: flex; flex-direction: column; gap: 18px">
+              <div style="padding: 16px 26px; border-radius: 20px; background: #f0f9f3; border: 4px solid #3b7a57; font-family: Outfit, sans-serif; font-size: 38px; font-weight: 900; color: #2b6143">+$6 / TURN</div>
+              <div style="font-family: Inter, sans-serif; font-size: 30px; font-weight: 700; color: #4c5249; max-width: 340px; line-height: 1.3">Steady passive income every single round!</div>
+            </div>
+          </div>
+          <div class="s1-sp-foot">Visible to everyone — rush early to snowball!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 1F: Pond Collapse Warning (24.6s - 30.2s) -->
+    <div id="s1-collapse-layer" class="s1-layer">
+      <svg class="s1-svg" viewBox="0 0 1920 1080" fill="none">
+        <ellipse cx="960" cy="400" rx="340" ry="170" fill="#DFD6C4" stroke="#BFAF96" stroke-width="5" />
+        <ellipse cx="960" cy="400" rx="310" ry="148" fill="#4D9AB8" stroke="#2F6E88" stroke-width="5" />
+        <ellipse cx="960" cy="400" rx="190" ry="74" fill="#67B4D0" opacity="0.65" />
+        <ellipse id="s1-danger-ring-1" cx="960" cy="400" rx="356" ry="184" stroke="#BE4035" stroke-width="11" stroke-dasharray="24 14" />
+        <ellipse id="s1-danger-ring-2" cx="960" cy="400" rx="392" ry="206" stroke="#BE4035" stroke-width="5" />
+        <text x="960" y="416" text-anchor="middle" font-family="Outfit, sans-serif" font-size="68" font-weight="900" fill="#FFFDF9">&lt; 20 FISH</text>
+      </svg>
+      <div id="s1-collapse-card" class="s1-collapse-card">
+        <div class="s1-col-title">&lt; 20 FISH = POND COLLAPSE!</div>
+        <div class="s1-col-sub">The pond dies forever · Everyone loses 50% of all cash!</div>
+      </div>
     </div>
   </div>
 
@@ -435,56 +344,73 @@
 
       gsap.set("#s1-hero-card", { opacity: 1, scale: 1, y: 0 });
       gsap.set("#s1-top-strip", { opacity: 0, y: -36 });
-      gsap.set("#s1-pond-pill", { opacity: 0, scale: 0.7 });
-      gsap.set(["#s1-rule-1", "#s1-rule-2", "#s1-rule-3"], { opacity: 0, scale: 0.7, y: 16 });
-      gsap.set(chars, { opacity: 0, scale: 0.4, y: 36, transformOrigin: "50% 90%" });
+      gsap.set(["#s1-village-layer", "#s1-rules-layer", "#s1-deals-layer", "#s1-turn-layer", "#s1-collapse-layer"], { opacity: 0, y: 20 });
+      gsap.set(["#s1-regrow-pill", "#s1-pond-pill"], { opacity: 0, scale: 0.75 });
+      gsap.set(chars, { opacity: 0, scale: 0.45, y: 30, transformOrigin: "50% 90%" });
       gsap.set(cottages, { opacity: 0, scale: 0.5, transformOrigin: "50% 100%" });
-      gsap.set(["#s1-fish-1", "#s1-fish-2", "#s1-fish-3"], { opacity: 0, scale: 0.8 });
+      gsap.set(["#s1-fish-1", "#s1-fish-2"], { opacity: 0, scale: 0.85 });
+      gsap.set(["#s1-rc-1", "#s1-rc-2", "#s1-rc-3"], { opacity: 0, y: 34, scale: 0.9 });
+      gsap.set(["#s1-whisper-box", "#s1-bribe-box", "#s1-deals-foot"], { opacity: 0, scale: 0.88, y: 16 });
+      gsap.set(["#s1-deal-whisper-arc", "#s1-deal-bribe-arc"], { opacity: 0 });
+      gsap.set("#s1-bribe-coin", { opacity: 0, x: 480, y: 610, scale: 0.8 });
+      gsap.set(["#s1-turn-left", "#s1-turn-right"], { opacity: 0, y: 30 });
+      gsap.set("#s1-demo-blades", { rotation: 0, svgOrigin: "140 124" });
+      gsap.set("#s1-collapse-card", { opacity: 0, scale: 0.88, y: 24 });
+      gsap.set(["#s1-danger-ring-1", "#s1-danger-ring-2"], { opacity: 0, scale: 0.94, svgOrigin: "960 400" });
 
-      [0.2, 2.2, 4.2, 6.0].forEach((t0) => {
-        tl.fromTo("#s1-ripple-1", { opacity: 0.7, scale: 0.5, transformOrigin: "50% 50%" }, { opacity: 0, scale: 1.85, duration: 1.6, ease: "power1.out", immediateRender: false }, t0);
+      // Phase 1A -> 1B (2.4s - 6.8s): Village & 5 Villagers
+      tl.fromTo("#s1-hero-card", { opacity: 1, scale: 1, y: 0 }, { opacity: 0, scale: 0.86, y: -110, duration: 0.4, ease: "power3.in" }, 2.4);
+      tl.fromTo("#s1-top-strip", { opacity: 0, y: -36 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 2.6);
+      tl.fromTo("#s1-village-layer", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 2.6);
+      tl.fromTo("#s1-pond-pill", { opacity: 0, scale: 0.75 }, { opacity: 1, scale: 1, duration: 0.38, ease: "back.out(1.6)" }, 2.8);
+      tl.fromTo("#s1-regrow-pill", { opacity: 0, scale: 0.75 }, { opacity: 1, scale: 1, duration: 0.38, ease: "back.out(1.6)" }, 3.2);
+      cottages.forEach((sel, idx) => { tl.fromTo(sel, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.5)" }, 2.75 + idx * 0.12); });
+      chars.forEach((sel, idx) => { tl.fromTo(sel, { opacity: 0, scale: 0.45, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.44, ease: "back.out(1.7)" }, 2.9 + idx * 0.14); });
+      [2.9, 4.6].forEach((t0) => {
+        tl.fromTo("#s1-ripple-1", { opacity: 0.7, scale: 0.5, svgOrigin: "875 510" }, { opacity: 0, scale: 1.8, duration: 1.5, ease: "power1.out", immediateRender: false }, t0);
+        tl.fromTo("#s1-ripple-2", { opacity: 0.65, scale: 0.5, svgOrigin: "1055 554" }, { opacity: 0, scale: 1.8, duration: 1.5, ease: "power1.out", immediateRender: false }, t0 + 0.5);
       });
-      [1.0, 3.0, 5.0].forEach((t0) => {
-        tl.fromTo("#s1-ripple-2", { opacity: 0.65, scale: 0.5, transformOrigin: "50% 50%" }, { opacity: 0, scale: 1.8, duration: 1.6, ease: "power1.out", immediateRender: false }, t0);
-      });
-      [1.6, 3.8, 5.8].forEach((t0) => {
-        tl.fromTo("#s1-ripple-3", { opacity: 0.55, scale: 0.65, transformOrigin: "50% 50%" }, { opacity: 0, scale: 1.55, duration: 1.8, ease: "power1.out", immediateRender: false }, t0);
+      tl.fromTo("#s1-fish-1", { opacity: 0, x: 815, y: 530, rotation: -38 }, { opacity: 1, x: 870, y: 440, rotation: 0, duration: 0.4, ease: "power2.out" }, 3.6);
+      tl.to("#s1-fish-1", { opacity: 0, x: 925, y: 540, rotation: 40, duration: 0.4, ease: "power2.in" }, 4.0);
+      tl.fromTo("#s1-fish-2", { opacity: 0, x: 1105, y: 535, rotation: 38 }, { opacity: 1, x: 1050, y: 445, rotation: 0, duration: 0.4, ease: "power2.out" }, 4.7);
+      tl.to("#s1-fish-2", { opacity: 0, x: 995, y: 545, rotation: -40, duration: 0.4, ease: "power2.in" }, 5.1);
+
+      // Phase 1B -> 1C (6.8s - 14.2s): Laws Every 10 Rounds
+      tl.to("#s1-village-layer", { opacity: 0, y: -20, duration: 0.24, ease: "power2.in" }, 6.62);
+      tl.fromTo("#s1-rules-layer", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.34, ease: "power4.out" }, 6.84);
+      tl.fromTo("#s1-rc-1", { opacity: 0, y: 34, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "back.out(1.5)" }, 7.05);
+      tl.fromTo("#s1-rc-2", { opacity: 0, y: 34, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "back.out(1.5)" }, 9.0);
+      tl.fromTo("#s1-rc-3", { opacity: 0, y: 34, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "back.out(1.5)" }, 10.4);
+      tl.fromTo("#s1-rc-2", { y: 0, scale: 1 }, { y: -12, scale: 1.03, duration: 0.45, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 12.1);
+
+      // Phase 1C -> 1D (14.2s - 19.2s): Backroom Deals — Whispers & Secret Cash Bribes!
+      tl.to("#s1-rules-layer", { opacity: 0, y: -20, duration: 0.24, ease: "power2.in" }, 14.0);
+      tl.fromTo("#s1-deals-layer", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.34, ease: "power4.out" }, 14.22);
+      tl.fromTo("#s1-deal-whisper-arc", { opacity: 0 }, { opacity: 0.92, duration: 0.4, ease: "power2.out" }, 14.4);
+      tl.fromTo("#s1-whisper-box", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: "back.out(1.6)" }, 14.45);
+      tl.fromTo("#s1-deal-bribe-arc", { opacity: 0 }, { opacity: 0.92, duration: 0.4, ease: "power2.out" }, 15.65);
+      tl.fromTo("#s1-bribe-box", { opacity: 0, scale: 0.88, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: "back.out(1.6)" }, 15.75);
+      tl.fromTo("#s1-deals-foot", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 16.0);
+      [15.8, 17.3].forEach((tc) => {
+        tl.fromTo("#s1-bribe-coin", { opacity: 0, x: 485, y: 610, scale: 0.8 }, { opacity: 1, x: 960, y: 672, scale: 1.15, duration: 0.55, ease: "power1.out", immediateRender: false }, tc);
+        tl.to("#s1-bribe-coin", { opacity: 0, x: 1435, y: 610, scale: 0.85, duration: 0.55, ease: "power1.in", immediateRender: false }, tc + 0.55);
       });
 
-      tl.fromTo("#s1-hero-card", { opacity: 1, scale: 1, y: 0 }, { opacity: 0, scale: 0.86, y: -110, duration: 0.42, ease: "power3.in" }, 1.75);
-      tl.fromTo("#s1-top-strip", { opacity: 0, y: -36 }, { opacity: 1, y: 0, duration: 0.44, ease: "power4.out" }, 2.0);
-      tl.fromTo("#s1-pond-pill", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 2.08);
+      // Phase 1D -> 1E (19.2s - 24.6s): Secret Fishing + Visible Workshops
+      tl.to("#s1-deals-layer", { opacity: 0, y: -20, duration: 0.24, ease: "power2.in" }, 19.0);
+      tl.fromTo("#s1-turn-layer", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.34, ease: "power4.out" }, 19.22);
+      tl.fromTo("#s1-turn-left", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.42, ease: "power4.out" }, 19.35);
+      tl.fromTo("#s1-turn-right", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.42, ease: "power4.out" }, 20.3);
+      tl.to("#s1-demo-blades", { rotation: 360, svgOrigin: "140 124", duration: 4.8, ease: "none" }, 20.1);
 
-      cottages.forEach((sel, idx) => {
-        tl.fromTo(sel, { opacity: 0, scale: 0.45 }, { opacity: 1, scale: 1, duration: 0.42, ease: "back.out(1.5)" }, 2.0 + idx * 0.12);
+      // Phase 1E -> 1F (24.6s - 30.2s): < 20 Fish Collapse Warning!
+      tl.to("#s1-turn-layer", { opacity: 0, y: -20, duration: 0.24, ease: "power2.in" }, 24.4);
+      tl.fromTo("#s1-collapse-layer", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.34, ease: "power4.out" }, 24.62);
+      tl.fromTo("#s1-collapse-card", { opacity: 0, scale: 0.88, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: "back.out(1.6)" }, 24.8);
+      [24.8, 26.2, 27.6, 29.0].forEach((tp) => {
+        tl.fromTo("#s1-danger-ring-1", { opacity: 0.95, scale: 0.96, svgOrigin: "960 400" }, { opacity: 0.28, scale: 1.05, duration: 0.65, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, tp);
+        tl.fromTo("#s1-danger-ring-2", { opacity: 0.78, scale: 0.94, svgOrigin: "960 400" }, { opacity: 0, scale: 1.15, duration: 1.1, ease: "power2.out", immediateRender: false }, tp);
       });
-      chars.forEach((sel, idx) => {
-        const tPop = 2.12 + idx * 0.14;
-        tl.fromTo(sel, { opacity: 0, scale: 0.4, y: 36 }, { opacity: 1, scale: 1, y: 0, duration: 0.46, ease: "back.out(1.7)" }, tPop);
-        [tPop + 0.9, tPop + 3.0].forEach((tb) => {
-          if (tb < 7.0) {
-            tl.fromTo(sel + " .char-body", { y: 0 }, { y: -6, duration: 0.55, ease: "sine.inOut", yoyo: true, repeat: 1 }, tb);
-          }
-        });
-        [3.3 + idx * 0.4, 5.7 + idx * 0.3].forEach((tk) => {
-          if (tk < 7.4) {
-            tl.fromTo(sel + " .char-eyes", { scaleY: 1, transformOrigin: "50% 50%" }, { scaleY: 0.08, duration: 0.07, yoyo: true, repeat: 1 }, tk);
-          }
-        });
-      });
-
-      const jumpArc = (sel, xStart, xEnd, yBase, yPeak, tStart) => {
-        tl.fromTo(sel, { opacity: 0, x: xStart, y: yBase, rotation: -38, scale: 0.85 }, { opacity: 1, x: (xStart + xEnd) / 2, y: yPeak, rotation: 0, scale: 1.05, duration: 0.42, ease: "power2.out" }, tStart);
-        tl.to(sel, { opacity: 0, x: xEnd, y: yBase + 14, rotation: 42, scale: 0.85, duration: 0.42, ease: "power2.in" }, tStart + 0.42);
-      };
-      jumpArc("#s1-fish-1", 815, 925, 530, 440, 2.55);
-      jumpArc("#s1-fish-2", 1105, 995, 535, 445, 3.65);
-      jumpArc("#s1-fish-3", 910, 1020, 512, 425, 4.75);
-
-      // 3 Match Rules pop cleanly in sync with narrator ("regrows just 15%, and pricey $15 audits")
-      tl.fromTo("#s1-rule-1", { opacity: 0, scale: 0.7, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.38, ease: "back.out(1.7)" }, 3.35);
-      tl.fromTo("#s1-rule-2", { opacity: 0, scale: 0.7, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.38, ease: "back.out(1.7)" }, 5.05);
-      tl.fromTo("#s1-rule-3", { opacity: 0, scale: 0.7, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.38, ease: "back.out(1.7)" }, 5.45);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["scene-intro"] = tl;
