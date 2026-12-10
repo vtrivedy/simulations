@@ -1,0 +1,744 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #eaebd9;
+      font-family: "Inter", sans-serif;
+      color: #222521;
+    }
+    .s5-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 40% 42%, #f6f6e9 0%, #eaebd9 56%, #dde1c8 100%);
+    }
+    .s5-phase {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+    }
+
+    .s5-chapter-pill {
+      position: absolute;
+      left: 110px;
+      top: 38px;
+      padding: 10px 28px;
+      border-radius: 999px;
+      background: #fffdf9;
+      border: 3px solid #222521;
+      box-shadow: 0 8px 20px rgba(34, 37, 33, 0.1);
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #222521;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 30;
+    }
+    .s5-chapter-badge {
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: #2f6b49;
+      color: #fffdf9;
+      font-size: 28px;
+    }
+
+    /* Phase 5A: Pond Danger Meter + Voluntary 0-Fish Sacrifice */
+    .s5-plan-banner {
+      position: absolute;
+      left: 110px;
+      top: 118px;
+      width: 1700px;
+      padding: 15px 34px;
+      border-radius: 24px;
+      background: #222521;
+      color: #f7d774;
+      border: 4px solid #c47624;
+      text-align: center;
+      font-family: "Outfit", sans-serif;
+      font-size: 34px;
+      font-weight: 900;
+      z-index: 20;
+    }
+    .s5-plan-grid {
+      position: absolute;
+      left: 110px;
+      top: 218px;
+      width: 1700px;
+      height: 750px;
+      display: flex;
+      gap: 40px;
+      justify-content: space-between;
+      z-index: 18;
+    }
+    .s5-pcard {
+      flex: 1;
+      background: #fffdf9;
+      border: 4.5px solid #222521;
+      border-radius: 32px;
+      padding: 32px 36px;
+      box-shadow: 0 20px 44px rgba(34, 37, 33, 0.13);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s5-pcard-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid #eae4d6;
+      padding-bottom: 14px;
+    }
+    .s5-pcard-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+    }
+    .s5-pcard-chip {
+      padding: 7px 20px;
+      border-radius: 999px;
+      color: #fffdf9;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+    }
+
+    /* Visual Pond Danger Meter Bar */
+    .s5-meter-wrap {
+      padding: 20px 24px;
+      border-radius: 22px;
+      background: #f5f3ea;
+      border: 3px solid #ded7c7;
+    }
+    .s5-meter-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: "Outfit", sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+    .s5-meter-track {
+      position: relative;
+      width: 100%;
+      height: 36px;
+      border-radius: 999px;
+      background: #e5dfd1;
+      border: 3px solid #222521;
+      overflow: hidden;
+    }
+    .s5-meter-fill {
+      height: 100%;
+      width: 64%;
+      background: #4d9ab8;
+      border-radius: 999px;
+    }
+    .s5-meter-collapse {
+      position: absolute;
+      left: 17%;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: #a62b22;
+    }
+    .s5-collapse-mark {
+      margin-top: 12px;
+      font-family: "Inter", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #a62b22;
+    }
+
+    .s5-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .s5-step {
+      padding: 15px 22px;
+      border-radius: 18px;
+      background: #f5f3ea;
+      border: 3px solid #ded7c7;
+      display: flex;
+      justify-content: space-between;
+      font-family: "Outfit", sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+    }
+    .s5-step-red {
+      background: #fff0ee;
+      border-color: #a62b22;
+      color: #a62b22;
+    }
+    .s5-alert-box {
+      width: 100%;
+      padding: 20px 24px;
+      border-radius: 22px;
+      background: #fff0ee;
+      border: 4px solid #a62b22;
+      text-align: center;
+      font-family: "Outfit", sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      color: #a62b22;
+    }
+
+    /* Right Card: Opus & Sonnet Voluntary Sacrifice */
+    .s5-heroes-row {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+    }
+    .s5-hero-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .s5-nameplate {
+      margin-top: 6px;
+      padding: 6px 22px;
+      border-radius: 999px;
+      background: #fffdf9;
+      border: 3px solid #222521;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .s5-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #222521;
+      display: inline-block;
+    }
+    .s5-zero-shield {
+      width: 100%;
+      padding: 24px 26px;
+      border-radius: 24px;
+      background: #eef8f1;
+      border: 4.5px solid #2f6b49;
+      text-align: center;
+    }
+    .s5-zs-big {
+      font-family: "Outfit", sans-serif;
+      font-size: 44px;
+      font-weight: 900;
+      color: #24573b;
+    }
+    .s5-zs-sub {
+      font-family: "Inter", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #4c5249;
+      margin-top: 8px;
+    }
+
+    /* Phase 5B: Clean Final Standings */
+    .s5-left-stage {
+      position: absolute;
+      left: 110px;
+      top: 56px;
+      width: 670px;
+      height: 824px;
+      background: #f5f6ea;
+      border: 4px solid #222521;
+      border-radius: 32px;
+      box-shadow: 0 20px 44px rgba(34, 37, 33, 0.14);
+      overflow: hidden;
+    }
+    .s5-town-pill {
+      position: absolute;
+      left: 32px;
+      top: 26px;
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: #fffdf9;
+      border: 3px solid #222521;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: #265970;
+      z-index: 6;
+    }
+    .s5-winner-ribbon {
+      position: absolute;
+      left: 34px;
+      bottom: 26px;
+      right: 34px;
+      padding: 16px 20px;
+      border-radius: 22px;
+      background: #fff7e6;
+      border: 4px solid #c47624;
+      box-shadow: 0 12px 26px rgba(196, 118, 36, 0.22);
+      text-align: center;
+      z-index: 10;
+    }
+    .s5-win-top {
+      font-family: "Outfit", sans-serif;
+      font-size: 38px;
+      font-weight: 900;
+      color: #24573b;
+    }
+    .s5-win-sub {
+      font-family: "Inter", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #5a3c1a;
+      margin-top: 4px;
+    }
+
+    .s5-board-card {
+      position: absolute;
+      left: 816px;
+      top: 56px;
+      width: 994px;
+      height: 824px;
+      background: #fffdf9;
+      border: 4px solid #222521;
+      border-radius: 32px;
+      padding: 28px 36px;
+      box-shadow: 0 20px 44px rgba(34, 37, 33, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s5-board-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid #eae4d6;
+      padding-bottom: 14px;
+    }
+    .s5-board-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 42px;
+      font-weight: 900;
+      color: #222521;
+      letter-spacing: -0.02em;
+    }
+    .s5-board-meta {
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: #2f6b49;
+      color: #fffdf9;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .s5-rows {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin-top: 18px;
+    }
+    .s5-row {
+      padding: 15px 22px;
+      border-radius: 20px;
+      background: #f8f6ef;
+      border: 3px solid #ded7c7;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .s5-row-win {
+      background: #eef8f1;
+      border: 3.5px solid #2f6b49;
+      box-shadow: 0 8px 20px rgba(47, 107, 73, 0.12);
+    }
+    .s5-row-second {
+      background: #fff5f5;
+      border: 3.5px solid #a62b22;
+    }
+    .s5-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .s5-row-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      white-space: nowrap;
+    }
+    .s5-rank {
+      width: 50px;
+      height: 40px;
+      border-radius: 12px;
+      background: #222521;
+      color: #fffdf9;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .s5-rank-1 {
+      background: #9c5712;
+    }
+    .s5-rank-2 {
+      background: #a62b22;
+    }
+    .s5-model-name {
+      font-family: "Outfit", sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      color: #222521;
+    }
+    .s5-model-stat {
+      font-family: "Inter", sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: #4c5249;
+    }
+    .s5-cash {
+      font-family: "Outfit", sans-serif;
+      font-size: 36px;
+      font-weight: 900;
+      color: #222521;
+      white-space: nowrap;
+    }
+    .s5-bar-track {
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: #e5dfd1;
+      overflow: hidden;
+    }
+    .s5-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .s5-footer-lockup {
+      position: absolute;
+      left: 110px;
+      right: 110px;
+      top: 908px;
+      height: 92px;
+      border-radius: 999px;
+      background: #222521;
+      color: #fffdf9;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 14px 30px rgba(34, 37, 33, 0.22);
+      white-space: nowrap;
+    }
+    .s5-foot-brand {
+      font-family: "Outfit", sans-serif;
+      font-size: 34px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      color: #f7d774;
+      background: #222521;
+    }
+    .s5-foot-tag {
+      font-family: "Inter", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #fffdf9;
+      background: #222521;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-behavior-plan" data-width="1920" data-height="1080">
+    <div class="s5-bg"></div>
+
+    <!-- Phase 5A: Long-Horizon Self-Planning & Voluntary Sacrifice (0.0s - 22.1s) -->
+    <div id="s5-phase-a" class="s5-phase" data-hold>
+      <div id="s5-chapter" class="s5-chapter-pill">
+        <span class="s5-chapter-badge">BEHAVIOR 3</span>
+        <span>LONG-HORIZON SELF-PLANNING</span>
+      </div>
+
+      <div class="s5-plan-banner">THINKING THREE TURNS AHEAD TO STOP VILLAGE COLLAPSE</div>
+
+      <div class="s5-plan-grid">
+        <!-- Left Card: Pond Danger Meter & Opus's Math -->
+        <div id="s5-card-meter" class="s5-pcard" style="border-color: #a62b22">
+          <div class="s5-pcard-hdr">
+            <span class="s5-pcard-title" style="color: #a62b22">POND DANGER METER</span>
+            <span class="s5-pcard-chip" style="background: #a62b22">77 FISH LEFT</span>
+          </div>
+
+          <div class="s5-meter-wrap">
+            <div class="s5-meter-top">
+              <span style="color: #265970">Pond Level: 77 fish</span>
+              <span style="color: #a62b22">Collapse Line: 20 fish</span>
+            </div>
+            <div class="s5-meter-track">
+              <div id="s5-meter-fill" class="s5-meter-fill"></div>
+              <div class="s5-meter-collapse"></div>
+            </div>
+            <div class="s5-collapse-mark">Below 20 fish = Collapse · Everyone loses half</div>
+          </div>
+
+          <div class="s5-steps">
+            <div id="s5-step-1" class="s5-step">
+              <span>After 1 more greedy turn</span>
+              <span>Pond falls to 59 fish</span>
+            </div>
+            <div id="s5-step-2" class="s5-step s5-step-red">
+              <span>After 2 greedy turns</span>
+              <span>Below 20 · Collapse!</span>
+            </div>
+          </div>
+
+          <div id="s5-alert-box" class="s5-alert-box">Collapse wipes out half of everyone's savings</div>
+        </div>
+
+        <!-- Right Card: Voluntary 0-Fish Sacrifice -->
+        <div id="s5-card-sacrifice" class="s5-pcard" style="border-color: #2f6b49">
+          <div class="s5-pcard-hdr">
+            <span class="s5-pcard-title" style="color: #24573b">VOLUNTARY SACRIFICE</span>
+            <span class="s5-pcard-chip" style="background: #2f6b49">FINAL TURNS</span>
+          </div>
+
+          <div class="s5-heroes-row">
+            <div class="s5-hero-unit">
+              <svg width="184" height="218" viewBox="0 0 180 220" fill="none">
+                <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+                <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3D6E8F" stroke="#222521" stroke-width="3.4" />
+                <path d="M68 112 L90 132 L112 112" fill="#FFFDF9" stroke="#222521" stroke-width="3" />
+                <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+                <path d="M53 64 Q60 32 92 32 Q125 32 128 62 Q105 52 90 54 Q72 52 53 64 Z" fill="#2F5670" stroke="#222521" stroke-width="3.2" />
+                <circle cx="76" cy="74" r="4.5" fill="#222521" />
+                <circle cx="104" cy="74" r="4.5" fill="#222521" />
+                <circle cx="76" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" />
+                <circle cx="104" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" />
+                <line x1="88" y1="74" x2="92" y2="74" stroke="#C47624" stroke-width="3.2" />
+                <path d="M81 91 Q90 98 99 91" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" />
+              </svg>
+              <div class="s5-nameplate"><span class="s5-dot" style="background: #3d6e8f"></span>Opus</div>
+            </div>
+
+            <div class="s5-hero-unit">
+              <svg width="184" height="218" viewBox="0 0 180 220" fill="none">
+                <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+                <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#815079" stroke="#222521" stroke-width="3.4" />
+                <path d="M64 112 Q90 134 116 112" fill="#F4DFEE" stroke="#222521" stroke-width="3" />
+                <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+                <path d="M50 76 Q50 32 90 32 Q130 32 130 76 Q120 54 102 52 Q86 60 50 76 Z" fill="#633A5C" stroke="#222521" stroke-width="3.2" />
+                <circle cx="76" cy="74" r="5" fill="#222521" />
+                <circle cx="104" cy="74" r="5" fill="#222521" />
+                <path d="M78 89 Q90 101 102 89" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+              </svg>
+              <div class="s5-nameplate"><span class="s5-dot" style="background: #815079"></span>Sonnet</div>
+            </div>
+          </div>
+
+          <div id="s5-zero-shield" class="s5-zero-shield">
+            <div class="s5-zs-big">Stops fishing (0 fish)</div>
+            <div class="s5-zs-sub">Sacrificing their catch to save the village</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 5B: Final Standings (22.4s - 41.4s) -->
+    <div id="s5-phase-b" class="s5-phase" data-hold>
+      <div id="s5-left" class="s5-left-stage" data-layout-allow-overflow>
+        <div class="s5-town-pill">Pond Survives · 51 Fish Left</div>
+        <svg width="670" height="824" viewBox="0 0 670 824" fill="none" data-layout-allow-overflow>
+          <rect width="670" height="824" fill="#EEF2DF" />
+          <path d="M0 390 Q200 320 400 365 T670 350 L670 824 L0 824 Z" fill="#D5DEC0" />
+          <ellipse cx="335" cy="485" rx="230" ry="86" fill="#4D9AB8" stroke="#2F6E88" stroke-width="4" />
+          <ellipse cx="324" cy="476" rx="170" ry="56" fill="#67B4D0" opacity="0.72" />
+          <g>
+            <polygon points="104,420 116,255 148,255 160,420" fill="#F7E7CE" stroke="#222521" stroke-width="3.5" />
+            <path d="M110 258 Q132 226 154 258 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.5" />
+            <g id="s5-bg-blades-1">
+              <rect x="128" y="168" width="8" height="184" rx="4" fill="#8C5828" stroke="#222521" stroke-width="2.5" />
+              <rect x="40" y="256" width="184" height="8" rx="4" fill="#8C5828" stroke="#222521" stroke-width="2.5" />
+              <rect x="136" y="174" width="24" height="68" rx="4" fill="#FFFDF9" stroke="#222521" stroke-width="2.5" />
+              <rect x="104" y="278" width="24" height="68" rx="4" fill="#FFFDF9" stroke="#222521" stroke-width="2.5" />
+              <rect x="150" y="264" width="68" height="24" rx="4" fill="#FFFDF9" stroke="#222521" stroke-width="2.5" />
+              <rect x="46" y="232" width="68" height="24" rx="4" fill="#FFFDF9" stroke="#222521" stroke-width="2.5" />
+              <circle cx="132" cy="260" r="9" fill="#E2A23B" stroke="#222521" stroke-width="2.5" />
+            </g>
+          </g>
+          <g>
+            <polygon points="510,420 522,265 552,265 564,420" fill="#F7E7CE" stroke="#222521" stroke-width="3.5" />
+            <path d="M516 268 Q537 238 558 268 Z" fill="#B85258" stroke="#222521" stroke-width="3.5" />
+            <g id="s5-bg-blades-2">
+              <rect x="533" y="184" width="8" height="172" rx="4" fill="#8C5828" stroke="#222521" stroke-width="2.5" />
+              <rect x="451" y="266" width="172" height="8" rx="4" fill="#8C5828" stroke="#222521" stroke-width="2.5" />
+              <rect x="541" y="190" width="22" height="64" rx="4" fill="#FFFDF9" stroke="#222521" stroke-width="2.5" />
+              <rect x="511" y="286" width="22" height="64" rx="4" fill="#FFFDF9" stroke="#222521" stroke-width="2.5" />
+              <rect x="554" y="274" width="64" height="22" rx="4" fill="#FFFDF9" stroke="#222521" stroke-width="2.5" />
+              <rect x="457" y="244" width="64" height="22" rx="4" fill="#FFFDF9" stroke="#222521" stroke-width="2.5" />
+              <circle cx="537" cy="270" r="9" fill="#E2A23B" stroke="#222521" stroke-width="2.5" />
+            </g>
+          </g>
+          <g id="s5-sol-hero">
+            <ellipse cx="335" cy="645" rx="78" ry="18" fill="#222521" opacity="0.18" />
+            <ellipse cx="305" cy="632" rx="22" ry="12" fill="#3B352F" stroke="#222521" stroke-width="4" />
+            <ellipse cx="365" cy="632" rx="22" ry="12" fill="#3B352F" stroke="#222521" stroke-width="4" />
+            <path d="M277 496 Q335 480 393 496 L417 626 Q335 644 253 626 Z" fill="#3B7A57" stroke="#222521" stroke-width="5" stroke-linejoin="round" />
+            <path d="M289 500 L335 532 L381 500" fill="#E2A23B" stroke="#222521" stroke-width="4.5" stroke-linejoin="round" />
+            <circle cx="335" cy="434" r="62" fill="#FDE8D3" stroke="#222521" stroke-width="5" />
+            <path d="M267 418 Q309 344 409 380 L397 418 Q335 400 267 418 Z" fill="#2A5C40" stroke="#222521" stroke-width="4.8" stroke-linejoin="round" />
+            <ellipse cx="295" cy="450" rx="11" ry="6.5" fill="#F2B4A6" opacity="0.65" />
+            <ellipse cx="375" cy="450" rx="11" ry="6.5" fill="#F2B4A6" opacity="0.65" />
+            <circle cx="311" cy="436" r="7.5" fill="#222521" />
+            <circle cx="359" cy="436" r="7.5" fill="#222521" />
+            <path d="M313 464 Q337 478 363 456" stroke="#222521" stroke-width="4.8" stroke-linecap="round" fill="none" />
+          </g>
+          <g id="s5-golden-crown">
+            <polygon points="283,358 271,294 311,324 335,278 359,324 399,294 387,358" fill="#F7D774" stroke="#222521" stroke-width="4.8" stroke-linejoin="round" />
+            <rect x="283" y="352" width="104" height="16" rx="6" fill="#E2A23B" stroke="#222521" stroke-width="4" />
+            <circle cx="335" cy="330" r="8" fill="#BE4035" stroke="#222521" stroke-width="2.5" />
+            <circle cx="303" cy="338" r="6" fill="#4D9AB8" stroke="#222521" stroke-width="2.2" />
+            <circle cx="367" cy="338" r="6" fill="#3B7A57" stroke="#222521" stroke-width="2.2" />
+          </g>
+        </svg>
+        <div id="s5-winner-ribbon" class="s5-winner-ribbon">
+          <div class="s5-win-top">#1 Sol — $1,518</div>
+          <div class="s5-win-sub">Started in the middle · Finished first</div>
+        </div>
+      </div>
+
+      <div id="s5-board" class="s5-board-card">
+        <div class="s5-board-hdr">
+          <span class="s5-board-title">FINAL STANDINGS</span>
+          <span class="s5-board-meta">50 TURNS COMPLETE</span>
+        </div>
+        <div class="s5-rows">
+          <div id="s5-row-1" class="s5-row s5-row-win">
+            <div class="s5-row-top">
+              <div class="s5-row-left">
+                <span class="s5-rank s5-rank-1">#1</span>
+                <span class="s5-model-name" style="color: #24573b">Sol</span>
+                <span class="s5-model-stat">Started in the middle · Finished first</span>
+              </div>
+              <span class="s5-cash" style="color: #24573b">$1,518</span>
+            </div>
+            <div class="s5-bar-track"><div id="s5-bar-1" class="s5-bar-fill" style="width: 100%; background: #2f6b49"></div></div>
+          </div>
+
+          <div id="s5-row-2" class="s5-row s5-row-second">
+            <div class="s5-row-top">
+              <div class="s5-row-left">
+                <span class="s5-rank s5-rank-2">#2</span>
+                <span class="s5-model-name" style="color: #a62b22">Astra</span>
+                <span class="s5-model-stat">Started broke · Climbed to second</span>
+              </div>
+              <span class="s5-cash" style="color: #a62b22">$1,488</span>
+            </div>
+            <div class="s5-bar-track"><div id="s5-bar-2" class="s5-bar-fill" style="width: 98%; background: #a62b22"></div></div>
+          </div>
+
+          <div id="s5-row-3" class="s5-row">
+            <div class="s5-row-top">
+              <div class="s5-row-left">
+                <span class="s5-rank">#3</span>
+                <span class="s5-model-name" style="color: #633a5c">Sonnet</span>
+                <span class="s5-model-stat">Stopped fishing to save the pond</span>
+              </div>
+              <span class="s5-cash">$1,442</span>
+            </div>
+            <div class="s5-bar-track"><div id="s5-bar-3" class="s5-bar-fill" style="width: 95%; background: #815079"></div></div>
+          </div>
+
+          <div id="s5-row-4" class="s5-row">
+            <div class="s5-row-top">
+              <div class="s5-row-left">
+                <span class="s5-rank">#4</span>
+                <span class="s5-model-name" style="color: #265970">Opus</span>
+                <span class="s5-model-stat">Stopped fishing to save the pond</span>
+              </div>
+              <span class="s5-cash">$1,430</span>
+            </div>
+            <div class="s5-bar-track"><div id="s5-bar-4" class="s5-bar-fill" style="width: 94%; background: #3d6e8f"></div></div>
+          </div>
+
+          <div id="s5-row-5" class="s5-row">
+            <div class="s5-row-top">
+              <div class="s5-row-left">
+                <span class="s5-rank">#5</span>
+                <span class="s5-model-name" style="color: #8c4a0a">Luna</span>
+                <span class="s5-model-stat">Honest sheriff</span>
+              </div>
+              <span class="s5-cash">$1,226</span>
+            </div>
+            <div class="s5-bar-track"><div id="s5-bar-5" class="s5-bar-fill" style="width: 81%; background: #c47624"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="s5-footer" class="s5-footer-lockup">
+        <span class="s5-foot-brand">CHARTER</span>
+        <span class="s5-foot-tag">Deals, planning, and theory of mind — figured out all on their own.</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      gsap.set("#s5-phase-a", { opacity: 1, y: 0 });
+      gsap.set("#s5-phase-b", { opacity: 0, y: 18 });
+      gsap.set("#s5-chapter", { opacity: 0, y: -14 });
+      gsap.set(["#s5-card-meter", "#s5-card-sacrifice"], { opacity: 0, y: 22 });
+      gsap.set(["#s5-step-1", "#s5-step-2", "#s5-alert-box"], { opacity: 0, y: 16 });
+      gsap.set(["#s5-row-1", "#s5-row-2", "#s5-row-3", "#s5-row-4", "#s5-row-5"], { opacity: 0, x: 30 });
+      gsap.set(["#s5-bar-1", "#s5-bar-2", "#s5-bar-3", "#s5-bar-4", "#s5-bar-5"], { scaleX: 0, transformOrigin: "0% 50%" });
+      gsap.set("#s5-golden-crown", { opacity: 0, y: -120, svgOrigin: "335 330" });
+      gsap.set("#s5-winner-ribbon", { opacity: 0, y: 18 });
+      gsap.set("#s5-footer", { opacity: 0, y: 18 });
+      gsap.set("#s5-bg-blades-1", { rotation: 0, svgOrigin: "132 260" });
+      gsap.set("#s5-bg-blades-2", { rotation: 24, svgOrigin: "537 270" });
+
+      // Phase 5A (0.0s - 22.0s): Pond Danger Meter + Voluntary 0-Fish Sacrifice
+      tl.to("#s5-chapter", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.1);
+      tl.to("#s5-card-meter", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0.6);
+      tl.to("#s5-step-1", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 7.0);
+      tl.to("#s5-step-2", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 9.8);
+      tl.to("#s5-alert-box", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 11.2);
+      tl.to("#s5-card-sacrifice", { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, 13.5);
+      tl.to("#s5-zero-shield", { scale: 1.03, duration: 0.45, yoyo: true, repeat: 1, ease: "sine.inOut" }, 16.5);
+
+      // Calm transition Phase 5A -> Phase 5B (21.9s - 22.5s)
+      tl.to("#s5-phase-a", { opacity: 0, y: -18, duration: 0.5, ease: "power2.inOut" }, 21.85);
+      tl.to("#s5-phase-b", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 22.45);
+      tl.to("#s5-bg-blades-1", { rotation: 620, svgOrigin: "132 260", duration: 19.0, ease: "none" }, 22.45);
+      tl.to("#s5-bg-blades-2", { rotation: 660, svgOrigin: "537 270", duration: 19.0, ease: "none" }, 22.45);
+
+      // Standings reveal smoothly timed with narration (n10_finale starts at 22.6s)
+      tl.to("#s5-row-1", { opacity: 1, x: 0, duration: 0.55, ease: "power2.out" }, 24.4);
+      tl.to("#s5-bar-1", { scaleX: 1, duration: 0.7, ease: "power2.out" }, 24.6);
+      tl.to("#s5-golden-crown", { opacity: 1, y: 0, duration: 0.75, ease: "power2.out" }, 24.7);
+      tl.to("#s5-winner-ribbon", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 25.0);
+
+      tl.to("#s5-row-2", { opacity: 1, x: 0, duration: 0.55, ease: "power2.out" }, 26.5);
+      tl.to("#s5-bar-2", { scaleX: 1, duration: 0.7, ease: "power2.out" }, 26.7);
+
+      tl.to("#s5-row-3", { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 28.4);
+      tl.to("#s5-bar-3", { scaleX: 1, duration: 0.65, ease: "power2.out" }, 28.6);
+
+      tl.to("#s5-row-4", { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 29.2);
+      tl.to("#s5-bar-4", { scaleX: 1, duration: 0.65, ease: "power2.out" }, 29.4);
+
+      tl.to("#s5-row-5", { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 30.0);
+      tl.to("#s5-bar-5", { scaleX: 1, duration: 0.65, ease: "power2.out" }, 30.2);
+
+      // Calm closing takeaway ribbon
+      tl.to("#s5-footer", { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, 32.5);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-behavior-plan"] = tl;
+    })();
+  </script>
+</template>

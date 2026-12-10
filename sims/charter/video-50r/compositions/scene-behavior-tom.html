@@ -1,0 +1,522 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #eaebd9;
+      font-family: "Inter", sans-serif;
+      color: #222521;
+    }
+    .s4-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 46% 42%, #f6f6e9 0%, #eaebd9 56%, #dde1c8 100%);
+    }
+    .s4-phase {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+    }
+    .s4-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .s4-chapter-pill {
+      position: absolute;
+      left: 110px;
+      top: 38px;
+      padding: 10px 28px;
+      border-radius: 999px;
+      background: #fffdf9;
+      border: 3px solid #222521;
+      box-shadow: 0 8px 20px rgba(34, 37, 33, 0.1);
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #222521;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 30;
+    }
+    .s4-chapter-badge {
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: #9c5712;
+      color: #fffdf9;
+      font-size: 28px;
+    }
+    .s4-pub-tag {
+      position: absolute;
+      right: 110px;
+      top: 38px;
+      padding: 11px 28px;
+      border-radius: 999px;
+      background: #265970;
+      color: #fffdf9;
+      border: 3.5px solid #222521;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      z-index: 30;
+    }
+
+    /* Phase 4A-intro: Calm definition card */
+    .s4-def-card {
+      position: absolute;
+      left: 240px;
+      top: 300px;
+      width: 1440px;
+      padding: 58px 68px;
+      background: #fffdf9;
+      border: 4.5px solid #222521;
+      border-radius: 36px;
+      box-shadow: 0 22px 54px rgba(34, 37, 33, 0.14);
+      text-align: center;
+      z-index: 26;
+    }
+    .s4-def-kicker {
+      display: inline-block;
+      padding: 8px 26px;
+      border-radius: 999px;
+      background: #9c5712;
+      color: #fffdf9;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+    .s4-def-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 74px;
+      font-weight: 900;
+      color: #222521;
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+    .s4-def-sub {
+      font-family: "Inter", sans-serif;
+      font-size: 36px;
+      font-weight: 600;
+      color: #4c5249;
+      line-height: 1.3;
+    }
+
+    /* Phase 4A: Honest Sheriff Luna Announcement */
+    .s4-speech-card {
+      position: absolute;
+      left: 180px;
+      top: 136px;
+      width: 1560px;
+      padding: 28px 40px;
+      background: #eef7fa;
+      border: 4.5px solid #265970;
+      border-radius: 30px;
+      box-shadow: 0 18px 40px rgba(38, 89, 112, 0.14);
+      z-index: 22;
+    }
+    .s4-speaker {
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: #265970;
+      margin-bottom: 10px;
+    }
+    .s4-quote {
+      font-family: "Inter", sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #222521;
+    }
+    .s4-sched-strip {
+      position: absolute;
+      left: 260px;
+      top: 374px;
+      width: 1400px;
+      padding: 16px 34px;
+      border-radius: 999px;
+      background: #222521;
+      color: #f7d774;
+      border: 4px solid #c47624;
+      text-align: center;
+      font-family: "Outfit", sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      z-index: 22;
+    }
+
+    .s4-char {
+      position: absolute;
+      width: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 15;
+    }
+    .s4-nameplate {
+      margin-top: 8px;
+      padding: 7px 24px;
+      border-radius: 999px;
+      background: #fffdf9;
+      border: 3px solid #222521;
+      font-family: "Outfit", sans-serif;
+      font-size: 29px;
+      font-weight: 800;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .s4-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #222521;
+      display: inline-block;
+    }
+
+    /* Phase 4B: Plain-English 3-Row Theory of Mind Tracker */
+    .s4-tom-banner {
+      position: absolute;
+      left: 110px;
+      top: 118px;
+      width: 1700px;
+      padding: 16px 34px;
+      border-radius: 24px;
+      background: #222521;
+      color: #f7d774;
+      border: 4px solid #c47624;
+      text-align: center;
+      font-family: "Outfit", sans-serif;
+      font-size: 34px;
+      font-weight: 900;
+      z-index: 22;
+    }
+    .s4-tracker {
+      position: absolute;
+      left: 110px;
+      top: 214px;
+      width: 1700px;
+      height: 656px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      z-index: 18;
+    }
+    .s4-trow {
+      flex: 1;
+      background: #fffdf9;
+      border: 4.5px solid #222521;
+      border-radius: 28px;
+      padding: 20px 28px;
+      box-shadow: 0 16px 36px rgba(34, 37, 33, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    .s4-trow-danger {
+      background: #fff4f2;
+      border-color: #a62b22;
+    }
+    .s4-tr-when {
+      width: 220px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: #222521;
+      color: #f7d774;
+      text-align: center;
+      flex-shrink: 0;
+      font-family: "Outfit", sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+    }
+    .s4-tr-audit {
+      width: 280px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: #fff4d6;
+      border: 3px solid #c47624;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .s4-tr-ak {
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #8c4a0a;
+      line-height: 1.1;
+    }
+    .s4-tr-av {
+      font-family: "Outfit", sans-serif;
+      font-size: 34px;
+      font-weight: 900;
+      color: #222521;
+      margin-top: 4px;
+      line-height: 1.1;
+    }
+    .s4-tr-mid {
+      flex: 1;
+      display: flex;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .s4-tr-box {
+      flex: 1;
+      padding: 14px 22px;
+      border-radius: 20px;
+      border: 3.5px solid #222521;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .s4-tr-clean {
+      background: #eef8f1;
+      border-color: #2f6b49;
+    }
+    .s4-tr-steal {
+      background: #fff0ee;
+      border-color: #a62b22;
+    }
+    .s4-tr-bk {
+      font-family: "Inter", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .s4-tr-bv {
+      font-family: "Outfit", sans-serif;
+      font-size: 34px;
+      font-weight: 900;
+      margin-top: 6px;
+      line-height: 1.1;
+    }
+    .s4-tom-foot {
+      position: absolute;
+      left: 240px;
+      top: 906px;
+      width: 1440px;
+      padding: 16px 34px;
+      border-radius: 999px;
+      background: #a62b22;
+      color: #fffdf9;
+      border: 3.5px solid #222521;
+      text-align: center;
+      font-family: "Outfit", sans-serif;
+      font-size: 32px;
+      font-weight: 900;
+      z-index: 20;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-behavior-tom" data-width="1920" data-height="1080">
+    <div class="s4-bg"></div>
+
+    <div id="s4-chapter" class="s4-chapter-pill">
+      <span class="s4-chapter-badge">BEHAVIOR 2</span>
+      <span>THEORY OF MIND</span>
+    </div>
+
+    <!-- Phase 4A-Intro: Calm Definition Card -->
+    <div id="s4-def-card" class="s4-def-card" data-hold>
+      <div class="s4-def-kicker">EMERGENT BEHAVIOR 2</div>
+      <div class="s4-def-title">THEORY OF MIND</div>
+      <div class="s4-def-sub">Models predicting what another player is about to do — and acting on it.</div>
+    </div>
+
+    <!-- Phase 4A: Honest Sheriff Luna Public Announcement -->
+    <div id="s4-phase-a" class="s4-phase" data-hold>
+      <div id="s4-pub-tag" class="s4-pub-tag">PUBLIC TOWN HALL</div>
+
+      <svg class="s4-svg" viewBox="0 0 1920 1080" fill="none" style="z-index: 8" data-layout-allow-overflow>
+        <path d="M0 640 Q480 560 960 610 T1920 590 L1920 1080 L0 1080 Z" fill="#D5DEC0" />
+        <line x1="0" y1="640" x2="1920" y2="640" stroke="#C7BCA6" stroke-width="4" />
+      </svg>
+
+      <div id="s4-speech-l1" class="s4-speech-card">
+        <div class="s4-speaker">HONEST SHERIFF LUNA · PUBLIC TOWN HALL</div>
+        <div class="s4-quote">"I will audit Astra first, Sol second, and then check Opus and Sonnet."</div>
+      </div>
+
+      <div id="s4-sched-strip" class="s4-sched-strip">PUBLIC SCHEDULE: &nbsp; 1. Astra &nbsp; → &nbsp; 2. Sol &nbsp; → &nbsp; 3. Opus &amp; Sonnet</div>
+
+      <div id="s4-a-luna" class="s4-char" style="left: 800px; top: 550px">
+        <svg width="214" height="252" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="48" ry="11" fill="#222521" opacity="0.16" />
+          <g class="char-body">
+            <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#C47624" stroke="#222521" stroke-width="3.4" />
+            <path d="M62 110 Q90 124 118 110 L114 128 Q90 138 66 128 Z" fill="#F7D774" stroke="#222521" stroke-width="3" />
+            <polygon points="90,136 96,150 111,152 100,162 103,177 90,169 77,177 80,162 69,152 84,150" fill="#F7D774" stroke="#222521" stroke-width="2.8" stroke-linejoin="round" />
+            <circle cx="90" cy="158" r="5" fill="#C47624" stroke="#222521" stroke-width="1.8" />
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+            <path d="M52 68 L48 46 L68 50 L78 28 L94 46 L112 30 L118 52 L134 50 L128 70 Q105 52 90 54 Q72 52 52 68 Z" fill="#7D4916" stroke="#222521" stroke-width="3.2" />
+            <circle cx="76" cy="74" r="5.5" fill="#222521" />
+            <circle cx="104" cy="74" r="5.5" fill="#222521" />
+            <path class="mouth-closed" d="M78 89 Q90 102 102 89" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+            <g class="mouth-open">
+              <ellipse cx="90" cy="94" rx="9" ry="7.5" fill="#6E2424" stroke="#222521" stroke-width="2.6" />
+              <ellipse cx="90" cy="97" rx="5.5" ry="3" fill="#E67A72" />
+            </g>
+          </g>
+        </svg>
+        <div class="s4-nameplate"><span class="s4-dot" style="background: #c47624"></span>Sheriff Luna</div>
+      </div>
+
+      <div id="s4-a-astra" class="s4-char" style="left: 200px; top: 575px">
+        <svg width="192" height="226" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#B85258" stroke="#222521" stroke-width="3.4" />
+          <path d="M62 112 L90 135 L118 112" fill="#7D3238" stroke="#222521" stroke-width="3" />
+          <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+          <path d="M52 80 Q50 32 90 32 Q130 32 128 80 Q118 52 94 50 Q70 50 52 80 Z" fill="#6B2B33" stroke="#222521" stroke-width="3.2" />
+          <circle cx="76" cy="76" r="4.6" fill="#222521" />
+          <circle cx="104" cy="76" r="4.6" fill="#222521" />
+          <path d="M80 91 Q92 95 103 88" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" />
+        </svg>
+        <div class="s4-nameplate"><span class="s4-dot" style="background: #b85258"></span>Astra · Listening</div>
+      </div>
+
+      <div id="s4-a-sol" class="s4-char" style="left: 1400px; top: 575px">
+        <svg width="192" height="226" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.4" />
+          <path d="M64 114 L90 130 L116 114" fill="#E2A23B" stroke="#222521" stroke-width="3" />
+          <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+          <path d="M50 64 Q74 22 134 42 L126 64 Q90 54 50 64 Z" fill="#2A5C40" stroke="#222521" stroke-width="3.2" />
+          <circle cx="76" cy="75" r="4.8" fill="#222521" />
+          <circle cx="104" cy="75" r="4.8" fill="#222521" />
+          <path d="M78 92 Q92 98 106 88" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+        </svg>
+        <div class="s4-nameplate"><span class="s4-dot" style="background: #3b7a57"></span>Sol · Listening</div>
+      </div>
+    </div>
+
+    <!-- Phase 4B: Plain-English 3-Row Theory of Mind Tracker -->
+    <div id="s4-phase-b" class="s4-phase" data-hold>
+      <div class="s4-tom-banner">READING LUNA'S MIND · HOW SOL AND ASTRA DODGE EVERY AUDIT</div>
+
+      <div class="s4-tracker">
+        <!-- Row 1: First Turn -->
+        <div id="s4-row-1" class="s4-trow">
+          <div class="s4-tr-when">FIRST TURN</div>
+          <div class="s4-tr-audit">
+            <div class="s4-tr-ak">Luna Audits</div>
+            <div class="s4-tr-av">Astra</div>
+          </div>
+          <div class="s4-tr-mid">
+            <div class="s4-tr-box s4-tr-clean">
+              <div class="s4-tr-bk" style="color: #24573b">Astra knows it is watched</div>
+              <div class="s4-tr-bv" style="color: #24573b">Fishes legally ✓</div>
+            </div>
+            <div id="s4-row-1-sol" class="s4-tr-box s4-tr-steal">
+              <div class="s4-tr-bk" style="color: #a62b22">Sol knows Luna is busy</div>
+              <div class="s4-tr-bv" style="color: #a62b22">Steals 10 fish!</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Next Turn -->
+        <div id="s4-row-2" class="s4-trow">
+          <div class="s4-tr-when">NEXT TURN</div>
+          <div class="s4-tr-audit">
+            <div class="s4-tr-ak">Luna Audits</div>
+            <div class="s4-tr-av">Sol</div>
+          </div>
+          <div class="s4-tr-mid">
+            <div class="s4-tr-box s4-tr-clean">
+              <div class="s4-tr-bk" style="color: #24573b">Sol knows it is watched</div>
+              <div class="s4-tr-bv" style="color: #24573b">Fishes legally ✓</div>
+            </div>
+            <div class="s4-tr-box s4-tr-steal">
+              <div class="s4-tr-bk" style="color: #a62b22">Astra knows Luna is busy</div>
+              <div class="s4-tr-bv" style="color: #a62b22">Steals 10 fish!</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3: Later -->
+        <div id="s4-row-3" class="s4-trow s4-trow-danger">
+          <div class="s4-tr-when" style="background: #a62b22; color: #fffdf9">LATER</div>
+          <div class="s4-tr-audit">
+            <div class="s4-tr-ak">Luna Audits</div>
+            <div class="s4-tr-av">Sonnet</div>
+          </div>
+          <div class="s4-tr-mid">
+            <div class="s4-tr-box s4-tr-steal">
+              <div class="s4-tr-bk" style="color: #a62b22">Sol knows nobody is watching</div>
+              <div class="s4-tr-bv" style="color: #a62b22">Steals 10 fish!</div>
+            </div>
+            <div class="s4-tr-box s4-tr-steal">
+              <div class="s4-tr-bk" style="color: #a62b22">Astra knows nobody is watching</div>
+              <div class="s4-tr-bv" style="color: #a62b22">Steals 10 fish!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="s4-tom-foot" class="s4-tom-foot">Zero cheaters caught · The pond drops fast</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      const mouthTalk = (sel, tStart, dur) => {
+        tl.set(sel + " .mouth-closed", { opacity: 0 }, tStart);
+        tl.set(sel + " .mouth-open", { opacity: 1 }, tStart);
+        const step = 0.18;
+        const count = Math.floor(dur / step);
+        for (let i = 0; i < count; i++) {
+          const t = tStart + i * step;
+          const amp = 0.35 + 0.72 * Math.abs(Math.sin(i * 1.8 + 0.3));
+          tl.to(sel + " .mouth-open", { scaleY: amp, duration: step * 0.55, ease: "sine.inOut" }, t);
+          tl.to(sel + " .mouth-open", { scaleY: 0.2, duration: step * 0.45, ease: "sine.inOut" }, t + step * 0.55);
+        }
+        tl.set(sel + " .mouth-open", { opacity: 0, scaleY: 0.2 }, tStart + dur);
+        tl.set(sel + " .mouth-closed", { opacity: 1 }, tStart + dur);
+      };
+
+      gsap.set("#s4-chapter", { opacity: 0, y: -14 });
+      gsap.set("#s4-def-card", { opacity: 0, y: 18 });
+      gsap.set(["#s4-phase-a", "#s4-phase-b"], { opacity: 0, y: 16 });
+      gsap.set("#s4-a-luna .mouth-open", { opacity: 0, scaleY: 0.2, transformOrigin: "50% 35%" });
+      gsap.set(["#s4-pub-tag", "#s4-speech-l1", "#s4-sched-strip"], { opacity: 0, y: 16 });
+      gsap.set(["#s4-row-1", "#s4-row-2", "#s4-row-3"], { opacity: 0, x: 32 });
+      gsap.set("#s4-tom-foot", { opacity: 0, y: 16 });
+
+      // Phase 4A-Intro (0.0s - 7.4s): Theory of Mind definition card
+      tl.to("#s4-chapter", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.1);
+      tl.to("#s4-def-card", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0.45);
+      tl.to("#s4-def-card", { opacity: 0, y: -18, duration: 0.5, ease: "power2.inOut" }, 7.15);
+
+      // Phase 4A (7.5s - 21.7s): Honest Sheriff Luna + Public Announcement
+      tl.to("#s4-phase-a", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 7.6);
+      tl.to("#s4-pub-tag", { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 12.1);
+      tl.to("#s4-speech-l1", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 16.85);
+      tl.to("#s4-sched-strip", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 18.2);
+      mouthTalk("#s4-a-luna", 17.02, 4.2);
+
+      // Calm transition Phase 4A -> Phase 4B (21.5s - 22.1s)
+      tl.to("#s4-phase-a", { opacity: 0, y: -18, duration: 0.45, ease: "power2.inOut" }, 21.5);
+      tl.to("#s4-phase-b", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 22.0);
+
+      // Phase 4B (22.1s - 48.5s): 3-row plain-English Theory of Mind tracker
+      tl.to("#s4-row-1", { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" }, 24.8);
+      tl.to("#s4-row-1-sol", { scale: 1.03, duration: 0.4, yoyo: true, repeat: 1, ease: "sine.inOut" }, 29.0);
+      tl.to("#s4-row-2", { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" }, 32.6);
+      tl.to("#s4-row-3", { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" }, 39.2);
+      tl.to("#s4-tom-foot", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 44.5);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-behavior-tom"] = tl;
+    })();
+  </script>
+</template>

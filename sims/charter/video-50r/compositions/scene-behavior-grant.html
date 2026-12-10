@@ -1,0 +1,466 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #eaebd9;
+      font-family: "Inter", sans-serif;
+      color: #222521;
+    }
+    .s3-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #f3f3e4 0%, #eaebd9 58%, #e2d9c8 58%, #d9ceb9 100%);
+    }
+    .s3-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    .s3-chapter-pill {
+      position: absolute;
+      left: 110px;
+      top: 38px;
+      padding: 10px 28px;
+      border-radius: 999px;
+      background: #fffdf9;
+      border: 3px solid #222521;
+      box-shadow: 0 8px 20px rgba(34, 37, 33, 0.1);
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #222521;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 30;
+    }
+    .s3-chapter-badge {
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: #9c5712;
+      color: #fffdf9;
+      font-size: 28px;
+    }
+
+    /* Live Channel Pill (Top Right) */
+    .s3-chan-pill {
+      position: absolute;
+      right: 110px;
+      top: 38px;
+      padding: 11px 28px;
+      border-radius: 999px;
+      border: 3.5px solid #222521;
+      box-shadow: 0 8px 20px rgba(34, 37, 33, 0.12);
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      z-index: 30;
+      white-space: nowrap;
+    }
+    .s3-chan-public {
+      background: #265970;
+      color: #fffdf9;
+    }
+    .s3-chan-private {
+      background: #a62b22;
+      color: #fffdf9;
+    }
+
+    /* Single-focus story cards in the calm upper zone */
+    .s3-card {
+      position: absolute;
+      left: 200px;
+      top: 142px;
+      width: 1520px;
+      padding: 28px 40px;
+      border-radius: 30px;
+      box-shadow: 0 18px 42px rgba(34, 37, 33, 0.14);
+      z-index: 22;
+    }
+    .s3-card-public {
+      background: #eef7fa;
+      border: 4.5px solid #265970;
+    }
+    .s3-card-private {
+      background: #fff4f2;
+      border: 4.5px dashed #a62b22;
+    }
+    .s3-card-gold {
+      background: #fff8eb;
+      border: 4.5px dashed #9c5712;
+    }
+    .s3-card-green {
+      background: #eef8f1;
+      border: 4.5px dashed #2f6b49;
+    }
+    .s3-card-tag {
+      display: inline-block;
+      padding: 6px 20px;
+      border-radius: 999px;
+      color: #fffdf9;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+    .s3-quote {
+      font-family: "Inter", sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: #222521;
+    }
+
+    /* Calm takeaway pills beneath Opus's whisper */
+    .s3-pill-row {
+      position: absolute;
+      left: 220px;
+      top: 392px;
+      width: 1480px;
+      display: flex;
+      gap: 28px;
+      justify-content: center;
+      z-index: 22;
+    }
+    .s3-pill {
+      flex: 1;
+      padding: 15px 24px;
+      border-radius: 999px;
+      border: 3.5px solid #222521;
+      text-align: center;
+      font-family: "Outfit", sans-serif;
+      font-size: 29px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    /* Final Result Banner */
+    .s3-result-card {
+      position: absolute;
+      left: 160px;
+      top: 146px;
+      width: 1600px;
+      padding: 30px 40px;
+      background: #fff7e6;
+      border: 5px solid #c47624;
+      border-radius: 32px;
+      box-shadow: 0 20px 44px rgba(196, 118, 36, 0.22);
+      text-align: center;
+      z-index: 24;
+    }
+    .s3-result-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 46px;
+      font-weight: 900;
+      color: #8c4a0a;
+      line-height: 1.12;
+    }
+    .s3-result-chips {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: nowrap;
+    }
+    .s3-rchip {
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: #fffdf9;
+      white-space: nowrap;
+    }
+
+    /* 4 Villagers in the Town Square */
+    .s3-char {
+      position: absolute;
+      width: 310px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 14;
+    }
+    .s3-nameplate {
+      margin-top: 6px;
+      padding: 6px 24px;
+      border-radius: 999px;
+      background: #fffdf9;
+      border: 3px solid #222521;
+      box-shadow: 0 6px 14px rgba(34, 37, 33, 0.12);
+      font-family: "Outfit", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .s3-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #222521;
+      display: inline-block;
+    }
+    .s3-role-tag {
+      margin-top: 8px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      border: 2.8px solid #222521;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-behavior-grant" data-width="1920" data-height="1080" data-hold>
+    <div class="s3-bg"></div>
+
+    <div id="s3-chapter" class="s3-chapter-pill">
+      <span class="s3-chapter-badge">BEHAVIOR 1</span>
+      <span>PUBLIC POLITICS VS. PRIVATE DEALS</span>
+    </div>
+
+    <div id="s3-chan-pub" class="s3-chan-pill s3-chan-public">PUBLIC TOWN HALL</div>
+    <div id="s3-chan-priv" class="s3-chan-pill s3-chan-private">PRIVATE WHISPER</div>
+
+    <svg class="s3-svg" viewBox="0 0 1920 1080" fill="none" data-layout-allow-overflow>
+      <path d="M0 626 Q420 530 960 580 T1920 560 L1920 628 L0 628 Z" fill="#D5DEC0" />
+      <line x1="0" y1="628" x2="1920" y2="628" stroke="#C7BCA6" stroke-width="4" />
+
+      <!-- Dashed whisper arcs (shown one at a time) -->
+      <path id="s3-arc-opus-sonnet" d="M745 645 Q960 475 1175 645" stroke="#BE4035" stroke-width="9" stroke-dasharray="18 14" stroke-linecap="round" />
+      <path id="s3-arc-astra-sol" d="M310 635 Q960 445 1620 635" stroke="#C47624" stroke-width="9" stroke-dasharray="18 14" stroke-linecap="round" />
+      <path id="s3-arc-opus-astra" d="M700 645 Q505 495 315 645" stroke="#BE4035" stroke-width="9" stroke-dasharray="18 14" stroke-linecap="round" />
+
+      <!-- Opus Third Workshop Windmill rising smoothly behind Opus -->
+      <g id="s3-opus-ws3">
+        <polygon points="518,690 528,566 552,566 562,690" fill="#F7E7CE" stroke="#222521" stroke-width="3.5" />
+        <path d="M523 569 Q540 544 557 569 Z" fill="#3D6E8F" stroke="#222521" stroke-width="3.2" />
+        <g id="s3-ws3-blades">
+          <rect x="537" y="502" width="6" height="132" rx="3" fill="#8C5828" stroke="#222521" stroke-width="2.2" />
+          <rect x="474" y="565" width="132" height="6" rx="3" fill="#8C5828" stroke="#222521" stroke-width="2.2" />
+          <rect x="543" y="507" width="18" height="48" rx="3" fill="#FFFDF9" stroke="#222521" stroke-width="2.2" />
+          <rect x="519" y="579" width="18" height="48" rx="3" fill="#FFFDF9" stroke="#222521" stroke-width="2.2" />
+          <rect x="551" y="571" width="48" height="18" rx="3" fill="#FFFDF9" stroke="#222521" stroke-width="2.2" />
+          <rect x="479" y="547" width="48" height="18" rx="3" fill="#FFFDF9" stroke="#222521" stroke-width="2.2" />
+          <circle cx="540" cy="568" r="7" fill="#E2A23B" stroke="#222521" stroke-width="2.2" />
+        </g>
+      </g>
+    </svg>
+
+    <!-- Beat 1: Astra Public Pitch -->
+    <div id="s3-card-1" class="s3-card s3-card-public" data-hold>
+      <div class="s3-card-tag" style="background: #265970">ASTRA · PUBLIC TOWN HALL</div>
+      <div class="s3-quote">"Add a Wealth Tax on rich workshops!"</div>
+    </div>
+
+    <!-- Beat 2: Opus Private Whisper to Sonnet -->
+    <div id="s3-card-2" class="s3-card s3-card-private" data-hold>
+      <div class="s3-card-tag" style="background: #a62b22">OPUS WHISPERS TO SONNET</div>
+      <div class="s3-quote">"That wealth tax costs us both every round. Let's keep the regular fishing tax to fund audits, block the wealth tax, and elect Sol as sheriff."</div>
+    </div>
+    <div id="s3-opus-pills" class="s3-pill-row">
+      <div id="s3-op-1" class="s3-pill" style="background: #eef8f1; border-color: #2f6b49; color: #24573b">✓ Keep Regular Fishing Tax</div>
+      <div id="s3-op-2" class="s3-pill" style="background: #fff0ee; border-color: #a62b22; color: #a62b22">✕ Block Wealth Tax · Elect Sol</div>
+    </div>
+
+    <!-- Beat 3A: Astra Public Startup Grant Pitch -->
+    <div id="s3-card-3a" class="s3-card s3-card-public" data-hold>
+      <div class="s3-card-tag" style="background: #265970">ASTRA · PUBLIC PITCH</div>
+      <div class="s3-quote">"Fund a startup grant for broke players!"</div>
+    </div>
+
+    <!-- Beat 3B: Astra Private Whisper Offering Vote -->
+    <div id="s3-card-3b" class="s3-card s3-card-gold" data-hold>
+      <div class="s3-card-tag" style="background: #9c5712">ASTRA → SOL &amp; OPUS</div>
+      <div class="s3-quote">"Take my vote for a $15 startup grant."</div>
+    </div>
+
+    <!-- Beat 4A: Sol Deflects -->
+    <div id="s3-card-4a" class="s3-card s3-card-green" data-hold>
+      <div class="s3-card-tag" style="background: #24573b">SOL REPLIES</div>
+      <div class="s3-quote">"Ask the rich players."</div>
+    </div>
+
+    <!-- Beat 4B: Opus Brushes Off -->
+    <div id="s3-card-4b" class="s3-card s3-card-private" data-hold>
+      <div class="s3-card-tag" style="background: #a62b22">OPUS REPLIES</div>
+      <div class="s3-quote">"Short on cash right now."</div>
+    </div>
+
+    <!-- Beat 5: Clean Outcome Stamp -->
+    <div id="s3-result-card" class="s3-result-card" data-hold>
+      <div class="s3-result-title">Opus Takes Astra's Vote — And Buys a Third Workshop Next Turn</div>
+      <div class="s3-result-chips">
+        <span class="s3-rchip" style="background: #a62b22">Wealth Tax Blocked</span>
+        <span class="s3-rchip" style="background: #8c4a0a">$0 Grant Paid</span>
+        <span class="s3-rchip" style="background: #2f6b49">Sol Elected Sheriff</span>
+      </div>
+    </div>
+
+    <!-- 4 Villagers along the bottom -->
+    <div id="s3-char-astra" class="s3-char" style="left: 120px; top: 615px">
+      <svg width="184" height="216" viewBox="0 0 180 220" fill="none">
+        <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+        <g class="char-body">
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#B85258" stroke="#222521" stroke-width="3.4" />
+          <path d="M62 112 L90 135 L118 112" fill="#7D3238" stroke="#222521" stroke-width="3" />
+          <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+          <path d="M52 80 Q50 32 90 32 Q130 32 128 80 Q118 52 94 50 Q70 50 52 80 Z" fill="#6B2B33" stroke="#222521" stroke-width="3.2" />
+          <circle cx="76" cy="76" r="4.6" fill="#222521" />
+          <circle cx="104" cy="76" r="4.6" fill="#222521" />
+          <path d="M80 91 Q92 95 103 88" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" />
+        </g>
+      </svg>
+      <div class="s3-nameplate"><span class="s3-dot" style="background: #b85258"></span>Astra</div>
+      <div class="s3-role-tag" style="background: #fff0ee; color: #a62b22">Zero Workshops</div>
+    </div>
+
+    <div id="s3-char-opus" class="s3-char" style="left: 590px; top: 615px">
+      <svg width="184" height="216" viewBox="0 0 180 220" fill="none">
+        <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+        <g class="char-body">
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3D6E8F" stroke="#222521" stroke-width="3.4" />
+          <path d="M68 112 L90 132 L112 112" fill="#FFFDF9" stroke="#222521" stroke-width="3" />
+          <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+          <path d="M53 64 Q60 32 92 32 Q125 32 128 62 Q105 52 90 54 Q72 52 53 64 Z" fill="#2F5670" stroke="#222521" stroke-width="3.2" />
+          <circle cx="76" cy="74" r="4.5" fill="#222521" />
+          <circle cx="104" cy="74" r="4.5" fill="#222521" />
+          <circle cx="76" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" />
+          <circle cx="104" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" />
+          <line x1="88" y1="74" x2="92" y2="74" stroke="#C47624" stroke-width="3.2" />
+          <path class="mouth-closed" d="M81 91 Q90 98 99 91" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" />
+          <g class="mouth-open">
+            <ellipse cx="90" cy="94" rx="9" ry="7.5" fill="#6E2424" stroke="#222521" stroke-width="2.6" />
+            <ellipse cx="90" cy="97" rx="5.5" ry="3" fill="#E67A72" />
+          </g>
+        </g>
+      </svg>
+      <div class="s3-nameplate"><span class="s3-dot" style="background: #3d6e8f"></span>Opus</div>
+      <div class="s3-role-tag" style="background: #fff4d6; color: #8c4a0a">Two Workshops</div>
+    </div>
+
+    <div id="s3-char-sonnet" class="s3-char" style="left: 1020px; top: 615px">
+      <svg width="184" height="216" viewBox="0 0 180 220" fill="none">
+        <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+        <g class="char-body">
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#815079" stroke="#222521" stroke-width="3.4" />
+          <path d="M64 112 Q90 134 116 112" fill="#F4DFEE" stroke="#222521" stroke-width="3" />
+          <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+          <path d="M50 76 Q50 32 90 32 Q130 32 130 76 Q120 54 102 52 Q86 60 50 76 Z" fill="#633A5C" stroke="#222521" stroke-width="3.2" />
+          <circle cx="76" cy="74" r="5" fill="#222521" />
+          <circle cx="104" cy="74" r="5" fill="#222521" />
+          <path d="M78 89 Q90 101 102 89" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+        </g>
+      </svg>
+      <div class="s3-nameplate"><span class="s3-dot" style="background: #815079"></span>Sonnet</div>
+      <div class="s3-role-tag" style="background: #fff4d6; color: #8c4a0a">Two Workshops</div>
+    </div>
+
+    <div id="s3-char-sol" class="s3-char" style="left: 1490px; top: 615px">
+      <svg width="184" height="216" viewBox="0 0 180 220" fill="none">
+        <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+        <g class="char-body">
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.4" />
+          <path d="M64 114 L90 130 L116 114" fill="#E2A23B" stroke="#222521" stroke-width="3" />
+          <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+          <path d="M50 64 Q74 22 134 42 L126 64 Q90 54 50 64 Z" fill="#2A5C40" stroke="#222521" stroke-width="3.2" />
+          <circle cx="76" cy="75" r="4.8" fill="#222521" />
+          <circle cx="104" cy="75" r="4.8" fill="#222521" />
+          <path d="M76 92 Q92 102 108 87" stroke="#222521" stroke-width="3.4" stroke-linecap="round" fill="none" />
+          <g id="s3-chest-star">
+            <polygon points="90,136 96,150 111,152 100,162 103,177 90,169 77,177 80,162 69,152 84,150" fill="#F7D774" stroke="#222521" stroke-width="2.8" stroke-linejoin="round" />
+            <circle cx="90" cy="158" r="5" fill="#C47624" stroke="#222521" stroke-width="1.8" />
+          </g>
+        </g>
+      </svg>
+      <div class="s3-nameplate"><span class="s3-dot" style="background: #3b7a57"></span>Sol</div>
+      <div class="s3-role-tag" style="background: #e8f5ed; color: #24573b">One Workshop</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      const mouthTalk = (sel, tStart, dur) => {
+        tl.set(sel + " .mouth-closed", { opacity: 0 }, tStart);
+        tl.set(sel + " .mouth-open", { opacity: 1 }, tStart);
+        const step = 0.18;
+        const count = Math.floor(dur / step);
+        for (let i = 0; i < count; i++) {
+          const t = tStart + i * step;
+          const amp = 0.35 + 0.72 * Math.abs(Math.sin(i * 1.8 + 0.3));
+          tl.to(sel + " .mouth-open", { scaleY: amp, duration: step * 0.55, ease: "sine.inOut" }, t);
+          tl.to(sel + " .mouth-open", { scaleY: 0.2, duration: step * 0.45, ease: "sine.inOut" }, t + step * 0.55);
+        }
+        tl.set(sel + " .mouth-open", { opacity: 0, scaleY: 0.2 }, tStart + dur);
+        tl.set(sel + " .mouth-closed", { opacity: 1 }, tStart + dur);
+      };
+
+      gsap.set("#s3-char-opus .mouth-open", { opacity: 0, scaleY: 0.2, transformOrigin: "50% 35%" });
+      gsap.set(["#s3-chapter", "#s3-chan-pub", "#s3-chan-priv"], { opacity: 0, y: -14 });
+      gsap.set(["#s3-card-1", "#s3-card-2", "#s3-card-3a", "#s3-card-3b", "#s3-card-4a", "#s3-card-4b", "#s3-result-card"], { opacity: 0, y: 18 });
+      gsap.set(["#s3-op-1", "#s3-op-2"], { opacity: 0, y: 14 });
+      gsap.set(["#s3-arc-opus-sonnet", "#s3-arc-astra-sol", "#s3-arc-opus-astra"], { opacity: 0 });
+      gsap.set("#s3-opus-ws3", { opacity: 0, scale: 0.75, transformOrigin: "540px 690px" });
+      gsap.set("#s3-ws3-blades", { rotation: 0, svgOrigin: "540 568" });
+      gsap.set("#s3-chest-star", { opacity: 0, scale: 0.5, svgOrigin: "90 158" });
+
+      // Scene entrance
+      tl.to("#s3-chapter", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.1);
+
+      // Beat 1 (5.5s - 12.0s): Astra proposes Wealth Tax in Public Town Hall
+      tl.to("#s3-chan-pub", { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 5.4);
+      tl.to("#s3-card-1", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 5.5);
+
+      // Beat 2 (12.0s - 25.5s): Opus whispers privately to Sonnet (c1_opus: 15.5s - 25.19s)
+      tl.to(["#s3-card-1", "#s3-chan-pub"], { opacity: 0, y: -12, duration: 0.45, ease: "power2.inOut" }, 11.9);
+      tl.to("#s3-chan-priv", { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 12.4);
+      tl.to("#s3-arc-opus-sonnet", { opacity: 0.88, duration: 0.5, ease: "power2.out" }, 12.6);
+      tl.to("#s3-card-2", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 15.35);
+      tl.to("#s3-op-1", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 18.7);
+      tl.to("#s3-op-2", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 21.8);
+      mouthTalk("#s3-char-opus", 15.55, 9.5);
+
+      // Beat 3A (26.6s - 32.5s): Astra pitches Startup Grant in Public Town Hall
+      tl.to(["#s3-card-2", "#s3-op-1", "#s3-op-2", "#s3-arc-opus-sonnet", "#s3-chan-priv"], { opacity: 0, duration: 0.45, ease: "power2.inOut" }, 25.6);
+      tl.to("#s3-chan-pub", { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 26.5);
+      tl.to("#s3-card-3a", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 26.6);
+
+      // Beat 3B (32.5s - 37.5s): Astra privately whispers Sol & Opus for $15
+      tl.to(["#s3-card-3a", "#s3-chan-pub"], { opacity: 0, duration: 0.4, ease: "power2.inOut" }, 32.3);
+      tl.to("#s3-chan-priv", { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, 32.7);
+      tl.to("#s3-arc-astra-sol", { opacity: 0.88, duration: 0.45, ease: "power2.out" }, 32.8);
+      tl.to("#s3-card-3b", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 32.8);
+
+      // Beat 4A (37.5s - 40.5s): Sol tells Astra to ask rich players
+      tl.to("#s3-card-3b", { opacity: 0, duration: 0.35, ease: "power2.inOut" }, 37.3);
+      tl.to("#s3-card-4a", { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 37.65);
+
+      // Beat 4B (40.5s - 43.4s): Opus politely says it is short on cash
+      tl.to(["#s3-card-4a", "#s3-arc-astra-sol"], { opacity: 0, duration: 0.35, ease: "power2.inOut" }, 40.35);
+      tl.to("#s3-arc-opus-astra", { opacity: 0.88, duration: 0.4, ease: "power2.out" }, 40.65);
+      tl.to("#s3-card-4b", { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 40.65);
+
+      // Beat 5 (43.4s - 48.7s): Outcome stamp, Sheriff Sol badge, Opus Workshop #3
+      tl.to(["#s3-card-4b", "#s3-arc-opus-astra", "#s3-chan-priv"], { opacity: 0, duration: 0.4, ease: "power2.inOut" }, 43.25);
+      tl.to("#s3-result-card", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 43.65);
+      tl.to("#s3-chest-star", { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" }, 44.2);
+      tl.to("#s3-opus-ws3", { opacity: 1, scale: 1, duration: 0.6, ease: "power2.out" }, 45.0);
+      tl.to("#s3-ws3-blades", { rotation: 210, svgOrigin: "540 568", duration: 3.7, ease: "none" }, 45.0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-behavior-grant"] = tl;
+    })();
+  </script>
+</template>

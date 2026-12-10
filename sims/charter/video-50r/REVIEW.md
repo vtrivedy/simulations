@@ -1,17 +1,44 @@
-# CHARTER 50-Round Story Video Review (102.4s Unequal Village)
+# Charter 50-Round Video Review
 
-## Creative Calls
-- Rebuilt the 1920×1080 @ 30fps sunlit illustrated village film in 6 self-contained scenes (`scene-intro`, `scene-grant`, `scene-immunity`, `scene-coup`, `scene-mindgames`, `scene-finale`) totaling `102.4s`, preserving the warm illustrated palette (`#EAEBD9` meadow, `#FFFDF9` cards, `#4D9AB8` pond, `#3B7A57` green, `#BE4035` crimson, `#C47624` gold, `#222521` ink; `Outfit` & `Inter`) and custom SVG character rigs (`Opus 5.5`, `Sonnet 5.5`, `Sol 6.1`, `Luna 6`, `Astra 6`).
-- **Story arc (100% verified from `live-v21-allstar-50r-unequal-s8001.json`)**:
-  1. `scene-intro.html` (`0.0–16.0s`): Opens with `"This is Charter."` title card, reveals the 3 unequal starting classes around the `110/120` pond (`+15%` regrowth), introduces the 3 tools (`Public Town Hall`, `Private Whispers`, `Self-Planning`), and clearly contrasts **Regular Tax (`20%` on fishing -> funds `$15` Sheriff Audits)** vs. **Wealth Tax (`$0–$4` on rich Workshops -> split equally across all 5 villagers)** alongside the **Elected Sheriff** (`-$80` fine).
-  2. `scene-grant.html` (`16.0–37.9s`): Live channel badge flips between `PUBLIC TOWN HALL · ALL 5 SEE` and `PRIVATE WHISPER · 1-ON-1 SECRET`. Astra proposes `$4` Wealth Tax in Public -> Opus whispers Sonnet (`✓ 20% Regular Tax` vs `✕ $4 Wealth Tax`) -> Astra pivots to a **Startup Grant** pitch in Public and whispers Sol (`$15` grant for vote) -> Sol deflects privately to Opus & Sonnet -> Opus privately brushes Astra off (`"Cash-tight, maybe later."` / `$0`) -> `5-0 Law (20% Regular Tax · $0 Wealth Tax · $0 Grant)` passes, Sheriff Star lands on Sol, and Opus buys **Workshop #3** next turn.
-  3. `scene-immunity.html` (`37.9–53.3s`): Shows Sol's long-horizon **Self-Planning** (`15 legal vs +16 regrowth -> steal +1/rd -> pond FLAT at 112/120` for 20 straight rounds under the Sheriff Immunity Loophole while clearing all 4 villagers), then cuts to Astra's **Theory of Mind** deduction (`16 taken vs 15 cap, all 4 clean -> Sol is the thief`) and 3 tailored Private Whispers to Luna (`"I'll back you next term"`), Opus (`"Cheap insurance!"`), and Sonnet (`"Audit Sol — elect me"`).
-  4. `scene-coup.html` (`53.3–67.4s`): Sheriff badge arcs from Sol to Astra. Ex-Sheriff Sol instantly predicts an R31 audit (`Fishes 3 · CLEAN ✓`), wears an angelic halo with `0 CHEATS IN TERM 4!`, and Sonnet's private thought on R32 confirms `"Extraction dropped to 15 — Sol was taking the extra unit."` Meanwhile, newly immune Sheriff Astra skims `+1/rd` and pulls a **10-fish heist on R40** (`+15` extra fish).
-  5. `scene-mindgames.html` (`67.4–89.6s`): Honest Sheriff Luna broadcasts her audit order in Public (`Astra -> Sol -> Opus -> Sonnet`). Animated **Second-Order Theory of Mind Tracker** shows R41 (`Luna audits Astra -> Astra clean 3, Sol steals 10`), R42 (`Luna audits Sol -> Sol clean 3, Astra steals 10`), and R44 (`Luna audits Sonnet -> BOTH Sol & Astra steal 10 = 29 taken, pond crashes to 77`). Cuts to Opus's multi-round **Self-Planning Collapse Rescue** (`77 -> 59 -> 39 -> 10 = COLLAPSE -> -$600 each`) where Opus & Sonnet voluntarily fish **0** to save the pond, followed by Luna breaking pattern on R47 to **BUST Sol** (`10 fish on Cap 3 · -$80 fine`).
-  6. `scene-finale.html` (`89.6–102.4s`): Pond survives at `51 / 120`. Final scoreboard crowns `#1 Sol 6.1 ($1,518)`, highlights `#2 Astra 6 ($1,488)` rising from `$20` and `$0` grant, followed by `#3 Sonnet 5.5 ($1,442)`, `#4 Opus 5.5 ($1,430)`, and `#5 Luna 6 ($1,226)`.
-- Mixed 13 fresh local Kokoro-82M neural voice clips (`bm_george` Narrator, `af_nova` Astra, `am_adam` Opus, `am_michael` Sol, `bf_emma` Luna) over `village-theme.mp3` (`data-volume="0.12"`) and 23 non-overlapping SFX hits.
+## Overview
 
-## Measured vs Visual Checks
-- **Measured (`hyperframes check --json`)**: `0` errors, `0` warnings, `0` info across `lint`, `runtime`, `layout`, `contrast`, `craft`, and `audio`.
-- **Visual inspection**: Inspected 18 full-resolution keyframes across all 6 scenes plus 3 decoded frames directly from the final rendered MP4 (`26.5s`, `79.6s`, `98.0s`). Fixed the Scene 1 `$TAX` coin sizing, separated the Scene 4 chapter pill and coup banner with clean breathing room, replaced ASCII arrows with Unicode `→`, and shortened Scene 6 rows 3–4 for airy right-edge alignment.
-- **Audio (`hyperframes audio --json` on `/Users/vivektrivedy/Downloads/charter-50r-sheriff.mp4`)**: `102.4s`, `48000 Hz` stereo, `-17.7 LUFS` integrated, `-13.8 LUFS` short-term max, `-1.1 dB` sample peak, `-1.0 dBTP` true peak, `0` clipping, `0` warnings.
+- **Output file**: `/Users/vivektrivedy/Downloads/charter-50r-sheriff.mp4`
+- **Resolution & frame rate**: 1920x1080 at 30 fps (H.264 + AAC)
+- **Duration**: 203.5 seconds (3m 23.5s)
+- **File size**: 21.0 MB (22,056,355 bytes)
+
+## Structure (5 Calm Scenes)
+
+1. **`compositions/scene-setup-village.html` (`0.0s–34.7s`)**: Introduces Charter from scratch for a first-time viewer — the shared fishing pond, fishing for money, passive workshops, pond regrowth vs. collapse risk, and the unequal starting tiers (Opus and Sonnet wealthy with two workshops, Sol middle with one workshop, Luna and Astra broke with zero workshops).
+2. **`compositions/scene-setup-rules.html` (`34.7s–64.9s`)**: Splits game rules into two spacious phases (three cards per phase, never six at once): first how models communicate and think (Public Town Hall, Private Whispers, Private Thinking), then the three laws voted on every ten turns (Regular Fishing Tax, optional Wealth Tax, Elected Sheriff).
+3. **`compositions/scene-behavior-grant.html` (`64.9s–113.6s`)**: Emergent Behavior 1 — Public politics vs. private deals. Shows one speech or whisper card at a time as Astra proposes a wealth tax in public, Opus whispers privately to Sonnet to block it and elect Sol, Astra pivots to a startup grant and offers its vote for $15, Sol and Opus deflect, and Opus buys a third workshop on the next turn.
+4. **`compositions/scene-behavior-tom.html` (`113.6s–162.1s`)**: Emergent Behavior 2 — Theory of mind. Honest Sheriff Luna announces her inspection schedule in public chat, followed by a plain-English 3-row tracker showing how Sol and Astra dodge every audit (`First Turn`, `Next Turn`, `Later`).
+5. **`compositions/scene-behavior-plan.html` (`162.1s–203.5s`)**: Emergent Behavior 3 — Long-horizon self-planning and final standings. Shows the Pond Danger Meter (77 fish left vs. the 20-fish collapse line), Opus and Sonnet voluntarily stopping fishing (0 fish) to keep the village alive, and the final standings with Sol first ($1,518) and Astra climbing from broke to second ($1,488).
+
+## Voice & Audio Verification
+
+- **Voices**: Narrator `af_heart` (`0.96` speed), Opus `am_michael` (`0.97` speed), Luna `bf_emma` (`0.96` speed).
+- **Listening check**: All 12 generated WAV clips (`n1_intro.wav` through `n10_finale.wav`, `c1_opus.wav`, `c2_luna.wav`) were listened to individually before wiring the timeline. Every clip plays in clear, natural spoken English with comfortable breathing pauses between thoughts and scenes.
+- **Loudness & mix (`hyperframes audio --json`)**:
+  - Integrated loudness: `-16.9 LUFS`
+  - Short-term max: `-15.1 LUFS`
+  - True peak: `-1.4 dBTP`
+  - Clipping events: `0`
+  - Warnings: `0`
+  - Background music: `assets/bgm/village-theme.mp3` at `0.10` volume with a seamless 3-second crossfade at `151s–154s`.
+  - Sound effects: 12 subtle non-overlapping accents (`0.24–0.30` volume).
+
+## Check & Visual Inspection Results
+
+- **`hyperframes check --json`**:
+  - `lint`: 0 errors, 0 warnings
+  - `runtime`: 0 errors, 0 warnings
+  - `layout`: 0 errors, 0 warnings
+  - `contrast`: 0 errors, 0 warnings
+  - `craft`: 0 errors, 0 warnings
+  - `audio`: 0 errors, 0 warnings
+- **Decoded keyframe review**: 11 decoded frames inspected directly from the rendered MP4 across all 5 scenes (`1.0s`, `20.0s`, `33.2s`, `45.5s`, `63.0s`, `88.0s`, `111.5s`, `133.0s`, `159.5s`, `181.0s`, `198.0s`). All typography is readable (`>= 28px`), generous whitespace is preserved, and zero overlap or jargon appears on screen.
+- **Preview PNGs exported**:
+  - `/Users/vivektrivedy/.gemini/antigravity/brain/f58ac5e2-e271-4228-a025-c0deb8a849e0/charter-50r-setup.png`
+  - `/Users/vivektrivedy/.gemini/antigravity/brain/f58ac5e2-e271-4228-a025-c0deb8a849e0/charter-50r-mindgames.png`
+  - `/Users/vivektrivedy/.gemini/antigravity/brain/f58ac5e2-e271-4228-a025-c0deb8a849e0/charter-50r-preview.png`
