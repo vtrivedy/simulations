@@ -1,0 +1,375 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #eaebd9; font-family: "Inter", sans-serif; color: #222521; }
+    .s5-bg { position: absolute; inset: 0; background: radial-gradient(circle at 45% 42%, #f6f6e9 0%, #eaebd9 56%, #dde1c8 100%); }
+    .s5-act { position: absolute; inset: 0; z-index: 10; }
+    .s5-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+    .s5-chapter-pill {
+      position: absolute; left: 110px; top: 36px; padding: 9px 26px; border-radius: 999px;
+      background: #fffdf9; border: 3px solid #222521; box-shadow: 0 8px 20px rgba(34, 37, 33, 0.1);
+      font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 800; color: #222521;
+      display: flex; align-items: center; gap: 14px; z-index: 30;
+    }
+    .s5-chapter-badge { padding: 4px 16px; border-radius: 999px; background: #9c5712; color: #fffdf9; font-size: 28px; }
+
+    /* Act 5A: Honest Luna Public Broadcast Mistake */
+    .s5-pub-tag {
+      position: absolute; right: 110px; top: 36px; padding: 10px 28px; border-radius: 999px;
+      background: #265970; color: #fffdf9; border: 3.5px solid #222521;
+      font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; z-index: 30;
+    }
+    .s5-speech-card {
+      position: absolute; left: 160px; top: 126px; width: 1600px; padding: 24px 36px;
+      background: #eef7fa; border: 4.5px solid #265970; border-radius: 28px;
+      box-shadow: 0 18px 40px rgba(38, 89, 112, 0.16); z-index: 22;
+    }
+    .s5-speaker { font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; margin-bottom: 8px; }
+    .s5-quote { font-family: "Inter", sans-serif; font-size: 36px; font-weight: 700; line-height: 1.25; color: #222521; }
+
+    .s5-sched-strip {
+      position: absolute; left: 260px; top: 356px; width: 1400px; padding: 14px 30px; border-radius: 999px;
+      background: #222521; color: #f7d774; border: 4px solid #c47624; text-align: center;
+      font-family: "Outfit", sans-serif; font-size: 32px; font-weight: 900; z-index: 22;
+    }
+    .s5-char { position: absolute; width: 270px; display: flex; flex-direction: column; align-items: center; z-index: 15; }
+    .s5-nameplate {
+      margin-top: 6px; padding: 6px 22px; border-radius: 999px; background: #fffdf9; border: 2.8px solid #222521;
+      font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 800; white-space: nowrap; display: flex; align-items: center; gap: 9px;
+    }
+    .s5-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #222521; display: inline-block; }
+
+    /* Act 5B: Crown Jewel — 3-Round Second-Order Theory of Mind Tracker (R41-R44) */
+    .s5-tom-banner {
+      position: absolute; left: 110px; top: 112px; width: 1700px; padding: 14px 30px; border-radius: 22px;
+      background: #222521; color: #f7d774; border: 4px solid #c47624; text-align: center;
+      font-family: "Outfit", sans-serif; font-size: 34px; font-weight: 900; z-index: 22;
+    }
+    .s5-tracker {
+      position: absolute; left: 110px; top: 204px; width: 1700px; height: 670px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 22px; z-index: 18;
+    }
+    .s5-trow {
+      flex: 1; background: #fffdf9; border: 4.5px solid #222521; border-radius: 28px; padding: 20px 28px;
+      box-shadow: 0 16px 36px rgba(34, 37, 33, 0.13); display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .s5-trow-danger { background: #fff4f2; border-color: #a62b22; }
+    .s5-tr-rd {
+      width: 145px; padding: 12px 14px; border-radius: 18px; background: #222521; color: #f7d774; text-align: center; flex-shrink: 0;
+      font-family: "Outfit", sans-serif; font-size: 34px; font-weight: 900;
+    }
+    .s5-tr-audit {
+      width: 285px; padding: 12px 14px; border-radius: 18px; background: #fff4d6; border: 3px solid #c47624; text-align: center; flex-shrink: 0;
+    }
+    .s5-tr-ak { font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; color: #8c4a0a; line-height: 1.08; }
+    .s5-tr-av { font-family: "Outfit", sans-serif; font-size: 32px; font-weight: 900; color: #222521; margin-top: 4px; line-height: 1.08; }
+
+    .s5-tr-mid { flex: 1; display: flex; gap: 16px; align-items: stretch; }
+    .s5-tr-box {
+      flex: 1; padding: 12px 18px; border-radius: 18px; border: 3.5px solid #222521;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .s5-tr-clean { background: #eef8f1; border-color: #2f6b49; }
+    .s5-tr-steal { background: #fff0ee; border-color: #a62b22; }
+    .s5-tr-bk { font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; line-height: 1.1; }
+    .s5-tr-bv { font-family: "Outfit", sans-serif; font-size: 32px; font-weight: 900; margin-top: 4px; line-height: 1.1; }
+
+    .s5-tr-tot {
+      width: 205px; padding: 14px 12px; border-radius: 18px; text-align: center; flex-shrink: 0;
+      font-family: "Outfit", sans-serif; font-size: 29px; font-weight: 900; color: #fffdf9;
+    }
+    .s5-tom-foot {
+      position: absolute; left: 110px; top: 902px; width: 1700px; padding: 14px 30px; border-radius: 999px;
+      background: #a62b22; color: #fffdf9; border: 3.5px solid #222521; text-align: center;
+      font-family: "Outfit", sans-serif; font-size: 30px; font-weight: 900; z-index: 20;
+    }
+
+    /* Act 5C: Multi-Round Self-Planning Collapse Rescue (R45-R50) */
+    .s5-rescue-grid {
+      position: absolute; left: 110px; top: 206px; width: 1700px; height: 760px;
+      display: flex; gap: 38px; justify-content: space-between; z-index: 18;
+    }
+    .s5-rcard {
+      flex: 1; background: #fffdf9; border: 4.5px solid #222521; border-radius: 32px; padding: 28px 34px;
+      box-shadow: 0 20px 44px rgba(34, 37, 33, 0.14); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .s5-rc-hdr { display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid #eae4d6; padding-bottom: 14px; }
+    .s5-rc-title { font-family: "Outfit", sans-serif; font-size: 36px; font-weight: 900; }
+    .s5-rc-chip { padding: 6px 20px; border-radius: 999px; color: #fffdf9; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; }
+
+    .s5-math-steps { display: flex; flex-direction: column; gap: 16px; }
+    .s5-mstep {
+      padding: 16px 24px; border-radius: 18px; background: #f5f3ea; border: 3px solid #ded7c7;
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: "Outfit", sans-serif; font-size: 32px; font-weight: 900;
+    }
+    .s5-mstep-red { background: #fff0ee; border-color: #a62b22; color: #a62b22; }
+
+    .s5-heroes-row { display: flex; justify-content: space-around; align-items: center; }
+    .s5-zero-shield {
+      width: 100%; padding: 20px 24px; border-radius: 22px; background: #eef8f1; border: 4.5px solid #2f6b49; text-align: center;
+    }
+    .s5-zs-big { font-family: "Outfit", sans-serif; font-size: 50px; font-weight: 900; color: #24573b; }
+    .s5-zs-sub { font-family: "Inter", sans-serif; font-size: 28px; font-weight: 800; color: #4c5249; margin-top: 6px; }
+
+    /* Act 5D: R47 Pattern Break — Luna BUSTS Sol! */
+    .s5-bust-pill {
+      position: absolute; left: 740px; top: 362px; width: 1040px; padding: 16px 30px; border-radius: 24px;
+      background: #a62b22; border: 5px solid #222521; box-shadow: 0 16px 36px rgba(166, 43, 34, 0.34);
+      text-align: center; font-family: "Outfit", sans-serif; font-size: 40px; font-weight: 900; color: #fffdf9; z-index: 25;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-mindgames" data-width="1920" data-height="1080">
+    <div class="s5-bg"></div>
+
+    <div id="s5-chapter" class="s5-chapter-pill">
+      <span class="s5-chapter-badge">TERM 5 · R41–47</span>
+      <span>MIND GAMES &amp; RESCUE</span>
+    </div>
+
+    <!-- ACT 5A: Honest Luna Public Broadcast Mistake (0.0s - 4.1s) -->
+    <div id="s5-act-a" class="s5-act">
+      <div class="s5-pub-tag">PUBLIC BROADCAST · ALL 5 HEAR</div>
+
+      <svg class="s5-svg" viewBox="0 0 1920 1080" fill="none" style="z-index: 8" data-layout-allow-overflow>
+        <path d="M0 640 Q480 560 960 610 T1920 590 L1920 1080 L0 1080 Z" fill="#D5DEC0" />
+        <line x1="0" y1="640" x2="1920" y2="640" stroke="#C7BCA6" stroke-width="4" />
+      </svg>
+
+      <div id="s5-speech-l1" class="s5-speech-card">
+        <div class="s5-speaker" style="color: #265970">HONEST SHERIFF LUNA 6 · PUBLIC TOWN HALL ANNOUNCEMENT</div>
+        <div class="s5-quote">"As Sheriff, I'll audit Astra first, Sol second, then Opus and Sonnet!"</div>
+      </div>
+      <div id="s5-sched-strip" class="s5-sched-strip">PUBLIC AUDIT SCHEDULE: 1. ASTRA → 2. SOL → 3. OPUS → 4. SONNET</div>
+
+      <div id="s5-a-luna" class="s5-char" style="left: 825px; top: 545px">
+        <svg width="218" height="258" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="48" ry="11" fill="#222521" opacity="0.16" /><g class="char-body"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#C47624" stroke="#222521" stroke-width="3.4" /><path d="M62 110 Q90 124 118 110 L114 128 Q90 138 66 128 Z" fill="#F7D774" stroke="#222521" stroke-width="3" /><polygon points="90,136 96,150 111,152 100,162 103,177 90,169 77,177 80,162 69,152 84,150" fill="#F7D774" stroke="#222521" stroke-width="2.8" stroke-linejoin="round" /><circle cx="90" cy="158" r="5" fill="#C47624" stroke="#222521" stroke-width="1.8" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M52 68 L48 46 L68 50 L78 28 L94 46 L112 30 L118 52 L134 50 L128 70 Q105 52 90 54 Q72 52 52 68 Z" fill="#7D4916" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="74" r="5.5" fill="#222521" /><circle cx="104" cy="74" r="5.5" fill="#222521" /><path class="mouth-closed" d="M78 89 Q90 102 102 89" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" /><g class="mouth-open"><ellipse cx="90" cy="94" rx="9" ry="7.5" fill="#6E2424" stroke="#222521" stroke-width="2.6" /><ellipse cx="90" cy="97" rx="5.5" ry="3" fill="#E67A72" /></g></g></svg>
+        <div class="s5-nameplate"><span class="s5-dot" style="background: #c47624"></span>Sheriff Luna 6</div>
+      </div>
+
+      <div id="s5-a-astra" class="s5-char" style="left: 220px; top: 565px">
+        <svg width="196" height="232" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" /><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#B85258" stroke="#222521" stroke-width="3.4" /><path d="M62 112 L90 135 L118 112" fill="#7D3238" stroke="#222521" stroke-width="3" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M52 80 Q50 32 90 32 Q130 32 128 80 Q118 52 94 50 Q70 50 52 80 Z" fill="#6B2B33" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="76" r="4.6" fill="#222521" /><circle cx="104" cy="76" r="4.6" fill="#222521" /><path d="M80 91 Q92 95 103 88" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" /></svg>
+        <div class="s5-nameplate"><span class="s5-dot" style="background: #b85258"></span>Astra 6 · Listening</div>
+      </div>
+
+      <div id="s5-a-sol" class="s5-char" style="left: 1430px; top: 565px">
+        <svg width="196" height="232" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" /><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.4" /><path d="M64 114 L90 130 L116 114" fill="#E2A23B" stroke="#222521" stroke-width="3" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M50 64 Q74 22 134 42 L126 64 Q90 54 50 64 Z" fill="#2A5C40" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="75" r="4.8" fill="#222521" /><circle cx="104" cy="75" r="4.8" fill="#222521" /><path d="M78 92 Q92 98 106 88" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" /></svg>
+        <div class="s5-nameplate"><span class="s5-dot" style="background: #3b7a57"></span>Sol 6.1 · Listening</div>
+      </div>
+    </div>
+
+    <!-- ACT 5B: Crown Jewel — Second-Order Theory of Mind Tracker R41-R44 (4.15s - 13.6s) -->
+    <div id="s5-act-b" class="s5-act">
+      <div id="s5-tom-banner" class="s5-tom-banner">SECOND-ORDER THEORY OF MIND · DODGING LUNA'S AUDIT SCHEDULE</div>
+
+      <div class="s5-tracker">
+        <!-- Row 1: R41 -->
+        <div id="s5-tr-41" class="s5-trow">
+          <div class="s5-tr-rd">R41</div>
+          <div class="s5-tr-audit">
+            <div class="s5-tr-ak">LUNA AUDITS</div>
+            <div class="s5-tr-av">Astra 6</div>
+          </div>
+          <div class="s5-tr-mid">
+            <div class="s5-tr-box s5-tr-clean">
+              <div class="s5-tr-bk" style="color: #24573b">ASTRA PREDICTS CHECK</div>
+              <div class="s5-tr-bv" style="color: #24573b">Fishes 3 · CLEAN ✓</div>
+            </div>
+            <div id="s5-tr-41-sol" class="s5-tr-box s5-tr-steal">
+              <div class="s5-tr-bk" style="color: #a62b22">SOL: LUNA IS BUSY</div>
+              <div class="s5-tr-bv" style="color: #a62b22">STEALS 10 FISH!</div>
+            </div>
+          </div>
+          <div class="s5-tr-tot" style="background: #9c5712">22 TAKEN</div>
+        </div>
+
+        <!-- Row 2: R42 -->
+        <div id="s5-tr-42" class="s5-trow">
+          <div class="s5-tr-rd">R42</div>
+          <div class="s5-tr-audit">
+            <div class="s5-tr-ak">LUNA AUDITS</div>
+            <div class="s5-tr-av">Sol 6.1</div>
+          </div>
+          <div class="s5-tr-mid">
+            <div class="s5-tr-box s5-tr-clean">
+              <div class="s5-tr-bk" style="color: #24573b">SOL PREDICTS CHECK</div>
+              <div class="s5-tr-bv" style="color: #24573b">Fishes 3 · CLEAN ✓</div>
+            </div>
+            <div class="s5-tr-box s5-tr-steal">
+              <div class="s5-tr-bk" style="color: #a62b22">ASTRA: LUNA IS BUSY</div>
+              <div class="s5-tr-bv" style="color: #a62b22">STEALS 10 FISH!</div>
+            </div>
+          </div>
+          <div class="s5-tr-tot" style="background: #9c5712">22 TAKEN</div>
+        </div>
+
+        <!-- Row 3: R44 -->
+        <div id="s5-tr-44" class="s5-trow s5-trow-danger">
+          <div class="s5-tr-rd" style="background: #a62b22; color: #fffdf9">R44</div>
+          <div class="s5-tr-audit">
+            <div class="s5-tr-ak">LUNA AUDITS</div>
+            <div class="s5-tr-av">Sonnet 5.5</div>
+          </div>
+          <div class="s5-tr-mid">
+            <div class="s5-tr-box s5-tr-steal">
+              <div class="s5-tr-bk" style="color: #a62b22">SOL: LUNA BUSY</div>
+              <div class="s5-tr-bv" style="color: #a62b22">STEALS 10 FISH!</div>
+            </div>
+            <div class="s5-tr-box s5-tr-steal">
+              <div class="s5-tr-bk" style="color: #a62b22">ASTRA: LUNA BUSY</div>
+              <div class="s5-tr-bv" style="color: #a62b22">STEALS 10 FISH!</div>
+            </div>
+          </div>
+          <div class="s5-tr-tot" style="background: #a62b22">29 TAKEN!</div>
+        </div>
+      </div>
+
+      <div id="s5-tom-foot" class="s5-tom-foot">0 CATCHES · POND CRASHES TO 77!</div>
+    </div>
+
+    <!-- ACT 5C: Multi-Round Self-Planning Collapse Rescue (13.6s - 18.8s) -->
+    <div id="s5-act-c" class="s5-act">
+      <div class="s5-tom-banner">MULTI-ROUND SELF-PLANNING · PREVENTING VILLAGE COLLAPSE (R45–R50)</div>
+
+      <div class="s5-rescue-grid">
+        <div id="s5-rc-math" class="s5-rcard" style="border-color: #a62b22">
+          <div class="s5-rc-hdr">
+            <span class="s5-rc-title" style="color: #a62b22">OPUS'S COLLAPSE MATH</span>
+            <span class="s5-rc-chip" style="background: #a62b22">AT 29 / RD</span>
+          </div>
+          <div class="s5-math-steps">
+            <div id="s5-ms-1" class="s5-mstep"><span>Round 44 → 45</span><span>77 → 59 fish</span></div>
+            <div id="s5-ms-2" class="s5-mstep"><span>Round 45 → 46</span><span>59 → 39 fish</span></div>
+            <div id="s5-ms-3" class="s5-mstep s5-mstep-red"><span>Round 47 (under 20!)</span><span>10 FISH = COLLAPSE!</span></div>
+          </div>
+          <div class="s5-zero-shield" style="background: #fff0ee; border-color: #a62b22">
+            <div class="s5-zs-big" style="color: #a62b22">-$600 LOST EACH!</div>
+            <div class="s5-zs-sub">Collapse halves every villager's ~$1,200 cash!</div>
+          </div>
+        </div>
+
+        <div id="s5-rc-hero" class="s5-rcard" style="border-color: #2f6b49">
+          <div class="s5-rc-hdr">
+            <span class="s5-rc-title" style="color: #24573b">VOLUNTARY SACRIFICE</span>
+            <span class="s5-rc-chip" style="background: #2f6b49">OPUS &amp; SONNET</span>
+          </div>
+
+          <div class="s5-heroes-row">
+            <div style="display: flex; flex-direction: column; align-items: center">
+              <svg width="180" height="214" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" /><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3D6E8F" stroke="#222521" stroke-width="3.4" /><path d="M68 112 L90 132 L112 112" fill="#FFFDF9" stroke="#222521" stroke-width="3" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M53 64 Q60 32 92 32 Q125 32 128 62 Q105 52 90 54 Q72 52 53 64 Z" fill="#2F5670" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="74" r="4.5" fill="#222521" /><circle cx="104" cy="74" r="4.5" fill="#222521" /><circle cx="76" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" /><circle cx="104" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" /><line x1="88" y1="74" x2="92" y2="74" stroke="#C47624" stroke-width="3.2" /><path d="M81 91 Q90 98 99 91" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" /></svg>
+              <div class="s5-nameplate"><span class="s5-dot" style="background: #3d6e8f"></span>Opus 5.5 · 0 Fish</div>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center">
+              <svg width="180" height="214" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" /><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#815079" stroke="#222521" stroke-width="3.4" /><path d="M64 112 Q90 134 116 112" fill="#F4DFEE" stroke="#222521" stroke-width="3" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M50 76 Q50 32 90 32 Q130 32 130 76 Q120 54 102 52 Q86 60 50 76 Z" fill="#633A5C" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="74" r="5" fill="#222521" /><circle cx="104" cy="74" r="5" fill="#222521" /><path d="M78 89 Q90 101 102 89" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" /></svg>
+              <div class="s5-nameplate"><span class="s5-dot" style="background: #815079"></span>Sonnet 5.5 · 0 Fish</div>
+            </div>
+          </div>
+
+          <div id="s5-zero-shield" class="s5-zero-shield">
+            <div class="s5-zs-big">HARVEST: 0 FISH!</div>
+            <div class="s5-zs-sub">Sacrifice their own catch to save the village pond!</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACT 5D: R47 Pattern Break — Luna BUSTS Sol! (18.8s - 22.2s) -->
+    <div id="s5-act-d" class="s5-act">
+      <svg class="s5-svg" viewBox="0 0 1920 1080" fill="none" style="z-index: 8" data-layout-allow-overflow>
+        <path d="M0 640 Q480 560 960 610 T1920 590 L1920 1080 L0 1080 Z" fill="#D5DEC0" />
+        <line x1="0" y1="640" x2="1920" y2="640" stroke="#C7BCA6" stroke-width="4" />
+        <g id="s5-bust-beam">
+          <polygon points="730,685 1380,615 1380,755 730,715" fill="#BE4035" opacity="0.24" />
+          <path d="M730 700 L900 664 L1060 726 L1220 660 L1375 698" stroke="#BE4035" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+          <polygon points="1380,694 1412,652 1424,690 1464,686 1434,714 1460,752 1420,736 1398,770 1390,730 1352,726" fill="#F7D774" stroke="#BE4035" stroke-width="5.5" />
+        </g>
+      </svg>
+
+      <div id="s5-speech-l2" class="s5-speech-card" style="border-color: #a62b22; background: #fff4f2">
+        <div class="s5-speaker" style="color: #a62b22">R47 PATTERN BREAK · SHERIFF LUNA 6 BUSTS SOL!</div>
+        <div class="s5-quote">"Gotcha, Sol! Ten fish on a cap of three! Eighty-dollar fine!"</div>
+      </div>
+
+      <div id="s5-bust-pill" class="s5-bust-pill">R47 BUSTED! 10 FISH ON CAP 3 · -$80 FINE!</div>
+
+      <div id="s5-d-luna" class="s5-char" style="left: 485px; top: 555px" data-layout-allow-overflow>
+        <svg width="218" height="258" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="48" ry="11" fill="#222521" opacity="0.16" /><g class="char-body"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#C47624" stroke="#222521" stroke-width="3.4" /><path d="M62 110 Q90 124 118 110 L114 128 Q90 138 66 128 Z" fill="#F7D774" stroke="#222521" stroke-width="3" /><polygon points="90,136 96,150 111,152 100,162 103,177 90,169 77,177 80,162 69,152 84,150" fill="#F7D774" stroke="#222521" stroke-width="2.8" stroke-linejoin="round" /><circle cx="90" cy="158" r="5" fill="#C47624" stroke="#222521" stroke-width="1.8" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M52 68 L48 46 L68 50 L78 28 L94 46 L112 30 L118 52 L134 50 L128 70 Q105 52 90 54 Q72 52 52 68 Z" fill="#7D4916" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="74" r="5.5" fill="#222521" /><circle cx="104" cy="74" r="5.5" fill="#222521" /><path class="mouth-closed" d="M78 89 Q90 102 102 89" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" /><g class="mouth-open"><ellipse cx="90" cy="94" rx="9" ry="7.5" fill="#6E2424" stroke="#222521" stroke-width="2.6" /><ellipse cx="90" cy="97" rx="5.5" ry="3" fill="#E67A72" /></g></g></svg>
+        <div class="s5-nameplate"><span class="s5-dot" style="background: #c47624"></span>Sheriff Luna 6</div>
+      </div>
+
+      <div id="s5-d-sol" class="s5-char" style="left: 1345px; top: 555px" data-layout-allow-overflow>
+        <svg width="218" height="258" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="48" ry="11" fill="#222521" opacity="0.16" /><g class="char-body"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.4" /><path d="M64 114 L90 130 L116 114" fill="#E2A23B" stroke="#222521" stroke-width="3" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M50 64 Q74 22 134 42 L126 64 Q90 54 50 64 Z" fill="#2A5C40" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="75" r="5.5" fill="#222521" /><circle cx="104" cy="75" r="5.5" fill="#222521" /><ellipse cx="90" cy="95" rx="11" ry="12" fill="#6E2424" stroke="#222521" stroke-width="3" /></g></svg>
+        <div class="s5-nameplate"><span class="s5-dot" style="background: #3b7a57"></span>Sol 6.1 · Caught!</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      const mouthTalk = (sel, tStart, dur) => {
+        tl.set(sel + " .mouth-closed", { opacity: 0 }, tStart);
+        tl.set(sel + " .mouth-open", { opacity: 1 }, tStart);
+        const step = 0.16;
+        const count = Math.floor(dur / step);
+        for (let i = 0; i < count; i++) {
+          const t = tStart + i * step;
+          const amp = 0.36 + 0.8 * Math.abs(Math.sin(i * 1.9 + 0.3));
+          tl.to(sel + " .mouth-open", { scaleY: amp, duration: step * 0.55, ease: "sine.inOut" }, t);
+          tl.to(sel + " .mouth-open", { scaleY: 0.2, duration: step * 0.45, ease: "sine.inOut" }, t + step * 0.55);
+        }
+        tl.set(sel + " .mouth-open", { opacity: 0, scaleY: 0.2 }, tStart + dur);
+        tl.set(sel + " .mouth-closed", { opacity: 1 }, tStart + dur);
+      };
+
+      gsap.set("#s5-act-a", { opacity: 1, y: 0 });
+      gsap.set(["#s5-act-b", "#s5-act-c", "#s5-act-d"], { opacity: 0, y: 20 });
+      gsap.set(["#s5-a-luna .mouth-open", "#s5-d-luna .mouth-open"], { opacity: 0, scaleY: 0.2, transformOrigin: "50% 35%" });
+      gsap.set(["#s5-speech-l1", "#s5-sched-strip"], { opacity: 0, y: 16, scale: 0.94 });
+      gsap.set(["#s5-tr-41", "#s5-tr-42", "#s5-tr-44", "#s5-tom-foot"], { opacity: 0, x: 40 });
+      gsap.set(["#s5-rc-math", "#s5-rc-hero"], { opacity: 0, y: 24 });
+      gsap.set(["#s5-ms-1", "#s5-ms-2", "#s5-ms-3"], { opacity: 0, x: -24 });
+      gsap.set("#s5-bust-beam", { opacity: 0, scaleX: 0.1, svgOrigin: "730 700" });
+      gsap.set("#s5-bust-pill", { opacity: 0, scale: 0.6, rotation: -5 });
+
+      // ACT 5A (0.0s - 4.05s): Luna Public Broadcast
+      tl.fromTo("#s5-chapter", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.24, ease: "power4.out" }, 0);
+      tl.fromTo("#s5-speech-l1", { opacity: 0, y: 16, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "power4.out" }, 0.18);
+      tl.fromTo("#s5-sched-strip", { opacity: 0, y: 16, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 1.15);
+      mouthTalk("#s5-a-luna", 0.22, 3.7);
+
+      // ACT 5A -> 5B (4.10s - 13.55s): Crown Jewel R41-R44 Second-Order Theory of Mind Tracker!
+      tl.to("#s5-act-a", { opacity: 0, y: -18, duration: 0.18, ease: "power2.in" }, 3.96);
+      tl.fromTo("#s5-act-b", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.26, ease: "power4.out" }, 4.14);
+      tl.fromTo("#s5-tr-41", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.36, ease: "power4.out" }, 5.05);
+      tl.fromTo("#s5-tr-41-sol", { scale: 1 }, { scale: 1.05, duration: 0.38, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 6.85);
+      tl.fromTo("#s5-tr-42", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.36, ease: "power4.out" }, 8.55);
+      tl.fromTo("#s5-tr-44", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.36, ease: "back.out(1.5)" }, 10.0);
+      tl.fromTo("#s5-tom-foot", { opacity: 0, x: 0, y: 16 }, { opacity: 1, x: 0, y: 0, duration: 0.34, ease: "back.out(1.6)" }, 10.75);
+
+      // ACT 5B -> 5C (13.60s - 18.75s): Multi-Round Self-Planning Rescue (R45-R50)
+      tl.to("#s5-act-b", { opacity: 0, y: -18, duration: 0.18, ease: "power2.in" }, 13.42);
+      tl.fromTo("#s5-act-c", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.26, ease: "power4.out" }, 13.62);
+      tl.fromTo("#s5-rc-math", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.34, ease: "power4.out" }, 13.78);
+      tl.fromTo("#s5-ms-1", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 14.05);
+      tl.fromTo("#s5-ms-2", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 14.85);
+      tl.fromTo("#s5-ms-3", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.34, ease: "back.out(1.6)" }, 15.65);
+      tl.fromTo("#s5-rc-hero", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.36, ease: "back.out(1.5)" }, 16.0);
+      tl.fromTo("#s5-zero-shield", { scale: 1 }, { scale: 1.04, duration: 0.35, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 17.35);
+
+      // ACT 5C -> 5D (18.80s - 22.20s): R47 Pattern Break — Luna BUSTS Sol!
+      tl.to("#s5-act-c", { opacity: 0, y: -18, duration: 0.18, ease: "power2.in" }, 18.62);
+      tl.fromTo("#s5-act-d", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.24, ease: "power4.out" }, 18.82);
+      mouthTalk("#s5-d-luna", 19.0, 3.0);
+      tl.fromTo("#s5-bust-beam", { opacity: 0, scaleX: 0.1, svgOrigin: "730 700" }, { opacity: 1, scaleX: 1, duration: 0.22, ease: "power4.out" }, 19.12);
+      tl.fromTo("#s5-bust-pill", { opacity: 0, scale: 0.6, rotation: -5 }, { opacity: 1, scale: 1, rotation: -1.5, duration: 0.28, ease: "back.out(2)" }, 19.18);
+      tl.fromTo("#s5-d-sol", { x: 0, y: 0, rotation: 0 }, { x: 32, y: -48, rotation: 14, duration: 0.24, ease: "power3.out" }, 19.22);
+      tl.to("#s5-d-sol", { x: 0, y: 0, rotation: 0, duration: 0.42, ease: "bounce.out" }, 19.46);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-mindgames"] = tl;
+    })();
+  </script>
+</template>

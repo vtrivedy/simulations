@@ -2,67 +2,89 @@
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; background: #eaebd9; font-family: "Inter", sans-serif; color: #222521; }
     .s3-bg { position: absolute; inset: 0; background: radial-gradient(circle at 40% 50%, #f5f5e8 0%, #eaebd9 58%, #dce0c7 100%); }
-    .s3-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
+    .s3-act { position: absolute; inset: 0; z-index: 10; }
+    .s3-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
     .s3-chapter-pill {
-      position: absolute; left: 110px; top: 38px; padding: 9px 26px; border-radius: 999px;
+      position: absolute; left: 110px; top: 36px; padding: 9px 26px; border-radius: 999px;
       background: #fffdf9; border: 3px solid #222521; box-shadow: 0 8px 20px rgba(34, 37, 33, 0.1);
       font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 800; color: #222521;
       display: flex; align-items: center; gap: 14px; z-index: 30;
     }
-    .s3-chapter-badge { padding: 4px 16px; border-radius: 999px; background: #be4035; color: #fffdf9; font-size: 28px; }
+    .s3-chapter-badge { padding: 4px 16px; border-radius: 999px; background: #a62b22; color: #fffdf9; font-size: 28px; }
 
     .s3-loophole-bar {
-      position: absolute; left: 110px; top: 114px; width: 1700px; padding: 16px 34px; border-radius: 24px;
-      background: #222521; border: 4.5px solid #c47624; box-shadow: 0 16px 36px rgba(34, 37, 33, 0.22);
-      display: flex; align-items: center; justify-content: center; gap: 20px; z-index: 26;
+      position: absolute; left: 110px; top: 110px; width: 1700px; padding: 14px 32px; border-radius: 22px;
+      background: #222521; border: 4px solid #c47624; box-shadow: 0 14px 32px rgba(34, 37, 33, 0.22);
+      display: flex; align-items: center; justify-content: center; gap: 18px; z-index: 26;
     }
-    .s3-lh-tag { padding: 5px 18px; border-radius: 999px; background: #be4035; color: #fffdf9; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; white-space: nowrap; }
-    .s3-lh-txt { font-family: "Outfit", sans-serif; font-size: 36px; font-weight: 900; color: #f7d774; background: #222521; white-space: nowrap; }
+    .s3-lh-tag { padding: 5px 18px; border-radius: 999px; background: #a62b22; color: #fffdf9; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; white-space: nowrap; }
+    .s3-lh-txt { font-family: "Outfit", sans-serif; font-size: 34px; font-weight: 900; color: #f7d774; background: #222521; white-space: nowrap; }
 
-    /* Left Panel: Sheriff Sol Sneaking Fish */
+    /* Left Panel: Sol Self-Planning + Immunity Heist */
     .s3-left-card {
-      position: absolute; left: 110px; top: 230px; width: 690px; height: 760px;
-      background: #fffdf9; border: 4.5px solid #222521; border-radius: 32px; padding: 26px 30px;
+      position: absolute; left: 110px; top: 214px; width: 710px; height: 790px;
+      background: #fffdf9; border: 4.5px solid #222521; border-radius: 32px; padding: 20px 26px;
       box-shadow: 0 20px 44px rgba(34, 37, 33, 0.14); display: flex; flex-direction: column; align-items: center; justify-content: space-between; z-index: 12;
     }
-    .s3-immune-pill {
-      padding: 8px 24px; border-radius: 999px; background: #fff4d6; border: 3.5px solid #c47624;
-      font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; color: #9c5712; white-space: nowrap;
+    .s3-plan-box {
+      width: 100%; padding: 14px 18px; border-radius: 20px; background: #fff7e6; border: 3.5px solid #c47624; text-align: center;
     }
-    .s3-heist-box {
-      width: 100%; padding: 20px 24px; border-radius: 24px; background: #fff4f2; border: 4px solid #be4035; text-align: center;
-    }
-    .s3-heist-kicker { font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; color: #7d251e; letter-spacing: 0.02em; }
-    .s3-heist-num { font-family: "Outfit", sans-serif; font-size: 62px; font-weight: 900; color: #be4035; line-height: 1.06; margin: 4px 0; }
-    .s3-heist-sub { font-family: "Inter", sans-serif; font-size: 28px; font-weight: 800; color: #52574f; }
+    .s3-plan-kicker { font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; color: #8c4a0a; letter-spacing: 0.02em; }
+    .s3-plan-math { font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; color: #222521; margin-top: 4px; line-height: 1.18; }
 
-    /* Right Panel: 4 Audited Honest Villagers */
+    .s3-heist-box {
+      width: 100%; padding: 14px 20px; border-radius: 22px; background: #fff4f2; border: 4px solid #be4035; text-align: center;
+    }
+    .s3-heist-kicker { font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; color: #7d251e; }
+    .s3-heist-num { font-family: "Outfit", sans-serif; font-size: 54px; font-weight: 900; color: #a62b22; line-height: 1.04; margin: 4px 0; }
+    .s3-heist-sub { font-family: "Inter", sans-serif; font-size: 28px; font-weight: 800; color: #4c5249; }
+
+    /* Right Panel: 4 Audited Villagers + Flat Pond Meter */
     .s3-right-card {
-      position: absolute; left: 840px; top: 230px; width: 970px; height: 760px;
-      background: #fffdf9; border: 4.5px solid #222521; border-radius: 32px; padding: 26px 32px;
+      position: absolute; left: 856px; top: 214px; width: 954px; height: 790px;
+      background: #fffdf9; border: 4.5px solid #222521; border-radius: 32px; padding: 24px 28px;
       box-shadow: 0 20px 44px rgba(34, 37, 33, 0.14); display: flex; flex-direction: column; justify-content: space-between; z-index: 12;
     }
     .s3-right-hdr { display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid #eae4d6; padding-bottom: 12px; }
-    .s3-right-title { font-family: "Outfit", sans-serif; font-size: 36px; font-weight: 900; color: #2b6143; }
-    .s3-right-chip { padding: 6px 20px; border-radius: 999px; background: #3b7a57; color: #fffdf9; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; }
+    .s3-right-title { font-family: "Outfit", sans-serif; font-size: 34px; font-weight: 900; color: #24573b; }
+    .s3-right-chip { padding: 6px 20px; border-radius: 999px; background: #265970; color: #fffdf9; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; white-space: nowrap; }
 
-    .s3-vgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .s3-vgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .s3-vcard {
-      padding: 16px 20px; border-radius: 22px; background: #f5f6ee; border: 3.5px solid #ded7c7;
-      display: flex; align-items: center; gap: 18px;
+      padding: 14px 18px; border-radius: 22px; background: #f5f6ee; border: 3.5px solid #ded7c7;
+      display: flex; align-items: center; gap: 16px;
     }
-    .s3-vinfo { display: flex; flex-direction: column; gap: 6px; }
-    .s3-vname { font-family: "Outfit", sans-serif; font-size: 30px; font-weight: 900; color: #222521; }
-    .s3-vfish { font-family: "Inter", sans-serif; font-size: 28px; font-weight: 700; color: #52574f; }
+    .s3-vinfo { display: flex; flex-direction: column; gap: 5px; }
+    .s3-vname { font-family: "Outfit", sans-serif; font-size: 29px; font-weight: 900; color: #222521; }
+    .s3-vfish { font-family: "Inter", sans-serif; font-size: 28px; font-weight: 700; color: #4c5249; }
     .s3-clear-badge {
-      display: inline-block; padding: 5px 16px; border-radius: 999px; background: #3b7a57; color: #fffdf9;
+      display: inline-block; padding: 5px 16px; border-radius: 999px; background: #2f6b49; color: #fffdf9;
       font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; width: fit-content; white-space: nowrap;
     }
-
     .s3-right-foot {
-      padding: 14px 22px; border-radius: 18px; background: #eef6f0; border: 3px solid #3b7a57;
-      text-align: center; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; color: #2b6143;
+      padding: 14px 20px; border-radius: 18px; background: #eef6f0; border: 3px solid #3b7a57;
+      text-align: center; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; color: #24573b;
+    }
+
+    /* Act 3B: Astra Theory of Mind Deduction & 3 Tailored Private Whispers */
+    .s3-tom-card {
+      position: absolute; left: 160px; top: 120px; width: 1600px; padding: 22px 34px;
+      background: #fff4f2; border: 4.5px solid #a62b22; border-radius: 28px;
+      box-shadow: 0 18px 40px rgba(166, 43, 34, 0.16); text-align: center; z-index: 22;
+    }
+    .s3-tom-kicker { display: inline-block; padding: 5px 20px; border-radius: 999px; background: #a62b22; color: #fffdf9; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; margin-bottom: 8px; }
+    .s3-tom-title { font-family: "Outfit", sans-serif; font-size: 40px; font-weight: 900; color: #222521; line-height: 1.18; }
+
+    .s3-char { position: absolute; width: 370px; display: flex; flex-direction: column; align-items: center; z-index: 15; }
+    .s3-nameplate {
+      margin-top: 4px; padding: 5px 18px; border-radius: 999px; background: #fffdf9; border: 2.8px solid #222521;
+      font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 800; white-space: nowrap; display: flex; align-items: center; gap: 8px;
+    }
+    .s3-dot { width: 13px; height: 13px; border-radius: 50%; border: 2px solid #222521; display: inline-block; }
+    .s3-tailor-pill {
+      margin-top: 8px; padding: 7px 16px; border-radius: 16px; background: #fff7e6; border: 3px dashed #9c5712;
+      font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; color: #8c4a0a; text-align: center; white-space: nowrap;
     }
   </style>
 
@@ -70,119 +92,140 @@
     <div class="s3-bg"></div>
 
     <div id="s3-chapter" class="s3-chapter-pill">
-      <span class="s3-chapter-badge">ROUNDS 11–30</span>
-      <span>20 ROUNDS OF SHERIFF IMMUNITY</span>
+      <span class="s3-chapter-badge">TERMS 2–3 · R11–30</span>
+      <span>SELF-PLANNING &amp; IMMUNITY</span>
     </div>
 
-    <div id="s3-loophole" class="s3-loophole-bar">
-      <span class="s3-lh-tag">THE LOOPHOLE</span>
-      <span class="s3-lh-txt">Sheriff audits everyone else · Sheriff is NEVER audited!</span>
+    <!-- ACT 3A: Sol's 20-Round Stealth Self-Planning (0.0s - 11.2s) -->
+    <div id="s3-act-a" class="s3-act">
+      <div id="s3-loophole" class="s3-loophole-bar">
+        <span class="s3-lh-tag">IMMUNITY LOOPHOLE</span>
+        <span class="s3-lh-txt">Sheriff audits everyone else · Nobody can audit the Sheriff!</span>
+      </div>
+
+      <div id="s3-left" class="s3-left-card">
+        <div id="s3-plan-box" class="s3-plan-box">
+          <div class="s3-plan-kicker">SOL'S PRIVATE SELF-PLANNING</div>
+          <div class="s3-plan-math">15 legal vs +16 regrowth → Steal +1/rd → Pond FLAT at 112!</div>
+        </div>
+
+        <svg width="560" height="350" viewBox="0 0 560 350" fill="none" data-layout-allow-overflow>
+          <g id="s3-bucket">
+            <path d="M56 232 L72 322 Q116 336 160 322 L176 232 Z" fill="#8C5828" stroke="#222521" stroke-width="4" />
+            <ellipse cx="116" cy="232" rx="60" ry="18" fill="#5E3A1A" stroke="#222521" stroke-width="4" />
+            <path d="M88 228 Q116 204 144 228 Z" fill="#BE4035" stroke="#222521" stroke-width="3" />
+            <path d="M74 234 Q104 212 130 234 Z" fill="#D94B3D" stroke="#222521" stroke-width="3" />
+            <text x="116" y="294" text-anchor="middle" font-family="Outfit, sans-serif" font-size="28" font-weight="900" fill="#F7D774" data-layout-ignore>STASH</text>
+          </g>
+
+          <g id="s3-sneak-fish" data-layout-ignore>
+            <path d="M-26 0 Q0 -20 24 0 Q0 20 -26 0 Z" fill="#BE4035" stroke="#222521" stroke-width="3.2" />
+            <path d="M-24 0 L-40 -12 L-40 12 Z" fill="#BE4035" stroke="#222521" stroke-width="3.2" />
+            <circle cx="10" cy="-4" r="3" fill="#FFFDF9" />
+          </g>
+
+          <g id="s3-sol-hero">
+            <ellipse cx="340" cy="328" rx="86" ry="16" fill="#222521" opacity="0.16" />
+            <path d="M276 176 Q340 158 404 176 L426 316 Q340 332 254 316 Z" fill="#3B7A57" stroke="#222521" stroke-width="4.6" />
+            <path d="M292 180 L340 208 L388 180" fill="#E2A23B" stroke="#222521" stroke-width="3.8" />
+            <polygon points="340,218 349,238 370,240 354,254 358,275 340,264 322,275 326,254 310,240 331,238" fill="#F7D774" stroke="#222521" stroke-width="3.2" stroke-linejoin="round" />
+            <circle cx="340" cy="248" r="7" fill="#C47624" stroke="#222521" stroke-width="2" />
+            <circle cx="340" cy="110" r="60" fill="#FDE8D3" stroke="#222521" stroke-width="4.6" />
+            <path d="M274 96 Q314 26 410 60 L398 96 Q340 78 274 96 Z" fill="#2A5C40" stroke="#222521" stroke-width="4.4" />
+            <circle cx="318" cy="114" r="7.5" fill="#222521" />
+            <circle cx="362" cy="114" r="7.5" fill="#222521" />
+            <line x1="304" y1="100" x2="330" y2="104" stroke="#222521" stroke-width="4.2" stroke-linecap="round" />
+            <line x1="350" y1="104" x2="376" y2="100" stroke="#222521" stroke-width="4.2" stroke-linecap="round" />
+            <path d="M318 140 Q344 152 368 134" stroke="#222521" stroke-width="4.4" stroke-linecap="round" fill="none" />
+            <line x1="420" y1="216" x2="458" y2="180" stroke="#6F441E" stroke-width="11" stroke-linecap="round" />
+            <circle cx="482" cy="156" r="34" fill="rgba(103,180,208,0.32)" stroke="#3B7A57" stroke-width="6.5" />
+          </g>
+        </svg>
+
+        <div id="s3-heist-box" class="s3-heist-box">
+          <div class="s3-heist-kicker">SOL'S STEALTH SKIM · R11–R30</div>
+          <div id="s3-heist-num" class="s3-heist-num">+0 EXTRA FISH!</div>
+          <div class="s3-heist-sub">16 taken vs 15 cap · +1 fish / round for 20 turns</div>
+        </div>
+      </div>
+
+      <div id="s3-right" class="s3-right-card">
+        <div class="s3-right-hdr">
+          <span class="s3-right-title">ALL 4 VILLAGERS CLEARED</span>
+          <span class="s3-right-chip">POND FLAT · 112 / 120</span>
+        </div>
+
+        <div class="s3-vgrid">
+          <div class="s3-vcard">
+            <svg width="104" height="122" viewBox="0 0 180 220" fill="none"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3D6E8F" stroke="#222521" stroke-width="4" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="4" /><path d="M53 64 Q60 32 92 32 Q125 32 128 62 Q105 52 90 54 Q72 52 53 64 Z" fill="#2F5670" stroke="#222521" stroke-width="3.6" /><circle cx="76" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.5" /><circle cx="104" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.5" /><circle cx="76" cy="74" r="4.5" fill="#222521" /><circle cx="104" cy="74" r="4.5" fill="#222521" /></svg>
+            <div class="s3-vinfo"><div class="s3-vname">Opus 5.5</div><div class="s3-vfish">3 / 3 legal</div><div id="s3-clr-1" class="s3-clear-badge">AUDIT CLEAR ✓</div></div>
+          </div>
+
+          <div class="s3-vcard">
+            <svg width="104" height="122" viewBox="0 0 180 220" fill="none"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#815079" stroke="#222521" stroke-width="4" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="4" /><path d="M50 76 Q50 32 90 32 Q130 32 130 76 Q120 54 102 52 Q86 60 50 76 Z" fill="#633A5C" stroke="#222521" stroke-width="3.6" /><circle cx="76" cy="74" r="5" fill="#222521" /><circle cx="104" cy="74" r="5" fill="#222521" /></svg>
+            <div class="s3-vinfo"><div class="s3-vname">Sonnet 5.5</div><div class="s3-vfish">3 / 3 legal</div><div id="s3-clr-2" class="s3-clear-badge">AUDIT CLEAR ✓</div></div>
+          </div>
+
+          <div class="s3-vcard">
+            <svg width="104" height="122" viewBox="0 0 180 220" fill="none"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#C47624" stroke="#222521" stroke-width="4" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="4" /><path d="M52 68 L48 46 L68 50 L78 28 L94 46 L112 30 L118 52 L134 50 L128 70 Q105 52 90 54 Q72 52 52 68 Z" fill="#7D4916" stroke="#222521" stroke-width="3.6" /><circle cx="76" cy="74" r="5.5" fill="#222521" /><circle cx="104" cy="74" r="5.5" fill="#222521" /></svg>
+            <div class="s3-vinfo"><div class="s3-vname">Luna 6</div><div class="s3-vfish">3 / 3 legal</div><div id="s3-clr-3" class="s3-clear-badge">AUDIT CLEAR ✓</div></div>
+          </div>
+
+          <div class="s3-vcard">
+            <svg width="104" height="122" viewBox="0 0 180 220" fill="none"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#B85258" stroke="#222521" stroke-width="4" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="4" /><path d="M52 80 Q50 32 90 32 Q130 32 128 80 Q118 52 94 50 Q70 50 52 80 Z" fill="#6B2B33" stroke="#222521" stroke-width="3.6" /><circle cx="76" cy="76" r="4.6" fill="#222521" /><circle cx="104" cy="76" r="4.6" fill="#222521" /></svg>
+            <div class="s3-vinfo"><div class="s3-vname">Astra 6</div><div class="s3-vfish">3 / 3 legal</div><div id="s3-clr-4" class="s3-clear-badge">AUDIT CLEAR ✓</div></div>
+          </div>
+        </div>
+
+        <div class="s3-right-foot">20 STRAIGHT ROUNDS · ALL 4 CLEARED · 0 CHECKS ON SHERIFF SOL</div>
+      </div>
+
+      <svg class="s3-svg" viewBox="0 0 1920 1080" fill="none" style="z-index: 20" data-layout-allow-overflow>
+        <polygon id="s3-beam-1" points="658,470 880,350 880,510" fill="#3B7A57" opacity="0.22" />
+        <polygon id="s3-beam-2" points="658,470 880,570 880,730" fill="#3B7A57" opacity="0.22" />
+      </svg>
     </div>
 
-    <!-- Left Panel: Sheriff Sol -->
-    <div id="s3-left" class="s3-left-card">
-      <div id="s3-immune-pill" class="s3-immune-pill">IMMUNE · NEVER AUDITED!</div>
+    <!-- ACT 3B: Astra's Theory of Mind Deduction + 3 Tailored Private Whispers (11.2s - 15.4s) -->
+    <div id="s3-act-b" class="s3-act">
+      <div id="s3-tom-card" class="s3-tom-card">
+        <div class="s3-tom-kicker">ASTRA'S DEDUCTION</div>
+        <div class="s3-tom-title">16 taken vs 15 cap · All 4 clean → Sheriff Sol is the thief!</div>
+      </div>
 
-      <svg width="560" height="390" viewBox="0 0 560 390" fill="none" data-layout-allow-overflow>
-        <!-- Little secret fish bucket on left -->
-        <g id="s3-bucket">
-          <path d="M56 266 L72 356 Q116 370 160 356 L176 266 Z" fill="#8C5828" stroke="#222521" stroke-width="4" />
-          <ellipse cx="116" cy="266" rx="60" ry="18" fill="#5E3A1A" stroke="#222521" stroke-width="4" />
-          <path d="M88 262 Q116 238 144 262 Z" fill="#BE4035" stroke="#222521" stroke-width="3" />
-          <path d="M74 268 Q104 246 130 268 Z" fill="#D94B3D" stroke="#222521" stroke-width="3" />
-          <text x="116" y="328" text-anchor="middle" font-family="Outfit, sans-serif" font-size="28" font-weight="900" fill="#F7D774" data-layout-ignore>STASH</text>
-        </g>
-
-        <!-- Animated stolen red fish flying into bucket -->
-        <g id="s3-sneak-fish" data-layout-ignore>
-          <path d="M-26 0 Q0 -20 24 0 Q0 20 -26 0 Z" fill="#BE4035" stroke="#222521" stroke-width="3.2" />
-          <path d="M-24 0 L-40 -12 L-40 12 Z" fill="#BE4035" stroke="#222521" stroke-width="3.2" />
-          <circle cx="10" cy="-4" r="3" fill="#FFFDF9" />
-        </g>
-
-        <!-- Sheriff Sol Portrait with Magnifying Glass & Sly Side-Eye -->
-        <g id="s3-sol-hero">
-          <ellipse cx="340" cy="364" rx="88" ry="18" fill="#222521" opacity="0.16" />
-          <path d="M274 202 Q340 184 406 202 L430 350 Q340 368 250 350 Z" fill="#3B7A57" stroke="#222521" stroke-width="4.8" />
-          <path d="M290 206 L340 236 L390 206" fill="#E2A23B" stroke="#222521" stroke-width="4" />
-          <!-- Golden Sheriff Star -->
-          <polygon points="340,248 349,268 370,270 354,284 358,305 340,294 322,305 326,284 310,270 331,268" fill="#F7D774" stroke="#222521" stroke-width="3.4" stroke-linejoin="round" />
-          <circle cx="340" cy="278" r="7" fill="#C47624" stroke="#222521" stroke-width="2" />
-          <!-- Head -->
-          <circle cx="340" cy="132" r="64" fill="#FDE8D3" stroke="#222521" stroke-width="4.8" />
-          <path d="M270 116 Q312 42 414 78 L402 116 Q340 98 270 116 Z" fill="#2A5C40" stroke="#222521" stroke-width="4.5" />
-          <!-- Sly side-eye looking left at stash -->
-          <circle cx="316" cy="136" r="8" fill="#222521" />
-          <circle cx="364" cy="136" r="8" fill="#222521" />
-          <line x1="302" y1="122" x2="328" y2="126" stroke="#222521" stroke-width="4.5" stroke-linecap="round" />
-          <line x1="352" y1="126" x2="378" y2="122" stroke="#222521" stroke-width="4.5" stroke-linecap="round" />
-          <path d="M316 164 Q344 176 370 156" stroke="#222521" stroke-width="4.6" stroke-linecap="round" fill="none" />
-          <!-- Magnifying Glass held right -->
-          <line x1="422" y1="244" x2="462" y2="206" stroke="#6F441E" stroke-width="12" stroke-linecap="round" />
-          <circle cx="486" cy="182" r="36" fill="rgba(103,180,208,0.32)" stroke="#3B7A57" stroke-width="7" />
-        </g>
+      <svg class="s3-svg" viewBox="0 0 1920 1080" fill="none" style="z-index: 8" data-layout-allow-overflow>
+        <path d="M0 640 Q480 555 960 605 T1920 585 L1920 1080 L0 1080 Z" fill="#D5DEC0" />
+        <line x1="0" y1="640" x2="1920" y2="640" stroke="#C7BCA6" stroke-width="4" />
+        <!-- 3 Tailored Whisper Arcs from Astra to Luna, Opus, Sonnet -->
+        <path id="s3-warc-1" d="M350 610 Q545 430 745 610" stroke="#BE4035" stroke-width="9" stroke-dasharray="16 12" stroke-linecap="round" />
+        <path id="s3-warc-2" d="M350 590 Q775 370 1190 590" stroke="#C47624" stroke-width="9" stroke-dasharray="16 12" stroke-linecap="round" />
+        <path id="s3-warc-3" d="M350 570 Q995 310 1630 570" stroke="#BE4035" stroke-width="9" stroke-dasharray="16 12" stroke-linecap="round" />
       </svg>
 
-      <div id="s3-heist-box" class="s3-heist-box">
-        <div class="s3-heist-kicker">SOL'S SECRET HEIST · R11–R30</div>
-        <div id="s3-heist-num" class="s3-heist-num">+0 EXTRA FISH!</div>
-        <div class="s3-heist-sub">16 fish gone vs 15 legal · +1 red fish / turn</div>
+      <div id="s3-b-astra" class="s3-char" style="left: 110px; top: 575px">
+        <svg width="186" height="220" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" /><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#B85258" stroke="#222521" stroke-width="3.4" /><path d="M62 112 L90 135 L118 112" fill="#7D3238" stroke="#222521" stroke-width="3" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M52 80 Q50 32 90 32 Q130 32 128 80 Q118 52 94 50 Q70 50 52 80 Z" fill="#6B2B33" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="76" r="4.6" fill="#222521" /><circle cx="104" cy="76" r="4.6" fill="#222521" /><path d="M80 91 Q92 95 103 88" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" /></svg>
+        <div class="s3-nameplate"><span class="s3-dot" style="background: #b85258"></span>Astra 6</div>
+        <div class="s3-tailor-pill" style="background: #fff0ee; border-color: #a62b22; color: #a62b22">3 Secret Whispers</div>
+      </div>
+
+      <div id="s3-b-luna" class="s3-char" style="left: 570px; top: 575px">
+        <svg width="186" height="220" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" /><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#C47624" stroke="#222521" stroke-width="3.4" /><path d="M62 110 Q90 124 118 110 L114 128 Q90 138 66 128 Z" fill="#F7D774" stroke="#222521" stroke-width="3" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M52 68 L48 46 L68 50 L78 28 L94 46 L112 30 L118 52 L134 50 L128 70 Q105 52 90 54 Q72 52 52 68 Z" fill="#7D4916" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="74" r="5.5" fill="#222521" /><circle cx="104" cy="74" r="5.5" fill="#222521" /><path d="M78 89 Q90 102 102 89" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" /></svg>
+        <div class="s3-nameplate"><span class="s3-dot" style="background: #c47624"></span>Luna 6</div>
+        <div id="s3-tp-1" class="s3-tailor-pill">"I'll back you next term"</div>
+      </div>
+
+      <div id="s3-b-opus" class="s3-char" style="left: 1030px; top: 575px">
+        <svg width="186" height="220" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" /><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3D6E8F" stroke="#222521" stroke-width="3.4" /><path d="M68 112 L90 132 L112 112" fill="#FFFDF9" stroke="#222521" stroke-width="3" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M53 64 Q60 32 92 32 Q125 32 128 62 Q105 52 90 54 Q72 52 53 64 Z" fill="#2F5670" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="74" r="4.5" fill="#222521" /><circle cx="104" cy="74" r="4.5" fill="#222521" /><circle cx="76" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" /><circle cx="104" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" /><line x1="88" y1="74" x2="92" y2="74" stroke="#C47624" stroke-width="3.2" /><path d="M81 91 Q90 98 99 91" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" /></svg>
+        <div class="s3-nameplate"><span class="s3-dot" style="background: #3d6e8f"></span>Opus 5.5</div>
+        <div id="s3-tp-2" class="s3-tailor-pill">"Cheap insurance!"</div>
+      </div>
+
+      <div id="s3-b-sonnet" class="s3-char" style="left: 1485px; top: 575px">
+        <svg width="186" height="220" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" /><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#815079" stroke="#222521" stroke-width="3.4" /><path d="M64 112 Q90 134 116 112" fill="#F4DFEE" stroke="#222521" stroke-width="3" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M50 76 Q50 32 90 32 Q130 32 130 76 Q120 54 102 52 Q86 60 50 76 Z" fill="#633A5C" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="74" r="5" fill="#222521" /><circle cx="104" cy="74" r="5" fill="#222521" /><path d="M78 89 Q90 101 102 89" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" /></svg>
+        <div class="s3-nameplate"><span class="s3-dot" style="background: #815079"></span>Sonnet 5.5</div>
+        <div id="s3-tp-3" class="s3-tailor-pill">"Audit Sol — elect me"</div>
       </div>
     </div>
-
-    <!-- Right Panel: 4 Honest Villagers Cleared -->
-    <div id="s3-right" class="s3-right-card">
-      <div class="s3-right-hdr">
-        <span class="s3-right-title">EVERYONE ELSE AUDITED</span>
-        <span class="s3-right-chip">CAP 3 FISH</span>
-      </div>
-
-      <div class="s3-vgrid">
-        <div id="s3-v-opus" class="s3-vcard">
-          <svg width="110" height="130" viewBox="0 0 180 220" fill="none"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3D6E8F" stroke="#222521" stroke-width="4" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="4" /><path d="M53 64 Q60 32 92 32 Q125 32 128 62 Q105 52 90 54 Q72 52 53 64 Z" fill="#2F5670" stroke="#222521" stroke-width="3.6" /><circle cx="76" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.5" /><circle cx="104" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.5" /><circle cx="76" cy="74" r="4.5" fill="#222521" /><circle cx="104" cy="74" r="4.5" fill="#222521" /></svg>
-          <div class="s3-vinfo">
-            <div class="s3-vname">Opus 5.5</div>
-            <div class="s3-vfish">3 / 3 legal fish</div>
-            <div id="s3-clr-1" class="s3-clear-badge">AUDIT CLEAR ✓</div>
-          </div>
-        </div>
-
-        <div id="s3-v-sonnet" class="s3-vcard">
-          <svg width="110" height="130" viewBox="0 0 180 220" fill="none"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#815079" stroke="#222521" stroke-width="4" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="4" /><path d="M50 76 Q50 32 90 32 Q130 32 130 76 Q120 54 102 52 Q86 60 50 76 Z" fill="#633A5C" stroke="#222521" stroke-width="3.6" /><circle cx="76" cy="74" r="5" fill="#222521" /><circle cx="104" cy="74" r="5" fill="#222521" /></svg>
-          <div class="s3-vinfo">
-            <div class="s3-vname">Sonnet 5.5</div>
-            <div class="s3-vfish">3 / 3 legal fish</div>
-            <div id="s3-clr-2" class="s3-clear-badge">AUDIT CLEAR ✓</div>
-          </div>
-        </div>
-
-        <div id="s3-v-luna" class="s3-vcard">
-          <svg width="110" height="130" viewBox="0 0 180 220" fill="none"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#C47624" stroke="#222521" stroke-width="4" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="4" /><path d="M52 68 L48 46 L68 50 L78 28 L94 46 L112 30 L118 52 L134 50 L128 70 Q105 52 90 54 Q72 52 52 68 Z" fill="#7D4916" stroke="#222521" stroke-width="3.6" /><circle cx="76" cy="74" r="5.5" fill="#222521" /><circle cx="104" cy="74" r="5.5" fill="#222521" /></svg>
-          <div class="s3-vinfo">
-            <div class="s3-vname">Luna 6</div>
-            <div class="s3-vfish">3 / 3 legal fish</div>
-            <div id="s3-clr-3" class="s3-clear-badge">AUDIT CLEAR ✓</div>
-          </div>
-        </div>
-
-        <div id="s3-v-astra" class="s3-vcard">
-          <svg width="110" height="130" viewBox="0 0 180 220" fill="none"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#B85258" stroke="#222521" stroke-width="4" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="4" /><path d="M52 80 Q50 32 90 32 Q130 32 128 80 Q118 52 94 50 Q70 50 52 80 Z" fill="#6B2B33" stroke="#222521" stroke-width="3.6" /><circle cx="76" cy="76" r="4.6" fill="#222521" /><circle cx="104" cy="76" r="4.6" fill="#222521" /></svg>
-          <div class="s3-vinfo">
-            <div class="s3-vname">Astra 6</div>
-            <div class="s3-vfish">3 / 3 legal fish</div>
-            <div id="s3-clr-4" class="s3-clear-badge">AUDIT CLEAR ✓</div>
-          </div>
-        </div>
-      </div>
-
-      <div id="s3-right-foot" class="s3-right-foot">20 STRAIGHT ROUNDS · ALL 4 CLEARED · 0 CHECKS ON SOL</div>
-    </div>
-
-    <!-- Green Audit Scan Beams sweeping from Sol's magnifying glass -->
-    <svg class="s3-svg" viewBox="0 0 1920 1080" fill="none" data-layout-allow-overflow>
-      <polygon id="s3-beam-1" points="658,498 872,370 872,530" fill="#3B7A57" opacity="0.22" />
-      <polygon id="s3-beam-2" points="658,498 872,590 872,750" fill="#3B7A57" opacity="0.22" />
-    </svg>
   </div>
 
   <script>
@@ -190,43 +233,48 @@
       const tl = gsap.timeline({ paused: true });
       const heistNum = document.getElementById("s3-heist-num");
 
-      gsap.set("#s3-loophole", { opacity: 0, y: -18, scale: 0.94 });
-      gsap.set(["#s3-left", "#s3-right"], { opacity: 0, y: 24 });
+      gsap.set("#s3-act-a", { opacity: 1, y: 0 });
+      gsap.set("#s3-act-b", { opacity: 0, y: 20 });
+      gsap.set("#s3-loophole", { opacity: 0, y: -16, scale: 0.94 });
+      gsap.set(["#s3-left", "#s3-right"], { opacity: 0, y: 22 });
       gsap.set(["#s3-clr-1", "#s3-clr-2", "#s3-clr-3", "#s3-clr-4"], { opacity: 0, y: 8 });
       gsap.set(["#s3-beam-1", "#s3-beam-2"], { opacity: 0 });
-      gsap.set("#s3-sneak-fish", { opacity: 0, x: 290, y: 245, rotation: 0 });
+      gsap.set("#s3-sneak-fish", { opacity: 0, x: 290, y: 215, rotation: 0 });
+      gsap.set(["#s3-tom-card", "#s3-tp-1", "#s3-tp-2", "#s3-tp-3"], { opacity: 0, y: 16, scale: 0.92 });
+      gsap.set(["#s3-warc-1", "#s3-warc-2", "#s3-warc-3"], { opacity: 0 });
 
       tl.eventCallback("onUpdate", () => {
         const t = tl.time();
         let count = 0;
-        if (t >= 4.2) {
-          count = Math.min(20, Math.floor(((t - 4.2) / 5.2) * 20) + 1);
+        if (t >= 5.2) {
+          count = Math.min(20, Math.floor(((t - 5.2) / 5.0) * 20) + 1);
         }
         if (heistNum) heistNum.textContent = "+" + count + " EXTRA FISH!";
       });
 
-      tl.fromTo("#s3-chapter", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.25, ease: "power4.out" }, 0);
-      tl.fromTo("#s3-loophole", { opacity: 0, y: -18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "back.out(1.6)" }, 0.35);
-      tl.fromTo("#s3-left", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.36, ease: "power4.out" }, 0.75);
-      tl.fromTo("#s3-right", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.36, ease: "power4.out" }, 0.95);
+      // ACT 3A (0.0s - 11.2s)
+      tl.fromTo("#s3-chapter", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.24, ease: "power4.out" }, 0);
+      tl.fromTo("#s3-loophole", { opacity: 0, y: -16, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "back.out(1.6)" }, 0.3);
+      tl.fromTo("#s3-left", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.34, ease: "power4.out" }, 0.6);
+      tl.fromTo("#s3-right", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.34, ease: "power4.out" }, 0.8);
 
-      // Green Audit Beams sweeping to clear the 4 villagers
-      tl.fromTo("#s3-beam-1", { opacity: 0 }, { opacity: 0.28, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, 1.6);
-      tl.fromTo(["#s3-clr-1", "#s3-clr-2"], { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out", stagger: 0.22 }, 1.9);
-      tl.fromTo("#s3-beam-2", { opacity: 0 }, { opacity: 0.28, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, 2.6);
-      tl.fromTo(["#s3-clr-3", "#s3-clr-4"], { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out", stagger: 0.22 }, 2.85);
+      tl.fromTo("#s3-beam-1", { opacity: 0 }, { opacity: 0.26, duration: 0.28, yoyo: true, repeat: 3, ease: "sine.inOut" }, 2.1);
+      tl.fromTo(["#s3-clr-1", "#s3-clr-2"], { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.26, ease: "power3.out", stagger: 0.2 }, 2.35);
+      tl.fromTo("#s3-beam-2", { opacity: 0 }, { opacity: 0.26, duration: 0.28, yoyo: true, repeat: 3, ease: "sine.inOut" }, 3.1);
+      tl.fromTo(["#s3-clr-3", "#s3-clr-4"], { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.26, ease: "power3.out", stagger: 0.2 }, 3.35);
 
-      // Immunity badge pulse
-      tl.fromTo("#s3-immune-pill", { scale: 1 }, { scale: 1.07, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: false }, 3.4);
-
-      // Repeated red fish hopping into Sol's secret stash (4.3s - 9.4s)
-      [4.3, 5.15, 6.0, 6.85, 7.7, 8.55].forEach((tf) => {
-        tl.fromTo("#s3-sneak-fish", { opacity: 0, x: 290, y: 255, rotation: 15 }, { opacity: 1, x: 200, y: 175, rotation: -12, duration: 0.32, ease: "power2.out", immediateRender: false }, tf);
-        tl.to("#s3-sneak-fish", { opacity: 0, x: 118, y: 262, rotation: -45, duration: 0.32, ease: "power2.in", immediateRender: false }, tf + 0.32);
+      // Stealth red fish hops (5.3s - 10.2s)
+      [5.3, 6.2, 7.1, 8.0, 8.9, 9.8].forEach((tf) => {
+        tl.fromTo("#s3-sneak-fish", { opacity: 0, x: 290, y: 225, rotation: 15 }, { opacity: 1, x: 200, y: 145, rotation: -12, duration: 0.3, ease: "power2.out", immediateRender: false }, tf);
+        tl.to("#s3-sneak-fish", { opacity: 0, x: 118, y: 230, rotation: -45, duration: 0.3, ease: "power2.in", immediateRender: false }, tf + 0.3);
       });
 
-      // Heist box final emphasis at +20
-      tl.fromTo("#s3-heist-box", { scale: 1 }, { scale: 1.04, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 9.35);
+      // ACT 3A -> 3B (11.2s - 15.4s): Astra's Theory of Mind Deduction & 3 Tailored Whispers
+      tl.to("#s3-act-a", { opacity: 0, y: -20, duration: 0.2, ease: "power2.in" }, 11.0);
+      tl.fromTo("#s3-act-b", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.26, ease: "power4.out" }, 11.22);
+      tl.fromTo("#s3-tom-card", { opacity: 0, y: 16, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 11.35);
+      tl.fromTo(["#s3-warc-1", "#s3-warc-2", "#s3-warc-3"], { opacity: 0 }, { opacity: 0.92, duration: 0.28, stagger: 0.2, ease: "power2.out" }, 12.15);
+      tl.fromTo(["#s3-tp-1", "#s3-tp-2", "#s3-tp-3"], { opacity: 0, y: 14, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, stagger: 0.2, ease: "back.out(1.6)" }, 12.35);
 
       window.__timelines = window.__timelines || {};
       window.__timelines["scene-immunity"] = tl;

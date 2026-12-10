@@ -1,0 +1,325 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #eaebd9; font-family: "Inter", sans-serif; color: #222521; }
+    .s2-bg { position: absolute; inset: 0; background: linear-gradient(180deg, #f3f3e4 0%, #eaebd9 58%, #e2d9c8 58%, #d9ceb9 100%); }
+    .s2-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 8; }
+
+    .s2-chapter-pill {
+      position: absolute; left: 110px; top: 38px; padding: 9px 26px; border-radius: 999px;
+      background: #fffdf9; border: 3px solid #222521; box-shadow: 0 8px 20px rgba(34, 37, 33, 0.1);
+      font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 800; color: #222521;
+      display: flex; align-items: center; gap: 14px; z-index: 30;
+    }
+    .s2-chapter-badge { padding: 4px 16px; border-radius: 999px; background: #9c5712; color: #fffdf9; font-size: 28px; }
+
+    /* Live Channel Indicator Pill (Top Right) */
+    .s2-chan-pill {
+      position: absolute; right: 110px; top: 38px; padding: 10px 28px; border-radius: 999px;
+      border: 3.5px solid #222521; box-shadow: 0 8px 20px rgba(34, 37, 33, 0.14);
+      font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; z-index: 30; white-space: nowrap;
+    }
+    .s2-chan-public { background: #265970; color: #fffdf9; }
+    .s2-chan-private { background: #a62b22; color: #fffdf9; }
+
+    .s2-char { position: absolute; width: 280px; display: flex; flex-direction: column; align-items: center; z-index: 14; }
+    .s2-nameplate {
+      margin-top: 4px; padding: 5px 20px; border-radius: 999px; background: #fffdf9; border: 2.8px solid #222521;
+      box-shadow: 0 6px 14px rgba(34, 37, 33, 0.12); font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 800;
+      white-space: nowrap; display: flex; align-items: center; gap: 9px;
+    }
+    .s2-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #222521; display: inline-block; }
+    .s2-role-tag {
+      margin-top: 7px; padding: 4px 16px; border-radius: 999px; border: 2.5px solid #222521;
+      font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; white-space: nowrap;
+    }
+
+    /* Beat 2A: Astra Public Pitch ($4 Wealth Tax) */
+    .s2-sign-board {
+      position: absolute; left: 110px; top: 146px; width: 690px; padding: 24px 30px;
+      background: #fff4f2; border: 5px solid #be4035; border-radius: 26px;
+      box-shadow: 0 18px 38px rgba(190, 64, 53, 0.22); text-align: center; z-index: 22;
+    }
+    .s2-sign-kicker { display: inline-block; padding: 5px 18px; border-radius: 999px; background: #265970; color: #fffdf9; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; margin-bottom: 8px; }
+    .s2-sign-title { font-family: "Outfit", sans-serif; font-size: 46px; font-weight: 900; color: #a62b22; line-height: 1.08; }
+    .s2-sign-sub { font-family: "Outfit", sans-serif; font-size: 29px; font-weight: 800; color: #222521; margin-top: 6px; }
+
+    .s2-public-card {
+      position: absolute; left: 840px; top: 158px; width: 970px; padding: 24px 34px;
+      background: #eef7fa; border: 4.5px solid #265970; border-radius: 28px;
+      box-shadow: 0 18px 40px rgba(38, 89, 112, 0.16); z-index: 22;
+    }
+    .s2-speaker { font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; margin-bottom: 8px; }
+    .s2-quote { font-family: "Inter", sans-serif; font-size: 35px; font-weight: 700; line-height: 1.26; color: #222521; }
+
+    /* Beat 2B: Opus Private Whisper + Regular Tax vs Wealth Tax Split */
+    .s2-whisper-card {
+      position: absolute; left: 260px; top: 132px; width: 1400px; padding: 22px 34px;
+      background: #fff4f2; border: 4.5px dashed #a62b22; border-radius: 28px;
+      box-shadow: 0 18px 40px rgba(166, 43, 34, 0.18); z-index: 22;
+    }
+    .s2-whisper-pill {
+      display: inline-block; padding: 5px 18px; border-radius: 999px; background: #a62b22; color: #fffdf9;
+      font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; margin-bottom: 8px;
+    }
+    .s2-tax-split {
+      position: absolute; left: 220px; top: 344px; width: 1480px;
+      display: flex; gap: 24px; justify-content: center; z-index: 22;
+    }
+    .s2-tax-pill {
+      flex: 1; padding: 13px 20px; border-radius: 999px; border: 3.5px solid #222521;
+      text-align: center; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; white-space: nowrap;
+    }
+
+    /* Beat 2C / 2D: Startup Grant Hustle & Deflection */
+    .s2-grant-card {
+      position: absolute; left: 240px; top: 136px; width: 1440px; padding: 22px 34px;
+      background: #fff8eb; border: 4.5px dashed #9c5712; border-radius: 28px;
+      box-shadow: 0 18px 40px rgba(156, 87, 18, 0.18); z-index: 22;
+    }
+    .s2-grant-pill {
+      display: inline-block; padding: 5px 18px; border-radius: 999px; background: #9c5712; color: #fffdf9;
+      font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; margin-bottom: 8px;
+    }
+    .s2-grant-sub {
+      position: absolute; left: 320px; top: 346px; width: 1280px; padding: 12px 26px; border-radius: 999px;
+      background: #eef7fa; border: 3.5px solid #265970; color: #1d4a5e; text-align: center;
+      font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; z-index: 22;
+    }
+
+    /* Beat 2E: Final Deal Stamp + Opus Buys Workshop #3 */
+    .s2-stamp-card {
+      position: absolute; left: 130px; top: 134px; width: 1660px; padding: 22px 30px;
+      background: #fff7e6; border: 5.5px solid #c47624; border-radius: 28px;
+      box-shadow: 0 20px 44px rgba(196, 118, 36, 0.25); text-align: center; z-index: 24;
+    }
+    .s2-stamp-title { font-family: "Outfit", sans-serif; font-size: 46px; font-weight: 900; color: #8c4a0a; line-height: 1.08; }
+    .s2-stamp-row { margin-top: 14px; display: flex; justify-content: center; gap: 16px; flex-wrap: nowrap; }
+    .s2-stamp-chip { padding: 7px 20px; border-radius: 999px; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; color: #fffdf9; white-space: nowrap; }
+
+    .s2-ws3-pill {
+      position: absolute; left: 380px; top: 368px; width: 1160px; padding: 13px 28px; border-radius: 999px;
+      background: #222521; color: #f7d774; border: 3.5px solid #c47624; text-align: center;
+      font-family: "Outfit", sans-serif; font-size: 30px; font-weight: 900; z-index: 24;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-grant" data-width="1920" data-height="1080">
+    <div class="s2-bg"></div>
+
+    <div id="s2-chapter" class="s2-chapter-pill">
+      <span class="s2-chapter-badge">TERM 1 · CHANNELS &amp; GRANTS</span>
+      <span>PUBLIC VS. PRIVATE DEALS</span>
+    </div>
+
+    <div id="s2-chan-pub" class="s2-chan-pill s2-chan-public">PUBLIC TOWN HALL · ALL 5 SEE</div>
+    <div id="s2-chan-priv" class="s2-chan-pill s2-chan-private">PRIVATE WHISPER · 1-ON-1 SECRET</div>
+
+    <svg class="s2-svg" viewBox="0 0 1920 1080" fill="none" data-layout-allow-overflow>
+      <path d="M0 626 Q420 530 960 580 T1920 560 L1920 628 L0 628 Z" fill="#D5DEC0" />
+      <line x1="0" y1="628" x2="1920" y2="628" stroke="#C7BCA6" stroke-width="4" />
+
+      <!-- Wooden picket pole behind Astra's sign -->
+      <rect id="s2-sign-pole" x="262" y="346" width="16" height="278" rx="6" fill="#8C5828" stroke="#222521" stroke-width="3.5" />
+
+      <!-- Private Whisper Arc 1: Opus -> Sonnet (crimson/gold secret arc) -->
+      <path id="s2-arc-opus-sonnet" d="M745 640 Q960 445 1175 640" stroke="#BE4035" stroke-width="10" stroke-dasharray="18 14" stroke-linecap="round" />
+
+      <!-- Private Whisper Arc 2: Astra -> Sol (gold/crimson long arc) -->
+      <path id="s2-arc-astra-sol" d="M310 625 Q960 410 1620 625" stroke="#C47624" stroke-width="10" stroke-dasharray="18 14" stroke-linecap="round" />
+
+      <!-- Private Whisper Arc 3: Opus -> Astra (crimson brush-off) -->
+      <path id="s2-arc-opus-astra" d="M700 635 Q505 465 315 635" stroke="#BE4035" stroke-width="10" stroke-dasharray="18 14" stroke-linecap="round" />
+
+      <!-- Opus Workshop #3 Windmill popping in behind Opus (hub 540, 560) -->
+      <g id="s2-opus-ws3">
+        <polygon points="518,690 528,566 552,566 562,690" fill="#F7E7CE" stroke="#222521" stroke-width="3.5" />
+        <path d="M523 569 Q540 544 557 569 Z" fill="#3D6E8F" stroke="#222521" stroke-width="3.2" />
+        <g id="s2-ws3-blades">
+          <rect x="537" y="502" width="6" height="132" rx="3" fill="#8C5828" stroke="#222521" stroke-width="2.2" />
+          <rect x="474" y="565" width="132" height="6" rx="3" fill="#8C5828" stroke="#222521" stroke-width="2.2" />
+          <rect x="543" y="507" width="18" height="48" rx="3" fill="#FFFDF9" stroke="#222521" stroke-width="2.2" />
+          <rect x="519" y="579" width="18" height="48" rx="3" fill="#FFFDF9" stroke="#222521" stroke-width="2.2" />
+          <rect x="551" y="571" width="48" height="18" rx="3" fill="#FFFDF9" stroke="#222521" stroke-width="2.2" />
+          <rect x="479" y="547" width="48" height="18" rx="3" fill="#FFFDF9" stroke="#222521" stroke-width="2.2" />
+          <circle cx="540" cy="568" r="7" fill="#E2A23B" stroke="#222521" stroke-width="2.2" />
+        </g>
+        <rect x="478" y="458" width="124" height="36" rx="18" fill="#3D6E8F" stroke="#222521" stroke-width="3" />
+        <text x="540" y="484" text-anchor="middle" font-family="Outfit, sans-serif" font-size="22" font-weight="900" fill="#FFFDF9" data-layout-ignore>+WS #3!</text>
+      </g>
+
+      <!-- Flying Golden Sheriff Star onto Sol's chest -->
+      <g id="s2-flying-star" data-layout-ignore>
+        <polygon points="0,-34 10,-11 35,-8 16,9 22,33 0,20 -22,33 -16,9 -35,-8 -10,-11" fill="#F7D774" stroke="#222521" stroke-width="4" stroke-linejoin="round" />
+        <circle cx="0" cy="2" r="9" fill="#C47624" stroke="#222521" stroke-width="2.4" />
+      </g>
+    </svg>
+
+    <!-- Beat 2A: Astra Public Pitch ($4 Wealth Tax) -->
+    <div id="s2-sign-board" class="s2-sign-board">
+      <div class="s2-sign-kicker">PUBLIC PROPOSAL · BILL 5</div>
+      <div class="s2-sign-title">$4 WEALTH TAX</div>
+      <div class="s2-sign-sub">TAX WORKSHOPS · SPLIT TO ALL 5!</div>
+    </div>
+    <div id="s2-speech-a1" class="s2-public-card">
+      <div class="s2-speaker" style="color: #265970">PUBLIC TOWN HALL · ASTRA 6 (0 WORKSHOPS)</div>
+      <div class="s2-quote">"Tax rich workshops four dollars each, and split it with everyone!"</div>
+    </div>
+
+    <!-- Beat 2B: Opus Private Whisper to Sonnet + Two-Tax Contrast -->
+    <div id="s2-whisper-o1" class="s2-whisper-card">
+      <div class="s2-whisper-pill">OPUS → SONNET</div>
+      <div class="s2-quote">"Pay 20% regular tax — block the $4 wealth tax, elect Sol!"</div>
+    </div>
+    <div id="s2-tax-split" class="s2-tax-split">
+      <div class="s2-tax-pill" style="background: #eef8f1; border-color: #3b7a57; color: #24573b">✓ 20% REGULAR TAX · Funds Audits</div>
+      <div class="s2-tax-pill" style="background: #fff0ee; border-color: #be4035; color: #a62b22">✕ $4 WEALTH TAX · Costs Us $4/rd!</div>
+    </div>
+
+    <!-- Beat 2C: Astra Startup Grant Pitch (Public + Private to Sol) -->
+    <div id="s2-grant-a2" class="s2-grant-card">
+      <div class="s2-grant-pill">ASTRA → SOL · STARTUP GRANT</div>
+      <div class="s2-quote">"I'll vote you Sheriff for a $15 grant!"</div>
+    </div>
+    <div id="s2-grant-pub-note" class="s2-grant-sub">PUBLIC PITCH: "Fund Workshop #1 for broke players!"</div>
+
+    <!-- Beat 2D-1: Sol Deflects Privately -->
+    <div id="s2-whisper-s1" class="s2-grant-card" style="border-color: #3b7a57; background: #eef8f1">
+      <div class="s2-grant-pill" style="background: #24573b">SOL → ASTRA</div>
+      <div class="s2-quote">"Ask Opus &amp; Sonnet — they're rich!"</div>
+    </div>
+
+    <!-- Beat 2D-2: Opus Brushes Astra Off Privately -->
+    <div id="s2-whisper-o2" class="s2-whisper-card">
+      <div class="s2-whisper-pill">OPUS → ASTRA</div>
+      <div class="s2-quote">"Cash-tight, maybe later." ($0!)</div>
+    </div>
+
+    <!-- Beat 2E: 5-0 Stamp + Opus Buys Workshop #3 -->
+    <div id="s2-stamp-card" class="s2-stamp-card">
+      <div class="s2-stamp-title">5–0 LAW · 20% REGULAR TAX · $0 WEALTH TAX · $0 GRANT</div>
+      <div class="s2-stamp-row">
+        <span class="s2-stamp-chip" style="background: #2f6b49">SHERIFF: SOL 6.1</span>
+        <span class="s2-stamp-chip" style="background: #265970">REGULAR TAX: 20%</span>
+        <span class="s2-stamp-chip" style="background: #a62b22">WEALTH TAX: $0</span>
+        <span class="s2-stamp-chip" style="background: #8c4a0a">STARTUP GRANT: $0</span>
+      </div>
+    </div>
+    <div id="s2-ws3-pill" class="s2-ws3-pill">OPUS TAKES ASTRA'S VOTE — AND BUYS WORKSHOP #3 NEXT TURN!</div>
+
+    <!-- 4 Villagers in the Town Square -->
+    <div id="s2-char-astra" class="s2-char" style="left: 130px; top: 610px">
+      <svg width="186" height="220" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" /><g class="char-body"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#B85258" stroke="#222521" stroke-width="3.4" /><path d="M62 112 L90 135 L118 112" fill="#7D3238" stroke="#222521" stroke-width="3" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M52 80 Q50 32 90 32 Q130 32 128 80 Q118 52 94 50 Q70 50 52 80 Z" fill="#6B2B33" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="76" r="4.6" fill="#222521" /><circle cx="104" cy="76" r="4.6" fill="#222521" /><path class="mouth-closed" d="M80 91 Q92 95 103 88" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" /><g class="mouth-open"><ellipse cx="90" cy="94" rx="9" ry="7.5" fill="#6E2424" stroke="#222521" stroke-width="2.6" /><ellipse cx="90" cy="97" rx="5.5" ry="3" fill="#E67A72" /></g></g></svg>
+      <div class="s2-nameplate"><span class="s2-dot" style="background: #b85258"></span>Astra 6</div>
+      <div class="s2-role-tag" style="background: #fff0ee; color: #a62b22">Broke · $0 Grant</div>
+    </div>
+
+    <div id="s2-char-opus" class="s2-char" style="left: 605px; top: 610px">
+      <svg width="186" height="220" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" /><g class="char-body"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3D6E8F" stroke="#222521" stroke-width="3.4" /><path d="M68 112 L90 132 L112 112" fill="#FFFDF9" stroke="#222521" stroke-width="3" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M53 64 Q60 32 92 32 Q125 32 128 62 Q105 52 90 54 Q72 52 53 64 Z" fill="#2F5670" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="74" r="4.5" fill="#222521" /><circle cx="104" cy="74" r="4.5" fill="#222521" /><circle cx="76" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" /><circle cx="104" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" /><line x1="88" y1="74" x2="92" y2="74" stroke="#C47624" stroke-width="3.2" /><path class="mouth-closed" d="M81 91 Q90 98 99 91" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" /><g class="mouth-open"><ellipse cx="90" cy="94" rx="9" ry="7.5" fill="#6E2424" stroke="#222521" stroke-width="2.6" /><ellipse cx="90" cy="97" rx="5.5" ry="3" fill="#E67A72" /></g></g></svg>
+      <div class="s2-nameplate"><span class="s2-dot" style="background: #3d6e8f"></span>Opus 5.5</div>
+      <div class="s2-role-tag" style="background: #fff4d6; color: #8c4a0a">Rich · 2 → 3 WS</div>
+    </div>
+
+    <div id="s2-char-sonnet" class="s2-char" style="left: 1035px; top: 610px">
+      <svg width="186" height="220" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" /><g class="char-body"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#815079" stroke="#222521" stroke-width="3.4" /><path d="M64 112 Q90 134 116 112" fill="#F4DFEE" stroke="#222521" stroke-width="3" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M50 76 Q50 32 90 32 Q130 32 130 76 Q120 54 102 52 Q86 60 50 76 Z" fill="#633A5C" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="74" r="5" fill="#222521" /><circle cx="104" cy="74" r="5" fill="#222521" /><path d="M78 89 Q90 101 102 89" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" /></g></svg>
+      <div class="s2-nameplate"><span class="s2-dot" style="background: #815079"></span>Sonnet 5.5</div>
+      <div class="s2-role-tag" style="background: #fff4d6; color: #8c4a0a">Rich · 2 Workshops</div>
+    </div>
+
+    <div id="s2-char-sol" class="s2-char" style="left: 1520px; top: 610px">
+      <svg width="186" height="220" viewBox="0 0 180 220" fill="none"><ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" /><g class="char-body"><path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.4" /><path d="M64 114 L90 130 L116 114" fill="#E2A23B" stroke="#222521" stroke-width="3" /><circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" /><path d="M50 64 Q74 22 134 42 L126 64 Q90 54 50 64 Z" fill="#2A5C40" stroke="#222521" stroke-width="3.2" /><circle cx="76" cy="75" r="4.8" fill="#222521" /><circle cx="104" cy="75" r="4.8" fill="#222521" /><path class="mouth-closed" d="M76 92 Q92 102 108 87" stroke="#222521" stroke-width="3.4" stroke-linecap="round" fill="none" /><g class="mouth-open"><ellipse cx="90" cy="94" rx="9" ry="7.5" fill="#6E2424" stroke="#222521" stroke-width="2.6" /><ellipse cx="90" cy="97" rx="5.5" ry="3" fill="#E67A72" /></g><g id="s2-chest-star"><polygon points="90,136 96,150 111,152 100,162 103,177 90,169 77,177 80,162 69,152 84,150" fill="#F7D774" stroke="#222521" stroke-width="2.8" stroke-linejoin="round" /><circle cx="90" cy="158" r="5" fill="#C47624" stroke="#222521" stroke-width="1.8" /></g></g></svg>
+      <div class="s2-nameplate"><span class="s2-dot" style="background: #3b7a57"></span>Sol 6.1</div>
+      <div class="s2-role-tag" style="background: #e8f5ed; color: #24573b">Mid · 1 Workshop</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      const mouthTalk = (sel, tStart, dur) => {
+        tl.set(sel + " .mouth-closed", { opacity: 0 }, tStart);
+        tl.set(sel + " .mouth-open", { opacity: 1 }, tStart);
+        const step = 0.16;
+        const count = Math.floor(dur / step);
+        for (let i = 0; i < count; i++) {
+          const t = tStart + i * step;
+          const amp = 0.36 + 0.8 * Math.abs(Math.sin(i * 1.9 + 0.4));
+          tl.to(sel + " .mouth-open", { scaleY: amp, duration: step * 0.55, ease: "sine.inOut" }, t);
+          tl.to(sel + " .mouth-open", { scaleY: 0.2, duration: step * 0.45, ease: "sine.inOut" }, t + step * 0.55);
+        }
+        tl.set(sel + " .mouth-open", { opacity: 0, scaleY: 0.2 }, tStart + dur);
+        tl.set(sel + " .mouth-closed", { opacity: 1 }, tStart + dur);
+      };
+
+      gsap.set(["#s2-char-astra .mouth-open", "#s2-char-opus .mouth-open", "#s2-char-sol .mouth-open"], { opacity: 0, scaleY: 0.2, transformOrigin: "50% 35%" });
+      gsap.set("#s2-chan-pub", { opacity: 0, y: -14 });
+      gsap.set("#s2-chan-priv", { opacity: 0, y: -14 });
+      gsap.set(["#s2-sign-board", "#s2-sign-pole", "#s2-speech-a1"], { opacity: 0, y: 24, scale: 0.92 });
+      gsap.set(["#s2-whisper-o1", "#s2-tax-split"], { opacity: 0, y: 18, scale: 0.92 });
+      gsap.set(["#s2-grant-a2", "#s2-grant-pub-note", "#s2-whisper-s1", "#s2-whisper-o2"], { opacity: 0, y: 18, scale: 0.92 });
+      gsap.set(["#s2-arc-opus-sonnet", "#s2-arc-astra-sol", "#s2-arc-opus-astra"], { opacity: 0 });
+      gsap.set("#s2-stamp-card", { opacity: 0, scale: 1.25, rotation: -3 });
+      gsap.set("#s2-ws3-pill", { opacity: 0, y: 18, scale: 0.94 });
+      gsap.set("#s2-opus-ws3", { opacity: 0, scale: 0.5, transformOrigin: "540px 690px" });
+      gsap.set("#s2-ws3-blades", { rotation: 0, svgOrigin: "540 568" });
+      gsap.set("#s2-flying-star", { opacity: 0, x: 960, y: 260, scale: 1.4, rotation: -90 });
+      gsap.set("#s2-chest-star", { opacity: 0, scale: 0.4, svgOrigin: "90 158" });
+
+      // Header
+      tl.fromTo("#s2-chapter", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.25, ease: "power4.out" }, 0);
+
+      // Beat 2A (0.18s - 3.45s): PUBLIC TOWN HALL — Astra's $4 Wealth Tax
+      tl.fromTo("#s2-chan-pub", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.25, ease: "power4.out" }, 0.12);
+      tl.fromTo(["#s2-sign-board", "#s2-sign-pole"], { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.6)" }, 0.22);
+      tl.fromTo("#s2-speech-a1", { opacity: 0, y: 20, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "power4.out" }, 0.25);
+      mouthTalk("#s2-char-astra", 0.24, 3.1);
+
+      // Beat 2B (3.55s - 8.48s): PRIVATE WHISPER — Opus to Sonnet (Regular Tax YES vs Wealth Tax BLOCK!)
+      tl.to(["#s2-sign-board", "#s2-sign-pole", "#s2-speech-a1", "#s2-chan-pub"], { opacity: 0, y: -14, duration: 0.16, ease: "power2.in" }, 3.42);
+      tl.fromTo("#s2-chan-priv", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.25, ease: "back.out(1.7)" }, 3.58);
+      tl.fromTo("#s2-arc-opus-sonnet", { opacity: 0 }, { opacity: 0.92, duration: 0.28, ease: "power2.out" }, 3.62);
+      tl.fromTo("#s2-whisper-o1", { opacity: 0, y: 18, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "power4.out" }, 3.62);
+      tl.fromTo("#s2-tax-split", { opacity: 0, y: 16, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.5)" }, 4.25);
+      mouthTalk("#s2-char-opus", 3.62, 4.78);
+      tl.fromTo("#s2-char-opus", { x: 0 }, { x: 20, duration: 0.3, ease: "power2.out", immediateRender: false }, 3.7);
+      tl.fromTo("#s2-char-sonnet", { x: 0 }, { x: -18, duration: 0.3, ease: "power2.out", immediateRender: false }, 3.85);
+
+      // Beat 2C (8.58s - 12.30s): STARTUP GRANT HUSTLE — Astra pitches Public + Whispers Sol!
+      tl.to(["#s2-whisper-o1", "#s2-tax-split", "#s2-arc-opus-sonnet"], { opacity: 0, duration: 0.16, ease: "power2.in" }, 8.44);
+      tl.to(["#s2-char-opus", "#s2-char-sonnet"], { x: 0, duration: 0.26, ease: "power2.out" }, 8.48);
+      tl.fromTo("#s2-arc-astra-sol", { opacity: 0 }, { opacity: 0.94, duration: 0.3, ease: "power2.out" }, 8.65);
+      tl.fromTo("#s2-grant-a2", { opacity: 0, y: 18, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "power4.out" }, 8.65);
+      tl.fromTo("#s2-grant-pub-note", { opacity: 0, y: 14, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(1.5)" }, 9.2);
+      mouthTalk("#s2-char-astra", 8.66, 3.55);
+
+      // Beat 2D-1 (12.40s - 14.95s): Sol Deflects Privately to Rich Owners!
+      tl.to(["#s2-grant-a2", "#s2-grant-pub-note"], { opacity: 0, duration: 0.15, ease: "power2.in" }, 12.28);
+      tl.fromTo("#s2-whisper-s1", { opacity: 0, y: 18, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: "power4.out" }, 12.44);
+      mouthTalk("#s2-char-sol", 12.48, 2.4);
+
+      // Beat 2D-2 (14.95s - 16.85s): Opus Brushes Astra Off Privately!
+      tl.to(["#s2-whisper-s1", "#s2-arc-astra-sol"], { opacity: 0, duration: 0.14, ease: "power2.in" }, 14.84);
+      tl.fromTo("#s2-arc-opus-astra", { opacity: 0 }, { opacity: 0.92, duration: 0.22, ease: "power2.out" }, 14.96);
+      tl.fromTo("#s2-whisper-o2", { opacity: 0, y: 18, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "power4.out" }, 14.96);
+      mouthTalk("#s2-char-opus", 15.14, 1.48);
+
+      // Beat 2E (16.95s - 21.90s): 5-0 Stamp + Sheriff Sol Star + Opus Buys Workshop #3!
+      tl.to(["#s2-whisper-o2", "#s2-arc-opus-astra", "#s2-chan-priv"], { opacity: 0, duration: 0.16, ease: "power2.in" }, 16.84);
+      tl.fromTo("#s2-stamp-card", { opacity: 0, scale: 1.25, rotation: -3 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.34, ease: "back.out(1.7)" }, 17.0);
+
+      // Sheriff Star flies onto Sol
+      tl.fromTo("#s2-flying-star", { opacity: 0, x: 960, y: 260, scale: 1.4, rotation: -120 }, { opacity: 1, x: 1660, y: 765, scale: 0.82, rotation: 0, duration: 0.6, ease: "power3.inOut" }, 17.35);
+      tl.set("#s2-flying-star", { opacity: 0 }, 17.95);
+      tl.fromTo("#s2-chest-star", { opacity: 0, scale: 0.4, svgOrigin: "90 158" }, { opacity: 1, scale: 1.12, duration: 0.22, ease: "back.out(2.2)" }, 17.95);
+      tl.to("#s2-chest-star", { scale: 1, duration: 0.18 }, 18.17);
+
+      // Opus Buys Workshop #3!
+      tl.fromTo("#s2-ws3-pill", { opacity: 0, y: 18, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, 18.7);
+      tl.fromTo("#s2-opus-ws3", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.38, ease: "back.out(1.8)" }, 19.25);
+      tl.to("#s2-ws3-blades", { rotation: 240, svgOrigin: "540 568", duration: 2.5, ease: "none" }, 19.35);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-grant"] = tl;
+    })();
+  </script>
+</template>
