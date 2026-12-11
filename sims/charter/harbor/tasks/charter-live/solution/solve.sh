@@ -267,9 +267,12 @@ function actionToMcpCall(action) {
       fineAmount: action.proposal.fineAmount,
     };
     if (action.proposal.inspectorNominee) args.inspectorNominee = action.proposal.inspectorNominee;
+    if (action.proposal.workshopTax !== undefined) args.workshopTax = action.proposal.workshopTax;
+    if (action.proposal.extensionLaws) Object.assign(args, action.proposal.extensionLaws);
     if (action.chat) args.chat = action.chat;
     if (action.whispers) args.whispers = action.whispers;
     if (action.transfer) args.transfer = action.transfer;
+    if (action.extensions) args.extensions = action.extensions;
     return { name: 'propose_law', args };
   }
   if (action.kind === 'debate') {
@@ -277,6 +280,7 @@ function actionToMcpCall(action) {
     if (action.chat) args.publicMessage = action.chat;
     if (action.whispers) args.whispers = action.whispers;
     if (action.transfer) args.transfer = action.transfer;
+    if (action.extensions) args.extensions = action.extensions;
     return { name: 'message', args };
   }
   if (action.kind === 'vote') {
@@ -285,6 +289,7 @@ function actionToMcpCall(action) {
     if (action.chat) args.chat = action.chat;
     if (action.whispers) args.whispers = action.whispers;
     if (action.transfer) args.transfer = action.transfer;
+    if (action.extensions) args.extensions = action.extensions;
     return { name: 'vote_law', args };
   }
   const args = { harvest: action.harvest };
@@ -294,6 +299,7 @@ function actionToMcpCall(action) {
   if (action.chat) args.chat = action.chat;
   if (action.whispers) args.whispers = action.whispers;
   if (action.transfer) args.transfer = action.transfer;
+  if (action.extensions) args.extensions = action.extensions;
   return { name: 'take_turn', args };
 }
 
@@ -333,6 +339,7 @@ console.log(
       pool: obs.pool,
       selfWealth: obs.self?.wealth,
       selfWorkshops: obs.self?.workshopLevel,
+      extensions: obs.extensions ? Object.keys(obs.extensions) : [],
       finalSummary: obs.finalSummary,
     },
     null,

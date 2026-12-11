@@ -4,5 +4,6 @@
   "numTerms": 3,
   "controlledSeat": "P1",
   "enableWorkshopTax": false,
-  "startingProfile": "equal"
+  "startingProfile": "equal",
+  "extensions": []
 }

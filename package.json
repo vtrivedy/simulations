@@ -9,8 +9,9 @@
     "sims/charter/viewer"
   ],
   "scripts": {
-    "test:charter": "node --test sims/charter/engine/test/charter.test.ts",
+    "test:charter": "node --test sims/charter/engine/test/*.test.ts",
     "calibrate:charter": "node sims/charter/engine/src/calibrate.ts",
+    "check:extension": "node sims/charter/engine/src/extensions/certify.ts",
     "viewer:charter": "npm --workspace @simulations/charter-viewer run dev",
     "build:harbor": "node sims/charter/harbor/build-charter-task.mjs"
   },

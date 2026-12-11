@@ -59,6 +59,7 @@ Override task settings without rebuilding by setting environment variables:
 - `CHARTER_SEAT`: controlled seat (`P1` through `P5`)
 - `CHARTER_WORKSHOP_TAX`: `true` or `false` (default `false`; enables `$0`, `$2`, or `$4` per-Workshop tax redistributed equally as a Citizen Dividend, remainder to Treasury)
 - `CHARTER_START_PROFILE`: `equal` (default, `$30` each) or `unequal` (`P1`/`P2`: `$40` and `W2`, `P3`: `$35` and `W1`, `P4`/`P5`: `$20` and `W0`)
+- `CHARTER_EXTENSIONS`: comma-separated list of CHARTER extension IDs (for example `secret-goals,binding-contracts`; default empty)
 
 ## Verify and Run
 

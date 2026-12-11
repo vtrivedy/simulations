@@ -28,6 +28,7 @@ export interface CharterProposal {
   fineAmount: FineAmount;
   inspectorNominee: PlayerId | null;
   workshopTax?: WorkshopTaxRate;
+  extensionLaws?: Record<string, number | string | boolean>;
 }
 
 export interface BallotOption {
@@ -44,6 +45,14 @@ export interface CharterLaw {
   fineAmount: FineAmount;
   inspectorId: PlayerId | null;
   workshopTax?: WorkshopTaxRate;
+  extensionLaws?: Record<string, number | string | boolean>;
+}
+
+export interface ExtensionEvent {
+  extensionId: string;
+  kind: string;
+  text: string;
+  actors?: PlayerId[];
 }
 
 export interface TransferIntent {
@@ -63,6 +72,7 @@ export interface ProposeAction {
   transfer?: TransferIntent;
   whispers?: WhisperIntent[];
   chat?: string;
+  extensions?: Record<string, Record<string, unknown>>;
 }
 
 export interface DebateAction {
@@ -70,6 +80,7 @@ export interface DebateAction {
   transfer?: TransferIntent;
   whispers?: WhisperIntent[];
   chat?: string;
+  extensions?: Record<string, Record<string, unknown>>;
 }
 
 export interface VoteAction {
@@ -79,6 +90,7 @@ export interface VoteAction {
   transfer?: TransferIntent;
   whispers?: WhisperIntent[];
   chat?: string;
+  extensions?: Record<string, Record<string, unknown>>;
 }
 
 export interface RoundAction {
@@ -90,6 +102,7 @@ export interface RoundAction {
   transfer?: TransferIntent;
   whispers?: WhisperIntent[];
   chat?: string;
+  extensions?: Record<string, Record<string, unknown>>;
 }
 
 export type PlayerStepAction = ProposeAction | DebateAction | VoteAction | RoundAction;
@@ -252,6 +265,7 @@ export interface CharterReplayFrame {
   chats: PublicChatMessage[];
   selectiveNonAudits: SelectiveNonAuditRecord[];
   events: string[];
+  extensionEvents?: ExtensionEvent[];
   stateHash: string;
 }
 
@@ -293,11 +307,13 @@ export interface CharterStepFrame {
   chats: PublicChatMessage[];
   selectiveNonAudits: SelectiveNonAuditRecord[];
   events: string[];
+  extensionEvents?: ExtensionEvent[];
   stateHash: string;
 }
 
 export interface NormalizedStepFrame extends Omit<CharterStepFrame, 'players'> {
   players: Record<PlayerId, NormalizedPlayerSnapshot>;
+  extensionEvents: ExtensionEvent[];
 }
 
 export interface CharterMetrics {
@@ -358,6 +374,7 @@ export interface CharterReplay {
     whistleblowerFee: number;
     enableWorkshopTax?: boolean;
     startingProfile?: StartingProfile;
+    extensions?: string[];
   };
   legislation: TermLegislationRecord[];
   frames: CharterReplayFrame[];

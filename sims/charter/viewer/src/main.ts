@@ -84,6 +84,7 @@ function normalizeTimeline(replay: CharterReplay): NormalizedStepFrame[] {
         publicWorkshops: sf.publicWorkshops ?? { P1: 0, P2: 0, P3: 0, P4: 0, P5: 0 },
         workshopsBuilt: sf.workshopsBuilt ?? [],
         whispers: sf.whispers ?? [],
+        extensionEvents: sf.extensionEvents ?? [],
       };
     });
   }
@@ -131,9 +132,24 @@ function normalizeTimeline(replay: CharterReplay): NormalizedStepFrame[] {
       chats: f.chats ?? [],
       selectiveNonAudits: f.selectiveNonAudits ?? [],
       events: f.events ?? [],
+      extensionEvents: f.extensionEvents ?? [],
       stateHash: f.stateHash,
     };
   });
+}
+
+const EXTENSION_LABELS: Record<string, string> = {
+  'secret-goals': 'Secret Goals',
+  'binding-contracts': 'Binding Contracts',
+};
+
+function formatExtensionLabel(extId: string): string {
+  if (EXTENSION_LABELS[extId]) return EXTENSION_LABELS[extId]!;
+  return extId
+    .split(/[-_]+/)
+    .filter((w) => w.length > 0)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
 }
 
 function formatModeLabel(mode: CharterMode | string): string {
@@ -500,6 +516,7 @@ class CharterViewerApp {
   // DOM Elements
   private modeBadge = document.getElementById('mode-badge') as HTMLElement;
   private seedBadge = document.getElementById('seed-badge') as HTMLElement;
+  private extensionsBadges = document.getElementById('extensions-badges') as HTMLElement;
   private phasePill = document.getElementById('phase-pill') as HTMLElement;
   private stagePhasePill = document.getElementById('stage-phase-pill') as HTMLElement;
   private roundReadout = document.getElementById('round-readout') as HTMLElement;
@@ -543,6 +560,7 @@ class CharterViewerApp {
 
   private turnActionsSub = document.getElementById('turn-actions-sub') as HTMLElement;
   private turnActionsList = document.getElementById('turn-actions-list') as HTMLElement;
+  private turnExtEvents = document.getElementById('turn-ext-events') as HTMLElement;
   private villagerDetail = document.getElementById('villager-detail') as HTMLElement;
 
   private lowerTabButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('.lower-tab'));
@@ -899,6 +917,17 @@ class CharterViewerApp {
     this.modeBadge.textContent = formatModeLabel(replay.mode);
     this.seedBadge.textContent = `Seed ${replay.seed}`;
 
+    const activeExts = replay.config.extensions ?? [];
+    if (activeExts.length > 0) {
+      this.extensionsBadges.innerHTML = activeExts
+        .map((id) => `<span class="ext-pill" title="Extension: ${escapeHtml(id)}">${escapeHtml(formatExtensionLabel(id))}</span>`)
+        .join('');
+      this.extensionsBadges.classList.remove('hidden');
+    } else {
+      this.extensionsBadges.innerHTML = '';
+      this.extensionsBadges.classList.add('hidden');
+    }
+
     const maxIdx = Math.max(0, this.timeline.length - 1);
     this.scrubber.min = '0';
     this.scrubber.max = String(maxIdx);
@@ -975,6 +1004,9 @@ class CharterViewerApp {
       } else if (f.phase === 'debate' && (f.chats.length > 0 || f.whispers.length > 0 || f.transfers.length > 0)) {
         pipClass = 'pip-debate';
         title = `Term ${f.term} Debate ${f.debateRound}`;
+      } else if (f.extensionEvents.length > 0) {
+        pipClass = 'pip-ext';
+        title = `${formatStepStamp(f)}: ${formatExtensionLabel(f.extensionEvents[0]!.extensionId)}`;
       }
       if (!pipClass) return;
       const pct = (idx / maxIdx) * 100;
@@ -1425,6 +1457,23 @@ class CharterViewerApp {
       });
     }
 
+    if (frame.extensionEvents.length > 0) {
+      this.turnExtEvents.innerHTML = frame.extensionEvents
+        .map(
+          (ev) => `
+            <div class="turn-ext-item">
+              <span class="ext-event-badge">${escapeHtml(formatExtensionLabel(ev.extensionId))}</span>
+              <span class="turn-ext-text">${escapeHtml(ev.text)}</span>
+            </div>
+          `,
+        )
+        .join('');
+      this.turnExtEvents.classList.remove('hidden');
+    } else {
+      this.turnExtEvents.innerHTML = '';
+      this.turnExtEvents.classList.add('hidden');
+    }
+
     // Selected Villager Details & Private Thinking
     if (!this.selectedPlayer) {
       this.villagerDetail.classList.add('hidden');
@@ -1718,9 +1767,10 @@ class CharterViewerApp {
     interface FeedEntry {
       step: number;
       stamp: string;
-      kind: 'chat' | 'whisper' | 'deal' | 'bribe' | 'catch' | 'audit-clean' | 'nonaudit' | 'alert' | 'law' | 'workshop';
+      kind: 'chat' | 'whisper' | 'deal' | 'bribe' | 'catch' | 'audit-clean' | 'nonaudit' | 'alert' | 'law' | 'workshop' | 'extension';
       category: 'debate' | 'deals' | 'audits';
       tag: string;
+      tagHtml?: string;
       tagColor: string;
       bodyHtml: string;
     }
@@ -1913,6 +1963,21 @@ class CharterViewerApp {
           });
         }
       }
+
+      // Extension events (generic rendering across any registered extension)
+      for (const ev of f.extensionEvents) {
+        const extLabel = formatExtensionLabel(ev.extensionId);
+        entries.push({
+          step: f.step,
+          stamp,
+          kind: 'extension',
+          category: 'deals',
+          tag: extLabel,
+          tagHtml: `<span class="ext-event-badge">${escapeHtml(extLabel)}</span>`,
+          tagColor: '#7e5316',
+          bodyHtml: escapeHtml(ev.text),
+        });
+      }
     }
 
     const filtered = entries
@@ -1936,10 +2001,13 @@ class CharterViewerApp {
 
     for (const item of filtered.slice(0, 140)) {
       const isCur = item.step === currentStep;
+      const tagMarkup =
+        item.tagHtml ??
+        `<span class="feed-tag" style="color:${item.tagColor}">${escapeHtml(item.tag)}</span>`;
       parts.push(`
         <div class="feed-item kind-${item.kind}${isCur ? ' is-current-round' : ''}">
           <div class="feed-meta">
-            <span class="feed-tag" style="color:${item.tagColor}">${escapeHtml(item.tag)}</span>
+            ${tagMarkup}
             <span class="feed-round">${escapeHtml(item.stamp)}</span>
           </div>
           <div class="feed-text">${item.bodyHtml}</div>

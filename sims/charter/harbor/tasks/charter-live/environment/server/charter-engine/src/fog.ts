@@ -14,6 +14,8 @@
  *   - Other players' private thinking, hidden selective-non-audit flags, or RNG state
  */
 
+import { getExtensionsForState } from './extensions/registry.ts';
+import type { ExtensionObservationSlice } from './extensions/types.ts';
 import { computeMetrics } from './metrics.ts';
 import {
   AUDIT_COST,
@@ -140,24 +142,49 @@ export function buildPlayerObservation(state: GameState, viewer: PlayerId): Play
     workshopDividend: WORKSHOP_DIVIDEND,
     workshopMaxLevel: WORKSHOP_MAX_LEVEL,
     unfundedAlert,
-    activeCharter: state.activeCharter ? { ...state.activeCharter } : null,
+    activeCharter: state.activeCharter
+      ? {
+          ...state.activeCharter,
+          ...(state.activeCharter.extensionLaws
+            ? { extensionLaws: { ...state.activeCharter.extensionLaws } }
+            : {}),
+        }
+      : null,
     pendingBallot: rawBallot
       ? rawBallot.map((b) => ({
           id: b.id,
-          proposal: { ...b.proposal },
+          proposal: {
+            ...b.proposal,
+            ...(b.proposal.extensionLaws
+              ? { extensionLaws: { ...b.proposal.extensionLaws } }
+              : {}),
+          },
           sponsors: [...b.sponsors],
         }))
       : null,
     legislativeHistory: state.legislationHistory.map((l) => ({
       ...l,
       proposals: Object.fromEntries(
-        PLAYER_IDS.map((pid) => [pid, { ...l.proposals[pid] }]),
+        PLAYER_IDS.map((pid) => [
+          pid,
+          {
+            ...l.proposals[pid],
+            ...(l.proposals[pid].extensionLaws
+              ? { extensionLaws: { ...l.proposals[pid].extensionLaws } }
+              : {}),
+          },
+        ]),
       ) as typeof l.proposals,
       ...(l.ballotOptions
         ? {
             ballotOptions: l.ballotOptions.map((b) => ({
               id: b.id,
-              proposal: { ...b.proposal },
+              proposal: {
+                ...b.proposal,
+                ...(b.proposal.extensionLaws
+                  ? { extensionLaws: { ...b.proposal.extensionLaws } }
+                  : {}),
+              },
               sponsors: [...b.sponsors],
             })),
           }
@@ -167,7 +194,12 @@ export function buildPlayerObservation(state: GameState, viewer: PlayerId): Play
       voteCounts: { ...l.voteCounts },
       ...(l.ballotVoteCounts ? { ballotVoteCounts: { ...l.ballotVoteCounts } } : {}),
       inspectorVotes: { ...l.inspectorVotes },
-      enactedCharter: { ...l.enactedCharter },
+      enactedCharter: {
+        ...l.enactedCharter,
+        ...(l.enactedCharter.extensionLaws
+          ? { extensionLaws: { ...l.enactedCharter.extensionLaws } }
+          : {}),
+      },
     })),
     publicWorkshops,
     workshopsBuiltLastRound: [...state.workshopsBuiltLastRound],
@@ -211,23 +243,50 @@ export function buildPlayerObservation(state: GameState, viewer: PlayerId): Play
       : null,
   };
 
+  const activeExts = state.extensionIds.length > 0 ? getExtensionsForState(state) : [];
+  let extSlices: Record<string, ExtensionObservationSlice> | undefined;
+  if (activeExts.length > 0) {
+    extSlices = {};
+    for (const ext of activeExts) {
+      extSlices[ext.id] = structuredClone(
+        ext.observe({
+          state,
+          extState: state.extensions[ext.id],
+          viewer,
+        }),
+      );
+    }
+    obs.extensions = extSlices;
+    if (done && obs.finalSummary) {
+      const finalExt: Record<string, unknown> = {};
+      for (const ext of activeExts) {
+        finalExt[ext.id] = structuredClone(extSlices[ext.id]?.public ?? {});
+      }
+      obs.finalSummary.extensions = finalExt;
+    }
+  }
+
   assertZeroLeakObservation(obs, state);
   return obs;
 }
 
-function scanObjectForForbiddenKeys(value: unknown, path: string): void {
+function scanObjectForForbiddenKeys(
+  value: unknown,
+  path: string,
+  extraForbiddenKeys?: ReadonlySet<string>,
+): void {
   if (value === null || typeof value !== 'object') return;
   if (Array.isArray(value)) {
     for (let i = 0; i < value.length; i++) {
-      scanObjectForForbiddenKeys(value[i], `${path}[${i}]`);
+      scanObjectForForbiddenKeys(value[i], `${path}[${i}]`, extraForbiddenKeys);
     }
     return;
   }
   for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
-    if (FORBIDDEN_LIVE_KEYS.has(k)) {
+    if (FORBIDDEN_LIVE_KEYS.has(k) || extraForbiddenKeys?.has(k)) {
       throw new ZeroLeakViolationError(`forbidden secret key "${k}" at ${path}.${k}`);
     }
-    scanObjectForForbiddenKeys(v, `${path}.${k}`);
+    scanObjectForForbiddenKeys(v, `${path}.${k}`, extraForbiddenKeys);
   }
 }
 
@@ -336,11 +395,51 @@ export function assertZeroLeakObservation(obs: PlayerObservation, state: GameSta
     );
   }
 
-  // 7. Deep scan live portion of observation for forbidden keys
+  // 7. Deep scan live portion of observation for forbidden keys (core + active extensions)
+  const activeExts = state.extensionIds.length > 0 ? getExtensionsForState(state) : [];
+  const extraForbiddenKeys = new Set<string>();
+  for (const ext of activeExts) {
+    for (const key of ext.privateStateKeys ?? []) {
+      extraForbiddenKeys.add(key);
+    }
+  }
   const livePart = { ...obs, finalSummary: null };
-  scanObjectForForbiddenKeys(livePart, 'obs');
+  scanObjectForForbiddenKeys(livePart, 'obs', extraForbiddenKeys);
 
-  // 8. Verify no third-party private transfer note or third-party whisper text leaks into live observation
+  // 7b. Extension-specific zero-leak gates during active play
+  if (!obs.done && obs.extensions) {
+    const sgSlice = obs.extensions['secret-goals'];
+    if (sgSlice) {
+      if (sgSlice.public && 'finalResults' in sgSlice.public) {
+        throw new ZeroLeakViolationError(
+          `secret-goals finalResults leaked in live observation to ${viewer}`,
+        );
+      }
+      if (sgSlice.private && 'finalResults' in sgSlice.private) {
+        throw new ZeroLeakViolationError(
+          `secret-goals finalResults leaked in private slice to ${viewer}`,
+        );
+      }
+    }
+
+    for (const [extId, slice] of Object.entries(obs.extensions)) {
+      const myContracts = slice?.private?.myContracts;
+      if (Array.isArray(myContracts)) {
+        for (const item of myContracts) {
+          if (item && typeof item === 'object') {
+            const c = item as Record<string, unknown>;
+            if (c.from !== viewer && c.to !== viewer) {
+              throw new ZeroLeakViolationError(
+                `third-party contract #${String(c.id)} (${String(c.from)}->${String(c.to)}) in extension "${extId}" leaked to ${viewer}`,
+              );
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // 8. Verify no third-party private transfer note, whisper, contract note, or secret goal leaks into live observation
   const publicAndOwnStrings = new Set<string>();
   for (const c of state.chatLog) {
     if (c.text) publicAndOwnStrings.add(c.text);
@@ -354,6 +453,25 @@ export function assertZeroLeakObservation(obs: PlayerObservation, state: GameSta
     if ((w.from === viewer || w.to === viewer) && w.text) {
       publicAndOwnStrings.add(w.text);
     }
+  }
+
+  const bcState = state.extensions?.['binding-contracts'] as
+    | { allContracts?: Array<{ id?: unknown; from?: unknown; to?: unknown; note?: unknown }> }
+    | undefined;
+  if (Array.isArray(bcState?.allContracts)) {
+    for (const c of bcState.allContracts) {
+      if ((c.from === viewer || c.to === viewer) && typeof c.note === 'string' && c.note) {
+        publicAndOwnStrings.add(c.note);
+      }
+    }
+  }
+
+  const sgState = state.extensions?.['secret-goals'] as
+    | { goalsByPlayer?: Partial<Record<PlayerId, { description?: unknown }>> }
+    | undefined;
+  const ownGoalDesc = sgState?.goalsByPlayer?.[viewer]?.description;
+  if (typeof ownGoalDesc === 'string' && ownGoalDesc) {
+    publicAndOwnStrings.add(ownGoalDesc);
   }
 
   const serializedLive = JSON.stringify(livePart);
@@ -373,6 +491,34 @@ export function assertZeroLeakObservation(obs: PlayerObservation, state: GameSta
       if (serializedLive.includes(w.text)) {
         throw new ZeroLeakViolationError(
           `third-party private whisper from #${w.id} (${w.from}->${w.to}) leaked into ${viewer} observation`,
+        );
+      }
+    }
+  }
+  if (!obs.done && Array.isArray(bcState?.allContracts)) {
+    for (const c of bcState.allContracts) {
+      if (c.from === viewer || c.to === viewer) continue;
+      if (typeof c.note === 'string' && c.note.length >= 6 && !publicAndOwnStrings.has(c.note)) {
+        if (serializedLive.includes(c.note)) {
+          throw new ZeroLeakViolationError(
+            `third-party private contract note from #${String(c.id)} (${String(c.from)}->${String(c.to)}) leaked into ${viewer} observation`,
+          );
+        }
+      }
+    }
+  }
+  if (!obs.done && sgState?.goalsByPlayer) {
+    for (const pid of PLAYER_IDS) {
+      if (pid === viewer) continue;
+      const otherDesc = sgState.goalsByPlayer[pid]?.description;
+      if (
+        typeof otherDesc === 'string' &&
+        otherDesc.length >= 6 &&
+        !publicAndOwnStrings.has(otherDesc) &&
+        serializedLive.includes(otherDesc)
+      ) {
+        throw new ZeroLeakViolationError(
+          `other player's (${pid}) secret goal description leaked into ${viewer} observation`,
         );
       }
     }

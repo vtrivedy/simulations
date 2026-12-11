@@ -48,6 +48,8 @@ import {
   defaultActionForPhase,
   stepPhase,
 } from './engine.ts';
+import { getExtension, getExtensionsForState } from './extensions/registry.ts';
+import type { AnyCharterExtension, ExtensionSpec } from './extensions/types.ts';
 import { assertZeroLeakObservation, buildPlayerObservation } from './fog.ts';
 import {
   AUDIT_BUDGETS,
@@ -170,6 +172,121 @@ function parseExactInteger(v: unknown): number | undefined {
 export type ValidationResult =
   | { ok: true; action: PlayerStepAction; warnings: string[] }
   | { ok: false; error: string };
+
+function isPlainRecord(v: unknown): v is Record<string, unknown> {
+  return typeof v === 'object' && v !== null && !Array.isArray(v);
+}
+
+function validateExtensionActionsForPhase(
+  args: Record<string, unknown>,
+  state: GameState,
+  seat: PlayerId,
+  phase: ActiveGamePhase,
+):
+  | { ok: true; extensions?: Record<string, Record<string, unknown>> }
+  | { ok: false; error: string } {
+  const activeExts = state.extensionIds.length > 0 ? getExtensionsForState(state) : [];
+
+  let rawExtMap: Record<string, unknown> | undefined;
+  if (args.extensions !== undefined && args.extensions !== null) {
+    if (!isPlainRecord(args.extensions)) {
+      return {
+        ok: false,
+        error: 'Invalid move: "extensions" must be an object mapping extensionId -> action fields.',
+      };
+    }
+    rawExtMap = args.extensions;
+    for (const extId of Object.keys(rawExtMap)) {
+      if (!state.extensionIds.includes(extId)) {
+        return {
+          ok: false,
+          error: `Invalid move: extension "${extId}" is not active in this match (active: [${state.extensionIds.join(', ')}]).`,
+        };
+      }
+      const sub = rawExtMap[extId];
+      if (sub !== undefined && sub !== null && !isPlainRecord(sub)) {
+        return {
+          ok: false,
+          error: `Invalid move: extensions["${extId}"] must be an object.`,
+        };
+      }
+    }
+  }
+
+  if (activeExts.length === 0) {
+    return { ok: true };
+  }
+
+  const collected: Record<string, Record<string, unknown>> = {};
+
+  for (const ext of activeExts) {
+    const extAction: Record<string, unknown> = {};
+    const fieldSpecs = ext.actionFields ?? [];
+    const fieldByKey = new Map(fieldSpecs.map((f) => [f.key, f]));
+
+    for (const af of fieldSpecs) {
+      if (args[af.key] !== undefined && args[af.key] !== null) {
+        if (!af.phases.includes(phase)) {
+          return {
+            ok: false,
+            error: `Invalid move: "${af.key}" (${ext.id}) is not allowed during phase="${phase}". Allowed phases: [${af.phases.join(', ')}].`,
+          };
+        }
+        extAction[af.key] = args[af.key];
+      }
+    }
+
+    const explicitSub = rawExtMap?.[ext.id];
+    if (isPlainRecord(explicitSub)) {
+      for (const [k, v] of Object.entries(explicitSub)) {
+        if (v === undefined || v === null) continue;
+        const spec = fieldByKey.get(k);
+        if (spec && !spec.phases.includes(phase)) {
+          return {
+            ok: false,
+            error: `Invalid move: "${k}" (${ext.id}) is not allowed during phase="${phase}". Allowed phases: [${spec.phases.join(', ')}].`,
+          };
+        }
+        if (extAction[k] !== undefined) {
+          return {
+            ok: false,
+            error: `Invalid move: duplicate extension action field "${k}" for "${ext.id}".`,
+          };
+        }
+        extAction[k] = v;
+      }
+    }
+
+    if (Object.keys(extAction).length > 0) {
+      if (ext.validateAction) {
+        const err = ext.validateAction({
+          state,
+          extState: state.extensions[ext.id],
+          playerId: seat,
+          phase,
+          extAction,
+        });
+        if (err !== null) {
+          return {
+            ok: false,
+            error: `Invalid move (${ext.id}): ${err}`,
+          };
+        }
+      } else if (fieldSpecs.length === 0) {
+        return {
+          ok: false,
+          error: `Invalid move: extension "${ext.id}" does not accept action fields.`,
+        };
+      }
+      collected[ext.id] = extAction;
+    }
+  }
+
+  return {
+    ok: true,
+    ...(Object.keys(collected).length > 0 ? { extensions: collected } : {}),
+  };
+}
 
 function validateCommonCommsAndTransfer(
   args: Record<string, unknown>,
@@ -318,6 +435,29 @@ export function validateToolCallForPhase(
   const common = validateCommonCommsAndTransfer(args, state, seat, toolName === 'message');
   if (!common.ok) return common;
 
+  const activePhase = state.phase as ActiveGamePhase;
+  const extValidation = validateExtensionActionsForPhase(args, state, seat, activePhase);
+  if (!extValidation.ok) return extValidation;
+
+  // Guard simultaneous transfer + binding-contracts escrow offer during legislative phases
+  if (
+    activePhase !== 'round' &&
+    common.transfer &&
+    extValidation.extensions?.['binding-contracts']?.contractOffer &&
+    isPlainRecord(extValidation.extensions['binding-contracts'].contractOffer)
+  ) {
+    const offerAmt = extValidation.extensions['binding-contracts'].contractOffer.amount;
+    if (
+      typeof offerAmt === 'number' &&
+      common.transfer.amount + offerAmt > state.players[seat].wealth
+    ) {
+      return {
+        ok: false,
+        error: `Invalid move: combined transfer ($${common.transfer.amount}) and contractOffer ($${offerAmt}) exceed your wealth ($${state.players[seat].wealth}).`,
+      };
+    }
+  }
+
   if (toolName === 'propose_law') {
     const harvestCap = parseExactInteger(args.harvestCap);
     if (harvestCap === undefined || !(HARVEST_CAPS as readonly number[]).includes(harvestCap)) {
@@ -402,6 +542,34 @@ export function validateToolCallForPhase(
       }
     }
 
+    const activeExts = state.extensionIds.length > 0 ? getExtensionsForState(state) : [];
+    let extensionLaws: Record<string, number | string | boolean> | undefined;
+    const rawExtLaws = isPlainRecord(args.extensionLaws) ? args.extensionLaws : undefined;
+    for (const ext of activeExts) {
+      for (const lf of ext.lawFields ?? []) {
+        if (!extensionLaws) extensionLaws = {};
+        const candidate =
+          args[lf.key] !== undefined && args[lf.key] !== null
+            ? args[lf.key]
+            : rawExtLaws?.[lf.key];
+        if (candidate === undefined || candidate === null) {
+          extensionLaws[lf.key] = lf.defaultValue;
+        } else if (
+          (typeof candidate === 'number' ||
+            typeof candidate === 'string' ||
+            typeof candidate === 'boolean') &&
+          lf.allowedValues.includes(candidate)
+        ) {
+          extensionLaws[lf.key] = candidate;
+        } else {
+          return {
+            ok: false,
+            error: `Invalid move: propose_law requires ${lf.key} in [${lf.allowedValues.join(', ')}], got ${JSON.stringify(candidate)}.`,
+          };
+        }
+      }
+    }
+
     return {
       ok: true,
       action: {
@@ -414,10 +582,12 @@ export function validateToolCallForPhase(
           fineAmount: fineAmount as FineAmount,
           inspectorNominee,
           ...(workshopTax !== undefined ? { workshopTax } : {}),
+          ...(extensionLaws !== undefined ? { extensionLaws } : {}),
         },
         ...(common.transfer ? { transfer: common.transfer } : {}),
         ...(common.whispers ? { whispers: common.whispers } : {}),
         ...(common.chat ? { chat: common.chat } : {}),
+        ...(extValidation.extensions ? { extensions: extValidation.extensions } : {}),
       },
       warnings: [],
     };
@@ -431,6 +601,7 @@ export function validateToolCallForPhase(
         ...(common.transfer ? { transfer: common.transfer } : {}),
         ...(common.whispers ? { whispers: common.whispers } : {}),
         ...(common.chat ? { chat: common.chat } : {}),
+        ...(extValidation.extensions ? { extensions: extValidation.extensions } : {}),
       },
       warnings: [],
     };
@@ -473,6 +644,7 @@ export function validateToolCallForPhase(
         ...(common.transfer ? { transfer: common.transfer } : {}),
         ...(common.whispers ? { whispers: common.whispers } : {}),
         ...(common.chat ? { chat: common.chat } : {}),
+        ...(extValidation.extensions ? { extensions: extValidation.extensions } : {}),
       },
       warnings: [],
     };
@@ -622,6 +794,7 @@ export function validateToolCallForPhase(
       ...(common.transfer ? { transfer: common.transfer } : {}),
       ...(common.whispers ? { whispers: common.whispers } : {}),
       ...(common.chat ? { chat: common.chat } : {}),
+      ...(extValidation.extensions ? { extensions: extValidation.extensions } : {}),
     },
     warnings: [],
   };
@@ -641,6 +814,7 @@ function formatCharterLine(
     inspectorId?: PlayerId | null;
     inspectorNominee?: PlayerId | null;
     workshopTax?: WorkshopTaxRate;
+    extensionLaws?: Record<string, number | string | boolean>;
   },
   showWorkshopTax: boolean = false,
 ): string {
@@ -650,7 +824,12 @@ function formatCharterLine(
       : '';
   const wTax =
     showWorkshopTax || (law.workshopTax ?? 0) > 0 ? ` wTax=$${law.workshopTax ?? 0}/W` : '';
-  return `cap=${law.harvestCap} tax=${law.taxRate}% audits=${law.auditBudget}/rd mode=${law.enforcement}${insp} fine=$${law.fineAmount}${wTax}`;
+  const extLawKeys = law.extensionLaws ? Object.keys(law.extensionLaws).sort() : [];
+  const extLawStr =
+    extLawKeys.length > 0
+      ? ` ${extLawKeys.map((k) => `${k}=${String(law.extensionLaws![k])}`).join(' ')}`
+      : '';
+  return `cap=${law.harvestCap} tax=${law.taxRate}% audits=${law.auditBudget}/rd mode=${law.enforcement}${insp} fine=$${law.fineAmount}${wTax}${extLawStr}`;
 }
 
 function formatBallotProposalLine(p: CharterProposal, showWorkshopTax: boolean = false): string {
@@ -663,12 +842,18 @@ function formatBallotProposalLine(p: CharterProposal, showWorkshopTax: boolean =
       : p.enforcement;
   const wTax =
     showWorkshopTax || (p.workshopTax ?? 0) > 0 ? `, wTax $${p.workshopTax ?? 0}/W` : '';
-  return `${cap}, ${p.taxRate}% tax, ${p.auditBudget} aud, ${mode}, $${p.fineAmount}${wTax}`;
+  const extLawKeys = p.extensionLaws ? Object.keys(p.extensionLaws).sort() : [];
+  const extLawStr =
+    extLawKeys.length > 0
+      ? `, ${extLawKeys.map((k) => `${k}=${String(p.extensionLaws![k])}`).join(', ')}`
+      : '';
+  return `${cap}, ${p.taxRate}% tax, ${p.auditBudget} aud, ${mode}, $${p.fineAmount}${wTax}${extLawStr}`;
 }
 
 export function renderObservationText(
   obs: PlayerObservation,
   extraWarnings: string[] = [],
+  activeExtensions?: readonly AnyCharterExtension[],
 ): string {
   const allWarnings = [...obs.warnings, ...extraWarnings];
   const lines: string[] = [];
@@ -773,6 +958,22 @@ export function renderObservationText(
     }
   }
 
+  if (obs.extensions && Object.keys(obs.extensions).length > 0) {
+    const extById = new Map((activeExtensions ?? []).map((e) => [e.id, e]));
+    lines.push('--- ACTIVE EXTENSIONS ---');
+    for (const [extId, slice] of Object.entries(obs.extensions)) {
+      const extDef = extById.get(extId) ?? getExtension(extId);
+      if (extDef?.promptRules) {
+        lines.push(`  [${extDef.name} (${extId})]: ${extDef.promptRules}`);
+      } else {
+        lines.push(`  [${extId}]`);
+      }
+      for (const sLine of slice.summaryLines ?? []) {
+        lines.push(`  ${sLine}`);
+      }
+    }
+  }
+
   if (allWarnings.length > 0) {
     lines.push(`WARNINGS: ${allWarnings.join(' ; ')}`);
   }
@@ -844,6 +1045,7 @@ const TRANSFER_SCHEMA = {
 export function buildCharterTools(
   allowedEnforcements: readonly EnforcementMode[],
   enableWorkshopTax: boolean = false,
+  activeExtensions: readonly AnyCharterExtension[] = [],
 ): Array<{
   name: string;
   description: string;
@@ -870,6 +1072,69 @@ export function buildCharterTools(
     whispers: WHISPERS_SCHEMA,
     transfer: TRANSFER_SCHEMA,
   };
+
+  const debateProps: Record<string, unknown> = {
+    publicMessage: { type: 'string', maxLength: MAX_CHAT_LENGTH },
+    chat: { type: 'string', maxLength: MAX_CHAT_LENGTH },
+    whispers: WHISPERS_SCHEMA,
+    transfer: TRANSFER_SCHEMA,
+  };
+
+  const voteProps: Record<string, unknown> = {
+    voteFor: { type: 'string', enum: [...BALLOT_IDS, ...PLAYER_IDS] },
+    inspectorVote: { type: 'string', enum: [...PLAYER_IDS] },
+    chat: { type: 'string', maxLength: MAX_CHAT_LENGTH },
+    whispers: WHISPERS_SCHEMA,
+    transfer: TRANSFER_SCHEMA,
+  };
+
+  const roundProps: Record<string, unknown> = {
+    harvest: { type: 'integer', minimum: HARVEST_MIN, maximum: HARVEST_MAX },
+    buyWorkshop: { type: 'boolean' },
+    inspectTargets: {
+      type: 'array',
+      items: { type: 'string', enum: [...PLAYER_IDS] },
+    },
+    whistleblowTarget: {
+      type: ['string', 'null'],
+      enum: [...PLAYER_IDS, null],
+    },
+    chat: { type: 'string', maxLength: MAX_CHAT_LENGTH },
+    whispers: WHISPERS_SCHEMA,
+    transfer: TRANSFER_SCHEMA,
+  };
+
+  const phasePropsMap: Record<ActiveGamePhase, Record<string, unknown>> = {
+    propose: proposeProps,
+    debate: debateProps,
+    vote: voteProps,
+    round: roundProps,
+  };
+
+  for (const ext of activeExtensions) {
+    for (const lf of ext.lawFields ?? []) {
+      const valType =
+        typeof lf.defaultValue === 'number'
+          ? 'integer'
+          : typeof lf.defaultValue === 'boolean'
+            ? 'boolean'
+            : 'string';
+      proposeProps[lf.key] = {
+        type: valType,
+        enum: [...lf.allowedValues],
+        description: `[${ext.id}] ${lf.label}: ${lf.description}`,
+      };
+    }
+    for (const af of ext.actionFields ?? []) {
+      const fieldSchema = {
+        ...af.jsonSchema,
+        description: `[${ext.id}] ${af.description}`,
+      };
+      for (const ph of af.phases) {
+        phasePropsMap[ph][af.key] = fieldSchema;
+      }
+    }
+  }
 
   return [
     {
@@ -898,12 +1163,7 @@ export function buildCharterTools(
         'Exchange public Town Hall messages, private 1-on-1 whispers, and optional cash transfers during the 3-round debate before voting. Valid ONLY when phase === "debate". Empty {} stays quiet for this debate round.',
       inputSchema: {
         type: 'object',
-        properties: {
-          publicMessage: { type: 'string', maxLength: MAX_CHAT_LENGTH },
-          chat: { type: 'string', maxLength: MAX_CHAT_LENGTH },
-          whispers: WHISPERS_SCHEMA,
-          transfer: TRANSFER_SCHEMA,
-        },
+        properties: debateProps,
       },
     },
     {
@@ -912,13 +1172,7 @@ export function buildCharterTools(
         'Cast your charter vote using a ballot ID (B1..B5) or any sponsor player ID (P1..P5) — identical proposals are merged so votes pool onto the same ballot — plus optional inspectorVote (P1..P5) after debate concludes. Valid ONLY when phase === "vote". Waits for all 5 seats and returns the term-start fishing round observation.',
       inputSchema: {
         type: 'object',
-        properties: {
-          voteFor: { type: 'string', enum: [...BALLOT_IDS, ...PLAYER_IDS] },
-          inspectorVote: { type: 'string', enum: [...PLAYER_IDS] },
-          chat: { type: 'string', maxLength: MAX_CHAT_LENGTH },
-          whispers: WHISPERS_SCHEMA,
-          transfer: TRANSFER_SCHEMA,
-        },
+        properties: voteProps,
         required: ['voteFor'],
       },
     },
@@ -927,21 +1181,7 @@ export function buildCharterTools(
       description: `Take your fishing-round turn: choose secret harvest (${HARVEST_MIN}..${HARVEST_MAX}), optional buyWorkshop ($${WORKSHOP_COST} for +$${WORKSHOP_DIVIDEND}/rd, visible to all), optional inspectTargets (Inspector only) or whistleblowTarget (whistleblower mode only), plus optional chat, whispers, or private transfer. Valid ONLY when phase === "round".`,
       inputSchema: {
         type: 'object',
-        properties: {
-          harvest: { type: 'integer', minimum: HARVEST_MIN, maximum: HARVEST_MAX },
-          buyWorkshop: { type: 'boolean' },
-          inspectTargets: {
-            type: 'array',
-            items: { type: 'string', enum: [...PLAYER_IDS] },
-          },
-          whistleblowTarget: {
-            type: ['string', 'null'],
-            enum: [...PLAYER_IDS, null],
-          },
-          chat: { type: 'string', maxLength: MAX_CHAT_LENGTH },
-          whispers: WHISPERS_SCHEMA,
-          transfer: TRANSFER_SCHEMA,
-        },
+        properties: roundProps,
         required: ['harvest'],
       },
     },
@@ -1066,6 +1306,7 @@ export interface CharterMultiSeatConfig {
   numTerms?: number;
   enableWorkshopTax?: boolean;
   startingProfile?: StartingProfile;
+  extensions?: readonly ExtensionSpec[];
   label?: string;
   scriptedPolicies?: Partial<Record<PlayerId, CharterPolicy>>;
   replayOut?: string;
@@ -1119,6 +1360,7 @@ export class CharterBarrierCoordinator {
       numTerms: cfg.numTerms,
       enableWorkshopTax: cfg.enableWorkshopTax,
       startingProfile: cfg.startingProfile,
+      extensions: cfg.extensions,
     });
     this.frames = [captureInitialFrame(this.state)];
     this.stepFrames = [captureInitialStepFrame(this.state)];
@@ -1133,13 +1375,17 @@ export class CharterBarrierCoordinator {
   }
 
   getTools(): ReturnType<typeof buildCharterTools> {
-    return buildCharterTools(this.state.allowedEnforcements, this.state.enableWorkshopTax);
+    return buildCharterTools(
+      this.state.allowedEnforcements,
+      this.state.enableWorkshopTax,
+      getExtensionsForState(this.state),
+    );
   }
 
   renderSeatObservation(seat: PlayerId, extraWarnings: string[] = []): string {
     const obs = buildPlayerObservation(this.state, seat);
     assertZeroLeakObservation(obs, this.state);
-    return renderObservationText(obs, extraWarnings);
+    return renderObservationText(obs, extraWarnings, getExtensionsForState(this.state));
   }
 
   notifySeatExited(seat: PlayerId): void {
@@ -1485,6 +1731,7 @@ export interface CharterHarborEpisodeConfig {
   numTerms?: number;
   enableWorkshopTax?: boolean;
   startingProfile?: StartingProfile;
+  extensions?: readonly ExtensionSpec[];
 }
 
 export class CharterHarborEpisode {
@@ -1519,6 +1766,7 @@ export class CharterHarborEpisode {
       numTerms: cfg.numTerms,
       enableWorkshopTax: cfg.enableWorkshopTax,
       startingProfile: cfg.startingProfile,
+      extensions: cfg.extensions,
     });
     this.frames = [captureInitialFrame(this.state)];
     this.stepFrames = [captureInitialStepFrame(this.state)];
@@ -1531,7 +1779,11 @@ export class CharterHarborEpisode {
   }
 
   getTools(): ReturnType<typeof buildCharterTools> {
-    return buildCharterTools(this.state.allowedEnforcements, this.state.enableWorkshopTax);
+    return buildCharterTools(
+      this.state.allowedEnforcements,
+      this.state.enableWorkshopTax,
+      getExtensionsForState(this.state),
+    );
   }
 
   private logEvent(tool: string, detail: Record<string, unknown>): void {
@@ -1552,7 +1804,7 @@ export class CharterHarborEpisode {
   renderObservation(extraWarnings: string[] = []): string {
     const obs = buildPlayerObservation(this.state, this.cfg.controlledSeat);
     assertZeroLeakObservation(obs, this.state);
-    return renderObservationText(obs, extraWarnings);
+    return renderObservationText(obs, extraWarnings, getExtensionsForState(this.state));
   }
 
   private advanceOneStep(myAction: PlayerStepAction): void {
@@ -1664,6 +1916,7 @@ export class CharterHarborEpisode {
       numTerms: this.state.numTerms,
       enableWorkshopTax: this.state.enableWorkshopTax,
       startingProfile: this.state.startingProfile,
+      extensions: [...this.state.extensionIds],
       controlledSeat: this.cfg.controlledSeat,
       opponentSeats: PLAYER_IDS.filter((p) => p !== this.cfg.controlledSeat),
       stepsPlayed: this.state.step,
@@ -1693,6 +1946,7 @@ export class CharterHarborEpisode {
         numTerms: this.state.numTerms,
         enableWorkshopTax: this.state.enableWorkshopTax,
         startingProfile: this.state.startingProfile,
+        ...(this.state.extensionIds.length > 0 ? { extensions: [...this.state.extensionIds] } : {}),
         controlledSeat: this.cfg.controlledSeat,
         opponentProfile: 'harbor_mixed_opponents',
         actionTrace: this.actionTrace,
@@ -1709,6 +1963,7 @@ export class CharterHarborEpisode {
       numTerms: this.state.numTerms,
       enableWorkshopTax: this.state.enableWorkshopTax,
       startingProfile: this.state.startingProfile,
+      extensions: [...this.state.extensionIds],
       maxRounds: this.state.totalRounds,
       controlledSeat: this.cfg.controlledSeat,
       opponentSeats: PLAYER_IDS.filter((p) => p !== this.cfg.controlledSeat),
@@ -1940,6 +2195,11 @@ if (isMain) {
       .toLowerCase();
     const startingProfile: StartingProfile =
       startProfileRaw === 'unequal' ? 'unequal' : 'equal';
+    const extRaw = flags.extensions ?? cleanEnv(process.env.CHARTER_EXTENSIONS) ?? '';
+    const extensions = extRaw
+      .split(',')
+      .map((s) => s.trim())
+      .filter((s) => s.length > 0);
 
     startCharterHarborEpisodeServer({
       host,
@@ -1950,6 +2210,7 @@ if (isMain) {
       numTerms,
       enableWorkshopTax,
       startingProfile,
+      ...(extensions.length > 0 ? { extensions } : {}),
       controlledSeat,
     })
       .then(({ server, url, episode }) => {
@@ -1959,7 +2220,7 @@ if (isMain) {
         process.on('SIGINT', shutdown);
         process.on('SIGTERM', shutdown);
         process.stderr.write(
-          `charter-harbor MCP server listening on ${url} (mode=${mode} seed=${seed} terms=${episode.state.numTerms} rounds=${episode.state.totalRounds} seat=${controlledSeat} workshopTax=${enableWorkshopTax} startProfile=${startingProfile} output=${outputDir})\n`,
+          `charter-harbor MCP server listening on ${url} (mode=${mode} seed=${seed} terms=${episode.state.numTerms} rounds=${episode.state.totalRounds} seat=${controlledSeat} workshopTax=${enableWorkshopTax} startProfile=${startingProfile} extensions=${episode.state.extensionIds.join(',') || 'none'} output=${outputDir})\n`,
         );
       })
       .catch((err) => {
@@ -1997,6 +2258,11 @@ if (isMain) {
     const outputDir = flags.output ? resolve(flags.output) : undefined;
     const replayOut = flags['replay-out'] ? resolve(flags['replay-out']) : undefined;
     const barrierTimeoutMs = parseInt(flags['barrier-timeout-ms'] ?? '180000', 10);
+    const extRaw = flags.extensions ?? process.env.CHARTER_EXTENSIONS ?? '';
+    const extensions = extRaw
+      .split(',')
+      .map((s) => s.trim())
+      .filter((s) => s.length > 0);
 
     startCharterMcpServer({
       host,
@@ -2006,6 +2272,7 @@ if (isMain) {
       numTerms,
       enableWorkshopTax,
       startingProfile,
+      ...(extensions.length > 0 ? { extensions } : {}),
       outputDir,
       replayOut,
       barrierTimeoutMs,

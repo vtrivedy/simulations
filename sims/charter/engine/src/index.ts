@@ -6,3 +6,4 @@ export * from './baselines.ts';
 export * from './calibrate.ts';
 export * from './mcp-server.ts';
 export * from './run-charter-study.ts';
+export * from './extensions/index.ts';

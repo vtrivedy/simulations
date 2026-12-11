@@ -220,11 +220,13 @@ async function main() {
     if (sR5.totalWorkshops < 5) {
       throw new Error(`Expected multiple Workshop levels by Round 5, got ${JSON.stringify(sR5)}`);
     }
-    const wTaxHiddenOnDefault = await page.evaluate(
-      () => document.getElementById('law-wtax-cell')?.classList.contains('hidden') === true,
+    const extBadgesHiddenOnDefault = await page.evaluate(
+      () =>
+        document.getElementById('extensions-badges')?.classList.contains('hidden') === true &&
+        document.getElementById('turn-ext-events')?.classList.contains('hidden') === true,
     );
-    if (!wTaxHiddenOnDefault) {
-      throw new Error('Expected W-Tax cell to stay hidden on default replays without enableWorkshopTax');
+    if (!extBadgesHiddenOnDefault) {
+      throw new Error('Expected extension badges and turn extension events to stay hidden on replays without extensions');
     }
     const shotR5 = path.join(outDir, '05-v2-round5-workshops-L3.png');
     await page.screenshot({ path: shotR5 });
@@ -267,8 +269,11 @@ async function main() {
     });
     await waitFrames(page, 8);
     const sWhistle = await page.evaluate(() => window.__charterViewer.getState());
-    if (sWhistle.version !== 'charter.v2' || sWhistle.round !== 3) {
-      throw new Error(`Failed loading second v2 replay: ${JSON.stringify(sWhistle)}`);
+    const wTaxHiddenOnNonWTax = await page.evaluate(
+      () => document.getElementById('law-wtax-cell')?.classList.contains('hidden') === true,
+    );
+    if (sWhistle.version !== 'charter.v2' || sWhistle.round !== 3 || !wTaxHiddenOnNonWTax) {
+      throw new Error(`Failed loading second v2 replay: ${JSON.stringify({ sWhistle, wTaxHiddenOnNonWTax })}`);
     }
 
     // 9. Verify backward compatibility with legacy charter.v1 replay (unfunded_naive R1 banner)

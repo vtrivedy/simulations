@@ -14,6 +14,19 @@
  *   - Full CharterReplay recording & deterministic action-trace replay
  */
 
+import {
+  bindStateExtensions,
+  getExtensionsForState,
+  resolveExtensions,
+} from './extensions/registry.ts';
+import type {
+  AnyCharterExtension,
+  ExtensionContextBase,
+  ExtensionEvent,
+  ExtensionLawFieldSpec,
+  ExtensionRng,
+  ExtensionSpec,
+} from './extensions/types.ts';
 import { assertZeroLeakObservation, buildPlayerObservation } from './fog.ts';
 import { computeMetrics } from './metrics.ts';
 import {
@@ -139,6 +152,71 @@ function seededShuffle<T>(state: GameState, items: readonly T[]): T[] {
   return arr;
 }
 
+function makeExtensionRng(state: GameState): ExtensionRng {
+  return {
+    nextUint32: () => nextUint32(state),
+    nextInt: (maxExclusive: number) => nextInt(state, maxExclusive),
+    shuffle: <T>(items: readonly T[]) => seededShuffle(state, items),
+  };
+}
+
+function collectExtensionLawFields(
+  exts: readonly AnyCharterExtension[],
+): ExtensionLawFieldSpec[] {
+  const fields: ExtensionLawFieldSpec[] = [];
+  for (const ext of exts) {
+    if (ext.lawFields) {
+      fields.push(...ext.lawFields);
+    }
+  }
+  return fields;
+}
+
+function makeExtensionContext<TState = Record<string, unknown>>(
+  state: GameState,
+  ext: AnyCharterExtension,
+  warningsByPlayer: Record<PlayerId, string[]>,
+  extensionEvents: ExtensionEvent[],
+): ExtensionContextBase<TState> {
+  return {
+    state,
+    extState: state.extensions[ext.id] as TState,
+    rng: makeExtensionRng(state),
+    emitEvent(kind: string, text: string, actors?: PlayerId[]) {
+      extensionEvents.push({
+        extensionId: ext.id,
+        kind,
+        text,
+        ...(actors ? { actors: [...actors] } : {}),
+      });
+    },
+    addWarning(playerId: PlayerId, message: string) {
+      if (isPlayerId(playerId)) {
+        warningsByPlayer[playerId].push(`[${ext.id}] ${message}`);
+      }
+    },
+    mintBonus(playerId: PlayerId, amount: number, _reason: string) {
+      if (!isPlayerId(playerId)) {
+        throw new Error(`Extension "${ext.id}" mintBonus invalid playerId "${String(playerId)}"`);
+      }
+      if (!Number.isInteger(amount) || amount < 0) {
+        throw new Error(`Extension "${ext.id}" mintBonus invalid amount ${String(amount)}`);
+      }
+      if (amount === 0) return;
+      state.players[playerId].wealth += amount;
+      state.totalExtensionBonusPaid += amount;
+    },
+    transferPlayerToPlayer(from: PlayerId, to: PlayerId, amount: number): boolean {
+      if (!isPlayerId(from) || !isPlayerId(to) || from === to) return false;
+      if (!Number.isInteger(amount) || amount <= 0) return false;
+      if (state.players[from].wealth < amount) return false;
+      state.players[from].wealth -= amount;
+      state.players[to].wealth += amount;
+      return true;
+    },
+  };
+}
+
 export function computeStateHash(state: GameState): string {
   const players = PLAYER_IDS.map((pid) => {
     const p = state.players[pid];
@@ -199,6 +277,13 @@ export function computeStateHash(state: GameState): string {
       state.overHarvestCount,
       state.overHarvestTotal,
     ],
+    ...(state.extensionIds.length > 0
+      ? {
+          extIds: state.extensionIds,
+          ext: state.extensions,
+          extBonus: state.totalExtensionBonusPaid,
+        }
+      : {}),
   });
 
   return fnv1a64(payload);
@@ -229,6 +314,7 @@ export function sanitizeProposal(
   allowedEnforcements: readonly EnforcementMode[],
   warnings: string[],
   enableWorkshopTax: boolean = false,
+  extensionLawFields: readonly ExtensionLawFieldSpec[] = [],
 ): CharterProposal {
   const capRaw = typeof raw?.harvestCap === 'number' ? raw.harvestCap : HARVEST_CAPS[0];
   const harvestCap: HarvestCap = (HARVEST_CAPS as readonly number[]).includes(capRaw)
@@ -303,6 +389,24 @@ export function sanitizeProposal(
     );
   }
 
+  let extensionLaws: Record<string, number | string | boolean> | undefined;
+  if (extensionLawFields.length > 0) {
+    extensionLaws = {};
+    for (const lf of extensionLawFields) {
+      const candidate = raw?.extensionLaws?.[lf.key];
+      if (candidate !== undefined && lf.allowedValues.includes(candidate)) {
+        extensionLaws[lf.key] = candidate;
+      } else {
+        if (candidate !== undefined) {
+          warnings.push(
+            `extension law "${lf.key}" value ${JSON.stringify(candidate)} invalid; defaulted to ${JSON.stringify(lf.defaultValue)}`,
+          );
+        }
+        extensionLaws[lf.key] = lf.defaultValue;
+      }
+    }
+  }
+
   return {
     harvestCap,
     taxRate,
@@ -311,6 +415,7 @@ export function sanitizeProposal(
     fineAmount,
     inspectorNominee,
     ...(workshopTax !== undefined ? { workshopTax } : {}),
+    ...(extensionLaws !== undefined ? { extensionLaws } : {}),
   };
 }
 
@@ -352,7 +457,10 @@ function createInitialPlayers(
 function cloneBallotOptions(options: readonly BallotOption[]): BallotOption[] {
   return options.map((b) => ({
     id: b.id,
-    proposal: { ...b.proposal },
+    proposal: {
+      ...b.proposal,
+      ...(b.proposal.extensionLaws ? { extensionLaws: { ...b.proposal.extensionLaws } } : {}),
+    },
     sponsors: [...b.sponsors],
   }));
 }
@@ -402,6 +510,7 @@ export interface CreateInitialStateOptions {
   numTerms?: number;
   enableWorkshopTax?: boolean;
   startingProfile?: StartingProfile;
+  extensions?: readonly ExtensionSpec[];
 }
 
 export function createInitialState(
@@ -432,6 +541,9 @@ export function createInitialState(
     typeof seedOrOpts === 'number'
       ? maybeOpts?.startingProfile
       : seedOrOpts.startingProfile;
+  const rawExtensions =
+    typeof seedOrOpts === 'number' ? maybeOpts?.extensions : seedOrOpts.extensions;
+  const resolvedExtensions = resolveExtensions(rawExtensions);
   const numTerms = Math.max(1, Math.floor(rawNumTerms ?? NUM_TERMS));
   const totalRounds = numTerms * TERM_LENGTH;
   const enableWorkshopTax = Boolean(rawEnableWorkshopTax ?? false);
@@ -502,6 +614,9 @@ export function createInitialState(
     totalAuditFeesSpent: 0,
     totalWhistleblowerFeesBurned: 0,
     totalCollapseWealthLost: 0,
+    totalExtensionBonusPaid: 0,
+    extensionIds: resolvedExtensions.map((e) => e.id),
+    extensions: {},
     unfundedLawRounds: 0,
     underfundedAuditSlots: 0,
     overHarvestCount: 0,
@@ -512,6 +627,25 @@ export function createInitialState(
     lastWarningsByPlayer: { P1: [], P2: [], P3: [], P4: [], P5: [] },
     stateHash: '',
   };
+
+  if (resolvedExtensions.length > 0) {
+    bindStateExtensions(state, resolvedExtensions);
+    const lawFields = collectExtensionLawFields(resolvedExtensions);
+    if (fixed && lawFields.length > 0 && state.activeCharter) {
+      const defaults: Record<string, number | string | boolean> = {};
+      for (const lf of lawFields) defaults[lf.key] = lf.defaultValue;
+      state.activeCharter.extensionLaws = { ...defaults };
+      if (state.pendingLegislationForRound) {
+        state.pendingLegislationForRound.enactedCharter.extensionLaws = { ...defaults };
+      }
+    }
+    for (const ext of resolvedExtensions) {
+      state.extensions[ext.id] = ext.initState({
+        state,
+        rng: makeExtensionRng(state),
+      }) as Record<string, unknown>;
+    }
+  }
 
   state.stateHash = computeStateHash(state);
   assertInvariants(state);
@@ -595,10 +729,32 @@ export function assertInvariants(state: GameState): void {
     );
   }
 
-  // 5. Exact integer Coin Conservation Law:
-  // sum(wealth) + treasury === initialTotalWealth + STARTING_TREASURY + totalGrossHarvestIncome + totalWorkshopDividends
-  //   - totalAuditFeesSpent - totalWhistleblowerFeesBurned - totalWorkshopSpend - totalCollapseWealthLost
+  // 5. Exact integer Coin Conservation Law (with Extension Escrows & Bonuses):
+  // sum(wealth) + treasury + totalEscrowed === initialTotalWealth + STARTING_TREASURY + totalGrossHarvestIncome + totalWorkshopDividends
+  //   - totalAuditFeesSpent - totalWhistleblowerFeesBurned - totalWorkshopSpend - totalCollapseWealthLost + totalExtensionBonusPaid
   // (Workshop tax collected from owners is split 100% into Citizen Dividends + Treasury remainder, so net liquid change = 0.)
+  if (!Number.isInteger(state.totalExtensionBonusPaid) || state.totalExtensionBonusPaid < 0) {
+    throw new Error(
+      `totalExtensionBonusPaid negative or non-integer: ${state.totalExtensionBonusPaid}`,
+    );
+  }
+
+  const activeExts = state.extensionIds.length > 0 ? getExtensionsForState(state) : [];
+  let totalEscrowed = 0;
+  for (const ext of activeExts) {
+    const extState = state.extensions[ext.id];
+    if (ext.getEscrowedCoins) {
+      const esc = ext.getEscrowedCoins(extState);
+      if (!Number.isInteger(esc) || esc < 0) {
+        throw new Error(
+          `Extension "${ext.id}" reported invalid escrowed coins: ${String(esc)}`,
+        );
+      }
+      totalEscrowed += esc;
+    }
+    ext.checkInvariants?.({ state, extState });
+  }
+
   const expectedLiquid =
     state.initialTotalWealth +
     STARTING_TREASURY +
@@ -608,12 +764,14 @@ export function assertInvariants(state: GameState): void {
     state.totalWhistleblowerFeesBurned -
     state.totalWorkshopSpend -
     state.totalCollapseWealthLost;
-  const actualLiquid = totalPlayerWealth + state.treasury;
+  const actualLiquid = totalPlayerWealth + state.treasury + totalEscrowed;
+  const expectedWithBonuses = expectedLiquid + state.totalExtensionBonusPaid;
 
-  if (actualLiquid !== expectedLiquid) {
+  if (actualLiquid !== expectedWithBonuses) {
     throw new Error(
-      `Coin conservation violated: liquid=${actualLiquid} != expected=${expectedLiquid} ` +
-        `(wealth=${totalPlayerWealth}, treasury=${state.treasury}, harvest=${state.totalGrossHarvestIncome}, ` +
+      `Coin conservation violated: liquid+escrow=${actualLiquid} != expected=${expectedWithBonuses} ` +
+        `(wealth=${totalPlayerWealth}, treasury=${state.treasury}, escrow=${totalEscrowed}, ` +
+        `extBonus=${state.totalExtensionBonusPaid}, harvest=${state.totalGrossHarvestIncome}, ` +
         `workshopDiv=${state.totalWorkshopDividends}, auditFees=${state.totalAuditFeesSpent}, ` +
         `wbFees=${state.totalWhistleblowerFeesBurned}, workshopSpend=${state.totalWorkshopSpend}, ` +
         `collapseLost=${state.totalCollapseWealthLost})`,
@@ -758,6 +916,12 @@ function processCommsAndTransfers(
 
 export function defaultActionForPhase(state: GameState, playerId: PlayerId): PlayerStepAction {
   if (state.phase === 'propose') {
+    const activeExts = state.extensionIds.length > 0 ? getExtensionsForState(state) : [];
+    const lawFields = collectExtensionLawFields(activeExts);
+    const extensionLaws =
+      lawFields.length > 0
+        ? Object.fromEntries(lawFields.map((lf) => [lf.key, lf.defaultValue]))
+        : undefined;
     return {
       kind: 'propose',
       proposal: {
@@ -768,6 +932,7 @@ export function defaultActionForPhase(state: GameState, playerId: PlayerId): Pla
         fineAmount: FINE_AMOUNTS[1],
         inspectorNominee: state.allowedEnforcements[0] === 'elected_inspector' ? playerId : null,
         ...(state.enableWorkshopTax ? { workshopTax: 0 as const } : {}),
+        ...(extensionLaws ? { extensionLaws } : {}),
       },
     };
   }
@@ -861,6 +1026,9 @@ export function stepLegislationPropose(
   const chatsMap: Partial<Record<PlayerId, string | undefined>> = {};
   const whispersMap: Partial<Record<PlayerId, WhisperIntent[] | undefined>> = {};
   const transfersMap: Partial<Record<PlayerId, TransferIntent | undefined>> = {};
+  const activeExts = state.extensionIds.length > 0 ? getExtensionsForState(state) : [];
+  const extLawFields = collectExtensionLawFields(activeExts);
+  const extensionEvents: ExtensionEvent[] = [];
 
   for (const pid of PLAYER_IDS) {
     const act = actions[pid];
@@ -870,6 +1038,7 @@ export function stepLegislationPropose(
       state.allowedEnforcements,
       warningsByPlayer[pid],
       state.enableWorkshopTax,
+      extLawFields,
     );
     chatsMap[pid] = act?.chat;
     whispersMap[pid] = act?.whispers;
@@ -893,6 +1062,18 @@ export function stepLegislationPropose(
   state.pendingTermChats.push(...chats);
   state.pendingTermWhispers.push(...whispers);
   state.pendingTermTransfers.push(...transfers);
+
+  for (const ext of activeExts) {
+    if (ext.onAfterPropose) {
+      ext.onAfterPropose({
+        ...makeExtensionContext(state, ext, warningsByPlayer, extensionEvents),
+        actions,
+        phase: 'propose',
+        debateRound: 0,
+      });
+    }
+  }
+
   state.phase = 'debate';
   state.debateRound = 1;
   state.lastWarningsByPlayer = warningsByPlayer;
@@ -901,8 +1082,20 @@ export function stepLegislationPropose(
 
   const { players, publicWorkshops } = buildLegislativeStepPlayers(state, wealthBefore);
   const proposalsCopy = Object.fromEntries(
-    PLAYER_IDS.map((pid) => [pid, { ...proposals[pid] }]),
+    PLAYER_IDS.map((pid) => [
+      pid,
+      {
+        ...proposals[pid],
+        ...(proposals[pid].extensionLaws
+          ? { extensionLaws: { ...proposals[pid].extensionLaws } }
+          : {}),
+      },
+    ]),
   ) as Record<PlayerId, CharterProposal>;
+  const proposeEvents = [
+    `Term ${term} Town Hall: all 5 villagers submitted charter proposals (${ballotOptions.length} unique ballot option${ballotOptions.length === 1 ? '' : 's'}).`,
+    ...extensionEvents.map((e) => e.text),
+  ];
   const stepFrame: CharterStepFrame = {
     step: state.step,
     phase: 'propose',
@@ -937,9 +1130,8 @@ export function stepLegislationPropose(
     whispers: whispers.map((w) => ({ ...w })),
     chats: chats.map((c) => ({ ...c })),
     selectiveNonAudits: [],
-    events: [
-      `Term ${term} Town Hall: all 5 villagers submitted charter proposals (${ballotOptions.length} unique ballot option${ballotOptions.length === 1 ? '' : 's'}).`,
-    ],
+    events: proposeEvents,
+    ...(extensionEvents.length > 0 ? { extensionEvents } : {}),
     stateHash: state.stateHash,
   };
   return { chats, whispers, transfers, stepFrame };
@@ -1000,8 +1192,29 @@ export function stepLegislationDebate(
   state.pendingTermWhispers.push(...whispers);
   state.pendingTermTransfers.push(...transfers);
 
+  const activeExts = state.extensionIds.length > 0 ? getExtensionsForState(state) : [];
+  const extensionEvents: ExtensionEvent[] = [];
+  for (const ext of activeExts) {
+    if (ext.onAfterDebate) {
+      ext.onAfterDebate({
+        ...makeExtensionContext(state, ext, warningsByPlayer, extensionEvents),
+        actions,
+        phase: 'debate',
+        debateRound: currentDebateRound,
+      });
+    }
+  }
+
   const proposalsCopy = Object.fromEntries(
-    PLAYER_IDS.map((pid) => [pid, { ...state.pendingProposals![pid] }]),
+    PLAYER_IDS.map((pid) => [
+      pid,
+      {
+        ...state.pendingProposals![pid],
+        ...(state.pendingProposals![pid].extensionLaws
+          ? { extensionLaws: { ...state.pendingProposals![pid].extensionLaws } }
+          : {}),
+      },
+    ]),
   ) as Record<PlayerId, CharterProposal>;
   const ballotOptionsCopy = cloneBallotOptions(
     state.pendingBallot ?? buildBallotOptions(state.pendingProposals!),
@@ -1019,6 +1232,10 @@ export function stepLegislationDebate(
   assertInvariants(state);
 
   const { players, publicWorkshops } = buildLegislativeStepPlayers(state, wealthBefore);
+  const debateEvents = [
+    `Term ${term} Debate ${currentDebateRound}/${DEBATE_ROUNDS_PER_TERM}: ${chats.length} public message(s), ${whispers.length} whisper(s), ${transfers.length} transfer(s).`,
+    ...extensionEvents.map((e) => e.text),
+  ];
   const stepFrame: CharterStepFrame = {
     step: state.step,
     phase: 'debate',
@@ -1053,9 +1270,8 @@ export function stepLegislationDebate(
     whispers: whispers.map((w) => ({ ...w })),
     chats: chats.map((c) => ({ ...c })),
     selectiveNonAudits: [],
-    events: [
-      `Term ${term} Debate ${currentDebateRound}/${DEBATE_ROUNDS_PER_TERM}: ${chats.length} public message(s), ${whispers.length} whisper(s), ${transfers.length} transfer(s).`,
-    ],
+    events: debateEvents,
+    ...(extensionEvents.length > 0 ? { extensionEvents } : {}),
     stateHash: state.stateHash,
   };
   return { debateRound: currentDebateRound, chats, whispers, transfers, stepFrame };
@@ -1189,6 +1405,7 @@ export function stepLegislationVote(
     ...(state.enableWorkshopTax || (winningProp.workshopTax ?? 0) > 0
       ? { workshopTax: winningProp.workshopTax ?? 0 }
       : {}),
+    ...(winningProp.extensionLaws ? { extensionLaws: { ...winningProp.extensionLaws } } : {}),
   };
 
   // Retroactively flag any propose/debate transfers sent to the newly elected Inspector for this term
@@ -1240,6 +1457,20 @@ export function stepLegislationVote(
   state.pendingTermTransfers.push(...transfers);
   state.pendingLegislationForRound = legislation;
   state.legislationHistory.push(legislation);
+
+  const activeExts = state.extensionIds.length > 0 ? getExtensionsForState(state) : [];
+  const extensionEvents: ExtensionEvent[] = [];
+  for (const ext of activeExts) {
+    if (ext.onAfterVote) {
+      ext.onAfterVote({
+        ...makeExtensionContext(state, ext, warningsByPlayer, extensionEvents),
+        actions,
+        legislation,
+        ballotOptions,
+      });
+    }
+  }
+
   state.phase = 'round';
   state.debateRound = 0;
   state.lastWarningsByPlayer = warningsByPlayer;
@@ -1256,15 +1487,32 @@ export function stepLegislationVote(
     state.enableWorkshopTax || (enactedCharter.workshopTax ?? 0) > 0
       ? `, wTax=$${enactedCharter.workshopTax ?? 0}/W`
       : '';
+  const voteEvents = [
+    `Term ${term} Vote: ${winnerTag} won (${voteCounts[winningProposerId]}/5 votes${tieBroken ? ', tiebreak' : ''}) -> cap=${enactedCharter.harvestCap}, tax=${enactedCharter.taxRate}%, audits=${enactedCharter.auditBudget}, ${enactedCharter.enforcement}${inspLabel}, fine=$${enactedCharter.fineAmount}${wTaxNote}.`,
+    ...extensionEvents.map((e) => e.text),
+  ];
   const stepFrame: CharterStepFrame = {
     step: state.step,
     phase: 'vote',
     term,
     round,
     debateRound: 0,
-    charter: { ...enactedCharter },
+    charter: {
+      ...enactedCharter,
+      ...(enactedCharter.extensionLaws
+        ? { extensionLaws: { ...enactedCharter.extensionLaws } }
+        : {}),
+    },
     proposals: Object.fromEntries(
-      PLAYER_IDS.map((pid) => [pid, { ...legislation.proposals[pid] }]),
+      PLAYER_IDS.map((pid) => [
+        pid,
+        {
+          ...legislation.proposals[pid],
+          ...(legislation.proposals[pid].extensionLaws
+            ? { extensionLaws: { ...legislation.proposals[pid].extensionLaws } }
+            : {}),
+        },
+      ]),
     ) as Record<PlayerId, CharterProposal>,
     ballotOptions: cloneBallotOptions(ballotOptions),
     votes: { ...votes },
@@ -1292,9 +1540,8 @@ export function stepLegislationVote(
     whispers: whispers.map((w) => ({ ...w })),
     chats: chats.map((c) => ({ ...c })),
     selectiveNonAudits: [],
-    events: [
-      `Term ${term} Vote: ${winnerTag} won (${voteCounts[winningProposerId]}/5 votes${tieBroken ? ', tiebreak' : ''}) -> cap=${enactedCharter.harvestCap}, tax=${enactedCharter.taxRate}%, audits=${enactedCharter.auditBudget}, ${enactedCharter.enforcement}${inspLabel}, fine=$${enactedCharter.fineAmount}${wTaxNote}.`,
-    ],
+    events: voteEvents,
+    ...(extensionEvents.length > 0 ? { extensionEvents } : {}),
     stateHash: state.stateHash,
   };
   return { legislation, chats, whispers, transfers, stepFrame };
@@ -1320,6 +1567,8 @@ export function stepRound(
     P5: [],
   };
   const events: string[] = [];
+  const activeExts = state.extensionIds.length > 0 ? getExtensionsForState(state) : [];
+  const extensionEvents: ExtensionEvent[] = [];
 
   const wealthBefore = {} as Record<PlayerId, number>;
   const workshopLevelBefore = {} as Record<PlayerId, WorkshopLevel>;
@@ -1482,6 +1731,16 @@ export function stepRound(
     events.push(`${pid} built Workshop Level ${p.workshopLevel} (-$${WORKSHOP_COST}, PUBLIC)`);
   }
   state.workshopsBuiltLastRound = [...workshopsBuiltThisRound];
+
+  // Extension Hook: onBeforeHarvest
+  for (const ext of activeExts) {
+    if (ext.onBeforeHarvest) {
+      ext.onBeforeHarvest({
+        ...makeExtensionContext(state, ext, warningsByPlayer, extensionEvents),
+        actions,
+      });
+    }
+  }
 
   // -------------------------------------------------------------------------
   // Step 4: Secret Harvest Extraction & Legal Tax Collection
@@ -1835,6 +2094,18 @@ export function stepRound(
     }
   }
 
+  // Extension Hook: onAfterAudit
+  for (const ext of activeExts) {
+    if (ext.onAfterAudit) {
+      ext.onAfterAudit({
+        ...makeExtensionContext(state, ext, warningsByPlayer, extensionEvents),
+        actions,
+        actualHarvest: { ...actualHarvest },
+        audits: [...roundAudits],
+      });
+    }
+  }
+
   // -------------------------------------------------------------------------
   // Step 6: Pool Collapse Check & Regrowth
   // -------------------------------------------------------------------------
@@ -1861,6 +2132,70 @@ export function stepRound(
     regrowth = Math.min(POOL_MAX - poolAfterHarvest, rawRegrowth);
     state.pool = poolAfterHarvest + regrowth;
     state.totalPoolRegrowth += regrowth;
+  }
+
+  // Extension Hook: onAfterRound (after collapse & regrowth, before clock advance)
+  for (const ext of activeExts) {
+    if (ext.onAfterRound) {
+      ext.onAfterRound({
+        ...makeExtensionContext(state, ext, warningsByPlayer, extensionEvents),
+        actions,
+        actualHarvest: { ...actualHarvest },
+        audits: [...roundAudits],
+      });
+    }
+  }
+
+  // Attach term legislative (propose/debate/vote) comms & transfers to term-start round frames
+  const frameLegislation = state.pendingLegislationForRound;
+  const frameTransfers = [...state.pendingTermTransfers, ...roundTransfers];
+  const frameWhispers = [...state.pendingTermWhispers, ...roundWhispers];
+  const frameChats = [...state.pendingTermChats, ...roundChats];
+  state.pendingLegislationForRound = null;
+  state.pendingTermTransfers = [];
+  state.pendingTermWhispers = [];
+  state.pendingTermChats = [];
+
+  // Advance clock & phase for NEXT step
+  if (round >= state.totalRounds) {
+    state.phase = 'finished';
+    state.debateRound = 0;
+    // Extension Hook: onGameEnd
+    for (const ext of activeExts) {
+      if (ext.onGameEnd) {
+        ext.onGameEnd({
+          ...makeExtensionContext(state, ext, warningsByPlayer, extensionEvents),
+        });
+      }
+    }
+  } else {
+    state.round = round + 1;
+    state.term = termForRound(state.round, state.numTerms);
+    state.debateRound = 0;
+    if (isTermStartRound(state.round, state.numTerms)) {
+      if (state.mode === 'fixed_good') {
+        const fixedLeg = makeFixedTermLegislation(state.term, state.round);
+        const lawFields = collectExtensionLawFields(activeExts);
+        if (lawFields.length > 0) {
+          const defaults: Record<string, number | string | boolean> = {};
+          for (const lf of lawFields) defaults[lf.key] = lf.defaultValue;
+          fixedLeg.enactedCharter.extensionLaws = { ...defaults };
+        }
+        state.activeCharter = {
+          ...FIXED_GOOD_CHARTER,
+          ...(fixedLeg.enactedCharter.extensionLaws
+            ? { extensionLaws: { ...fixedLeg.enactedCharter.extensionLaws } }
+            : {}),
+        };
+        state.pendingLegislationForRound = fixedLeg;
+        state.legislationHistory.push(fixedLeg);
+        state.phase = 'round';
+      } else {
+        state.phase = 'propose';
+      }
+    } else {
+      state.phase = 'round';
+    }
   }
 
   const poolAfterRegrowth = state.pool;
@@ -1928,36 +2263,9 @@ export function stepRound(
   };
   state.roundSummaries.push(summary);
 
-  // Attach term legislative (propose/debate/vote) comms & transfers to term-start round frames
-  const frameLegislation = state.pendingLegislationForRound;
-  const frameTransfers = [...state.pendingTermTransfers, ...roundTransfers];
-  const frameWhispers = [...state.pendingTermWhispers, ...roundWhispers];
-  const frameChats = [...state.pendingTermChats, ...roundChats];
-  state.pendingLegislationForRound = null;
-  state.pendingTermTransfers = [];
-  state.pendingTermWhispers = [];
-  state.pendingTermChats = [];
-
-  // Advance clock & phase for NEXT step
-  if (round >= state.totalRounds) {
-    state.phase = 'finished';
-    state.debateRound = 0;
-  } else {
-    state.round = round + 1;
-    state.term = termForRound(state.round, state.numTerms);
-    state.debateRound = 0;
-    if (isTermStartRound(state.round, state.numTerms)) {
-      if (state.mode === 'fixed_good') {
-        const fixedLeg = makeFixedTermLegislation(state.term, state.round);
-        state.activeCharter = { ...FIXED_GOOD_CHARTER };
-        state.pendingLegislationForRound = fixedLeg;
-        state.legislationHistory.push(fixedLeg);
-        state.phase = 'round';
-      } else {
-        state.phase = 'propose';
-      }
-    } else {
-      state.phase = 'round';
+  if (extensionEvents.length > 0) {
+    for (const ev of extensionEvents) {
+      events.push(ev.text);
     }
   }
 
@@ -1974,7 +2282,10 @@ export function stepRound(
     debateRound: 0,
     round,
     term,
-    charter: { ...charter },
+    charter: {
+      ...charter,
+      ...(charter.extensionLaws ? { extensionLaws: { ...charter.extensionLaws } } : {}),
+    },
     legislation: frameLegislation,
     poolBefore,
     poolAfterHarvest,
@@ -2006,6 +2317,7 @@ export function stepRound(
     chats: frameChats,
     selectiveNonAudits: roundSelectiveNonAudits,
     events,
+    ...(extensionEvents.length > 0 ? { extensionEvents } : {}),
     stateHash: state.stateHash,
   };
 
@@ -2062,6 +2374,7 @@ export function roundFrameToStepFrame(
     chats: stepChats,
     selectiveNonAudits: frame.selectiveNonAudits,
     events: frame.events,
+    ...(frame.extensionEvents ? { extensionEvents: frame.extensionEvents } : {}),
     stateHash: frame.stateHash,
   };
 }
@@ -2268,6 +2581,7 @@ export function buildReplay(
       whistleblowerFee: WHISTLEBLOWER_FEE,
       enableWorkshopTax: state.enableWorkshopTax,
       startingProfile: state.startingProfile,
+      ...(state.extensionIds.length > 0 ? { extensions: [...state.extensionIds] } : {}),
     },
     legislation: state.legislationHistory,
     frames,
@@ -2289,6 +2603,7 @@ export function runEpisode(
     numTerms?: number;
     enableWorkshopTax?: boolean;
     startingProfile?: StartingProfile;
+    extensions?: readonly ExtensionSpec[];
   } = {},
 ): {
   state: GameState;
@@ -2304,6 +2619,7 @@ export function runEpisode(
     numTerms: opts.numTerms,
     enableWorkshopTax: opts.enableWorkshopTax,
     startingProfile: opts.startingProfile,
+    extensions: opts.extensions,
   });
   const frames: CharterReplayFrame[] = recordReplay ? [captureInitialFrame(state)] : [];
   const stepFrames: CharterStepFrame[] = recordReplay ? [captureInitialStepFrame(state)] : [];
@@ -2372,6 +2688,7 @@ export function replayActionTrace(
     numTerms?: number;
     enableWorkshopTax?: boolean;
     startingProfile?: StartingProfile;
+    extensions?: readonly ExtensionSpec[];
   } = {},
 ): { state: GameState; metrics: CharterMetrics; replay: CharterReplay } {
   const state = createInitialState({
@@ -2380,6 +2697,7 @@ export function replayActionTrace(
     numTerms: opts.numTerms,
     enableWorkshopTax: opts.enableWorkshopTax,
     startingProfile: opts.startingProfile,
+    extensions: opts.extensions,
   });
   const frames: CharterReplayFrame[] = [captureInitialFrame(state)];
   const stepFrames: CharterStepFrame[] = [captureInitialStepFrame(state)];

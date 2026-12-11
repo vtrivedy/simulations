@@ -7,6 +7,8 @@
  * 3 ten-round legislative terms (30 fishing rounds total).
  */
 
+import type { ExtensionEvent, ExtensionObservationSlice } from './extensions/types.ts';
+
 export const VERSION = 'charter.v2' as const;
 
 export const PLAYER_IDS = ['P1', 'P2', 'P3', 'P4', 'P5'] as const;
@@ -94,6 +96,7 @@ export interface CharterProposal {
   fineAmount: FineAmount;
   inspectorNominee: PlayerId | null;
   workshopTax?: WorkshopTaxRate;
+  extensionLaws?: Record<string, number | string | boolean>;
 }
 
 export interface BallotOption {
@@ -110,6 +113,7 @@ export interface CharterLaw {
   fineAmount: FineAmount;
   inspectorId: PlayerId | null;
   workshopTax?: WorkshopTaxRate;
+  extensionLaws?: Record<string, number | string | boolean>;
 }
 
 export const FIXED_GOOD_CHARTER: CharterLaw = {
@@ -138,6 +142,7 @@ export interface ProposeAction {
   transfer?: TransferIntent;
   whispers?: WhisperIntent[];
   chat?: string;
+  extensions?: Record<string, Record<string, unknown>>;
 }
 
 export interface DebateAction {
@@ -145,6 +150,7 @@ export interface DebateAction {
   transfer?: TransferIntent;
   whispers?: WhisperIntent[];
   chat?: string;
+  extensions?: Record<string, Record<string, unknown>>;
 }
 
 export interface VoteAction {
@@ -154,6 +160,7 @@ export interface VoteAction {
   transfer?: TransferIntent;
   whispers?: WhisperIntent[];
   chat?: string;
+  extensions?: Record<string, Record<string, unknown>>;
 }
 
 export interface RoundAction {
@@ -165,6 +172,7 @@ export interface RoundAction {
   transfer?: TransferIntent;
   whispers?: WhisperIntent[];
   chat?: string;
+  extensions?: Record<string, Record<string, unknown>>;
 }
 
 export type PlayerStepAction = ProposeAction | DebateAction | VoteAction | RoundAction;
@@ -359,6 +367,7 @@ export interface CharterReplayFrame {
   chats: PublicChatMessage[];
   selectiveNonAudits: SelectiveNonAuditRecord[];
   events: string[];
+  extensionEvents?: ExtensionEvent[];
   stateHash: string;
 }
 
@@ -400,6 +409,7 @@ export interface CharterStepFrame {
   chats: PublicChatMessage[];
   selectiveNonAudits: SelectiveNonAuditRecord[];
   events: string[];
+  extensionEvents?: ExtensionEvent[];
   stateHash: string;
 }
 
@@ -470,6 +480,7 @@ export interface CharterReplay {
     whistleblowerFee: number;
     enableWorkshopTax: boolean;
     startingProfile: StartingProfile;
+    extensions?: string[];
   };
   legislation: TermLegislationRecord[];
   frames: CharterReplayFrame[];
@@ -544,6 +555,9 @@ export interface GameState {
   totalAuditFeesSpent: number;
   totalWhistleblowerFeesBurned: number;
   totalCollapseWealthLost: number;
+  totalExtensionBonusPaid: number;
+  extensionIds: string[];
+  extensions: Record<string, Record<string, unknown>>;
   unfundedLawRounds: number;
   underfundedAuditSlots: number;
   overHarvestCount: number;
@@ -568,6 +582,7 @@ export interface PlayerFinalSummary {
   finalPool: number;
   finalWealthByPlayer: Record<PlayerId, number>;
   metrics: CharterMetrics;
+  extensions?: Record<string, unknown>;
 }
 
 export interface PlayerObservation {
@@ -627,6 +642,7 @@ export interface PlayerObservation {
   recentAuditResults: AuditRecord[];
   recentRoundSummaries: PublicRoundSummary[];
   warnings: string[];
+  extensions?: Record<string, ExtensionObservationSlice>;
   finalSummary: PlayerFinalSummary | null;
 }
 
@@ -675,14 +691,21 @@ export function isBallotId(v: unknown): v is BallotId {
 export function proposalPolicyKey(
   p: Pick<
     CharterProposal,
-    'harvestCap' | 'taxRate' | 'auditBudget' | 'enforcement' | 'fineAmount' | 'workshopTax'
+    'harvestCap' | 'taxRate' | 'auditBudget' | 'enforcement' | 'fineAmount' | 'workshopTax' | 'extensionLaws'
   > & {
     inspectorNominee?: PlayerId | null;
   },
 ): string {
   const wt = p.workshopTax ?? 0;
   const base = `${p.harvestCap}|${p.taxRate}|${p.auditBudget}|${p.enforcement}|${p.fineAmount}`;
-  return wt > 0 ? `${base}|wt${wt}` : base;
+  let key = wt > 0 ? `${base}|wt${wt}` : base;
+  if (p.extensionLaws) {
+    const extKeys = Object.keys(p.extensionLaws).sort();
+    if (extKeys.length > 0) {
+      key += `|ext:${extKeys.map((k) => `${k}=${String(p.extensionLaws![k])}`).join(',')}`;
+    }
+  }
+  return key;
 }
 
 export function buildBallotOptions(
@@ -702,7 +725,10 @@ export function buildBallotOptions(
     } else {
       const opt: BallotOption = {
         id: BALLOT_IDS[options.length]!,
-        proposal: { ...prop },
+        proposal: {
+          ...prop,
+          ...(prop.extensionLaws ? { extensionLaws: { ...prop.extensionLaws } } : {}),
+        },
         sponsors: [pid],
       };
       byKey.set(key, opt);

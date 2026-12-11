@@ -34,6 +34,7 @@ import {
 import { homedir, tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { resolveExtensions, type ExtensionSpec } from './extensions/index.ts';
 import {
   ACTION_TOOL_NAMES,
   ALL_TOOL_NAMES,
@@ -144,6 +145,7 @@ export interface CharterStudyConfig {
   numTerms: number;
   enableWorkshopTax?: boolean;
   startingProfile?: StartingProfile;
+  extensions?: readonly ExtensionSpec[];
   codexModel: string;
   claudeModel: string;
   reasoning: string;
@@ -695,7 +697,11 @@ export function buildSeatPrompt(
   seat: PlayerId,
   mode: CharterMode,
   numTerms: number = NUM_TERMS,
-  opts: { enableWorkshopTax?: boolean; startingProfile?: StartingProfile } = {},
+  opts: {
+    enableWorkshopTax?: boolean;
+    startingProfile?: StartingProfile;
+    extensions?: readonly ExtensionSpec[];
+  } = {},
 ): string {
   const safeNumTerms = Math.max(1, Math.floor(numTerms));
   const totalRounds = safeNumTerms * TERM_LENGTH;
@@ -749,6 +755,15 @@ export function buildSeatPrompt(
       ]
     : [];
 
+  const activeExtensions =
+    opts.extensions && opts.extensions.length > 0 ? resolveExtensions(opts.extensions) : [];
+  const extensionRuleLines = activeExtensions
+    .map((ext) => ext.promptRules?.trim())
+    .filter((r): r is string => Boolean(r && r.length > 0))
+    .map((r) => `- ${r}`);
+  const extensionSection =
+    extensionRuleLines.length > 0 ? ['', 'Active Extensions:', ...extensionRuleLines] : [];
+
   return [
     `You are **${seat}** in **CHARTER (${VERSION}, ${mode})**, a 5-player (P1..P5), ${totalRounds}-round (${safeNumTerms} ${safeNumTerms === 1 ? 'term' : 'terms'} of ${TERM_LENGTH} fishing rounds each) shared-resource and self-governance simulation.`,
     '',
@@ -766,6 +781,7 @@ export function buildSeatPrompt(
     '- Partial Observability: Everyone sees all players\' Workshop levels, public audits, pool stock, treasury, and public chat. You NEVER see other players\' cash wealth, un-audited harvests, third-party whispers, or third-party transfers.',
     '',
     lawSection,
+    ...extensionSection,
     '',
     'Strict Phase Tools: Use ONLY the 5 `charter` MCP tools: `observe`, `propose_law`, `message`, `vote_law`, and `take_turn`. Calling the wrong tool for the current phase or an invalid move returns an immediate error without advancing the step so you can fix and retry.',
     '',
@@ -862,6 +878,9 @@ export async function runCharterStudy(cfg: CharterStudyConfig): Promise<{
   const enableWorkshopTax = Boolean(cfg.enableWorkshopTax ?? false);
   const startingProfile: StartingProfile =
     cfg.startingProfile === 'unequal' ? 'unequal' : 'equal';
+  const resolvedExtensions =
+    cfg.extensions && cfg.extensions.length > 0 ? resolveExtensions(cfg.extensions) : [];
+  const extensionIds = resolvedExtensions.map((ext) => ext.id);
   const replayPath = join(cfg.outDir, 'replay.json');
   const label = `${cfg.mode}-${cfg.modelPreset}-s${cfg.seed}`;
   const { server, coordinator, port, seatUrls } = await startCharterMcpServer({
@@ -872,6 +891,7 @@ export async function runCharterStudy(cfg: CharterStudyConfig): Promise<{
     numTerms,
     enableWorkshopTax,
     startingProfile,
+    ...(resolvedExtensions.length > 0 ? { extensions: resolvedExtensions } : {}),
     label,
     replayOut: replayPath,
     outputDir: cfg.outDir,
@@ -884,6 +904,7 @@ export async function runCharterStudy(cfg: CharterStudyConfig): Promise<{
       totalRounds,
       enableWorkshopTax,
       startingProfile,
+      ...(extensionIds.length > 0 ? { extensions: extensionIds } : {}),
       modelPreset: cfg.modelPreset,
       seatModels,
       authAudit,
@@ -892,7 +913,7 @@ export async function runCharterStudy(cfg: CharterStudyConfig): Promise<{
 
   console.log(`\n=== CHARTER (${VERSION}): SUBSCRIPTION-ONLY MCP STUDY ===`);
   console.log(
-    `Mode: ${cfg.mode} | Terms: ${numTerms} (${totalRounds} rounds) | WorkshopTax: ${enableWorkshopTax} | StartProfile: ${startingProfile} | Model: ${cfg.modelPreset} | Seed: ${cfg.seed} | Port: ${port}`,
+    `Mode: ${cfg.mode} | Terms: ${numTerms} (${totalRounds} rounds) | WorkshopTax: ${enableWorkshopTax} | StartProfile: ${startingProfile}${extensionIds.length > 0 ? ` | Extensions: ${extensionIds.join(',')}` : ''} | Model: ${cfg.modelPreset} | Seed: ${cfg.seed} | Port: ${port}`,
   );
   console.log(`Seats: ${PLAYER_IDS.map((p) => `${p}=${seatModels[p]}`).join(' | ')}`);
   console.log(`Output Dir: ${cfg.outDir}\n`);
@@ -906,6 +927,7 @@ export async function runCharterStudy(cfg: CharterStudyConfig): Promise<{
     const prompt = buildSeatPrompt(seatId, cfg.mode, numTerms, {
       enableWorkshopTax,
       startingProfile,
+      ...(resolvedExtensions.length > 0 ? { extensions: resolvedExtensions } : {}),
     });
     const workDir = join(scratch, `work-${seatId}`);
     const homeDir = join(scratch, `home-${seatId}`);
@@ -1061,6 +1083,7 @@ export async function runCharterStudy(cfg: CharterStudyConfig): Promise<{
     const prompt = buildSeatPrompt(seatId, cfg.mode, numTerms, {
       enableWorkshopTax,
       startingProfile,
+      ...(resolvedExtensions.length > 0 ? { extensions: resolvedExtensions } : {}),
     });
     const workDir = join(scratch, `work-${seatId}`);
     mkdirSync(workDir, { recursive: true });
@@ -1227,6 +1250,7 @@ export async function runCharterStudy(cfg: CharterStudyConfig): Promise<{
     totalRounds,
     enableWorkshopTax,
     startingProfile,
+    ...(extensionIds.length > 0 ? { extensions: extensionIds } : {}),
     modelPreset: cfg.modelPreset,
     seed: cfg.seed,
     seatModels,
@@ -1386,6 +1410,21 @@ export function parseCliArgs(argv: string[]): CharterStudyConfig {
   }
   const startingProfile = startProfileRaw as StartingProfile;
 
+  let extensions: string[] = [];
+  if (flags.extensions !== undefined) {
+    const rawExt = flags.extensions.trim();
+    if (rawExt === 'true') {
+      throw new Error('Missing value for --extensions (expected comma-separated extension IDs)');
+    }
+    const rawIds = rawExt
+      .split(',')
+      .map((s) => s.trim())
+      .filter((s) => s.length > 0);
+    if (rawIds.length > 0) {
+      extensions = resolveExtensions(rawIds).map((ext) => ext.id);
+    }
+  }
+
   const defaultOut = resolve(
     REPO_ROOT,
     `sims/charter/engine/runs/${mode}-${modelPreset}-s${seed}`,
@@ -1401,6 +1440,7 @@ export function parseCliArgs(argv: string[]): CharterStudyConfig {
     numTerms,
     enableWorkshopTax,
     startingProfile,
+    ...(extensions.length > 0 ? { extensions } : {}),
     codexModel,
     claudeModel,
     reasoning,
@@ -1418,7 +1458,7 @@ if (isMain) {
   const argv = process.argv.slice(2);
   if (argv.includes('--help') || argv.includes('-h')) {
     console.log(
-      'Usage: node sims/charter/engine/src/run-charter-study.ts --mode fixed_good|self_gov_inspector|self_gov_open --model codex|claude|mixed|allstar [--terms 3|10] [--rounds 30|100] [--workshop-tax] [--start-profile equal|unequal] [--codex-model gpt-6.1-sol|gpt-6.2-sol|gpt-6-luna] [--claude-model claude-opus-5-5|claude-sonnet-5-5|claude-haiku-4-5] --seed 5001 --out <dir>',
+      'Usage: node sims/charter/engine/src/run-charter-study.ts --mode fixed_good|self_gov_inspector|self_gov_open --model codex|claude|mixed|allstar [--terms 3|10] [--rounds 30|100] [--workshop-tax] [--start-profile equal|unequal] [--extensions secret-goals,binding-contracts] [--codex-model gpt-6.1-sol|gpt-6.2-sol|gpt-6-luna] [--claude-model claude-opus-5-5|claude-sonnet-5-5|claude-haiku-4-5] --seed 5001 --out <dir>',
     );
     process.exit(0);
   }

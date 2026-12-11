@@ -11,10 +11,12 @@
     "./baselines": "./src/baselines.ts",
     "./calibrate": "./src/calibrate.ts",
     "./mcp-server": "./src/mcp-server.ts",
-    "./run-charter-study": "./src/run-charter-study.ts"
+    "./run-charter-study": "./src/run-charter-study.ts",
+    "./extensions": "./src/extensions/index.ts"
   },
   "scripts": {
     "test": "node --test test/*.test.ts",
-    "calibrate": "node src/calibrate.ts"
+    "calibrate": "node src/calibrate.ts",
+    "check:extension": "node src/extensions/certify.ts"
   }
 }

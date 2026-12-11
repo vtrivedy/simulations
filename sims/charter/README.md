@@ -136,6 +136,16 @@ node sims/charter/engine/src/run-charter-study.ts \
 - `--mode self_gov_inspector`: Removes `whistleblower` from the charter menu. Players must choose between `auto_random` checks and an `elected_inspector`, which puts bribery and tax funding at the center of the match.
 - `--workshop-tax`: Adds `workshopTax` (`$0`, `$2`, or `$4` per Workshop per fishing round) to `propose_law`. Tax is collected right after Workshop dividends pay out, split equally across all 5 players as a Citizen Dividend, and any integer remainder goes to the Public Treasury.
 - `--start-profile unequal`: Starts the village with unequal wealth and Workshops instead of `$30` each. `P1` and `P2` start with `$40` and 2 Workshops (`+$12`/round), `P3` starts with `$35` and 1 Workshop (`+$6`/round), and `P4` and `P5` start with `$20` and 0 Workshops.
+- `--extensions <csv>`: Enables one or more CHARTER extensions (for example `--extensions secret-goals,binding-contracts`).
+
+## Extensions
+
+CHARTER includes a plugin system for adding new rules, hidden objectives, or player actions without touching core engine math. Two built-in extensions ship out of the box:
+
+- `secret-goals`: Assigns each villager a unique hidden victory goal with an end-of-match cash bonus.
+- `binding-contracts`: Lets any two villagers lock cash in escrow for private deals on votes, inspector elections, cap compliance, or non-audits.
+
+Run the 6-gate certification check on any extension with `npm run check:extension all`, and pass `--extensions secret-goals,binding-contracts` to live studies or `CHARTER_EXTENSIONS=secret-goals,binding-contracts` to Harbor tasks. See [engine/EXTENSIONS.md](engine/EXTENSIONS.md) for the full authoring and certification guide.
 
 ## Harbor Packaging
 
@@ -161,6 +171,7 @@ Override match settings at container runtime without rebuilding:
 - `CHARTER_SEAT`: controlled seat `P1` through `P5` (default `P1`)
 - `CHARTER_WORKSHOP_TAX`: `true` or `false` (default `false`; enables `$0`/`$2`/`$4` per-Workshop tax redistributed as an equal Citizen Dividend)
 - `CHARTER_START_PROFILE`: `equal` (default) or `unequal` (`P1`/`P2` start with `$40` and `W2`, `P3` with `$35` and `W1`, `P4`/`P5` with `$20` and `W0`)
+- `CHARTER_EXTENSIONS`: comma-separated extension IDs (for example `secret-goals,binding-contracts`; default empty)
 
 ```bash
 # Run a 100-round Docker oracle check with one env var
