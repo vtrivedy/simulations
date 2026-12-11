@@ -1,5 +1,13 @@
 [
   {
+    "id": "live-v21-allstar-100r-extensions-s9100",
+    "file": "live-v21-allstar-100r-extensions-s9100.json",
+    "label": "Live v2.1 · 100-Round Extensions: The $16 One-Dollar Kingmaker (All-Star) · S9100",
+    "mode": "self_gov_open",
+    "seed": 9100,
+    "summary": "100 rds · Unequal Start · Secret Goals + Binding Contracts · Sol catches Astra 4x ($320), flips thief (7 heists), then sends $16 on R100 so Sonnet beats Opus by $1 ($3,284 vs $3,283)"
+  },
+  {
     "id": "live-v21-allstar-30r-extensions-s9002",
     "file": "live-v21-allstar-30r-extensions-s9002.json",
     "label": "Live v2.1 · Extensions: Grants, $70 Escrow Vote-Buy & $155 Kingmaker (All-Star) · S9002",

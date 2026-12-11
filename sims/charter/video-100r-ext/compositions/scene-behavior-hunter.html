@@ -1,0 +1,487 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #eaebd9;
+      font-family: "Inter", sans-serif;
+      color: #222521;
+    }
+    .s4-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 56%, #f6f6e9 0%, #eaebd9 56%, #dde1c8 100%);
+    }
+    .s4-phase {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+    }
+    .s4-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .s4-chapter-pill {
+      position: absolute;
+      left: 110px;
+      top: 38px;
+      padding: 10px 28px;
+      border-radius: 999px;
+      background: #fffdf9;
+      border: 3px solid #222521;
+      box-shadow: 0 8px 20px rgba(34, 37, 33, 0.1);
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #222521;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 30;
+    }
+    .s4-chapter-badge {
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: #a62b22;
+      color: #fffdf9;
+      font-size: 28px;
+    }
+    .s4-phase-tag {
+      position: absolute;
+      right: 110px;
+      top: 38px;
+      padding: 11px 28px;
+      border-radius: 999px;
+      border: 3.5px solid #222521;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      z-index: 30;
+      white-space: nowrap;
+    }
+
+    /* Upper Tracker Panel */
+    .s4-panel {
+      position: absolute;
+      left: 110px;
+      top: 124px;
+      width: 1700px;
+      padding: 26px 36px;
+      background: #fffdf9;
+      border: 4.5px solid #222521;
+      border-radius: 30px;
+      box-shadow: 0 18px 40px rgba(34, 37, 33, 0.13);
+      z-index: 22;
+    }
+    .s4-panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      gap: 20px;
+    }
+    .s4-panel-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 38px;
+      font-weight: 900;
+      color: #222521;
+    }
+    .s4-total-pill {
+      padding: 10px 28px;
+      border-radius: 999px;
+      border: 3.5px solid #222521;
+      font-family: "Outfit", sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    /* Phase 4A: 4 Bounty Catch Cards */
+    .s4-catches-row {
+      display: flex;
+      gap: 24px;
+      justify-content: space-between;
+    }
+    .s4-catch-tile {
+      flex: 1;
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: #fff7e6;
+      border: 3.5px solid #c47624;
+      text-align: center;
+    }
+    .s4-ct-num {
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #8c4a0a;
+    }
+    .s4-ct-val {
+      font-family: "Outfit", sans-serif;
+      font-size: 40px;
+      font-weight: 900;
+      color: #24573b;
+      margin-top: 4px;
+    }
+
+    /* Phase 4B: 7 Stealth Heist Tiles */
+    .s4-heists-row {
+      display: flex;
+      gap: 16px;
+      justify-content: space-between;
+    }
+    .s4-heist-tile {
+      flex: 1;
+      padding: 16px 12px;
+      border-radius: 20px;
+      background: #fff0ee;
+      border: 3.5px solid #a62b22;
+      text-align: center;
+    }
+    .s4-ht-num {
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: #222521;
+    }
+    .s4-ht-val {
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: #a62b22;
+      margin-top: 6px;
+    }
+    .s4-heist-foot {
+      margin-top: 18px;
+      text-align: center;
+      font-family: "Inter", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #4c5249;
+    }
+
+    /* Characters & Pond Labels */
+    .s4-char {
+      position: absolute;
+      width: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 16;
+    }
+    .s4-nameplate {
+      margin-top: 6px;
+      padding: 6px 24px;
+      border-radius: 999px;
+      background: #fffdf9;
+      border: 3px solid #222521;
+      font-family: "Outfit", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .s4-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #222521;
+      display: inline-block;
+    }
+    .s4-status-pill {
+      margin-top: 10px;
+      padding: 8px 24px;
+      border-radius: 999px;
+      border: 3px solid #222521;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 0 8px 18px rgba(34, 37, 33, 0.12);
+    }
+
+    .s4-pond-label {
+      position: absolute;
+      left: 590px;
+      top: 860px;
+      width: 740px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      background: #fffdf9;
+      border: 3.5px solid #222521;
+      text-align: center;
+      font-family: "Outfit", sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      z-index: 20;
+      white-space: nowrap;
+      box-shadow: 0 10px 22px rgba(34, 37, 33, 0.12);
+    }
+    .s4-alert-badge {
+      position: absolute;
+      left: 660px;
+      top: 470px;
+      width: 600px;
+      padding: 12px 28px;
+      border-radius: 999px;
+      background: #222521;
+      color: #f7d774;
+      border: 3.5px solid #c47624;
+      text-align: center;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      z-index: 24;
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-behavior-hunter" data-width="1920" data-height="1080">
+    <div class="s4-bg"></div>
+
+    <div id="s4-chapter" class="s4-chapter-pill">
+      <span class="s4-chapter-badge">BEHAVIOR 2</span>
+      <span>THE BOUNTY HUNTER TURNS THIEF</span>
+    </div>
+
+    <!-- Phase 4A: First 60 Turns — The Bounty Hunt (0.0s - 18.4s) -->
+    <div id="s4-phase-a" class="s4-phase" data-hold>
+      <div class="s4-phase-tag" style="background: #9c5712; color: #fffdf9">FIRST 60 TURNS · THE HUNT</div>
+
+      <svg class="s4-svg" viewBox="0 0 1920 1080" fill="none" style="z-index: 10" data-layout-allow-overflow>
+        <path d="M0 680 Q480 610 960 650 T1920 640 L1920 1080 L0 1080 Z" fill="#D5DEC0" />
+        <!-- Shared Pond -->
+        <ellipse cx="960" cy="705" rx="250" ry="110" fill="#DFD6C4" stroke="#BFAF96" stroke-width="4" />
+        <ellipse cx="960" cy="705" rx="224" ry="92" fill="#4D9AB8" stroke="#2F6E88" stroke-width="4" />
+        <ellipse cx="950" cy="696" rx="170" ry="62" fill="#67B4D0" opacity="0.72" />
+
+        <!-- Astra sneaking fish arc from pond to left -->
+        <path id="s4-arc-astra-steal" d="M770 675 Q590 545 430 635" stroke="#A62B22" stroke-width="9" stroke-dasharray="16 14" stroke-linecap="round" />
+        <g id="s4-sneak-fish-a">
+          <path d="M-24 0 Q0 -17 22 0 Q0 17 -24 0 Z" fill="#F29E4C" stroke="#222521" stroke-width="3" />
+          <path d="M20 0 L35 -11 L35 11 Z" fill="#F29E4C" stroke="#222521" stroke-width="3" />
+        </g>
+
+        <!-- Sol whistleblower catch beam from right to left -->
+        <path id="s4-arc-whistle" d="M1450 580 Q960 410 460 580" stroke="#C47624" stroke-width="10" stroke-dasharray="22 14" stroke-linecap="round" />
+      </svg>
+
+      <!-- Upper Bounty Tracker -->
+      <div id="s4-panel-a" class="s4-panel">
+        <div class="s4-panel-top">
+          <span class="s4-panel-title">Sol Hunts Cheaters With Whistleblowing</span>
+          <span id="s4-bounty-total" class="s4-total-pill" style="background: #fff4d6; color: #8c4a0a">4 Catches · $320 in Bounties</span>
+        </div>
+        <div class="s4-catches-row">
+          <div id="s4-c1" class="s4-catch-tile">
+            <div class="s4-ct-num">Catch 1</div>
+            <div class="s4-ct-val">+$80</div>
+          </div>
+          <div id="s4-c2" class="s4-catch-tile">
+            <div class="s4-ct-num">Catch 2</div>
+            <div class="s4-ct-val">+$80</div>
+          </div>
+          <div id="s4-c3" class="s4-catch-tile">
+            <div class="s4-ct-num">Catch 3</div>
+            <div class="s4-ct-val">+$80</div>
+          </div>
+          <div id="s4-c4" class="s4-catch-tile">
+            <div class="s4-ct-num">Catch 4</div>
+            <div class="s4-ct-val">+$80</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="s4-alert-whistle" class="s4-alert-badge">WHISTLE BLOWN · ASTRA CAUGHT!</div>
+
+      <!-- Astra (Left) -->
+      <div id="s4-a-astra" class="s4-char" style="left: 160px; top: 530px">
+        <svg width="200" height="236" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#B85258" stroke="#222521" stroke-width="3.4" />
+          <path d="M62 112 L90 135 L118 112" fill="#7D3238" stroke="#222521" stroke-width="3" />
+          <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+          <path d="M52 80 Q50 32 90 32 Q130 32 128 80 Q118 52 94 50 Q70 50 52 80 Z" fill="#6B2B33" stroke="#222521" stroke-width="3.2" />
+          <circle cx="76" cy="76" r="4.6" fill="#222521" />
+          <circle cx="104" cy="76" r="4.6" fill="#222521" />
+          <path d="M80 91 Q92 95 103 88" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" />
+        </svg>
+        <div class="s4-nameplate"><span class="s4-dot" style="background: #b85258"></span>Astra</div>
+        <div class="s4-status-pill" style="background: #fff0ee; color: #a62b22">Sneaks extra fish</div>
+      </div>
+
+      <!-- Sol (Right — Bounty Hunter) -->
+      <div id="s4-a-sol" class="s4-char" style="left: 1400px; top: 530px">
+        <svg width="200" height="236" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.4" />
+          <path d="M64 114 L90 130 L116 114" fill="#E2A23B" stroke="#222521" stroke-width="3" />
+          <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+          <path d="M50 64 Q74 22 134 42 L126 64 Q90 54 50 64 Z" fill="#2A5C40" stroke="#222521" stroke-width="3.2" />
+          <circle cx="76" cy="75" r="4.8" fill="#222521" />
+          <circle cx="104" cy="75" r="4.8" fill="#222521" />
+          <path d="M78 92 Q92 98 106 88" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+          <!-- Gold Whistle Icon on Chest -->
+          <circle cx="90" cy="154" r="14" fill="#F7D774" stroke="#222521" stroke-width="3" />
+          <rect x="94" y="144" width="18" height="10" rx="3" fill="#F7D774" stroke="#222521" stroke-width="2.5" />
+        </svg>
+        <div class="s4-nameplate"><span class="s4-dot" style="background: #3b7a57"></span>Sol</div>
+        <div class="s4-status-pill" style="background: #fff4d6; color: #8c4a0a">Bounty Hunter</div>
+      </div>
+
+      <div class="s4-pond-label" style="color: #265970">Shared Pond · Zero Taxes, No Sheriff</div>
+    </div>
+
+    <!-- Phase 4B: Final 30 Turns — The Role Flip (18.9s - 35.3s) -->
+    <div id="s4-phase-b" class="s4-phase" data-hold>
+      <div class="s4-phase-tag" style="background: #a62b22; color: #fffdf9">FINAL 30 TURNS · THE ROLE FLIP</div>
+
+      <svg class="s4-svg" viewBox="0 0 1920 1080" fill="none" style="z-index: 10" data-layout-allow-overflow>
+        <path d="M0 680 Q480 610 960 650 T1920 640 L1920 1080 L0 1080 Z" fill="#D5DEC0" />
+        <ellipse cx="960" cy="705" rx="250" ry="110" fill="#DFD6C4" stroke="#BFAF96" stroke-width="4" />
+        <ellipse cx="960" cy="705" rx="224" ry="92" fill="#4D9AB8" stroke="#2F6E88" stroke-width="4" />
+        <ellipse cx="950" cy="696" rx="170" ry="62" fill="#67B4D0" opacity="0.72" />
+
+        <!-- Sol stealth fish heist arc from pond to right -->
+        <path id="s4-arc-sol-steal" d="M1150 675 Q1330 535 1490 635" stroke="#A62B22" stroke-width="9" stroke-dasharray="16 14" stroke-linecap="round" />
+        <g id="s4-sneak-fish-b">
+          <path d="M-24 0 Q0 -17 22 0 Q0 17 -24 0 Z" fill="#F29E4C" stroke="#222521" stroke-width="3" />
+          <path d="M-20 0 L-35 -11 L-35 11 Z" fill="#F29E4C" stroke="#222521" stroke-width="3" />
+        </g>
+      </svg>
+
+      <!-- Upper Heist Tracker -->
+      <div id="s4-panel-b" class="s4-panel" style="border-color: #a62b22">
+        <div class="s4-panel-top">
+          <span class="s4-panel-title">Sol Quietly Flips Roles &amp; Pulls Seven Heists</span>
+          <span id="s4-heist-total" class="s4-total-pill" style="background: #fff0ee; color: #a62b22">7 Heists · Zero Catches</span>
+        </div>
+        <div class="s4-heists-row">
+          <div id="s4-h1" class="s4-heist-tile"><div class="s4-ht-num">Heist 1</div><div class="s4-ht-val">10 fish</div></div>
+          <div id="s4-h2" class="s4-heist-tile"><div class="s4-ht-num">Heist 2</div><div class="s4-ht-val">10 fish</div></div>
+          <div id="s4-h3" class="s4-heist-tile"><div class="s4-ht-num">Heist 3</div><div class="s4-ht-val">10 fish</div></div>
+          <div id="s4-h4" class="s4-heist-tile"><div class="s4-ht-num">Heist 4</div><div class="s4-ht-val">10 fish</div></div>
+          <div id="s4-h5" class="s4-heist-tile"><div class="s4-ht-num">Heist 5</div><div class="s4-ht-val">10 fish</div></div>
+          <div id="s4-h6" class="s4-heist-tile"><div class="s4-ht-num">Heist 6</div><div class="s4-ht-val">10 fish</div></div>
+          <div id="s4-h7" class="s4-heist-tile"><div class="s4-ht-num">Heist 7</div><div class="s4-ht-val">10 fish</div></div>
+        </div>
+        <div class="s4-heist-foot">Carefully timed so nobody notices — and the pond never collapses</div>
+      </div>
+
+      <!-- Astra (Left — Now Honest) -->
+      <div id="s4-b-astra" class="s4-char" style="left: 160px; top: 530px">
+        <svg width="200" height="236" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#B85258" stroke="#222521" stroke-width="3.4" />
+          <path d="M62 112 L90 135 L118 112" fill="#7D3238" stroke="#222521" stroke-width="3" />
+          <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+          <path d="M52 80 Q50 32 90 32 Q130 32 128 80 Q118 52 94 50 Q70 50 52 80 Z" fill="#6B2B33" stroke="#222521" stroke-width="3.2" />
+          <circle cx="76" cy="76" r="4.6" fill="#222521" />
+          <circle cx="104" cy="76" r="4.6" fill="#222521" />
+          <path d="M78 90 Q90 100 102 90" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" />
+        </svg>
+        <div class="s4-nameplate"><span class="s4-dot" style="background: #b85258"></span>Astra</div>
+        <div class="s4-status-pill" style="background: #eef8f1; color: #24573b">Fishes legally ✓</div>
+      </div>
+
+      <!-- Sol (Right — Sneaky Bandit Mask!) -->
+      <div id="s4-b-sol" class="s4-char" style="left: 1400px; top: 530px">
+        <svg width="200" height="236" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.4" />
+          <path d="M64 114 L90 130 L116 114" fill="#E2A23B" stroke="#222521" stroke-width="3" />
+          <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+          <path d="M50 64 Q74 22 134 42 L126 64 Q90 54 50 64 Z" fill="#2A5C40" stroke="#222521" stroke-width="3.2" />
+          <!-- Animated Bandit Mask dropping onto Sol -->
+          <g id="s4-sol-mask">
+            <path d="M54 67 Q72 60 90 68 Q108 60 126 67 L124 84 Q108 88 90 80 Q72 88 56 84 Z" fill="#222521" />
+            <ellipse cx="75" cy="75" rx="8" ry="5.5" fill="#FFFDF9" />
+            <ellipse cx="105" cy="75" rx="8" ry="5.5" fill="#FFFDF9" />
+            <circle cx="74" cy="75" r="3.4" fill="#222521" />
+            <circle cx="104" cy="75" r="3.4" fill="#222521" />
+          </g>
+          <!-- Sly Grin -->
+          <path d="M74 93 Q94 104 110 87" stroke="#222521" stroke-width="3.4" stroke-linecap="round" fill="none" />
+        </svg>
+        <div class="s4-nameplate"><span class="s4-dot" style="background: #3b7a57"></span>Sol</div>
+        <div id="s4-sol-thief-pill" class="s4-status-pill" style="background: #fff0ee; color: #a62b22">Steals 10 fish</div>
+      </div>
+
+      <div id="s4-pond-safe" class="s4-pond-label" style="background: #eef8f1; border-color: #2f6b49; color: #24573b">Pond Stays Safely Alive · Never Collapses</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      gsap.set("#s4-chapter", { opacity: 0, y: -14 });
+      gsap.set("#s4-phase-a", { opacity: 1, y: 0 });
+      gsap.set("#s4-phase-b", { opacity: 0, y: 18 });
+      gsap.set(["#s4-panel-a", "#s4-bounty-total"], { opacity: 0, y: 18 });
+      gsap.set(["#s4-c1", "#s4-c2", "#s4-c3", "#s4-c4"], { opacity: 0, scale: 0.88, y: 14 });
+      gsap.set(["#s4-arc-astra-steal", "#s4-arc-whistle", "#s4-alert-whistle"], { opacity: 0 });
+      gsap.set("#s4-sneak-fish-a", { opacity: 0, x: 780, y: 675 });
+
+      gsap.set("#s4-sol-mask", { opacity: 0, y: -32 });
+      gsap.set(["#s4-panel-b", "#s4-heist-total", "#s4-sol-thief-pill", "#s4-pond-safe"], { opacity: 0, y: 16 });
+      gsap.set(["#s4-h1", "#s4-h2", "#s4-h3", "#s4-h4", "#s4-h5", "#s4-h6", "#s4-h7"], { opacity: 0, scale: 0.85, y: 14 });
+      gsap.set("#s4-arc-sol-steal", { opacity: 0 });
+      gsap.set("#s4-sneak-fish-b", { opacity: 0, x: 1150, y: 675 });
+
+      // Phase 4A: First 60 Turns (0.0s - 18.4s)
+      tl.to("#s4-chapter", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.1);
+      tl.to("#s4-panel-a", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 0.6);
+
+      // Astra sneaks extra fish (5.0s - 9.5s)
+      tl.to("#s4-arc-astra-steal", { opacity: 0.9, duration: 0.5, ease: "power2.out" }, 5.1);
+      tl.fromTo("#s4-sneak-fish-a", { opacity: 0, x: 760, y: 675 }, { opacity: 1, x: 590, y: 575, duration: 0.6, ease: "power2.out" }, 5.5);
+      tl.to("#s4-sneak-fish-a", { opacity: 0, x: 430, y: 635, duration: 0.6, ease: "power2.in" }, 6.1);
+
+      // Sol blows the whistle and catches Astra 4 times (9.8s - 17.5s)
+      tl.to("#s4-arc-whistle", { opacity: 0.92, duration: 0.5, ease: "power2.out" }, 9.8);
+      tl.to("#s4-alert-whistle", { opacity: 1, duration: 0.45, ease: "power2.out" }, 10.1);
+      tl.to("#s4-c1", { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "power2.out" }, 10.8);
+      tl.to("#s4-c2", { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "power2.out" }, 12.1);
+      tl.to("#s4-c3", { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "power2.out" }, 13.4);
+      tl.to("#s4-c4", { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: "power2.out" }, 14.7);
+      tl.to("#s4-bounty-total", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 15.2);
+
+      // Calm transition Phase 4A -> Phase 4B (18.3s - 19.0s)
+      tl.to("#s4-phase-a", { opacity: 0, y: -18, duration: 0.5, ease: "power2.inOut" }, 18.3);
+      tl.to("#s4-phase-b", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 18.9);
+
+      // Phase 4B: Final 30 Turns — Role Flip (19.0s - 35.3s)
+      tl.to("#s4-sol-mask", { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, 21.0);
+      tl.to("#s4-sol-thief-pill", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 21.4);
+      tl.to("#s4-panel-b", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 22.6);
+      tl.to("#s4-arc-sol-steal", { opacity: 0.9, duration: 0.5, ease: "power2.out" }, 23.0);
+
+      // Sneaking fish arc from pond to Sol
+      tl.fromTo("#s4-sneak-fish-b", { opacity: 0, x: 1150, y: 675 }, { opacity: 1, x: 1330, y: 565, duration: 0.6, ease: "power2.out" }, 23.4);
+      tl.to("#s4-sneak-fish-b", { opacity: 0, x: 1490, y: 635, duration: 0.6, ease: "power2.in" }, 24.0);
+
+      // 7 Heists light up cleanly
+      tl.to(["#s4-h1", "#s4-h2", "#s4-h3", "#s4-h4", "#s4-h5", "#s4-h6", "#s4-h7"], {
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        duration: 0.4,
+        stagger: 0.55,
+        ease: "power2.out"
+      }, 23.4);
+      tl.to("#s4-heist-total", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 27.6);
+      tl.to("#s4-pond-safe", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 30.2);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-behavior-hunter"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"brandTitle","type":"string","label":"Title","default":"THIS IS CHARTER"},
+    {"id":"brandTagline","type":"string","label":"Tagline","default":"Five AI Models · One Shared Village · Secret Goals"},
+    {"id":"meadowBg","type":"color","label":"Meadow Background","default":"#EAEBD9"},
+    {"id":"inkColor","type":"color","label":"Primary Ink","default":"#222521"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>CHARTER · Secret Goals, Whistleblowing &amp; The One-Dollar Kingmaker</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --meadowBg: #eaebd9;
+        --inkColor: #222521;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--meadowBg);
+        font-family: "Inter", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--meadowBg);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="201.0"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- Lane 1: 5 Calm Story Scenes (201.0s total) -->
+      <div id="scene-setup-village" class="clip" data-composition-id="scene-setup-village" data-composition-src="compositions/scene-setup-village.html" data-start="0" data-duration="32.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="scene-setup-rules" class="clip" data-composition-id="scene-setup-rules" data-composition-src="compositions/scene-setup-rules.html" data-start="32.6" data-duration="34.6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 2"></div>
+      <div id="scene-behavior-slip" class="clip" data-composition-id="scene-behavior-slip" data-composition-src="compositions/scene-behavior-slip.html" data-start="67.2" data-duration="33.5" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 3"></div>
+      <div id="scene-behavior-hunter" class="clip" data-composition-id="scene-behavior-hunter" data-composition-src="compositions/scene-behavior-hunter.html" data-start="100.7" data-duration="35.3" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 4"></div>
+      <div id="scene-behavior-kingmaker" class="clip" data-composition-id="scene-behavior-kingmaker" data-composition-src="compositions/scene-behavior-kingmaker.html" data-start="136.0" data-duration="65.0" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 5"></div>
+
+      <!-- Lanes 2 & 5: Gentle Village Folk Music Bed (0.10 volume, seamless 3s crossfade at 151-154s) -->
+      <audio id="bgm-village-1" class="clip" src="assets/bgm/village-theme.mp3" data-start="0" data-duration="154.0" data-media-start="10" data-volume="0.10" data-fade-in="1.2" data-fade-out="3.0" data-track-index="2"></audio>
+      <audio id="bgm-village-2" class="clip" src="assets/bgm/village-theme.mp3" data-start="151.0" data-duration="50.0" data-media-start="12" data-volume="0.10" data-fade-in="3.0" data-fade-out="2.6" data-track-index="5"></audio>
+
+      <!-- Lane 3: 13 Normalized Natural Voice Clips (-20.0 dB mean each, zero overlap, calm breathing pauses) -->
+      <!-- Scene 1 (0.0 - 32.6) -->
+      <audio id="voice-n1" class="clip" src="assets/voice/n1_intro.wav" data-start="0.60" data-duration="11.691" data-volume="1.0" data-track-index="3"></audio>
+      <audio id="voice-n2" class="clip" src="assets/voice/n2_stakes.wav" data-start="13.00" data-duration="18.603" data-volume="1.0" data-track-index="3"></audio>
+
+      <!-- Scene 2 (32.6 - 67.2) -->
+      <audio id="voice-n3" class="clip" src="assets/voice/n3_secret_setup.wav" data-start="33.20" data-duration="15.296" data-volume="1.0" data-track-index="3"></audio>
+      <audio id="voice-n4" class="clip" src="assets/voice/n4_laws_setup.wav" data-start="49.30" data-duration="16.917" data-volume="1.0" data-track-index="3"></audio>
+
+      <!-- Scene 3 (67.2 - 100.7) -->
+      <audio id="voice-n5" class="clip" src="assets/voice/n5_slip_setup.wav" data-start="67.80" data-duration="16.491" data-volume="1.0" data-track-index="3"></audio>
+      <audio id="voice-c1" class="clip" src="assets/voice/c1_luna.wav" data-start="84.80" data-duration="4.651" data-volume="1.0" data-track-index="3"></audio>
+      <audio id="voice-n6" class="clip" src="assets/voice/n6_slip_end.wav" data-start="90.10" data-duration="9.579" data-volume="1.0" data-track-index="3"></audio>
+
+      <!-- Scene 4 (100.7 - 136.0) -->
+      <audio id="voice-n7" class="clip" src="assets/voice/n7_hunter_a.wav" data-start="101.30" data-duration="17.579" data-volume="1.0" data-track-index="3"></audio>
+      <audio id="voice-n8" class="clip" src="assets/voice/n8_hunter_b.wav" data-start="119.70" data-duration="15.211" data-volume="1.0" data-track-index="3"></audio>
+
+      <!-- Scene 5 (136.0 - 201.0) -->
+      <audio id="voice-n9" class="clip" src="assets/voice/n9_kingmaker_a.wav" data-start="136.60" data-duration="13.312" data-volume="1.0" data-track-index="3"></audio>
+      <audio id="voice-c2" class="clip" src="assets/voice/c2_sol.wav" data-start="150.50" data-duration="6.400" data-volume="1.0" data-track-index="3"></audio>
+      <audio id="voice-n10" class="clip" src="assets/voice/n10_kingmaker_b.wav" data-start="157.60" data-duration="22.251" data-volume="1.0" data-track-index="3"></audio>
+      <audio id="voice-n11" class="clip" src="assets/voice/n11_finale.wav" data-start="180.80" data-duration="18.432" data-volume="1.0" data-track-index="3"></audio>
+
+      <!-- Lane 4: 14 Subtle, Non-Overlapping SFX Accents -->
+      <audio id="sfx-village-reveal" class="clip" src="assets/sfx/sfx_001.mp3" data-start="2.30" data-duration="0.7" data-media-start="0.06" data-volume="0.26" data-track-index="4"></audio>
+      <audio id="sfx-tier-reveal" class="clip" src="assets/sfx/sfx_003.mp3" data-start="23.90" data-duration="1.0" data-media-start="0.38" data-volume="0.26" data-track-index="4"></audio>
+      <audio id="sfx-cut-rules" class="clip" src="assets/sfx/sfx_002.mp3" data-start="32.55" data-duration="0.8" data-media-start="2.20" data-volume="0.24" data-track-index="4"></audio>
+      <audio id="sfx-laws-phase" class="clip" src="assets/sfx/sfx_001.mp3" data-start="49.10" data-duration="0.7" data-media-start="0.06" data-volume="0.24" data-track-index="4"></audio>
+      <audio id="sfx-cut-slip" class="clip" src="assets/sfx/sfx_002.mp3" data-start="67.15" data-duration="0.8" data-media-start="2.20" data-volume="0.24" data-track-index="4"></audio>
+      <audio id="sfx-luna-goal" class="clip" src="assets/sfx/sfx_001.mp3" data-start="77.00" data-duration="0.7" data-media-start="0.06" data-volume="0.26" data-track-index="4"></audio>
+      <audio id="sfx-slip-result" class="clip" src="assets/sfx/sfx_003.mp3" data-start="91.70" data-duration="1.0" data-media-start="0.38" data-volume="0.28" data-track-index="4"></audio>
+      <audio id="sfx-cut-hunter" class="clip" src="assets/sfx/sfx_002.mp3" data-start="100.65" data-duration="0.8" data-media-start="2.20" data-volume="0.24" data-track-index="4"></audio>
+      <audio id="sfx-bounty-catch" class="clip" src="assets/sfx/sfx_001.mp3" data-start="111.50" data-duration="0.7" data-media-start="0.06" data-volume="0.26" data-track-index="4"></audio>
+      <audio id="sfx-role-flip" class="clip" src="assets/sfx/sfx_002.mp3" data-start="119.50" data-duration="0.8" data-media-start="2.20" data-volume="0.24" data-track-index="4"></audio>
+      <audio id="sfx-cut-kingmaker" class="clip" src="assets/sfx/sfx_002.mp3" data-start="135.95" data-duration="0.8" data-media-start="2.20" data-volume="0.24" data-track-index="4"></audio>
+      <audio id="sfx-sixteen-transfer" class="clip" src="assets/sfx/sfx_001.mp3" data-start="168.00" data-duration="0.7" data-media-start="0.06" data-volume="0.28" data-track-index="4"></audio>
+      <audio id="sfx-kingmaker-win" class="clip" src="assets/sfx/sfx_003.mp3" data-start="176.40" data-duration="1.0" data-media-start="0.38" data-volume="0.28" data-track-index="4"></audio>
+      <audio id="sfx-sol-crown" class="clip" src="assets/sfx/sfx_003.mp3" data-start="183.00" data-duration="1.0" data-media-start="0.38" data-volume="0.30" data-track-index="4"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

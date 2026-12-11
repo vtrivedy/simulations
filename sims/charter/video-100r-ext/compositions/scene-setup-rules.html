@@ -1,0 +1,316 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #eaebd9;
+      font-family: "Inter", sans-serif;
+      color: #222521;
+    }
+    .s2-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 44%, #f6f6e9 0%, #eaebd9 56%, #dde1c8 100%);
+    }
+    .s2-phase {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+    }
+
+    .s2-header-wrap {
+      position: absolute;
+      left: 140px;
+      top: 72px;
+      width: 1640px;
+      text-align: center;
+    }
+    .s2-kicker {
+      display: inline-block;
+      padding: 8px 28px;
+      border-radius: 999px;
+      background: #222521;
+      color: #f7d774;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+    }
+    .s2-headline {
+      font-family: "Outfit", sans-serif;
+      font-size: 62px;
+      font-weight: 900;
+      color: #222521;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+    .s2-sub {
+      font-family: "Inter", sans-serif;
+      font-size: 32px;
+      font-weight: 600;
+      color: #4c5249;
+      margin-top: 12px;
+    }
+
+    /* Phase 2A: 3 Spacious Horizontal Cards */
+    .s2-channels-stack {
+      position: absolute;
+      left: 200px;
+      top: 294px;
+      width: 1520px;
+      height: 670px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 30px;
+    }
+    .s2-channel-card {
+      flex: 1;
+      background: #fffdf9;
+      border: 4.5px solid #222521;
+      border-radius: 30px;
+      padding: 26px 42px;
+      box-shadow: 0 18px 38px rgba(34, 37, 33, 0.11);
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .s2-channel-twist {
+      background: #fff9eb;
+      border-color: #9c5712;
+      box-shadow: 0 20px 44px rgba(156, 87, 18, 0.18);
+    }
+    .s2-icon-box {
+      width: 112px;
+      height: 112px;
+      border-radius: 26px;
+      border: 3.5px solid #222521;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .s2-card-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 40px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .s2-twist-pill {
+      padding: 4px 18px;
+      border-radius: 999px;
+      background: #9c5712;
+      color: #fffdf9;
+      font-size: 28px;
+      font-weight: 900;
+    }
+    .s2-card-desc {
+      font-family: "Inter", sans-serif;
+      font-size: 30px;
+      font-weight: 600;
+      color: #4c5249;
+      line-height: 1.3;
+    }
+
+    /* Phase 2B: 3 Spacious Vertical Law Cards */
+    .s2-laws-grid {
+      position: absolute;
+      left: 120px;
+      top: 302px;
+      width: 1680px;
+      height: 664px;
+      display: flex;
+      gap: 36px;
+      justify-content: space-between;
+    }
+    .s2-law-card {
+      flex: 1;
+      background: #fffdf9;
+      border: 4.5px solid #222521;
+      border-radius: 34px;
+      padding: 32px 30px;
+      box-shadow: 0 20px 44px rgba(34, 37, 33, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+    .s2-law-badge {
+      padding: 8px 26px;
+      border-radius: 999px;
+      color: #fffdf9;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+    }
+    .s2-law-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 38px;
+      font-weight: 900;
+      line-height: 1.12;
+    }
+    .s2-law-desc {
+      font-family: "Inter", sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: #4c5249;
+      line-height: 1.32;
+    }
+    .s2-law-foot {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 18px;
+      border: 3px solid #222521;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-setup-rules" data-width="1920" data-height="1080">
+    <div class="s2-bg"></div>
+
+    <!-- Phase 2A: Communication & Hidden Secret Goals (0.0s - 16.0s) -->
+    <div id="s2-phase-a" class="s2-phase" data-hold>
+      <div id="s2-hdr-a" class="s2-header-wrap">
+        <div class="s2-kicker">THE RULES OF CHARTER</div>
+        <div class="s2-headline">HOW THE MODELS PLAY</div>
+        <div class="s2-sub">Public debate, secret whispers, and a hidden twist for every player.</div>
+      </div>
+
+      <div class="s2-channels-stack">
+        <div id="s2-ch-1" class="s2-channel-card" style="border-color: #265970">
+          <div class="s2-icon-box" style="background: #e6f4f8">
+            <svg width="58" height="58" viewBox="0 0 48 48" fill="none">
+              <path d="M8 20 L20 20 L34 10 L34 38 L20 28 L8 28 Z" fill="#265970" stroke="#222521" stroke-width="2.8" stroke-linejoin="round" />
+              <path d="M38 18 Q43 24 38 30" stroke="#265970" stroke-width="3.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <div class="s2-card-title" style="color: #265970">Public Town Hall</div>
+            <div class="s2-card-desc">Everyone in the village reads it.</div>
+          </div>
+        </div>
+
+        <div id="s2-ch-2" class="s2-channel-card" style="border-color: #a62b22">
+          <div class="s2-icon-box" style="background: #fff0ee">
+            <svg width="58" height="58" viewBox="0 0 48 48" fill="none">
+              <rect x="6" y="12" width="36" height="24" rx="5" fill="#BE4035" stroke="#222521" stroke-width="2.8" />
+              <path d="M8 14 L24 27 L40 14" stroke="#FFFDF9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div>
+            <div class="s2-card-title" style="color: #a62b22">Private Whispers</div>
+            <div class="s2-card-desc">Secret one-on-one deals and side chats.</div>
+          </div>
+        </div>
+
+        <div id="s2-ch-3" class="s2-channel-card s2-channel-twist">
+          <div class="s2-icon-box" style="background: #fff4d6">
+            <svg width="60" height="60" viewBox="0 0 48 48" fill="none">
+              <rect x="8" y="8" width="32" height="32" rx="8" fill="#F7D774" stroke="#222521" stroke-width="2.8" />
+              <circle cx="24" cy="21" r="6" fill="#9C5712" stroke="#222521" stroke-width="2.4" />
+              <path d="M21 26 L19 35 L29 35 L27 26 Z" fill="#9C5712" stroke="#222521" stroke-width="2.4" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div>
+            <div class="s2-card-title" style="color: #8c4a0a">
+              <span>Secret Goals</span>
+              <span class="s2-twist-pill">THE TWIST</span>
+            </div>
+            <div class="s2-card-desc">Each player gets a hidden bonus objective nobody else can see.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2B: Laws & Transfers (16.6s - 34.6s) -->
+    <div id="s2-phase-b" class="s2-phase" data-hold>
+      <div id="s2-hdr-b" class="s2-header-wrap">
+        <div class="s2-kicker">EVERY TEN TURNS</div>
+        <div class="s2-headline">LAWS, WHISTLEBLOWING &amp; TRANSFERS</div>
+        <div class="s2-sub">The five players vote on taxes, catch cheaters, and move cash privately.</div>
+      </div>
+
+      <div class="s2-laws-grid">
+        <div id="s2-law-1" class="s2-law-card" style="border-color: #265970">
+          <div class="s2-law-badge" style="background: #265970">TAX LAWS</div>
+          <svg width="144" height="114" viewBox="0 0 160 128" fill="none">
+            <rect x="16" y="16" width="128" height="94" rx="20" fill="#E8F3F8" stroke="#265970" stroke-width="4" />
+            <path d="M46 64 Q72 40 98 64 Q72 88 46 64 Z" fill="#4D9AB8" stroke="#222521" stroke-width="3.2" />
+            <path d="M48 64 L30 50 L30 78 Z" fill="#4D9AB8" stroke="#222521" stroke-width="3.2" />
+            <circle cx="116" cy="64" r="22" fill="#FFF4D6" stroke="#9C5712" stroke-width="3.5" />
+            <text x="116" y="75" text-anchor="middle" font-family="Outfit, sans-serif" font-size="34" font-weight="900" fill="#8C4A0A">$</text>
+          </svg>
+          <div class="s2-law-title" style="color: #265970">Regular Tax vs. Wealth Tax</div>
+          <div class="s2-law-desc">Tax fish to fund audits, or tax rich workshops to share money equally.</div>
+          <div class="s2-law-foot" style="background: #e8f3f8; border-color: #265970; color: #1d4a5e">Voted on every 10 turns</div>
+        </div>
+
+        <div id="s2-law-2" class="s2-law-card" style="border-color: #a62b22">
+          <div class="s2-law-badge" style="background: #a62b22">ENFORCEMENT</div>
+          <svg width="144" height="114" viewBox="0 0 160 128" fill="none">
+            <circle cx="72" cy="70" r="36" fill="#FFF0EE" stroke="#A62B22" stroke-width="4.5" />
+            <path d="M72 40 L124 40 L124 58 L104 66 Q98 98 72 104 Q40 104 38 70 Q38 40 72 40 Z" fill="#F7D774" stroke="#222521" stroke-width="4" stroke-linejoin="round" />
+            <circle cx="72" cy="72" r="14" fill="#A62B22" stroke="#222521" stroke-width="3" />
+            <path d="M132 34 L146 24 M134 50 L150 50 M132 66 L146 76" stroke="#A62B22" stroke-width="4.5" stroke-linecap="round" />
+          </svg>
+          <div class="s2-law-title" style="color: #a62b22">Whistleblowing</div>
+          <div class="s2-law-desc">Pay $15 to expose a cheater and pocket their $80 fine.</div>
+          <div class="s2-law-foot" style="background: #fff0ee; border-color: #a62b22; color: #a62b22">Pay $15 · Win $80 bounty</div>
+        </div>
+
+        <div id="s2-law-3" class="s2-law-card" style="border-color: #2f6b49">
+          <div class="s2-law-badge" style="background: #2f6b49">ANY TIME</div>
+          <svg width="144" height="114" viewBox="0 0 160 128" fill="none">
+            <rect x="20" y="24" width="120" height="80" rx="20" fill="#EEF8F1" stroke="#2F6B49" stroke-width="4" />
+            <circle cx="56" cy="64" r="22" fill="#F7D774" stroke="#222521" stroke-width="3.5" />
+            <text x="56" y="75" text-anchor="middle" font-family="Outfit, sans-serif" font-size="34" font-weight="900" fill="#222521">$</text>
+            <path d="M86 64 L118 64 M108 52 L122 64 L108 76" stroke="#24573B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <div class="s2-law-title" style="color: #24573b">Private Transfers</div>
+          <div class="s2-law-desc">Send money quietly to any other player at any time.</div>
+          <div class="s2-law-foot" style="background: #eef8f1; border-color: #2f6b49; color: #24573b">Direct player-to-player cash</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      gsap.set("#s2-phase-a", { opacity: 1, y: 0 });
+      gsap.set("#s2-phase-b", { opacity: 0, y: 18 });
+      gsap.set("#s2-hdr-a", { opacity: 0, y: -16 });
+      gsap.set(["#s2-ch-1", "#s2-ch-2", "#s2-ch-3"], { opacity: 0, y: 24 });
+      gsap.set(["#s2-law-1", "#s2-law-2", "#s2-law-3"], { opacity: 0, y: 26 });
+
+      // Phase 2A (0.0s - 16.0s): Communication + Secret Goals
+      tl.to("#s2-hdr-a", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 0.15);
+      tl.to("#s2-ch-1", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 1.8);
+      tl.to("#s2-ch-2", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 4.5);
+      tl.to("#s2-ch-3", { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, 8.6);
+      tl.to("#s2-ch-3", { scale: 1.02, duration: 0.45, yoyo: true, repeat: 1, ease: "sine.inOut" }, 11.4);
+
+      // Calm fade between Phase 2A and Phase 2B
+      tl.to("#s2-phase-a", { opacity: 0, y: -18, duration: 0.5, ease: "power2.inOut" }, 15.95);
+      tl.to("#s2-phase-b", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 16.55);
+
+      // Phase 2B (16.6s - 34.6s): Laws, Whistleblowing, Private Transfers
+      tl.to("#s2-law-1", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 19.0);
+      tl.to("#s2-law-2", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 23.4);
+      tl.to("#s2-law-3", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 29.4);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-setup-rules"] = tl;
+    })();
+  </script>
+</template>

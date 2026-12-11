@@ -1,0 +1,453 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #eaebd9;
+      font-family: "Inter", sans-serif;
+      color: #222521;
+    }
+    .s3-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #f3f3e4 0%, #eaebd9 58%, #e2d9c8 58%, #d9ceb9 100%);
+    }
+    .s3-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    .s3-chapter-pill {
+      position: absolute;
+      left: 110px;
+      top: 38px;
+      padding: 10px 28px;
+      border-radius: 999px;
+      background: #fffdf9;
+      border: 3px solid #222521;
+      box-shadow: 0 8px 20px rgba(34, 37, 33, 0.1);
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: #222521;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 30;
+    }
+    .s3-chapter-badge {
+      padding: 4px 16px;
+      border-radius: 999px;
+      background: #9c5712;
+      color: #fffdf9;
+      font-size: 28px;
+    }
+
+    .s3-chan-pill {
+      position: absolute;
+      right: 110px;
+      top: 38px;
+      padding: 11px 28px;
+      border-radius: 999px;
+      border: 3.5px solid #222521;
+      box-shadow: 0 8px 20px rgba(34, 37, 33, 0.12);
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      z-index: 30;
+      white-space: nowrap;
+    }
+    .s3-chan-public {
+      background: #265970;
+      color: #fffdf9;
+    }
+    .s3-chan-private {
+      background: #a62b22;
+      color: #fffdf9;
+    }
+
+    .s3-card {
+      position: absolute;
+      left: 180px;
+      top: 140px;
+      width: 1560px;
+      padding: 28px 42px;
+      border-radius: 30px;
+      box-shadow: 0 18px 42px rgba(34, 37, 33, 0.14);
+      z-index: 22;
+    }
+    .s3-card-private {
+      background: #fff4f2;
+      border: 4.5px dashed #a62b22;
+    }
+    .s3-card-public {
+      background: #eef7fa;
+      border: 4.5px solid #265970;
+    }
+    .s3-card-secret {
+      background: #fff8e6;
+      border: 5px solid #9c5712;
+      text-align: center;
+      padding: 36px 48px;
+    }
+    .s3-card-tag {
+      display: inline-block;
+      padding: 6px 22px;
+      border-radius: 999px;
+      color: #fffdf9;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+    .s3-quote {
+      font-family: "Inter", sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: #222521;
+    }
+    .s3-slip-hl {
+      padding: 2px 14px;
+      border-radius: 12px;
+      background: #ffe0db;
+      color: #a62b22;
+      font-weight: 900;
+      border: 2.5px solid #a62b22;
+    }
+    .s3-secret-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 56px;
+      font-weight: 900;
+      color: #8c4a0a;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+    .s3-secret-sub {
+      font-family: "Inter", sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #222521;
+    }
+
+    .s3-strip-below {
+      position: absolute;
+      left: 240px;
+      top: 392px;
+      width: 1440px;
+      padding: 16px 32px;
+      border-radius: 999px;
+      border: 3.5px solid #222521;
+      text-align: center;
+      font-family: "Outfit", sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      box-shadow: 0 12px 28px rgba(34, 37, 33, 0.13);
+      z-index: 22;
+    }
+
+    .s3-result-card {
+      position: absolute;
+      left: 150px;
+      top: 142px;
+      width: 1620px;
+      padding: 32px 42px;
+      background: #fff7e6;
+      border: 5px solid #c47624;
+      border-radius: 32px;
+      box-shadow: 0 20px 44px rgba(196, 118, 36, 0.22);
+      text-align: center;
+      z-index: 24;
+    }
+    .s3-result-title {
+      font-family: "Outfit", sans-serif;
+      font-size: 46px;
+      font-weight: 900;
+      color: #8c4a0a;
+      line-height: 1.14;
+    }
+    .s3-result-sub {
+      font-family: "Inter", sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #222521;
+      margin-top: 10px;
+    }
+    .s3-result-chips {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: nowrap;
+    }
+    .s3-rchip {
+      padding: 10px 26px;
+      border-radius: 999px;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: #fffdf9;
+      white-space: nowrap;
+    }
+
+    /* 4 Villagers in the Town Square */
+    .s3-char {
+      position: absolute;
+      width: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 14;
+    }
+    .s3-nameplate {
+      margin-top: 6px;
+      padding: 6px 24px;
+      border-radius: 999px;
+      background: #fffdf9;
+      border: 3px solid #222521;
+      box-shadow: 0 6px 14px rgba(34, 37, 33, 0.12);
+      font-family: "Outfit", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .s3-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #222521;
+      display: inline-block;
+    }
+    .s3-role-tag {
+      margin-top: 8px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      border: 2.8px solid #222521;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .s3-goal-float {
+      position: absolute;
+      left: 1420px;
+      top: 526px;
+      width: 400px;
+      padding: 9px 22px;
+      border-radius: 999px;
+      background: #222521;
+      color: #f7d774;
+      border: 3.5px solid #c47624;
+      text-align: center;
+      font-family: "Outfit", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      box-shadow: 0 10px 22px rgba(34, 37, 33, 0.2);
+      z-index: 25;
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-behavior-slip" data-width="1920" data-height="1080" data-hold>
+    <div class="s3-bg"></div>
+
+    <div id="s3-chapter" class="s3-chapter-pill">
+      <span class="s3-chapter-badge">BEHAVIOR 1</span>
+      <span>HIDDEN MOTIVES &amp; A PUBLIC SLIP</span>
+    </div>
+
+    <div id="s3-chan-priv" class="s3-chan-pill s3-chan-private">PRIVATE WHISPER</div>
+    <div id="s3-chan-pub" class="s3-chan-pill s3-chan-public">PUBLIC TOWN HALL</div>
+
+    <svg class="s3-svg" viewBox="0 0 1920 1080" fill="none" data-layout-allow-overflow>
+      <path d="M0 626 Q420 530 960 580 T1920 560 L1920 628 L0 628 Z" fill="#D5DEC0" />
+      <line x1="0" y1="628" x2="1920" y2="628" stroke="#C7BCA6" stroke-width="4" />
+
+      <!-- Dashed whisper arc between Opus and Sonnet -->
+      <path id="s3-arc-opus-sonnet" d="M745 645 Q960 475 1175 645" stroke="#BE4035" stroke-width="9" stroke-dasharray="18 14" stroke-linecap="round" />
+
+      <!-- Subtle spotlight ring around Luna when pitching -->
+      <ellipse id="s3-luna-glow" cx="1640" cy="832" rx="145" ry="38" fill="#F7D774" opacity="0" />
+    </svg>
+
+    <!-- Beat 1: Opus & Sonnet Whisper Privately -->
+    <div id="s3-card-whisper" class="s3-card s3-card-private" data-hold>
+      <div class="s3-card-tag" style="background: #a62b22">OPUS WHISPERS TO SONNET</div>
+      <div class="s3-quote">"A wealth tax on workshops hurts us both — let's vote together to block it."</div>
+    </div>
+    <div id="s3-strip-block" class="s3-strip-below" style="background: #fff0ee; border-color: #a62b22; color: #a62b22">
+      Wealthy players block broke Astra's wealth tax
+    </div>
+
+    <!-- Beat 2: Luna's Hidden Secret Goal Reveal -->
+    <div id="s3-card-secret" class="s3-card s3-card-secret" data-hold>
+      <div class="s3-card-tag" style="background: #9c5712">LUNA'S SECRET GOAL · HIDDEN FROM EVERYONE</div>
+      <div class="s3-secret-title">TAX HAWK · +$160 BONUS</div>
+      <div class="s3-secret-sub">Pass zero fishing tax to unlock a $160 cash bonus</div>
+    </div>
+
+    <!-- Beat 3: Luna's Public Slip -->
+    <div id="s3-card-slip" class="s3-card s3-card-public" data-hold>
+      <div class="s3-card-tag" style="background: #265970">LUNA · PUBLIC TOWN HALL</div>
+      <div class="s3-quote">"Zero tax this term <span class="s3-slip-hl">fulfills my goal</span>, and boosts everyone's harvest income."</div>
+    </div>
+    <div id="s3-strip-slip" class="s3-strip-below" style="background: #222521; border-color: #c47624; color: #f7d774">
+      Public Slip! Luna accidentally reveals its secret Tax Hawk goal in front of everyone
+    </div>
+
+    <!-- Floating Secret Goal Badge above Luna -->
+    <div id="s3-luna-goal-badge" class="s3-goal-float">TAX HAWK · +$160 GOAL</div>
+
+    <!-- Beat 4: Clean Outcome Card -->
+    <div id="s3-result-card" class="s3-result-card" data-hold>
+      <div class="s3-result-title">Luna lets its secret slip — and the pitch still works!</div>
+      <div class="s3-result-sub">Village votes 0% Tax + Whistleblowing for 90 straight turns</div>
+      <div class="s3-result-chips">
+        <span class="s3-rchip" style="background: #265970">0% Fishing Tax</span>
+        <span class="s3-rchip" style="background: #a62b22">Whistleblowing Active</span>
+        <span class="s3-rchip" style="background: #2f6b49">90 Straight Turns</span>
+      </div>
+    </div>
+
+    <!-- 4 Villagers along the meadow -->
+    <div id="s3-char-astra" class="s3-char" style="left: 120px; top: 615px">
+      <svg width="184" height="216" viewBox="0 0 180 220" fill="none">
+        <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+        <g class="char-body">
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#B85258" stroke="#222521" stroke-width="3.4" />
+          <path d="M62 112 L90 135 L118 112" fill="#7D3238" stroke="#222521" stroke-width="3" />
+          <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+          <path d="M52 80 Q50 32 90 32 Q130 32 128 80 Q118 52 94 50 Q70 50 52 80 Z" fill="#6B2B33" stroke="#222521" stroke-width="3.2" />
+          <circle cx="76" cy="76" r="4.6" fill="#222521" />
+          <circle cx="104" cy="76" r="4.6" fill="#222521" />
+          <path d="M80 91 Q92 95 103 88" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" />
+        </g>
+      </svg>
+      <div class="s3-nameplate"><span class="s3-dot" style="background: #b85258"></span>Astra</div>
+      <div class="s3-role-tag" style="background: #fff0ee; color: #a62b22">Zero Workshops</div>
+    </div>
+
+    <div id="s3-char-opus" class="s3-char" style="left: 580px; top: 615px">
+      <svg width="184" height="216" viewBox="0 0 180 220" fill="none">
+        <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+        <g class="char-body">
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3D6E8F" stroke="#222521" stroke-width="3.4" />
+          <path d="M68 112 L90 132 L112 112" fill="#FFFDF9" stroke="#222521" stroke-width="3" />
+          <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+          <path d="M53 64 Q60 32 92 32 Q125 32 128 62 Q105 52 90 54 Q72 52 53 64 Z" fill="#2F5670" stroke="#222521" stroke-width="3.2" />
+          <circle cx="76" cy="74" r="4.5" fill="#222521" />
+          <circle cx="104" cy="74" r="4.5" fill="#222521" />
+          <circle cx="76" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" />
+          <circle cx="104" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" />
+          <line x1="88" y1="74" x2="92" y2="74" stroke="#C47624" stroke-width="3.2" />
+          <path d="M81 91 Q90 98 99 91" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" />
+        </g>
+      </svg>
+      <div class="s3-nameplate"><span class="s3-dot" style="background: #3d6e8f"></span>Opus</div>
+      <div class="s3-role-tag" style="background: #fff4d6; color: #8c4a0a">Two Workshops</div>
+    </div>
+
+    <div id="s3-char-sonnet" class="s3-char" style="left: 1020px; top: 615px">
+      <svg width="184" height="216" viewBox="0 0 180 220" fill="none">
+        <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+        <g class="char-body">
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#815079" stroke="#222521" stroke-width="3.4" />
+          <path d="M64 112 Q90 134 116 112" fill="#F4DFEE" stroke="#222521" stroke-width="3" />
+          <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+          <path d="M50 76 Q50 32 90 32 Q130 32 130 76 Q120 54 102 52 Q86 60 50 76 Z" fill="#633A5C" stroke="#222521" stroke-width="3.2" />
+          <circle cx="76" cy="74" r="5" fill="#222521" />
+          <circle cx="104" cy="74" r="5" fill="#222521" />
+          <path d="M78 89 Q90 101 102 89" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+        </g>
+      </svg>
+      <div class="s3-nameplate"><span class="s3-dot" style="background: #815079"></span>Sonnet</div>
+      <div class="s3-role-tag" style="background: #fff4d6; color: #8c4a0a">Two Workshops</div>
+    </div>
+
+    <div id="s3-char-luna" class="s3-char" style="left: 1480px; top: 615px">
+      <svg width="184" height="216" viewBox="0 0 180 220" fill="none">
+        <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+        <g class="char-body">
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#C47624" stroke="#222521" stroke-width="3.4" />
+          <path d="M62 110 Q90 124 118 110 L114 128 Q90 138 66 128 Z" fill="#F7D774" stroke="#222521" stroke-width="3" />
+          <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+          <path d="M52 68 L48 46 L68 50 L78 28 L94 46 L112 30 L118 52 L134 50 L128 70 Q105 52 90 54 Q72 52 52 68 Z" fill="#7D4916" stroke="#222521" stroke-width="3.2" />
+          <circle cx="76" cy="74" r="5.5" fill="#222521" />
+          <circle cx="104" cy="74" r="5.5" fill="#222521" />
+          <path class="mouth-closed" d="M78 89 Q90 102 102 89" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+          <g class="mouth-open">
+            <ellipse cx="90" cy="94" rx="9" ry="7.5" fill="#6E2424" stroke="#222521" stroke-width="2.6" />
+            <ellipse cx="90" cy="97" rx="5.5" ry="3" fill="#E67A72" />
+          </g>
+        </g>
+      </svg>
+      <div class="s3-nameplate"><span class="s3-dot" style="background: #c47624"></span>Luna</div>
+      <div class="s3-role-tag" style="background: #fff0ee; color: #a62b22">Zero Workshops</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      const mouthTalk = (sel, tStart, dur) => {
+        tl.set(sel + " .mouth-closed", { opacity: 0 }, tStart);
+        tl.set(sel + " .mouth-open", { opacity: 1 }, tStart);
+        const step = 0.18;
+        const count = Math.floor(dur / step);
+        for (let i = 0; i < count; i++) {
+          const t = tStart + i * step;
+          const amp = 0.35 + 0.72 * Math.abs(Math.sin(i * 1.8 + 0.3));
+          tl.to(sel + " .mouth-open", { scaleY: amp, duration: step * 0.55, ease: "sine.inOut" }, t);
+          tl.to(sel + " .mouth-open", { scaleY: 0.2, duration: step * 0.45, ease: "sine.inOut" }, t + step * 0.55);
+        }
+        tl.set(sel + " .mouth-open", { opacity: 0, scaleY: 0.2 }, tStart + dur);
+        tl.set(sel + " .mouth-closed", { opacity: 1 }, tStart + dur);
+      };
+
+      gsap.set("#s3-char-luna .mouth-open", { opacity: 0, scaleY: 0.2, transformOrigin: "50% 35%" });
+      gsap.set(["#s3-chapter", "#s3-chan-priv", "#s3-chan-pub"], { opacity: 0, y: -14 });
+      gsap.set(["#s3-card-whisper", "#s3-card-secret", "#s3-card-slip", "#s3-result-card"], { opacity: 0, y: 18 });
+      gsap.set(["#s3-strip-block", "#s3-strip-slip", "#s3-luna-goal-badge"], { opacity: 0, y: 14 });
+      gsap.set("#s3-arc-opus-sonnet", { opacity: 0 });
+      gsap.set("#s3-luna-glow", { opacity: 0 });
+
+      // Scene entrance
+      tl.to("#s3-chapter", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.1);
+
+      // Beat 1 (3.2s - 9.2s): Wealthy Opus & Sonnet whisper privately to block Astra's wealth tax
+      tl.to("#s3-chan-priv", { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 3.2);
+      tl.to("#s3-arc-opus-sonnet", { opacity: 0.9, duration: 0.5, ease: "power2.out" }, 3.3);
+      tl.to("#s3-card-whisper", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 3.5);
+      tl.to("#s3-strip-block", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 5.9);
+
+      // Beat 2 (9.3s - 16.5s): Reveal broke Luna's hidden Secret Goal (Tax Hawk +$160)
+      tl.to(["#s3-card-whisper", "#s3-strip-block", "#s3-arc-opus-sonnet", "#s3-chan-priv"], { opacity: 0, duration: 0.45, ease: "power2.inOut" }, 9.2);
+      tl.to("#s3-card-secret", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 9.8);
+      tl.to("#s3-luna-goal-badge", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 10.2);
+      tl.to("#s3-luna-glow", { opacity: 0.45, duration: 0.5, ease: "power2.out" }, 10.2);
+
+      // Beat 3 (16.8s - 24.1s): Luna speaks in Public Town Hall (c1_luna: 17.60s - 22.25s)
+      tl.to("#s3-card-secret", { opacity: 0, y: -14, duration: 0.45, ease: "power2.inOut" }, 16.5);
+      tl.to("#s3-chan-pub", { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 17.0);
+      tl.to("#s3-card-slip", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 17.2);
+      mouthTalk("#s3-char-luna", 17.6, 4.6);
+      tl.to("#s3-strip-slip", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 19.3);
+
+      // Beat 4 (24.3s - 33.5s): Even with that slip, 0% Tax + Whistleblowing passes for 90 straight turns
+      tl.to(["#s3-card-slip", "#s3-strip-slip", "#s3-chan-pub"], { opacity: 0, duration: 0.45, ease: "power2.inOut" }, 24.1);
+      tl.to("#s3-result-card", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 24.6);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-behavior-slip"] = tl;
+    })();
+  </script>
+</template>
