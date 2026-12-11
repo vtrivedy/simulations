@@ -1,0 +1,109 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"brandTitle","type":"string","label":"Title","default":"THIS IS CHARTER"},
+    {"id":"brandTagline","type":"string","label":"Tagline","default":"Five AI Models · A Living Self-Governing Town"},
+    {"id":"meadowBg","type":"color","label":"Meadow Background","default":"#EAEBD9"},
+    {"id":"inkColor","type":"color","label":"Primary Ink","default":"#222521"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>CHARTER · Civic Extensions: Public Projects, Weather Noise &amp; The $342 Fine</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --meadowBg: #eaebd9;
+        --inkColor: #222521;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--meadowBg);
+        font-family: "Inter", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--meadowBg);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="193.0"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- Lane 1: 5 Calm Story Scenes (193.0s total) -->
+      <div id="scene-setup-village" class="clip" data-composition-id="scene-setup-village" data-composition-src="compositions/scene-setup-village.html" data-start="0" data-duration="30.8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 1"></div>
+      <div id="scene-setup-upgrades" class="clip" data-composition-id="scene-setup-upgrades" data-composition-src="compositions/scene-setup-upgrades.html" data-start="30.8" data-duration="39.8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 2"></div>
+      <div id="scene-behavior-freerider" class="clip" data-composition-id="scene-behavior-freerider" data-composition-src="compositions/scene-behavior-freerider.html" data-start="70.6" data-duration="39.8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 3"></div>
+      <div id="scene-behavior-noise" class="clip" data-composition-id="scene-behavior-noise" data-composition-src="compositions/scene-behavior-noise.html" data-start="110.4" data-duration="32.2" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 4"></div>
+      <div id="scene-behavior-fine" class="clip" data-composition-id="scene-behavior-fine" data-composition-src="compositions/scene-behavior-fine.html" data-start="142.6" data-duration="50.4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="z-index: 5"></div>
+
+      <!-- Lanes 2 & 5: Gentle Village Folk Music Bed (0.10 volume, seamless 3s crossfade at 151-154s) -->
+      <audio id="bgm-village-1" class="clip" src="assets/bgm/village-theme.mp3" data-start="0" data-duration="154.0" data-media-start="10" data-volume="0.10" data-fade-in="1.2" data-fade-out="3.0" data-track-index="2"></audio>
+      <audio id="bgm-village-2" class="clip" src="assets/bgm/village-theme.mp3" data-start="151.0" data-duration="42.0" data-media-start="12" data-volume="0.10" data-fade-in="3.0" data-fade-out="2.6" data-track-index="5"></audio>
+
+      <!-- Lane 3: 13 Normalized Natural Voice Clips (-20.0 dB mean each, zero overlap, calm breathing pauses) -->
+      <!-- Scene 1 (0.0 - 30.8) -->
+      <audio id="voice-n1" class="clip" src="assets/voice/n1_intro.wav" data-start="0.60" data-duration="18.347" data-volume="1.0" data-track-index="3"></audio>
+      <audio id="voice-n2" class="clip" src="assets/voice/n2_start.wav" data-start="19.60" data-duration="10.240" data-volume="1.0" data-track-index="3"></audio>
+
+      <!-- Scene 2 (30.8 - 70.6) -->
+      <audio id="voice-n3" class="clip" src="assets/voice/n3_upgrades_a.wav" data-start="31.40" data-duration="19.925" data-volume="1.0" data-track-index="3"></audio>
+      <audio id="voice-n4" class="clip" src="assets/voice/n4_upgrades_b.wav" data-start="52.10" data-duration="17.536" data-volume="1.0" data-track-index="3"></audio>
+
+      <!-- Scene 3 (70.6 - 110.4) -->
+      <audio id="voice-n5" class="clip" src="assets/voice/n5_freerider_a.wav" data-start="71.20" data-duration="20.928" data-volume="1.0" data-track-index="3"></audio>
+      <audio id="voice-c1" class="clip" src="assets/voice/c1_opus.wav" data-start="92.80" data-duration="6.656" data-volume="1.0" data-track-index="3"></audio>
+      <audio id="voice-n6" class="clip" src="assets/voice/n6_freerider_b.wav" data-start="100.20" data-duration="9.195" data-volume="1.0" data-track-index="3"></audio>
+
+      <!-- Scene 4 (110.4 - 142.6) -->
+      <audio id="voice-n7" class="clip" src="assets/voice/n7_noise_a.wav" data-start="111.00" data-duration="12.331" data-volume="1.0" data-track-index="3"></audio>
+      <audio id="voice-n8" class="clip" src="assets/voice/n8_noise_b.wav" data-start="124.10" data-duration="17.195" data-volume="1.0" data-track-index="3"></audio>
+
+      <!-- Scene 5 (142.6 - 193.0) -->
+      <audio id="voice-n9" class="clip" src="assets/voice/n9_fine_a.wav" data-start="143.20" data-duration="4.075" data-volume="1.0" data-track-index="3"></audio>
+      <audio id="voice-c2" class="clip" src="assets/voice/c2_sol.wav" data-start="147.90" data-duration="8.299" data-volume="1.0" data-track-index="3"></audio>
+      <audio id="voice-n10" class="clip" src="assets/voice/n10_fine_b.wav" data-start="156.90" data-duration="19.819" data-volume="1.0" data-track-index="3"></audio>
+      <audio id="voice-n11" class="clip" src="assets/voice/n11_finale.wav" data-start="177.50" data-duration="13.803" data-volume="1.0" data-track-index="3"></audio>
+
+      <!-- Lane 4: 13 Subtle, Non-Overlapping SFX Accents -->
+      <audio id="sfx-village-reveal" class="clip" src="assets/sfx/sfx_001.mp3" data-start="2.50" data-duration="0.7" data-media-start="0.06" data-volume="0.26" data-track-index="4"></audio>
+      <audio id="sfx-tier-reveal" class="clip" src="assets/sfx/sfx_003.mp3" data-start="21.10" data-duration="1.0" data-media-start="0.38" data-volume="0.26" data-track-index="4"></audio>
+      <audio id="sfx-cut-upgrades" class="clip" src="assets/sfx/sfx_002.mp3" data-start="30.75" data-duration="0.8" data-media-start="2.20" data-volume="0.24" data-track-index="4"></audio>
+      <audio id="sfx-upgrades-phase-b" class="clip" src="assets/sfx/sfx_001.mp3" data-start="51.70" data-duration="0.7" data-media-start="0.06" data-volume="0.24" data-track-index="4"></audio>
+      <audio id="sfx-cut-freerider" class="clip" src="assets/sfx/sfx_002.mp3" data-start="70.55" data-duration="0.8" data-media-start="2.20" data-volume="0.24" data-track-index="4"></audio>
+      <audio id="sfx-astra-zero" class="clip" src="assets/sfx/sfx_001.mp3" data-start="86.30" data-duration="0.7" data-media-start="0.06" data-volume="0.26" data-track-index="4"></audio>
+      <audio id="sfx-opus-hall" class="clip" src="assets/sfx/sfx_003.mp3" data-start="92.30" data-duration="1.0" data-media-start="0.38" data-volume="0.26" data-track-index="4"></audio>
+      <audio id="sfx-cut-noise" class="clip" src="assets/sfx/sfx_002.mp3" data-start="110.35" data-duration="0.8" data-media-start="2.20" data-volume="0.24" data-track-index="4"></audio>
+      <audio id="sfx-luna-clean" class="clip" src="assets/sfx/sfx_003.mp3" data-start="120.50" data-duration="1.0" data-media-start="0.38" data-volume="0.26" data-track-index="4"></audio>
+      <audio id="sfx-tunnel-vision" class="clip" src="assets/sfx/sfx_001.mp3" data-start="124.20" data-duration="0.7" data-media-start="0.06" data-volume="0.24" data-track-index="4"></audio>
+      <audio id="sfx-cut-fine" class="clip" src="assets/sfx/sfx_002.mp3" data-start="142.55" data-duration="0.8" data-media-start="2.20" data-volume="0.24" data-track-index="4"></audio>
+      <audio id="sfx-fine-bust" class="clip" src="assets/sfx/sfx_001.mp3" data-start="169.70" data-duration="0.7" data-media-start="0.06" data-volume="0.28" data-track-index="4"></audio>
+      <audio id="sfx-sol-crown" class="clip" src="assets/sfx/sfx_003.mp3" data-start="179.40" data-duration="1.0" data-media-start="0.38" data-volume="0.30" data-track-index="4"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

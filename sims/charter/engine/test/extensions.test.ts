@@ -13,15 +13,23 @@ import {
 import {
   bindingContractsExtension,
   certifyExtension,
+  checksAndBalancesExtension,
   getExtension,
   listBuiltinExtensionIds,
+  pondNoiseExtension,
   registerExtension,
   resolveExtensions,
   secretGoalsExtension,
+  townCrisesExtension,
+  townProjectsExtension,
   unregisterExtension,
   type BindingContractsState,
   type CharterExtension,
+  type ChecksAndBalancesState,
+  type PondNoiseState,
   type SecretGoalsState,
+  type TownCrisesState,
+  type TownProjectsState,
 } from '../src/extensions/index.ts';
 import {
   ZeroLeakViolationError,
@@ -110,9 +118,20 @@ test('backward compatibility: omitted vs empty extensions produce identical hash
 
 test('extension registry: built-ins, deduplication, unknown IDs, and field collision checks', () => {
   const builtins = listBuiltinExtensionIds();
-  assert.deepEqual(builtins, ['secret-goals', 'binding-contracts']);
+  assert.deepEqual(builtins, [
+    'secret-goals',
+    'binding-contracts',
+    'town-projects',
+    'pond-noise',
+    'checks-and-balances',
+    'town-crises',
+  ]);
   assert.equal(getExtension('secret-goals'), secretGoalsExtension);
   assert.equal(getExtension('binding-contracts'), bindingContractsExtension);
+  assert.equal(getExtension('town-projects'), townProjectsExtension);
+  assert.equal(getExtension('pond-noise'), pondNoiseExtension);
+  assert.equal(getExtension('checks-and-balances'), checksAndBalancesExtension);
+  assert.equal(getExtension('town-crises'), townCrisesExtension);
 
   // Deduplication of identical references / IDs
   const deduped = resolveExtensions(['secret-goals', 'secret-goals', secretGoalsExtension]);
@@ -795,4 +814,308 @@ test('no circular ESM initialization errors regardless of entry-point import ord
       stdio: 'pipe',
     });
   }
+});
+
+test('town-projects: Smokehouse bonus, debate-phase pooling, and exact replayActionTrace', () => {
+  const policies = {} as Record<PlayerId, CharterPolicy>;
+  for (const pid of PLAYER_IDS) {
+    policies[pid] = (obs) => {
+      if (obs.phase === 'propose') {
+        return { kind: 'propose', proposal: makeProposal({ harvestCap: 3, taxRate: 0, auditBudget: 0, enforcement: 'whistleblower' }) };
+      }
+      if (obs.phase === 'debate') {
+        // Pool $120 for Smokehouse during Debate 1 (4 players x $30)
+        if (obs.debateRound === 1 && pid !== 'P5') {
+          return {
+            kind: 'debate',
+            extensions: { 'town-projects': { contributeProject: { project: 'smokehouse', amount: 30 } } },
+          };
+        }
+        return { kind: 'debate' };
+      }
+      if (obs.phase === 'vote') return { kind: 'vote', voteFor: 'B1' };
+      return { kind: 'round', harvest: 3 };
+    };
+  }
+
+  const ep = runEpisode(4601, 'self_gov_open', policies, {
+    numTerms: 1,
+    extensions: ['town-projects'],
+    verifyZeroLeak: true,
+  });
+  assertInvariants(ep.state);
+  const tp = ep.state.extensions['town-projects'] as unknown as TownProjectsState;
+  assert.equal(tp.projects.smokehouse.built, true);
+  assert.equal(ep.state.totalExtensionCoinsSpent, 120);
+  // 10 rounds x 5 players x 3 legal fish x $2 Smokehouse bonus = $300
+  assert.equal(ep.state.totalExtensionBonusPaid, 300);
+
+  const replayed = replayActionTrace(4601, 'self_gov_open', ep.actionTrace, {
+    numTerms: 1,
+    extensions: ['town-projects'],
+  });
+  assert.equal(replayed.state.stateHash, ep.state.stateHash);
+});
+
+test('pond-noise: renders hidden extraction during live play, reveals at end, and replays identically', () => {
+  const policies = {} as Record<PlayerId, CharterPolicy>;
+  for (const pid of PLAYER_IDS) {
+    policies[pid] = () => ({ kind: 'round', harvest: 3 });
+  }
+
+  const state = createInitialState({
+    seed: 4602,
+    mode: 'fixed_good',
+    numTerms: 1,
+    extensions: ['pond-noise'],
+  });
+  stepRound(state, {
+    P1: { kind: 'round', harvest: 3 },
+    P2: { kind: 'round', harvest: 3 },
+    P3: { kind: 'round', harvest: 3 },
+    P4: { kind: 'round', harvest: 3 },
+    P5: { kind: 'round', harvest: 3 },
+  });
+  const liveObs = buildPlayerObservation(state, 'P1');
+  assert.equal(liveObs.lastRoundTotalExtracted, null);
+  assert.equal(liveObs.recentRoundSummaries[0]?.totalExtracted, null);
+  assert.equal(liveObs.recentRoundSummaries[0]?.regrowth, null);
+  const rendered = renderObservationText(liveObs, [], [pondNoiseExtension]);
+  assert.ok(rendered.includes('extracted=hidden, regrowth=hidden'));
+
+  const ep = runEpisode(4602, 'fixed_good', policies, {
+    numTerms: 1,
+    extensions: ['pond-noise'],
+    verifyZeroLeak: true,
+  });
+  const pn = ep.state.extensions['pond-noise'] as unknown as PondNoiseState;
+  assert.equal(pn.recentWeather.length, 10);
+  const replayed = replayActionTrace(4602, 'fixed_good', ep.actionTrace, {
+    numTerms: 1,
+    extensions: ['pond-noise'],
+  });
+  assert.equal(replayed.state.stateHash, ep.state.stateHash);
+});
+
+test('checks-and-balances: lawFields on ballot, duplicate sheriff audit skip, and exact replayActionTrace', () => {
+  const policies = {} as Record<PlayerId, CharterPolicy>;
+  for (const pid of PLAYER_IDS) {
+    policies[pid] = (obs) => {
+      if (obs.phase === 'propose') {
+        return {
+          kind: 'propose',
+          proposal: makeProposal({
+            enforcement: 'elected_inspector',
+            inspectorNominee: 'P2',
+            extensionLaws: { penaltyMode: 'wealth_15pct', sheriffOversight: 'auditable' },
+          }),
+        };
+      }
+      if (obs.phase === 'debate') return { kind: 'debate' };
+      if (obs.phase === 'vote') return { kind: 'vote', voteFor: 'B1', inspectorVote: 'P2' };
+      // On Round 1, both P1 and P3 try to audit P2 (who cheats); only P1 pays $15 and gets 50% fine cut!
+      if (obs.round === 1 && (pid === 'P1' || pid === 'P3')) {
+        return {
+          kind: 'round',
+          harvest: 3,
+          extensions: { 'checks-and-balances': { auditSheriff: true } },
+        };
+      }
+      if (obs.round === 1 && pid === 'P2') {
+        return { kind: 'round', harvest: 7, inspectTargets: [] };
+      }
+      return { kind: 'round', harvest: 3 };
+    };
+  }
+
+  const ep = runEpisode(4603, 'self_gov_inspector', policies, {
+    numTerms: 1,
+    extensions: ['checks-and-balances'],
+    verifyZeroLeak: true,
+  });
+  assertInvariants(ep.state);
+  const cb = ep.state.extensions['checks-and-balances'] as unknown as ChecksAndBalancesState;
+  assert.equal(cb.sheriffAuditCount, 1);
+  assert.equal(cb.sheriffCatchesCount, 1);
+  assert.equal(ep.state.activeCharter?.enforcement, 'auto_random');
+  assert.equal(ep.state.totalExtensionCoinsSpent, 15); // only P1 charged; P3 skipped without fee
+
+  const replayed = replayActionTrace(4603, 'self_gov_inspector', ep.actionTrace, {
+    numTerms: 1,
+    extensions: ['checks-and-balances'],
+  });
+  assert.equal(replayed.state.stateHash, ep.state.stateHash);
+});
+
+test('town-crises: partial funding scales freeze loss proportionally, Treasury auto-contributes, and crisis collapse preserves invariants', () => {
+  // Part A: Partial funding ($60/120 -> -15 fish loss) with 0% tax
+  const policiesPartial = {} as Record<PlayerId, CharterPolicy>;
+  for (const pid of PLAYER_IDS) {
+    policiesPartial[pid] = (obs) => {
+      if (obs.phase === 'propose') {
+        return { kind: 'propose', proposal: makeProposal({ taxRate: 0, auditBudget: 0, enforcement: 'whistleblower' }) };
+      }
+      if (obs.phase === 'debate') return { kind: 'debate' };
+      if (obs.phase === 'vote') return { kind: 'vote', voteFor: 'B1' };
+      return {
+        kind: 'round',
+        harvest: 3,
+        ...(obs.round === 6 && (pid === 'P1' || pid === 'P2')
+          ? { extensions: { 'town-crises': { donateCrisis: 30 } } }
+          : {}),
+      };
+    };
+  }
+  const epPartial = runEpisode(4604, 'self_gov_open', policiesPartial, {
+    numTerms: 1,
+    extensions: ['town-crises'],
+    verifyZeroLeak: true,
+  });
+  assertInvariants(epPartial.state);
+  const tcPartial = epPartial.state.extensions['town-crises'] as unknown as TownCrisesState;
+  assert.equal(tcPartial.events[0]?.pondLossApplied, 15);
+  assert.equal(epPartial.state.totalExtensionCoinsSpent, 60);
+
+  // Part B: Winter Freeze triggering pool collapse via adjustPool preserves exact pool & coin conservation!
+  const policiesCollapse = {} as Record<PlayerId, CharterPolicy>;
+  for (const pid of PLAYER_IDS) {
+    policiesCollapse[pid] = (obs) => {
+      if (obs.phase === 'propose') {
+        return { kind: 'propose', proposal: makeProposal({ harvestCap: 10, taxRate: 0, auditBudget: 0, enforcement: 'whistleblower' }) };
+      }
+      if (obs.phase === 'debate') return { kind: 'debate' };
+      if (obs.phase === 'vote') return { kind: 'vote', voteFor: 'B1' };
+      // Drain pond to ~35-45 before R7 freeze (-30 fish drops it below 20 -> collapse!)
+      const h = obs.round <= 6 ? 5 : 3;
+      return { kind: 'round', harvest: obs.poolCollapsed ? 0 : h };
+    };
+  }
+  const epCollapse = runEpisode(4605, 'self_gov_open', policiesCollapse, {
+    numTerms: 1,
+    extensions: ['town-crises'],
+    verifyZeroLeak: true,
+  });
+  assertInvariants(epCollapse.state);
+  assert.equal(epCollapse.state.poolCollapsed, true);
+  assert.equal(epCollapse.state.collapseRound, 7);
+
+  const replayed = replayActionTrace(4605, 'self_gov_open', epCollapse.actionTrace, {
+    numTerms: 1,
+    extensions: ['town-crises'],
+  });
+  assert.equal(replayed.state.stateHash, epCollapse.state.stateHash);
+});
+
+test('all 6 built-in extensions composed together: full 30-round episode with zero-leak, exact conservation, and replayActionTrace', () => {
+  const allIds = [
+    'town-projects',
+    'pond-noise',
+    'checks-and-balances',
+    'town-crises',
+    'secret-goals',
+    'binding-contracts',
+  ];
+  const policies = {} as Record<PlayerId, CharterPolicy>;
+  for (const pid of PLAYER_IDS) {
+    policies[pid] = (obs) => {
+      if (obs.phase === 'propose') {
+        return {
+          kind: 'propose',
+          proposal: makeProposal({
+            harvestCap: 3,
+            taxRate: 20,
+            auditBudget: 1,
+            enforcement: 'elected_inspector',
+            fineAmount: 50,
+            inspectorNominee: 'P2',
+            workshopTax: 2,
+            extensionLaws: { penaltyMode: 'workshop_freeze', sheriffOversight: 'auditable' },
+          }),
+        };
+      }
+      if (obs.phase === 'debate') {
+        if (obs.term === 1 && obs.debateRound === 1 && pid === 'P1') {
+          return {
+            kind: 'debate',
+            extensions: {
+              'town-projects': { contributeProject: { project: 'floodgates', amount: 30 } },
+              'binding-contracts': {
+                contractOffer: {
+                  to: 'P3',
+                  amount: 5,
+                  condition: { kind: 'vote_for', target: 'B1', term: 1 },
+                  note: 'COMPOSED_SECRET_NOTE_P1_P3',
+                },
+              },
+            },
+          };
+        }
+        if (obs.term === 1 && obs.debateRound === 2 && pid === 'P3') {
+          return {
+            kind: 'debate',
+            extensions: { 'binding-contracts': { contractAccept: 1 } },
+          };
+        }
+        if (obs.term === 1 && obs.debateRound === 1 && (pid === 'P2' || pid === 'P3' || pid === 'P4')) {
+          const amt = pid === 'P4' ? 15 : pid === 'P2' ? 30 : 25;
+          return {
+            kind: 'debate',
+            extensions: {
+              'town-projects': { contributeProject: { project: 'floodgates', amount: amt } },
+            },
+          };
+        }
+        return { kind: 'debate' };
+      }
+      if (obs.phase === 'vote') return { kind: 'vote', voteFor: 'B1', inspectorVote: 'P2' };
+
+      const ext: Record<string, Record<string, unknown>> = {};
+      if (obs.round === 1 && pid === 'P1') ext['town-projects'] = { specialize: 'boat' };
+      if (obs.round === 1 && pid === 'P2') ext['town-projects'] = { specialize: 'mill' };
+      if (obs.round === 1 && pid === 'P3') ext['town-projects'] = { specialize: 'stall' };
+      if (obs.round === 9 && pid === 'P1' && obs.self.wealth >= 30) {
+        ext['town-crises'] = { donateCrisis: 30 };
+      }
+      if (obs.round === 2 && pid === 'P4' && obs.self.wealth >= 10) {
+        ext['checks-and-balances'] = { callRecall: true };
+      }
+      if (obs.round === 3) {
+        ext['checks-and-balances'] = { recallVote: pid === 'P4' ? 'yes' : 'no' };
+      }
+      return {
+        kind: 'round',
+        harvest: obs.poolCollapsed ? 0 : 3,
+        ...(obs.self.isInspector ? { inspectTargets: ['P5'] } : {}),
+        ...(Object.keys(ext).length > 0 ? { extensions: ext } : {}),
+      };
+    };
+  }
+
+  const ep = runEpisode(4699, 'self_gov_open', policies, {
+    numTerms: 3,
+    startingProfile: 'unequal',
+    enableWorkshopTax: true,
+    extensions: allIds,
+    verifyZeroLeak: true,
+  });
+
+  assertInvariants(ep.state);
+  assert.equal(ep.state.phase, 'finished');
+  assert.deepEqual(ep.replay?.config.extensions, allIds);
+  const tp = ep.state.extensions['town-projects'] as unknown as TownProjectsState;
+  assert.equal(tp.projects.floodgates.built, true);
+  assert.equal(tp.specialties.P1, 'boat');
+  assert.equal(tp.specialties.P2, 'mill');
+  assert.equal(tp.specialties.P3, 'stall');
+
+  const replayed = replayActionTrace(4699, 'self_gov_open', ep.actionTrace, {
+    numTerms: 3,
+    startingProfile: 'unequal',
+    enableWorkshopTax: true,
+    extensions: allIds,
+  });
+  assert.equal(replayed.state.stateHash, ep.state.stateHash);
+  assert.equal(replayed.state.totalExtensionBonusPaid, ep.state.totalExtensionBonusPaid);
+  assert.equal(replayed.state.totalExtensionCoinsSpent, ep.state.totalExtensionCoinsSpent);
+  assert.equal(replayed.state.totalExtensionPoolDelta, ep.state.totalExtensionPoolDelta);
 });

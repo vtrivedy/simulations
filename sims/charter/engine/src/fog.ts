@@ -263,6 +263,15 @@ export function buildPlayerObservation(state: GameState, viewer: PlayerId): Play
         finalExt[ext.id] = structuredClone(extSlices[ext.id]?.public ?? {});
       }
       obs.finalSummary.extensions = finalExt;
+    } else if (!done) {
+      for (const ext of activeExts) {
+        ext.maskObservation?.({
+          state,
+          extState: state.extensions[ext.id],
+          viewer,
+          obs,
+        });
+      }
     }
   }
 

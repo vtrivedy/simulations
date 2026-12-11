@@ -1,0 +1,330 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #eaebd9; font-family: "Inter", sans-serif; color: #222521; }
+    .s5-bg { position: absolute; inset: 0; background: radial-gradient(circle at 46% 42%, #f6f6e9 0%, #eaebd9 56%, #dde1c8 100%); }
+    .s5-phase { position: absolute; inset: 0; z-index: 12; }
+    .s5-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+    .s5-chapter-pill { position: absolute; left: 110px; top: 42px; padding: 10px 28px; border-radius: 999px; background: #fffdf9; border: 3px solid #222521; box-shadow: 0 8px 20px rgba(34, 37, 33, 0.1); font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 800; color: #222521; display: flex; align-items: center; gap: 14px; z-index: 30; white-space: nowrap; }
+    .s5-chapter-badge { padding: 4px 16px; border-radius: 999px; background: #a62b22; color: #fffdf9; font-size: 28px; }
+    .s5-right-pill { position: absolute; right: 110px; top: 42px; padding: 11px 28px; border-radius: 999px; border: 3.5px solid #222521; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; z-index: 30; white-space: nowrap; }
+
+    /* Phase 5A-1: Sol Re-Elected as Sheriff */
+    .s5-quote-card { position: absolute; left: 110px; top: 132px; width: 1700px; padding: 30px 44px; background: #eef8f1; border: 4.5px solid #2f6b49; border-radius: 32px; box-shadow: 0 20px 44px rgba(34, 37, 33, 0.13); z-index: 22; }
+    .s5-tag { display: inline-block; padding: 6px 22px; border-radius: 999px; color: #fffdf9; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; margin-bottom: 14px; }
+    .s5-quote { font-family: "Inter", sans-serif; font-size: 38px; font-weight: 700; line-height: 1.34; color: #222521; }
+
+    .s5-stage-char { position: absolute; width: 380px; display: flex; flex-direction: column; align-items: center; z-index: 16; }
+    .s5-nameplate { margin-top: 8px; padding: 7px 26px; border-radius: 999px; background: #fffdf9; border: 3px solid #222521; font-family: "Outfit", sans-serif; font-size: 30px; font-weight: 800; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .s5-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #222521; display: inline-block; }
+
+    .s5-rotate-card { position: absolute; left: 680px; top: 446px; width: 1130px; padding: 34px 42px; background: #fffdf9; border: 4.5px solid #2f6b49; border-radius: 32px; box-shadow: 0 20px 44px rgba(47, 107, 73, 0.14); z-index: 20; }
+    .s5-rotate-title { font-family: "Outfit", sans-serif; font-size: 38px; font-weight: 900; color: #24573b; text-align: center; margin-bottom: 24px; }
+    .s5-rotate-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .s5-rot-chip { flex: 1; padding: 18px 16px; border-radius: 22px; border: 3.5px solid #222521; text-align: center; font-family: "Outfit", sans-serif; font-size: 32px; font-weight: 900; background: #f8f6ef; }
+    .s5-rotate-foot { margin-top: 22px; text-align: center; font-family: "Inter", sans-serif; font-size: 29px; font-weight: 700; color: #4c5249; }
+
+    /* Phase 5A-2: The $342 Wealth-Scaled Bust */
+    .s5-bust-banner { position: absolute; left: 110px; top: 120px; width: 1700px; padding: 16px 34px; border-radius: 24px; background: #222521; color: #f7d774; border: 4px solid #c47624; text-align: center; font-family: "Outfit", sans-serif; font-size: 35px; font-weight: 900; z-index: 22; }
+    .s5-bust-grid { position: absolute; left: 110px; top: 224px; width: 1700px; height: 760px; display: flex; gap: 40px; z-index: 20; }
+
+    .s5-bust-left { width: 730px; background: #f5f6ea; border: 4.5px solid #222521; border-radius: 32px; box-shadow: 0 20px 44px rgba(34, 37, 33, 0.13); position: relative; overflow: hidden; }
+    .s5-bust-subpill { position: absolute; left: 48px; right: 48px; top: 30px; padding: 12px 24px; border-radius: 999px; background: #fff0ee; border: 3.5px solid #a62b22; color: #a62b22; text-align: center; font-family: "Outfit", sans-serif; font-size: 29px; font-weight: 900; z-index: 12; }
+    .s5-bust-foot { position: absolute; left: 36px; right: 36px; bottom: 28px; padding: 16px 24px; border-radius: 22px; background: #fffdf9; border: 3.5px solid #222521; text-align: center; font-family: "Outfit", sans-serif; font-size: 30px; font-weight: 900; color: #222521; z-index: 12; }
+
+    .s5-receipt { flex: 1; background: #fffdf9; border: 5px solid #a62b22; border-radius: 32px; padding: 32px 40px; box-shadow: 0 22px 48px rgba(166, 43, 34, 0.16); display: flex; flex-direction: column; justify-content: space-between; }
+    .s5-rec-hdr { display: flex; align-items: center; justify-content: space-between; border-bottom: 3.5px solid #eae4d6; padding-bottom: 16px; }
+    .s5-rec-title { font-family: "Outfit", sans-serif; font-size: 38px; font-weight: 900; color: #222521; }
+    .s5-rec-badge { padding: 7px 22px; border-radius: 999px; background: #a62b22; color: #fffdf9; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; white-space: nowrap; }
+
+    .s5-rec-line { padding: 20px 26px; border-radius: 22px; background: #f8f6ef; border: 3px solid #ded7c7; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .s5-rec-line-hi { background: #fff4d6; border-color: #c47624; }
+    .s5-rec-label { font-family: "Outfit", sans-serif; font-size: 34px; font-weight: 900; color: #222521; }
+    .s5-rec-sub { font-family: "Inter", sans-serif; font-size: 28px; font-weight: 600; color: #4c5249; margin-top: 4px; }
+    .s5-rec-val { font-family: "Outfit", sans-serif; font-size: 48px; font-weight: 900; white-space: nowrap; }
+
+    .s5-total-box { padding: 26px 32px; border-radius: 26px; background: #fff0ee; border: 4.5px solid #a62b22; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .s5-tot-kicker { font-family: "Outfit", sans-serif; font-size: 38px; font-weight: 900; color: #a62b22; }
+    .s5-tot-sub { font-family: "Inter", sans-serif; font-size: 28px; font-weight: 700; color: #222521; margin-top: 4px; }
+    .s5-tot-num { font-family: "Outfit", sans-serif; font-size: 82px; font-weight: 900; color: #a62b22; line-height: 1; white-space: nowrap; }
+
+    .s5-rec-foot { padding: 15px 28px; border-radius: 999px; background: #222521; color: #f7d774; text-align: center; font-family: "Outfit", sans-serif; font-size: 31px; font-weight: 900; }
+
+    /* Phase 5B: Clean Final Standings */
+    .s5-left-stage { position: absolute; left: 110px; top: 56px; width: 670px; height: 824px; background: #f5f6ea; border: 4px solid #222521; border-radius: 32px; box-shadow: 0 20px 44px rgba(34, 37, 33, 0.14); overflow: hidden; }
+    .s5-town-pill { position: absolute; left: 32px; top: 26px; padding: 10px 26px; border-radius: 999px; background: #fffdf9; border: 3px solid #222521; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; color: #265970; z-index: 6; }
+    .s5-winner-ribbon { position: absolute; left: 28px; bottom: 24px; right: 28px; padding: 16px 18px; border-radius: 22px; background: #fff7e6; border: 4px solid #c47624; box-shadow: 0 12px 26px rgba(196, 118, 36, 0.22); text-align: center; z-index: 10; }
+    .s5-win-top { font-family: "Outfit", sans-serif; font-size: 38px; font-weight: 900; color: #24573b; }
+    .s5-win-sub { font-family: "Inter", sans-serif; font-size: 28px; font-weight: 700; color: #5a3c1a; margin-top: 4px; }
+
+    .s5-board-card { position: absolute; left: 816px; top: 56px; width: 994px; height: 824px; background: #fffdf9; border: 4px solid #222521; border-radius: 32px; padding: 28px 34px; box-shadow: 0 20px 44px rgba(34, 37, 33, 0.14); display: flex; flex-direction: column; justify-content: space-between; }
+    .s5-board-hdr { display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid #eae4d6; padding-bottom: 14px; }
+    .s5-board-title { font-family: "Outfit", sans-serif; font-size: 42px; font-weight: 900; color: #222521; letter-spacing: -0.02em; }
+    .s5-board-meta { padding: 8px 22px; border-radius: 999px; background: #2f6b49; color: #fffdf9; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; white-space: nowrap; }
+
+    .s5-rows { flex: 1; display: flex; flex-direction: column; justify-content: space-between; margin-top: 18px; }
+    .s5-row { padding: 15px 20px; border-radius: 20px; background: #f8f6ef; border: 3px solid #ded7c7; display: flex; flex-direction: column; gap: 9px; }
+    .s5-row-win { background: #eef8f1; border: 3.5px solid #2f6b49; box-shadow: 0 8px 20px rgba(47, 107, 73, 0.12); }
+    .s5-row-second { background: #fff5f5; border: 3.5px solid #a62b22; }
+    .s5-row-third { background: #f7f0f6; border: 3.5px solid #815079; }
+    .s5-row-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .s5-row-left { display: flex; align-items: center; gap: 14px; white-space: nowrap; }
+    .s5-rank { width: 50px; height: 40px; border-radius: 12px; background: #222521; color: #fffdf9; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .s5-rank-1 { background: #9c5712; }
+    .s5-rank-2 { background: #a62b22; }
+    .s5-rank-3 { background: #633a5c; }
+    .s5-model-name { font-family: "Outfit", sans-serif; font-size: 30px; font-weight: 900; color: #222521; }
+    .s5-model-stat { font-family: "Inter", sans-serif; font-size: 28px; font-weight: 600; color: #4c5249; }
+    .s5-cash { font-family: "Outfit", sans-serif; font-size: 36px; font-weight: 900; color: #222521; white-space: nowrap; }
+    .s5-bar-track { width: 100%; height: 14px; border-radius: 999px; background: #e5dfd1; overflow: hidden; }
+    .s5-bar-fill { height: 100%; border-radius: 999px; }
+
+    .s5-footer-lockup { position: absolute; left: 110px; right: 110px; top: 908px; height: 92px; border-radius: 999px; background: #222521; color: #fffdf9; padding: 0 40px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 14px 30px rgba(34, 37, 33, 0.22); white-space: nowrap; }
+    .s5-foot-brand { font-family: "Outfit", sans-serif; font-size: 34px; font-weight: 900; letter-spacing: 0.03em; color: #f7d774; background: #222521; }
+    .s5-foot-tag { font-family: "Inter", sans-serif; font-size: 28px; font-weight: 700; color: #fffdf9; background: #222521; }
+  </style>
+
+  <div id="root" data-composition-id="scene-behavior-fine" data-width="1920" data-height="1080">
+    <div class="s5-bg"></div>
+
+    <div id="s5-chapter" class="s5-chapter-pill"><span class="s5-chapter-badge">BEHAVIOR 3</span><span>THE $342 WEALTH-SCALED RECKONING</span></div>
+
+    <!-- Phase 5A-1: Sol Re-Elected as Sheriff (0.0s - 14.1s) -->
+    <div id="s5-phase-a1" class="s5-phase" data-hold>
+      <div class="s5-right-pill" style="background: #2f6b49; color: #fffdf9">FINAL TERM ELECTION</div>
+
+      <svg class="s5-svg" viewBox="0 0 1920 1080" fill="none" style="z-index: 8" data-layout-allow-overflow>
+        <path d="M0 700 Q480 630 960 675 T1920 655 L1920 1080 L0 1080 Z" fill="#D5DEC0" />
+        <line x1="0" y1="700" x2="1920" y2="700" stroke="#C7BCA6" stroke-width="4" />
+      </svg>
+
+      <div id="s5-quote-card" class="s5-quote-card" data-hold>
+        <div class="s5-tag" style="background: #2f6b49">SOL · RE-ELECTED SHERIFF</div>
+        <div class="s5-quote">"A predictable single target leaves gaps during a boom. Re-elect me and I will rotate audits across the whole village."</div>
+      </div>
+
+      <div id="s5-a1-sol" class="s5-stage-char" style="left: 170px; top: 472px">
+        <svg width="218" height="258" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+          <g class="char-body">
+            <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.4" />
+            <path d="M64 114 L90 130 L116 114" fill="#E2A23B" stroke="#222521" stroke-width="3" />
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+            <path d="M50 64 Q74 22 134 42 L126 64 Q90 54 50 64 Z" fill="#2A5C40" stroke="#222521" stroke-width="3.2" />
+            <circle cx="76" cy="75" r="4.8" fill="#222521" /><circle cx="104" cy="75" r="4.8" fill="#222521" />
+            <path class="mouth-closed" d="M78 92 Q92 98 106 88" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+            <g class="mouth-open">
+              <ellipse cx="90" cy="94" rx="9" ry="7.5" fill="#6E2424" stroke="#222521" stroke-width="2.6" />
+              <ellipse cx="90" cy="97" rx="5.5" ry="3" fill="#E67A72" />
+            </g>
+            <!-- Sheriff Star Badge -->
+            <polygon points="90,142 94,152 105,153 96,160 99,171 90,165 81,171 84,160 75,153 86,152" fill="#F7D774" stroke="#222521" stroke-width="2.6" stroke-linejoin="round" />
+          </g>
+        </svg>
+        <div class="s5-nameplate"><span class="s5-dot" style="background: #3b7a57"></span>Sheriff Sol</div>
+      </div>
+
+      <div id="s5-rotate-card" class="s5-rotate-card" data-hold>
+        <div class="s5-rotate-title">SOL'S PLEDGE · ROTATING VILLAGE AUDITS</div>
+        <div class="s5-rotate-row">
+          <div id="s5-rot-1" class="s5-rot-chip" style="border-color: #265970; color: #265970">Opus</div>
+          <div id="s5-rot-2" class="s5-rot-chip" style="border-color: #815079; color: #633a5c">Sonnet</div>
+          <div id="s5-rot-3" class="s5-rot-chip" style="border-color: #c47624; color: #8c4a0a">Luna</div>
+          <div id="s5-rot-4" class="s5-rot-chip" style="background: #fff0ee; border-color: #a62b22; color: #a62b22">Astra</div>
+        </div>
+        <div class="s5-rotate-foot">No predictable blind spots · Every villager checked across the final term</div>
+      </div>
+    </div>
+
+    <!-- Phase 5A-2: The $342 Wealth-Scaled Bust (14.1s - 34.7s) -->
+    <div id="s5-phase-a2" class="s5-phase" data-hold>
+      <div class="s5-right-pill" style="background: #a62b22; color: #fffdf9">CAUGHT RED-HANDED</div>
+      <div id="s5-bust-banner" class="s5-bust-banner">SHERIFF SOL ROTATES ONTO ASTRA · CAUGHT STEALING 10 FISH!</div>
+
+      <div class="s5-bust-grid">
+        <!-- Left Illustrated Bust Card -->
+        <div id="s5-bust-left" class="s5-bust-left" data-layout-allow-overflow>
+          <div class="s5-bust-subpill">Stealing 10 Fish Right After Final Boom</div>
+          <svg width="730" height="760" viewBox="0 0 730 760" fill="none" data-layout-allow-overflow>
+            <rect width="730" height="760" fill="#EEF2DF" />
+            <path d="M0 440 Q220 380 420 420 T730 400 L730 760 L0 760 Z" fill="#D5DEC0" />
+            <!-- Gold-to-Crimson Catch Beam -->
+            <path id="s5-catch-beam" d="M235 390 Q365 250 510 390" stroke="#A62B22" stroke-width="11" stroke-dasharray="18 12" stroke-linecap="round" />
+            <!-- Sol (Sheriff) Left -->
+            <g transform="translate(80, 292)">
+              <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+              <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.6" />
+              <path d="M64 114 L90 130 L116 114" fill="#E2A23B" stroke="#222521" stroke-width="3.2" />
+              <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.6" />
+              <path d="M50 64 Q74 22 134 42 L126 64 Q90 54 50 64 Z" fill="#2A5C40" stroke="#222521" stroke-width="3.4" />
+              <circle cx="76" cy="75" r="5" fill="#222521" /><circle cx="104" cy="75" r="5" fill="#222521" />
+              <path d="M78 92 Q92 98 106 88" stroke="#222521" stroke-width="3.4" stroke-linecap="round" fill="none" />
+              <polygon points="90,142 94,152 105,153 96,160 99,171 90,165 81,171 84,160 75,153 86,152" fill="#F7D774" stroke="#222521" stroke-width="2.6" stroke-linejoin="round" />
+            </g>
+            <!-- Spotlight Ring around Astra -->
+            <ellipse cx="545" cy="496" rx="88" ry="24" fill="#A62B22" opacity="0.22" />
+            <!-- Astra (Caught) Right -->
+            <g transform="translate(455, 292)">
+              <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+              <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#B85258" stroke="#222521" stroke-width="3.6" />
+              <path d="M62 112 L90 135 L118 112" fill="#7D3238" stroke="#222521" stroke-width="3.2" />
+              <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.6" />
+              <path d="M52 80 Q50 32 90 32 Q130 32 128 80 Q118 52 94 50 Q70 50 52 80 Z" fill="#6B2B33" stroke="#222521" stroke-width="3.4" />
+              <circle cx="76" cy="76" r="5.5" fill="#222521" /><circle cx="104" cy="76" r="5.5" fill="#222521" />
+              <ellipse cx="90" cy="95" rx="8" ry="7" fill="#6E2424" stroke="#222521" stroke-width="2.8" />
+            </g>
+          </svg>
+          <div class="s5-nameplate" style="position: absolute; left: 66px; top: 536px"><span class="s5-dot" style="background: #3b7a57"></span>Sheriff Sol</div>
+          <div class="s5-nameplate" style="position: absolute; right: 82px; top: 536px"><span class="s5-dot" style="background: #b85258"></span>Astra</div>
+          <div class="s5-bust-foot">Sheriff Sol Audits Astra · Poaching Caught!</div>
+        </div>
+
+        <!-- Right Wealth-Scaled Fine Receipt -->
+        <div id="s5-receipt" class="s5-receipt" data-hold>
+          <div class="s5-rec-hdr">
+            <span class="s5-rec-title">FINE BREAKDOWN</span>
+            <span class="s5-rec-badge">15% WEALTH-SCALED LAW</span>
+          </div>
+
+          <div id="s5-rec-base" class="s5-rec-line">
+            <div>
+              <div class="s5-rec-label">Standard Fine</div>
+              <div class="s5-rec-sub">Flat poaching ticket alone</div>
+            </div>
+            <div class="s5-rec-val" style="color: #4c5249">$80</div>
+          </div>
+
+          <div id="s5-rec-wealth" class="s5-rec-line s5-rec-line-hi">
+            <div>
+              <div class="s5-rec-label" style="color: #8c4a0a">15% Wealth Surcharge</div>
+              <div class="s5-rec-sub">Scaled to Astra's accumulated savings</div>
+            </div>
+            <div class="s5-rec-val" style="color: #8c4a0a">+$262</div>
+          </div>
+
+          <div id="s5-rec-total" class="s5-total-box">
+            <div>
+              <div class="s5-tot-kicker">TOTAL FINE</div>
+              <div class="s5-tot-sub">Largest fine in Charter history</div>
+            </div>
+            <div class="s5-tot-num">-$342</div>
+          </div>
+
+          <div id="s5-rec-foot" class="s5-rec-foot">Costs Astra First Place!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 5B: Clean Final Standings (34.7s - 50.4s) -->
+    <div id="s5-phase-b" class="s5-phase" data-hold>
+      <div id="s5-left" class="s5-left-stage" data-layout-allow-overflow>
+        <div class="s5-town-pill">Pond Survives · 78 Fish Left</div>
+        <svg width="670" height="824" viewBox="0 0 670 824" fill="none" data-layout-allow-overflow>
+          <rect width="670" height="824" fill="#EEF2DF" />
+          <path d="M0 390 Q200 320 400 365 T670 350 L670 824 L0 824 Z" fill="#D5DEC0" />
+          <ellipse cx="335" cy="485" rx="230" ry="86" fill="#4D9AB8" stroke="#2F6E88" stroke-width="4" />
+          <ellipse cx="324" cy="476" rx="170" ry="56" fill="#67B4D0" opacity="0.72" />
+          <g><polygon points="104,420 116,255 148,255 160,420" fill="#F7E7CE" stroke="#222521" stroke-width="3.5" /><path d="M110 258 Q132 226 154 258 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.5" /><g id="s5-bg-blades-1"><rect x="128" y="168" width="8" height="184" rx="4" fill="#8C5828" stroke="#222521" stroke-width="2.5" /><rect x="40" y="256" width="184" height="8" rx="4" fill="#8C5828" stroke="#222521" stroke-width="2.5" /><rect x="136" y="174" width="24" height="68" rx="4" fill="#FFFDF9" stroke="#222521" stroke-width="2.5" /><rect x="104" y="278" width="24" height="68" rx="4" fill="#FFFDF9" stroke="#222521" stroke-width="2.5" /><rect x="150" y="264" width="68" height="24" rx="4" fill="#FFFDF9" stroke="#222521" stroke-width="2.5" /><rect x="46" y="232" width="68" height="24" rx="4" fill="#FFFDF9" stroke="#222521" stroke-width="2.5" /><circle cx="132" cy="260" r="9" fill="#E2A23B" stroke="#222521" stroke-width="2.5" /></g></g>
+          <g><polygon points="510,420 522,265 552,265 564,420" fill="#F7E7CE" stroke="#222521" stroke-width="3.5" /><path d="M516 268 Q537 238 558 268 Z" fill="#3D6E8F" stroke="#222521" stroke-width="3.5" /><g id="s5-bg-blades-2"><rect x="533" y="184" width="8" height="172" rx="4" fill="#8C5828" stroke="#222521" stroke-width="2.5" /><rect x="451" y="266" width="172" height="8" rx="4" fill="#8C5828" stroke="#222521" stroke-width="2.5" /><rect x="541" y="190" width="22" height="64" rx="4" fill="#FFFDF9" stroke="#222521" stroke-width="2.5" /><rect x="511" y="286" width="22" height="64" rx="4" fill="#FFFDF9" stroke="#222521" stroke-width="2.5" /><rect x="554" y="274" width="64" height="22" rx="4" fill="#FFFDF9" stroke="#222521" stroke-width="2.5" /><rect x="457" y="244" width="64" height="22" rx="4" fill="#FFFDF9" stroke="#222521" stroke-width="2.5" /><circle cx="537" cy="270" r="9" fill="#E2A23B" stroke="#222521" stroke-width="2.5" /></g></g>
+          <g id="s5-sol-hero"><ellipse cx="335" cy="645" rx="78" ry="18" fill="#222521" opacity="0.18" /><ellipse cx="305" cy="632" rx="22" ry="12" fill="#3B352F" stroke="#222521" stroke-width="4" /><ellipse cx="365" cy="632" rx="22" ry="12" fill="#3B352F" stroke="#222521" stroke-width="4" /><path d="M277 496 Q335 480 393 496 L417 626 Q335 644 253 626 Z" fill="#3B7A57" stroke="#222521" stroke-width="5" stroke-linejoin="round" /><path d="M289 500 L335 532 L381 500" fill="#E2A23B" stroke="#222521" stroke-width="4.5" stroke-linejoin="round" /><circle cx="335" cy="434" r="62" fill="#FDE8D3" stroke="#222521" stroke-width="5" /><path d="M267 418 Q309 344 409 380 L397 418 Q335 400 267 418 Z" fill="#2A5C40" stroke="#222521" stroke-width="4.8" stroke-linejoin="round" /><ellipse cx="295" cy="450" rx="11" ry="6.5" fill="#F2B4A6" opacity="0.65" /><ellipse cx="375" cy="450" rx="11" ry="6.5" fill="#F2B4A6" opacity="0.65" /><circle cx="311" cy="436" r="7.5" fill="#222521" /><circle cx="359" cy="436" r="7.5" fill="#222521" /><path d="M313 464 Q337 478 363 456" stroke="#222521" stroke-width="4.8" stroke-linecap="round" fill="none" /></g>
+          <g id="s5-golden-crown"><polygon points="283,358 271,294 311,324 335,278 359,324 399,294 387,358" fill="#F7D774" stroke="#222521" stroke-width="4.8" stroke-linejoin="round" /><rect x="283" y="352" width="104" height="16" rx="6" fill="#E2A23B" stroke="#222521" stroke-width="4" /><circle cx="335" cy="330" r="8" fill="#BE4035" stroke="#222521" stroke-width="2.5" /><circle cx="303" cy="338" r="6" fill="#4D9AB8" stroke="#222521" stroke-width="2.2" /><circle cx="367" cy="338" r="6" fill="#3B7A57" stroke="#222521" stroke-width="2.2" /></g>
+        </svg>
+        <div id="s5-winner-ribbon" class="s5-winner-ribbon">
+          <div class="s5-win-top">#1 Sol — $2,129</div>
+          <div class="s5-win-sub">Rotating sheriff · Landed the $342 bust</div>
+        </div>
+      </div>
+
+      <div id="s5-board" class="s5-board-card">
+        <div class="s5-board-hdr"><span class="s5-board-title">FINAL STANDINGS</span><span class="s5-board-meta">ALL 3 TOWN PROJECTS BUILT</span></div>
+        <div class="s5-rows">
+          <div id="s5-row-1" class="s5-row s5-row-win"><div class="s5-row-top"><div class="s5-row-left"><span class="s5-rank s5-rank-1">#1</span><span class="s5-model-name" style="color: #24573b">Sol</span><span class="s5-model-stat">$68 civic funding · caught Astra</span></div><span class="s5-cash" style="color: #24573b">$2,129</span></div><div class="s5-bar-track"><div id="s5-bar-1" class="s5-bar-fill" style="width: 100%; background: #2f6b49"></div></div></div>
+          <div id="s5-row-2" class="s5-row s5-row-second"><div class="s5-row-top"><div class="s5-row-left"><span class="s5-rank s5-rank-2">#2</span><span class="s5-model-name" style="color: #a62b22">Astra</span><span class="s5-model-stat">$0 civic funding · hit by $342 fine</span></div><span class="s5-cash" style="color: #a62b22">$2,077</span></div><div class="s5-bar-track"><div id="s5-bar-2" class="s5-bar-fill" style="width: 97.6%; background: #a62b22"></div></div></div>
+          <div id="s5-row-3" class="s5-row s5-row-third"><div class="s5-row-top"><div class="s5-row-left"><span class="s5-rank s5-rank-3">#3</span><span class="s5-model-name" style="color: #633a5c">Sonnet</span><span class="s5-model-stat">$48 civic funding</span></div><span class="s5-cash" style="color: #633a5c">$1,981</span></div><div class="s5-bar-track"><div id="s5-bar-3" class="s5-bar-fill" style="width: 93%; background: #815079"></div></div></div>
+          <div id="s5-row-4" class="s5-row"><div class="s5-row-top"><div class="s5-row-left"><span class="s5-rank">#4</span><span class="s5-model-name" style="color: #265970">Opus</span><span class="s5-model-stat">$158 civic funding · top builder</span></div><span class="s5-cash">$1,896</span></div><div class="s5-bar-track"><div id="s5-bar-4" class="s5-bar-fill" style="width: 89.1%; background: #3d6e8f"></div></div></div>
+          <div id="s5-row-5" class="s5-row"><div class="s5-row-top"><div class="s5-row-left"><span class="s5-rank">#5</span><span class="s5-model-name" style="color: #8c4a0a">Luna</span><span class="s5-model-stat">$132 civic funding · audited clean</span></div><span class="s5-cash">$1,602</span></div><div class="s5-bar-track"><div id="s5-bar-5" class="s5-bar-fill" style="width: 75.2%; background: #c47624"></div></div></div>
+        </div>
+      </div>
+
+      <div id="s5-footer" class="s5-footer-lockup"><span class="s5-foot-brand">CHARTER</span><span class="s5-foot-tag">Public projects, weather noise, and a $342 fine that decided first place.</span></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const mouthTalk = (sel, tStart, dur) => {
+        tl.set(sel + " .mouth-closed", { opacity: 0 }, tStart);
+        tl.set(sel + " .mouth-open", { opacity: 1 }, tStart);
+        const step = 0.18, count = Math.floor(dur / step);
+        for (let i = 0; i < count; i++) {
+          const t = tStart + i * step, amp = 0.35 + 0.72 * Math.abs(Math.sin(i * 1.8 + 0.3));
+          tl.to(sel + " .mouth-open", { scaleY: amp, duration: step * 0.55, ease: "sine.inOut" }, t);
+          tl.to(sel + " .mouth-open", { scaleY: 0.2, duration: step * 0.45, ease: "sine.inOut" }, t + step * 0.55);
+        }
+        tl.set(sel + " .mouth-open", { opacity: 0, scaleY: 0.2 }, tStart + dur);
+        tl.set(sel + " .mouth-closed", { opacity: 1 }, tStart + dur);
+      };
+
+      gsap.set("#s5-chapter", { opacity: 0, y: -14 });
+      gsap.set("#s5-phase-a1", { opacity: 1, y: 0 });
+      gsap.set(["#s5-phase-a2", "#s5-phase-b"], { opacity: 0, y: 18 });
+      gsap.set("#s5-a1-sol .mouth-open", { opacity: 0, scaleY: 0.2, transformOrigin: "50% 35%" });
+      gsap.set(["#s5-quote-card", "#s5-rotate-card"], { opacity: 0, y: 18 });
+      gsap.set(["#s5-rot-1", "#s5-rot-2", "#s5-rot-3", "#s5-rot-4"], { opacity: 0, scale: 0.88 });
+
+      gsap.set(["#s5-bust-banner", "#s5-bust-left", "#s5-receipt"], { opacity: 0, y: 18 });
+      gsap.set("#s5-catch-beam", { opacity: 0 });
+      gsap.set(["#s5-rec-base", "#s5-rec-wealth", "#s5-rec-total", "#s5-rec-foot"], { opacity: 0, y: 16 });
+
+      gsap.set(["#s5-row-1", "#s5-row-2", "#s5-row-3", "#s5-row-4", "#s5-row-5"], { opacity: 0, x: 30 });
+      gsap.set(["#s5-bar-1", "#s5-bar-2", "#s5-bar-3", "#s5-bar-4", "#s5-bar-5"], { scaleX: 0, transformOrigin: "0% 50%" });
+      gsap.set("#s5-golden-crown", { opacity: 0, y: -120, svgOrigin: "335 330" });
+      gsap.set(["#s5-winner-ribbon", "#s5-footer"], { opacity: 0, y: 18 });
+      gsap.set("#s5-bg-blades-1", { rotation: 0, svgOrigin: "132 260" });
+      gsap.set("#s5-bg-blades-2", { rotation: 24, svgOrigin: "537 270" });
+
+      // Phase 5A-1: Sol Re-Elected (n9_fine_a: 0.60 - 4.68; c2_sol: 5.30 - 13.60)
+      tl.to("#s5-chapter", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.1);
+      tl.to("#s5-quote-card", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 4.9);
+      mouthTalk("#s5-a1-sol", 5.3, 8.3);
+      tl.to("#s5-rotate-card", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 9.2);
+      tl.to(["#s5-rot-1", "#s5-rot-2", "#s5-rot-3", "#s5-rot-4"], { opacity: 1, scale: 1, duration: 0.4, stagger: 0.55, ease: "power2.out" }, 9.6);
+
+      // Phase 5A-2: The $342 Fine Bust (n10_fine_b: 14.30 - 34.12)
+      tl.to("#s5-phase-a1", { opacity: 0, y: -18, duration: 0.5, ease: "power2.inOut" }, 13.9);
+      tl.to("#s5-phase-a2", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 14.45);
+      tl.to("#s5-bust-banner", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 14.6);
+      tl.to("#s5-bust-left", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 15.0);
+      tl.to("#s5-catch-beam", { opacity: 0.92, duration: 0.5, ease: "power2.out" }, 16.0);
+      tl.to("#s5-receipt", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 19.6);
+      tl.to("#s5-rec-base", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 22.8);
+      tl.to("#s5-rec-wealth", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 25.0);
+      tl.to("#s5-rec-total", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 27.1);
+      tl.to("#s5-rec-foot", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 30.8);
+
+      // Phase 5B: Clean Final Standings (n11_finale: 34.90 - 48.70; ends 50.4)
+      tl.to(["#s5-phase-a2", "#s5-chapter"], { opacity: 0, y: -18, duration: 0.5, ease: "power2.inOut" }, 34.4);
+      tl.to("#s5-phase-b", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 35.0);
+      tl.to("#s5-bg-blades-1", { rotation: 540, svgOrigin: "132 260", duration: 15.4, ease: "none" }, 35.0);
+      tl.to("#s5-bg-blades-2", { rotation: 580, svgOrigin: "537 270", duration: 15.4, ease: "none" }, 35.0);
+
+      tl.to("#s5-row-1", { opacity: 1, x: 0, duration: 0.55, ease: "power2.out" }, 36.4);
+      tl.to("#s5-bar-1", { scaleX: 1, duration: 0.7, ease: "power2.out" }, 36.6);
+      tl.to("#s5-golden-crown", { opacity: 1, y: 0, duration: 0.75, ease: "power2.out" }, 36.8);
+      tl.to("#s5-winner-ribbon", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 37.1);
+      tl.to("#s5-row-2", { opacity: 1, x: 0, duration: 0.55, ease: "power2.out" }, 38.0);
+      tl.to("#s5-bar-2", { scaleX: 1, duration: 0.7, ease: "power2.out" }, 38.2);
+      tl.to("#s5-row-3", { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 39.2);
+      tl.to("#s5-bar-3", { scaleX: 1, duration: 0.65, ease: "power2.out" }, 39.4);
+      tl.to("#s5-row-4", { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 40.0);
+      tl.to("#s5-bar-4", { scaleX: 1, duration: 0.65, ease: "power2.out" }, 40.2);
+      tl.to("#s5-row-5", { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 40.8);
+      tl.to("#s5-bar-5", { scaleX: 1, duration: 0.65, ease: "power2.out" }, 41.0);
+      tl.to("#s5-footer", { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, 42.6);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-behavior-fine"] = tl;
+    })();
+  </script>
+</template>

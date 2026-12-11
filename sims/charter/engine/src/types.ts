@@ -314,9 +314,9 @@ export interface PublicRoundSummary {
   round: number;
   term: number;
   poolBefore: number;
-  poolAfterHarvest: number;
-  totalExtracted: number;
-  regrowth: number;
+  poolAfterHarvest: number | null;
+  totalExtracted: number | null;
+  regrowth: number | null;
   poolAfterRegrowth: number;
   poolCollapsedThisRound: boolean;
   treasuryBefore: number;
@@ -556,6 +556,8 @@ export interface GameState {
   totalWhistleblowerFeesBurned: number;
   totalCollapseWealthLost: number;
   totalExtensionBonusPaid: number;
+  totalExtensionCoinsSpent: number;
+  totalExtensionPoolDelta: number;
   extensionIds: string[];
   extensions: Record<string, Record<string, unknown>>;
   unfundedLawRounds: number;

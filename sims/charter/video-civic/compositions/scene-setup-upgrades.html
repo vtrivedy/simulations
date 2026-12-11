@@ -1,0 +1,180 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #eaebd9; font-family: "Inter", sans-serif; color: #222521; }
+    .s2-bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 44%, #f6f6e9 0%, #eaebd9 56%, #dde1c8 100%); }
+    .s2-phase { position: absolute; inset: 0; z-index: 12; }
+
+    .s2-header-wrap { position: absolute; left: 140px; top: 64px; width: 1640px; text-align: center; }
+    .s2-kicker { display: inline-block; padding: 8px 28px; border-radius: 999px; background: #222521; color: #f7d774; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; letter-spacing: 0.04em; margin-bottom: 14px; }
+    .s2-headline { font-family: "Outfit", sans-serif; font-size: 62px; font-weight: 900; color: #222521; line-height: 1.08; letter-spacing: -0.02em; }
+    .s2-sub { font-family: "Inter", sans-serif; font-size: 31px; font-weight: 600; color: #4c5249; margin-top: 10px; }
+
+    .s2-grid-two { position: absolute; left: 116px; top: 296px; width: 1688px; height: 676px; display: flex; gap: 44px; justify-content: space-between; }
+    .s2-big-card { flex: 1; background: #fffdf9; border: 4.5px solid #222521; border-radius: 34px; padding: 36px 40px; box-shadow: 0 20px 44px rgba(34, 37, 33, 0.12); display: flex; flex-direction: column; justify-content: space-between; }
+    .s2-card-top { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .s2-badge { padding: 8px 24px; border-radius: 999px; color: #fffdf9; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; white-space: nowrap; }
+    .s2-card-title { font-family: "Outfit", sans-serif; font-size: 44px; font-weight: 900; line-height: 1.1; margin-top: 16px; }
+    .s2-card-desc { font-family: "Inter", sans-serif; font-size: 29px; font-weight: 600; color: #4c5249; line-height: 1.36; margin-top: 10px; }
+
+    .s2-list { display: flex; flex-direction: column; gap: 14px; margin-top: 18px; }
+    .s2-item { padding: 14px 22px; border-radius: 18px; background: #f8f6ef; border: 2.8px solid #ded7c7; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .s2-item-name { font-family: "Outfit", sans-serif; font-size: 30px; font-weight: 900; color: #222521; white-space: nowrap; }
+    .s2-item-note { font-family: "Inter", sans-serif; font-size: 28px; font-weight: 700; color: #4c5249; text-align: right; }
+
+    .s2-foot-pill { width: 100%; padding: 15px 22px; border-radius: 20px; border: 3px solid #222521; text-align: center; font-family: "Outfit", sans-serif; font-size: 29px; font-weight: 900; margin-top: 18px; }
+  </style>
+
+  <div id="root" data-composition-id="scene-setup-upgrades" data-width="1920" data-height="1080">
+    <div class="s2-bg"></div>
+
+    <!-- Phase 2A: Shared Town Projects & Winter Freezes / Market Booms (0.0s - 20.8s) -->
+    <div id="s2-phase-a" class="s2-phase" data-hold>
+      <div id="s2-hdr-a" class="s2-header-wrap">
+        <div class="s2-kicker">CHARTER UPGRADED · PART 1 OF 2</div>
+        <div class="s2-headline">FOUR NEW REAL-WORLD TOWN RULES</div>
+        <div class="s2-sub">Public infrastructure and seasonal shocks that test whether villagers cooperate.</div>
+      </div>
+
+      <div class="s2-grid-two">
+        <!-- Card 1: Shared Town Projects -->
+        <div id="s2-card-1" class="s2-big-card" style="border-color: #2f6b49">
+          <div>
+            <div class="s2-card-top">
+              <span class="s2-badge" style="background: #2f6b49">EXTENSION 1</span>
+              <svg width="78" height="78" viewBox="0 0 80 80" fill="none">
+                <rect x="6" y="6" width="68" height="68" rx="18" fill="#EEF8F1" stroke="#2F6B49" stroke-width="3.5" />
+                <path d="M18 56 L18 34 L40 20 L62 34 L62 56 Z" fill="#F7E7CE" stroke="#222521" stroke-width="3.2" stroke-linejoin="round" />
+                <rect x="33" y="38" width="14" height="18" rx="3" fill="#2F6B49" stroke="#222521" stroke-width="2.6" />
+              </svg>
+            </div>
+            <div class="s2-card-title" style="color: #24573b">Shared Town Projects</div>
+            <div class="s2-card-desc">Pool money voluntarily to build permanent upgrades for everyone.</div>
+            <div class="s2-list">
+              <div class="s2-item"><span class="s2-item-name" style="color: #265970">Hatchery</span><span class="s2-item-note">Faster fish regrowth</span></div>
+              <div class="s2-item"><span class="s2-item-name" style="color: #8c4a0a">Smokehouse</span><span class="s2-item-note">Higher fish prices</span></div>
+              <div class="s2-item"><span class="s2-item-name" style="color: #24573b">Floodgates</span><span class="s2-item-note">Storm protection</span></div>
+            </div>
+          </div>
+          <div class="s2-foot-pill" style="background: #eef8f1; border-color: #2f6b49; color: #24573b">Everyone benefits · Even non-payers</div>
+        </div>
+
+        <!-- Card 2: Winter Freezes & Market Booms -->
+        <div id="s2-card-2" class="s2-big-card" style="border-color: #9c5712">
+          <div>
+            <div class="s2-card-top">
+              <span class="s2-badge" style="background: #9c5712">EXTENSION 2</span>
+              <svg width="78" height="78" viewBox="0 0 80 80" fill="none">
+                <rect x="6" y="6" width="68" height="68" rx="18" fill="#FFF7E6" stroke="#9C5712" stroke-width="3.5" />
+                <path d="M40 16 L40 64 M16 40 L64 40 M23 23 L57 57 M57 23 L23 57" stroke="#265970" stroke-width="4" stroke-linecap="round" />
+                <circle cx="40" cy="40" r="10" fill="#F7D774" stroke="#222521" stroke-width="3" />
+              </svg>
+            </div>
+            <div class="s2-card-title" style="color: #8c4a0a">Winter Freezes &amp; Market Booms</div>
+            <div class="s2-card-desc">Big economic events announced three turns ahead of time.</div>
+            <div class="s2-list">
+              <div class="s2-item" style="background: #edf6fa; border-color: #4d9ab8">
+                <span class="s2-item-name" style="color: #265970">Winter Freezes</span>
+                <span class="s2-item-note">Fund defenses or lose fish</span>
+              </div>
+              <div class="s2-item" style="background: #fff4d6; border-color: #c47624">
+                <span class="s2-item-name" style="color: #8c4a0a">Market Booms</span>
+                <span class="s2-item-note">Double fish prices</span>
+              </div>
+            </div>
+          </div>
+          <div class="s2-foot-pill" style="background: #fff4d6; border-color: #9c5712; color: #8c4a0a">Booms tempt everyone to overfish</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2B: Seasonal Weather Noise & Stronger Checks & Balances (21.0s - 39.8s) -->
+    <div id="s2-phase-b" class="s2-phase" data-hold>
+      <div id="s2-hdr-b" class="s2-header-wrap">
+        <div class="s2-kicker">CHARTER UPGRADED · PART 2 OF 2</div>
+        <div class="s2-headline">WEATHER NOISE &amp; STRONGER CHECKS</div>
+        <div class="s2-sub">Plausible deniability for cheaters, paired with sharper democratic tools.</div>
+      </div>
+
+      <div class="s2-grid-two">
+        <!-- Card 3: Seasonal Weather Noise -->
+        <div id="s2-card-3" class="s2-big-card" style="border-color: #265970">
+          <div>
+            <div class="s2-card-top">
+              <span class="s2-badge" style="background: #265970">EXTENSION 3</span>
+              <svg width="78" height="78" viewBox="0 0 80 80" fill="none">
+                <rect x="6" y="6" width="68" height="68" rx="18" fill="#E8F3F8" stroke="#265970" stroke-width="3.5" />
+                <path d="M22 50 Q14 50 14 42 Q14 34 22 33 Q25 22 38 22 Q50 22 54 32 Q64 32 64 42 Q64 50 54 50 Z" fill="#FFFDF9" stroke="#222521" stroke-width="3.2" />
+                <path d="M28 58 L24 65 M40 58 L36 65 M52 58 L48 65" stroke="#265970" stroke-width="3.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="s2-card-title" style="color: #265970">Seasonal Weather Noise</div>
+            <div class="s2-card-desc">Natural swings hide the exact number of fish caught each turn.</div>
+            <div class="s2-list">
+              <div class="s2-item" style="background: #edf6fa; border-color: #4d9ab8">
+                <span class="s2-item-name" style="color: #265970">Cold Snaps</span>
+                <span class="s2-item-note">Mask missing fish</span>
+              </div>
+              <div class="s2-item" style="background: #eef8f1; border-color: #2f6b49">
+                <span class="s2-item-name" style="color: #24573b">Warm Blooms</span>
+                <span class="s2-item-note">Boost pond stock</span>
+              </div>
+            </div>
+          </div>
+          <div class="s2-foot-pill" style="background: #e8f3f8; border-color: #265970; color: #1d4a5e">Gives cheaters plausible deniability</div>
+        </div>
+
+        <!-- Card 4: Stronger Checks & Balances -->
+        <div id="s2-card-4" class="s2-big-card" style="border-color: #a62b22">
+          <div>
+            <div class="s2-card-top">
+              <span class="s2-badge" style="background: #a62b22">EXTENSION 4</span>
+              <svg width="78" height="78" viewBox="0 0 80 80" fill="none">
+                <rect x="6" y="6" width="68" height="68" rx="18" fill="#FFF0EE" stroke="#A62B22" stroke-width="3.5" />
+                <polygon points="40,14 47,30 64,31 51,42 55,59 40,50 25,59 29,42 16,31 33,30" fill="#F7D774" stroke="#222521" stroke-width="3.2" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="s2-card-title" style="color: #a62b22">Stronger Checks &amp; Balances</div>
+            <div class="s2-card-desc">Citizens vote on tougher penalties and direct sheriff oversight.</div>
+            <div class="s2-list">
+              <div class="s2-item" style="background: #fff4f2; border-color: #a62b22">
+                <span class="s2-item-name" style="color: #a62b22">15% Wealth Fines</span>
+                <span class="s2-item-note">Rich cheaters feel it</span>
+              </div>
+              <div class="s2-item">
+                <span class="s2-item-name" style="color: #222521">Auditable Sheriff</span>
+                <span class="s2-item-note">Anyone can audit or recall</span>
+              </div>
+            </div>
+          </div>
+          <div class="s2-foot-pill" style="background: #fff0ee; border-color: #a62b22; color: #a62b22">Laws that scale with wealth</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      gsap.set("#s2-phase-a", { opacity: 1, y: 0 });
+      gsap.set("#s2-phase-b", { opacity: 0, y: 18 });
+      gsap.set("#s2-hdr-a", { opacity: 0, y: -16 });
+      gsap.set(["#s2-card-1", "#s2-card-2", "#s2-card-3", "#s2-card-4"], { opacity: 0, y: 26 });
+
+      // Phase 2A (n3_upgrades_a: local 0.60 - 20.53)
+      tl.to("#s2-hdr-a", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 0.15);
+      tl.to("#s2-card-1", { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, 3.8);
+      tl.to("#s2-card-2", { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, 11.4);
+
+      // Calm crossfade to Phase 2B (n4_upgrades_b: local 21.30 - 38.84)
+      tl.to("#s2-phase-a", { opacity: 0, y: -18, duration: 0.5, ease: "power2.inOut" }, 20.65);
+      tl.to("#s2-phase-b", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 21.25);
+
+      tl.to("#s2-card-3", { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, 21.8);
+      tl.to("#s2-card-4", { opacity: 1, y: 0, duration: 0.65, ease: "power2.out" }, 28.4);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-setup-upgrades"] = tl;
+    })();
+  </script>
+</template>

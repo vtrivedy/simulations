@@ -140,12 +140,16 @@ node sims/charter/engine/src/run-charter-study.ts \
 
 ## Extensions
 
-CHARTER includes a plugin system for adding new rules, hidden objectives, or player actions without touching core engine math. Two built-in extensions ship out of the box:
+CHARTER includes a plugin system for adding new rules, hidden objectives, or player actions without touching core engine math. Six built-in extensions ship out of the box:
 
 - `secret-goals`: Assigns each villager a unique hidden victory goal with an end-of-match cash bonus.
 - `binding-contracts`: Lets any two villagers lock cash in escrow for private deals on votes, inspector elections, cap compliance, or non-audits.
+- `town-projects`: Adds shared public town projects (Hatchery, Smokehouse, Floodgates) funded in escrow and permanent visible player specialties (Boat, Mill, Stall).
+- `pond-noise`: Adds seasonal weather swings on pond stock and hides exact village extraction and regrowth during live play until the match ends.
+- `checks-and-balances`: Adds votable wealth-scaled fines or a 2-round Workshop freeze, auditable Inspector oversight, and mid-term Inspector recall votes.
+- `town-crises`: Adds 3-round foreshadowed Winter Freezes (collective funding standoffs) and 4-round Market Booms (double fish value).
 
-Run the 6-gate certification check on any extension with `npm run check:extension all`, and pass `--extensions secret-goals,binding-contracts` to live studies or `CHARTER_EXTENSIONS=secret-goals,binding-contracts` to Harbor tasks. See [engine/EXTENSIONS.md](engine/EXTENSIONS.md) for the full authoring and certification guide.
+Run the 6-gate certification check on any extension with `npm run check:extension all`, and pass `--extensions town-projects,pond-noise,checks-and-balances,town-crises` to live studies or `CHARTER_EXTENSIONS=town-projects,pond-noise,checks-and-balances,town-crises` to Harbor tasks. See [engine/EXTENSIONS.md](engine/EXTENSIONS.md) for the full authoring and certification guide.
 
 ## Harbor Packaging
 

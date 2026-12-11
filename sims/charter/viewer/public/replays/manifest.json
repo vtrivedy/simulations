@@ -1,5 +1,13 @@
 [
   {
+    "id": "live-v21-allstar-40r-civic-s9500",
+    "file": "live-v21-allstar-40r-civic-s9500.json",
+    "label": "Live v2.1 · Civic Extensions: Projects, Weather Noise, Crises & $342 Fine (All-Star) · S9500",
+    "mode": "self_gov_inspector",
+    "seed": 9500,
+    "summary": "40 rds · All 3 Town Projects Built · Astra Free-Rides ($0) & Poaches 9x Under Cold Snaps · Sol Audits Sheriff Luna · $342 Wealth-Scaled Fine Decides Winner"
+  },
+  {
     "id": "live-v21-allstar-100r-extensions-s9100",
     "file": "live-v21-allstar-100r-extensions-s9100.json",
     "label": "Live v2.1 · 100-Round Extensions: The $16 One-Dollar Kingmaker (All-Star) · S9100",

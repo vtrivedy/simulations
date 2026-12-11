@@ -7,7 +7,11 @@
 
 import type { GameState } from '../types.ts';
 import { bindingContractsExtension } from './binding-contracts.ts';
+import { checksAndBalancesExtension } from './checks-and-balances.ts';
+import { pondNoiseExtension } from './pond-noise.ts';
 import { secretGoalsExtension } from './secret-goals.ts';
+import { townCrisesExtension } from './town-crises.ts';
+import { townProjectsExtension } from './town-projects.ts';
 import type { AnyCharterExtension, ExtensionSpec } from './types.ts';
 
 const RESERVED_LAW_KEYS = new Set([
@@ -47,6 +51,10 @@ const RESERVED_ACTION_KEYS = new Set([
 const BUILTIN_EXTENSIONS: readonly AnyCharterExtension[] = [
   secretGoalsExtension,
   bindingContractsExtension,
+  townProjectsExtension,
+  pondNoiseExtension,
+  checksAndBalancesExtension,
+  townCrisesExtension,
 ];
 
 const registry = new Map<string, AnyCharterExtension>();

@@ -491,7 +491,9 @@ function runGate2Privacy(
       gate: 2,
       name: 'Privacy Non-Interference',
       passed: true,
-      detail: `${episodeCount} episodes, ${obsChecks} zero-leak obs checks, ${mutationProbes} byte-identical secret-mutation probes`,
+      detail: ext.mutateSecretForPrivacyTest
+        ? `${episodeCount} episodes, ${obsChecks} zero-leak obs checks, ${mutationProbes} byte-identical secret-mutation probes`
+        : `${episodeCount} episodes, ${obsChecks} zero-leak obs checks (0 private keys)`,
       durationMs: Math.round(performance.now() - t0),
     };
   } catch (err) {

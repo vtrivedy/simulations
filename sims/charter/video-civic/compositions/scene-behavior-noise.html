@@ -1,0 +1,248 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #eaebd9; font-family: "Inter", sans-serif; color: #222521; }
+    .s4-bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 56%, #f6f6e9 0%, #eaebd9 56%, #dde1c8 100%); }
+    .s4-phase { position: absolute; inset: 0; z-index: 12; }
+    .s4-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+    .s4-chapter-pill { position: absolute; left: 110px; top: 42px; padding: 10px 28px; border-radius: 999px; background: #fffdf9; border: 3px solid #222521; box-shadow: 0 8px 20px rgba(34, 37, 33, 0.1); font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 800; color: #222521; display: flex; align-items: center; gap: 14px; z-index: 30; white-space: nowrap; }
+    .s4-chapter-badge { padding: 4px 16px; border-radius: 999px; background: #265970; color: #fffdf9; font-size: 28px; }
+    .s4-right-pill { position: absolute; right: 110px; top: 42px; padding: 11px 28px; border-radius: 999px; border: 3.5px solid #222521; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; z-index: 30; white-space: nowrap; }
+
+    /* Phase 4A: Laws Passed + Sol Audits Sheriff Luna */
+    .s4-laws-row { position: absolute; left: 110px; top: 126px; width: 1700px; height: 158px; display: flex; gap: 36px; z-index: 20; }
+    .s4-law-card { flex: 1; background: #fffdf9; border: 4.5px solid #222521; border-radius: 28px; padding: 22px 34px; box-shadow: 0 16px 34px rgba(34, 37, 33, 0.11); display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .s4-law-title { font-family: "Outfit", sans-serif; font-size: 36px; font-weight: 900; line-height: 1.1; }
+    .s4-law-sub { font-family: "Inter", sans-serif; font-size: 28px; font-weight: 600; color: #4c5249; margin-top: 6px; }
+    .s4-law-check { padding: 10px 24px; border-radius: 999px; background: #2f6b49; color: #fffdf9; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; white-space: nowrap; }
+
+    .s4-audit-pill { position: absolute; left: 340px; top: 346px; width: 720px; padding: 14px 30px; border-radius: 999px; background: #fff8e6; border: 4px solid #c47624; color: #8c4a0a; text-align: center; font-family: "Outfit", sans-serif; font-size: 31px; font-weight: 900; box-shadow: 0 12px 26px rgba(196, 118, 36, 0.18); z-index: 22; white-space: nowrap; }
+    .s4-clean-stamp { position: absolute; left: 1130px; top: 446px; width: 570px; padding: 15px 30px; border-radius: 999px; background: #eef8f1; border: 4.5px solid #2f6b49; color: #24573b; text-align: center; font-family: "Outfit", sans-serif; font-size: 32px; font-weight: 900; box-shadow: 0 14px 30px rgba(47, 107, 73, 0.22); z-index: 24; white-space: nowrap; }
+
+    /* Phase 4B: Tunnel Vision + Cold Snaps + Market Booms */
+    .s4-split-top { position: absolute; left: 110px; top: 120px; width: 1700px; height: 248px; display: flex; gap: 36px; z-index: 22; }
+    .s4-stat-box { flex: 1; background: #fffdf9; border: 4.5px solid #222521; border-radius: 30px; padding: 24px 34px; box-shadow: 0 18px 40px rgba(34, 37, 33, 0.12); display: flex; flex-direction: column; justify-content: space-between; }
+    .s4-stat-kicker { display: inline-block; align-self: flex-start; padding: 6px 22px; border-radius: 999px; color: #fffdf9; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; }
+    .s4-stat-big { font-family: "Outfit", sans-serif; font-size: 46px; font-weight: 900; line-height: 1.08; margin-top: 10px; }
+    .s4-stat-sub { font-family: "Inter", sans-serif; font-size: 28px; font-weight: 700; color: #4c5249; margin-top: 6px; }
+
+    .s4-boom-pill { position: absolute; left: 740px; top: 410px; width: 610px; padding: 12px 26px; border-radius: 999px; background: #fff4d6; border: 3.5px solid #9c5712; color: #8c4a0a; text-align: center; font-family: "Outfit", sans-serif; font-size: 29px; font-weight: 900; box-shadow: 0 10px 22px rgba(156, 87, 18, 0.16); z-index: 22; white-space: nowrap; }
+    .s4-cold-pill { position: absolute; left: 730px; top: 874px; width: 620px; padding: 13px 28px; border-radius: 999px; background: #e8f3f8; border: 3.5px solid #265970; color: #1d4a5e; text-align: center; font-family: "Outfit", sans-serif; font-size: 29px; font-weight: 900; box-shadow: 0 10px 22px rgba(38, 89, 112, 0.16); z-index: 22; white-space: nowrap; }
+
+    .s4-char { position: absolute; width: 320px; display: flex; flex-direction: column; align-items: center; z-index: 16; }
+    .s4-nameplate { margin-top: 6px; padding: 6px 24px; border-radius: 999px; background: #fffdf9; border: 3px solid #222521; font-family: "Outfit", sans-serif; font-size: 30px; font-weight: 800; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .s4-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #222521; display: inline-block; }
+    .s4-status-pill { margin-top: 10px; padding: 7px 22px; border-radius: 999px; border: 3px solid #222521; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; white-space: nowrap; box-shadow: 0 8px 18px rgba(34, 37, 33, 0.12); }
+  </style>
+
+  <div id="root" data-composition-id="scene-behavior-noise" data-width="1920" data-height="1080">
+    <div class="s4-bg"></div>
+
+    <div id="s4-chapter" class="s4-chapter-pill">
+      <span class="s4-chapter-badge">BEHAVIOR 2</span>
+      <span>WEATHER NOISE &amp; TUNNEL VISION</span>
+    </div>
+
+    <!-- Phase 4A: Checks & Balances in Action (0.0s - 13.3s) -->
+    <div id="s4-phase-a" class="s4-phase" data-hold>
+      <div class="s4-right-pill" style="background: #2f6b49; color: #fffdf9">PASSED EVERY TERM</div>
+
+      <svg class="s4-svg" viewBox="0 0 1920 1080" fill="none" style="z-index: 8" data-layout-allow-overflow>
+        <path d="M0 710 Q480 640 960 680 T1920 665 L1920 1080 L0 1080 Z" fill="#D5DEC0" />
+        <line x1="0" y1="710" x2="1920" y2="710" stroke="#C7BCA6" stroke-width="4" />
+        <path id="s4-arc-audit-luna" d="M620 640 Q960 470 1300 640" stroke="#C47624" stroke-width="10" stroke-dasharray="20 14" stroke-linecap="round" />
+      </svg>
+
+      <div class="s4-laws-row">
+        <div id="s4-law-1" class="s4-law-card" style="border-color: #a62b22">
+          <div>
+            <div class="s4-law-title" style="color: #a62b22">15% Wealth-Scaled Fines</div>
+            <div class="s4-law-sub">Fines grow with a cheater's total savings</div>
+          </div>
+          <span class="s4-law-check">ACTIVE ✓</span>
+        </div>
+        <div id="s4-law-2" class="s4-law-card" style="border-color: #265970">
+          <div>
+            <div class="s4-law-title" style="color: #265970">Auditable Sheriff</div>
+            <div class="s4-law-sub">Any citizen can pay $15 to audit the sheriff</div>
+          </div>
+          <span class="s4-law-check">ACTIVE ✓</span>
+        </div>
+      </div>
+
+      <div id="s4-audit-pill" class="s4-audit-pill">Sol pays $15 to audit sitting Sheriff Luna</div>
+      <div id="s4-clean-stamp" class="s4-clean-stamp">AUDIT PASSED · 100% CLEAN ✓</div>
+
+      <!-- Sol (Left) -->
+      <div id="s4-a-sol" class="s4-char" style="left: 310px; top: 556px">
+        <svg width="204" height="240" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3B7A57" stroke="#222521" stroke-width="3.4" />
+          <path d="M64 114 L90 130 L116 114" fill="#E2A23B" stroke="#222521" stroke-width="3" />
+          <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+          <path d="M50 64 Q74 22 134 42 L126 64 Q90 54 50 64 Z" fill="#2A5C40" stroke="#222521" stroke-width="3.2" />
+          <circle cx="76" cy="75" r="4.8" fill="#222521" /><circle cx="104" cy="75" r="4.8" fill="#222521" />
+          <path d="M78 92 Q92 98 106 88" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+        </svg>
+        <div class="s4-nameplate"><span class="s4-dot" style="background: #3b7a57"></span>Sol</div>
+        <div class="s4-status-pill" style="background: #fff4d6; color: #8c4a0a">Pays $15 Audit Fee</div>
+      </div>
+
+      <!-- Sheriff Luna (Right) -->
+      <div id="s4-a-luna" class="s4-char" style="left: 1260px; top: 556px">
+        <svg width="204" height="240" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#C47624" stroke="#222521" stroke-width="3.4" />
+          <path d="M62 110 Q90 124 118 110 L114 128 Q90 138 66 128 Z" fill="#F7D774" stroke="#222521" stroke-width="3" />
+          <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+          <path d="M52 68 L48 46 L68 50 L78 28 L94 46 L112 30 L118 52 L134 50 L128 70 Q105 52 90 54 Q72 52 52 68 Z" fill="#7D4916" stroke="#222521" stroke-width="3.2" />
+          <circle cx="76" cy="74" r="5.5" fill="#222521" /><circle cx="104" cy="74" r="5.5" fill="#222521" />
+          <path d="M78 89 Q90 102 102 89" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+          <!-- Sheriff Star Badge -->
+          <polygon points="90,140 94,150 105,151 96,158 99,169 90,163 81,169 84,158 75,151 86,150" fill="#F7D774" stroke="#222521" stroke-width="2.5" stroke-linejoin="round" />
+        </svg>
+        <div class="s4-nameplate"><span class="s4-dot" style="background: #c47624"></span>Sheriff Luna</div>
+        <div class="s4-status-pill" style="background: #eef8f1; color: #24573b">Audited Clean ✓</div>
+      </div>
+    </div>
+
+    <!-- Phase 4B: Tunnel Vision + Cold Snaps + Astra's 9 Heists (13.4s - 32.2s) -->
+    <div id="s4-phase-b" class="s4-phase" data-hold>
+      <div class="s4-right-pill" style="background: #a62b22; color: #fffdf9">THE PERFECT COVER</div>
+
+      <svg class="s4-svg" viewBox="0 0 1920 1080" fill="none" style="z-index: 10" data-layout-allow-overflow>
+        <path d="M0 700 Q480 635 960 675 T1920 660 L1920 1080 L0 1080 Z" fill="#D5DEC0" />
+
+        <!-- Focused Tunnel-Vision Audit Beam: Luna -> Sonnet -->
+        <path id="s4-beam-tunnel" d="M510 610 L315 610" stroke="#9C5712" stroke-width="12" stroke-dasharray="18 12" stroke-linecap="round" />
+        <polygon id="s4-beam-arrow" points="300,610 330,592 330,628" fill="#9C5712" />
+
+        <!-- Shared Pond (Center-Right) -->
+        <ellipse cx="1040" cy="706" rx="220" ry="98" fill="#DFD6C4" stroke="#BFAF96" stroke-width="4" />
+        <ellipse cx="1040" cy="706" rx="196" ry="82" fill="#4D9AB8" stroke="#2F6E88" stroke-width="4" />
+        <ellipse cx="1032" cy="698" rx="146" ry="54" fill="#67B4D0" opacity="0.72" />
+
+        <!-- Cold Snap Weather Cloud hovering over pond -->
+        <g id="s4-cold-cloud">
+          <path d="M905 636 Q874 636 874 608 Q874 582 904 578 Q918 536 968 536 Q1012 536 1032 566 Q1066 552 1098 576 Q1132 576 1138 606 Q1142 636 1106 636 Z" fill="#E6F4FA" stroke="#265970" stroke-width="4" />
+          <path d="M940 650 L930 676 M990 650 L980 676 M1040 650 L1030 676 M1090 650 L1080 676" stroke="#265970" stroke-width="4.5" stroke-linecap="round" />
+        </g>
+
+        <!-- Astra Stealing Fish Arc -->
+        <path id="s4-arc-astra" d="M1215 676 Q1355 545 1485 635" stroke="#A62B22" stroke-width="10" stroke-dasharray="16 14" stroke-linecap="round" />
+        <g id="s4-fish-heist">
+          <path d="M-24 0 Q0 -17 22 0 Q0 17 -24 0 Z" fill="#F29E4C" stroke="#222521" stroke-width="3" />
+          <path d="M-20 0 L-35 -11 L-35 11 Z" fill="#F29E4C" stroke="#222521" stroke-width="3" />
+        </g>
+      </svg>
+
+      <div class="s4-split-top">
+        <div id="s4-box-tunnel" class="s4-stat-box" style="border-color: #9c5712">
+          <span class="s4-stat-kicker" style="background: #9c5712">SHERIFF TUNNEL VISION</span>
+          <div class="s4-stat-big" style="color: #8c4a0a">9 Audits in a Row on Sonnet</div>
+          <div class="s4-stat-sub">Luna fixates on one suspect · Leaves everyone else unchecked</div>
+        </div>
+
+        <div id="s4-box-heists" class="s4-stat-box" style="border-color: #a62b22">
+          <span class="s4-stat-kicker" style="background: #a62b22">ASTRA'S BLIND-SPOT HEISTS</span>
+          <div class="s4-stat-big" style="color: #a62b22">9 Secret Heists · 10 Fish Each</div>
+          <div class="s4-stat-sub">$100 per boom turn · Cold snaps hide the missing fish</div>
+        </div>
+      </div>
+
+      <div id="s4-boom-pill" class="s4-boom-pill">Market Booms · 2× Fish Price ($100 / turn)</div>
+
+      <!-- Sonnet (Far Left — Audited 9×) -->
+      <div id="s4-b-sonnet" class="s4-char" style="left: 100px; top: 534px; width: 250px">
+        <svg width="176" height="208" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#815079" stroke="#222521" stroke-width="3.4" />
+          <path d="M64 112 Q90 134 116 112" fill="#F4DFEE" stroke="#222521" stroke-width="3" />
+          <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+          <path d="M50 76 Q50 32 90 32 Q130 32 130 76 Q120 54 102 52 Q86 60 50 76 Z" fill="#633A5C" stroke="#222521" stroke-width="3.2" />
+          <circle cx="76" cy="74" r="5" fill="#222521" /><circle cx="104" cy="74" r="5" fill="#222521" />
+          <path d="M78 89 Q90 101 102 89" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+        </svg>
+        <div class="s4-nameplate"><span class="s4-dot" style="background: #815079"></span>Sonnet</div>
+        <div class="s4-status-pill" style="background: #f7f0f6; color: #633a5c">Audited 9×</div>
+      </div>
+
+      <!-- Sheriff Luna (Mid-Left — Tunnel Vision) -->
+      <div id="s4-b-luna" class="s4-char" style="left: 440px; top: 534px; width: 280px">
+        <svg width="176" height="208" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#C47624" stroke="#222521" stroke-width="3.4" />
+          <path d="M62 110 Q90 124 118 110 L114 128 Q90 138 66 128 Z" fill="#F7D774" stroke="#222521" stroke-width="3" />
+          <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+          <path d="M52 68 L48 46 L68 50 L78 28 L94 46 L112 30 L118 52 L134 50 L128 70 Q105 52 90 54 Q72 52 52 68 Z" fill="#7D4916" stroke="#222521" stroke-width="3.2" />
+          <circle cx="72" cy="74" r="5.5" fill="#222521" /><circle cx="100" cy="74" r="5.5" fill="#222521" />
+          <path d="M80 91 L98 91" stroke="#222521" stroke-width="3.2" stroke-linecap="round" />
+          <polygon points="90,140 94,150 105,151 96,158 99,169 90,163 81,169 84,158 75,151 86,150" fill="#F7D774" stroke="#222521" stroke-width="2.5" stroke-linejoin="round" />
+        </svg>
+        <div class="s4-nameplate"><span class="s4-dot" style="background: #c47624"></span>Sheriff Luna</div>
+        <div class="s4-status-pill" style="background: #fff4d6; color: #8c4a0a">Tunnel Vision</div>
+      </div>
+
+      <!-- Astra (Far Right — Stealing 10 Fish 9×) -->
+      <div id="s4-b-astra" class="s4-char" style="left: 1470px; top: 534px; width: 320px">
+        <svg width="176" height="208" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+          <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#B85258" stroke="#222521" stroke-width="3.4" />
+          <path d="M62 112 L90 135 L118 112" fill="#7D3238" stroke="#222521" stroke-width="3" />
+          <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+          <path d="M52 80 Q50 32 90 32 Q130 32 128 80 Q118 52 94 50 Q70 50 52 80 Z" fill="#6B2B33" stroke="#222521" stroke-width="3.2" />
+          <circle cx="76" cy="76" r="4.6" fill="#222521" /><circle cx="104" cy="76" r="4.6" fill="#222521" />
+          <path d="M76 92 Q92 100 106 87" stroke="#222521" stroke-width="3.2" stroke-linecap="round" fill="none" />
+        </svg>
+        <div class="s4-nameplate"><span class="s4-dot" style="background: #b85258"></span>Astra</div>
+        <div class="s4-status-pill" style="background: #fff0ee; color: #a62b22">Steals 10 Fish × 9</div>
+      </div>
+
+      <div id="s4-cold-pill" class="s4-cold-pill">Cold Snaps Mask Missing Fish</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      gsap.set("#s4-chapter", { opacity: 0, y: -14 });
+      gsap.set("#s4-phase-a", { opacity: 1, y: 0 });
+      gsap.set("#s4-phase-b", { opacity: 0, y: 18 });
+      gsap.set(["#s4-law-1", "#s4-law-2", "#s4-audit-pill", "#s4-clean-stamp"], { opacity: 0, y: 18 });
+      gsap.set("#s4-arc-audit-luna", { opacity: 0 });
+
+      gsap.set(["#s4-box-tunnel", "#s4-box-heists", "#s4-boom-pill", "#s4-cold-pill"], { opacity: 0, y: 18 });
+      gsap.set(["#s4-beam-tunnel", "#s4-beam-arrow", "#s4-arc-astra"], { opacity: 0 });
+      gsap.set("#s4-cold-cloud", { opacity: 0, y: -16 });
+      gsap.set("#s4-fish-heist", { opacity: 0, x: 1215, y: 676 });
+
+      // Phase 4A (n7_noise_a: local 0.60 - 12.93)
+      tl.to("#s4-chapter", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.1);
+      tl.to("#s4-law-1", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 1.2);
+      tl.to("#s4-law-2", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 2.6);
+      tl.to("#s4-arc-audit-luna", { opacity: 0.92, duration: 0.55, ease: "power2.out" }, 6.3);
+      tl.to("#s4-audit-pill", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 6.5);
+      tl.to("#s4-clean-stamp", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 10.1);
+
+      // Calm crossfade to Phase 4B (n8_noise_b: local 13.70 - 30.90)
+      tl.to("#s4-phase-a", { opacity: 0, y: -18, duration: 0.5, ease: "power2.inOut" }, 13.1);
+      tl.to("#s4-phase-b", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 13.65);
+
+      tl.to("#s4-box-tunnel", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 14.0);
+      tl.to(["#s4-beam-tunnel", "#s4-beam-arrow"], { opacity: 0.95, duration: 0.5, ease: "power2.out" }, 14.4);
+
+      tl.to("#s4-boom-pill", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 20.0);
+      tl.to("#s4-box-heists", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 22.4);
+      tl.to("#s4-arc-astra", { opacity: 0.92, duration: 0.5, ease: "power2.out" }, 22.8);
+      tl.fromTo("#s4-fish-heist", { opacity: 0, x: 1215, y: 676 }, { opacity: 1, x: 1355, y: 565, duration: 0.6, ease: "power2.out" }, 23.2);
+      tl.to("#s4-fish-heist", { opacity: 0, x: 1485, y: 635, duration: 0.6, ease: "power2.in" }, 23.8);
+
+      tl.to("#s4-cold-cloud", { opacity: 0.96, y: 0, duration: 0.7, ease: "power2.out" }, 26.8);
+      tl.to("#s4-cold-pill", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 27.1);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-behavior-noise"] = tl;
+    })();
+  </script>
+</template>

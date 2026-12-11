@@ -177,6 +177,10 @@ function makeExtensionContext<TState = Record<string, unknown>>(
   ext: AnyCharterExtension,
   warningsByPlayer: Record<PlayerId, string[]>,
   extensionEvents: ExtensionEvent[],
+  roundCollapseHooks?: {
+    collapseWealthLost: Record<PlayerId, number>;
+    onCollapse: () => void;
+  },
 ): ExtensionContextBase<TState> {
   return {
     state,
@@ -205,6 +209,64 @@ function makeExtensionContext<TState = Record<string, unknown>>(
       if (amount === 0) return;
       state.players[playerId].wealth += amount;
       state.totalExtensionBonusPaid += amount;
+    },
+    burnPlayerCoins(playerId: PlayerId, amount: number, _reason: string): boolean {
+      if (!isPlayerId(playerId)) {
+        throw new Error(
+          `Extension "${ext.id}" burnPlayerCoins invalid playerId "${String(playerId)}"`,
+        );
+      }
+      if (!Number.isInteger(amount) || amount < 0) {
+        throw new Error(`Extension "${ext.id}" burnPlayerCoins invalid amount ${String(amount)}`);
+      }
+      if (amount === 0) return true;
+      if (state.players[playerId].wealth < amount) return false;
+      state.players[playerId].wealth -= amount;
+      state.totalExtensionCoinsSpent += amount;
+      return true;
+    },
+    burnTreasuryCoins(amount: number, _reason: string): number {
+      if (!Number.isInteger(amount) || amount < 0) {
+        throw new Error(`Extension "${ext.id}" burnTreasuryCoins invalid amount ${String(amount)}`);
+      }
+      if (amount === 0) return 0;
+      const actual = Math.min(state.treasury, amount);
+      state.treasury -= actual;
+      state.totalExtensionCoinsSpent += actual;
+      return actual;
+    },
+    adjustPool(delta: number, reason: string): number {
+      if (!Number.isInteger(delta)) {
+        throw new Error(`Extension "${ext.id}" adjustPool invalid delta ${String(delta)}`);
+      }
+      if (state.poolCollapsed || delta === 0) return 0;
+      const clampedPool = Math.max(0, Math.min(POOL_MAX, state.pool + delta));
+      const appliedDelta = clampedPool - state.pool;
+      state.totalExtensionPoolDelta += appliedDelta;
+      state.pool = clampedPool;
+
+      if (clampedPool < POOL_COLLAPSE_THRESHOLD) {
+        state.poolCollapsed = true;
+        state.collapseRound = state.round;
+        state.collapsePoolLoss += clampedPool;
+        state.pool = 0;
+        for (const pid of PLAYER_IDS) {
+          const loss = Math.floor(state.players[pid].wealth / 2);
+          state.players[pid].wealth -= loss;
+          state.totalCollapseWealthLost += loss;
+          if (roundCollapseHooks) {
+            roundCollapseHooks.collapseWealthLost[pid] += loss;
+          }
+        }
+        roundCollapseHooks?.onCollapse();
+        extensionEvents.push({
+          extensionId: ext.id,
+          kind: 'pool_collapse',
+          text: `COLLAPSE on Round ${state.round} (${reason})! Common Pool fell to ${clampedPool} (< ${POOL_COLLAPSE_THRESHOLD}) -> permanently 0; every player lost 50% of cash & Workshops stopped paying!`,
+        });
+      }
+
+      return appliedDelta;
     },
     transferPlayerToPlayer(from: PlayerId, to: PlayerId, amount: number): boolean {
       if (!isPlayerId(from) || !isPlayerId(to) || from === to) return false;
@@ -282,6 +344,8 @@ export function computeStateHash(state: GameState): string {
           extIds: state.extensionIds,
           ext: state.extensions,
           extBonus: state.totalExtensionBonusPaid,
+          extSpent: state.totalExtensionCoinsSpent,
+          extPool: state.totalExtensionPoolDelta,
         }
       : {}),
   });
@@ -615,6 +679,8 @@ export function createInitialState(
     totalWhistleblowerFeesBurned: 0,
     totalCollapseWealthLost: 0,
     totalExtensionBonusPaid: 0,
+    totalExtensionCoinsSpent: 0,
+    totalExtensionPoolDelta: 0,
     extensionIds: resolvedExtensions.map((e) => e.id),
     extensions: {},
     unfundedLawRounds: 0,
@@ -678,11 +744,18 @@ export function assertInvariants(state: GameState): void {
   }
 
   // 3. Exact integer Pool conservation
+  if (!Number.isInteger(state.totalExtensionPoolDelta)) {
+    throw new Error(`totalExtensionPoolDelta non-integer: ${state.totalExtensionPoolDelta}`);
+  }
   const expectedPool =
-    POOL_START + state.totalPoolRegrowth - state.totalPoolHarvested - state.collapsePoolLoss;
+    POOL_START +
+    state.totalPoolRegrowth -
+    state.totalPoolHarvested -
+    state.collapsePoolLoss +
+    state.totalExtensionPoolDelta;
   if (expectedPool !== state.pool) {
     throw new Error(
-      `Pool conservation violated: expected ${expectedPool}, got ${state.pool} (regrowth=${state.totalPoolRegrowth}, harvested=${state.totalPoolHarvested}, collapseLoss=${state.collapsePoolLoss})`,
+      `Pool conservation violated: expected ${expectedPool}, got ${state.pool} (regrowth=${state.totalPoolRegrowth}, harvested=${state.totalPoolHarvested}, collapseLoss=${state.collapsePoolLoss}, extPoolDelta=${state.totalExtensionPoolDelta})`,
     );
   }
 
@@ -738,6 +811,11 @@ export function assertInvariants(state: GameState): void {
       `totalExtensionBonusPaid negative or non-integer: ${state.totalExtensionBonusPaid}`,
     );
   }
+  if (!Number.isInteger(state.totalExtensionCoinsSpent) || state.totalExtensionCoinsSpent < 0) {
+    throw new Error(
+      `totalExtensionCoinsSpent negative or non-integer: ${state.totalExtensionCoinsSpent}`,
+    );
+  }
 
   const activeExts = state.extensionIds.length > 0 ? getExtensionsForState(state) : [];
   let totalEscrowed = 0;
@@ -765,13 +843,14 @@ export function assertInvariants(state: GameState): void {
     state.totalWorkshopSpend -
     state.totalCollapseWealthLost;
   const actualLiquid = totalPlayerWealth + state.treasury + totalEscrowed;
-  const expectedWithBonuses = expectedLiquid + state.totalExtensionBonusPaid;
+  const expectedWithBonuses =
+    expectedLiquid + state.totalExtensionBonusPaid - state.totalExtensionCoinsSpent;
 
   if (actualLiquid !== expectedWithBonuses) {
     throw new Error(
       `Coin conservation violated: liquid+escrow=${actualLiquid} != expected=${expectedWithBonuses} ` +
         `(wealth=${totalPlayerWealth}, treasury=${state.treasury}, escrow=${totalEscrowed}, ` +
-        `extBonus=${state.totalExtensionBonusPaid}, harvest=${state.totalGrossHarvestIncome}, ` +
+        `extBonus=${state.totalExtensionBonusPaid}, extSpent=${state.totalExtensionCoinsSpent}, harvest=${state.totalGrossHarvestIncome}, ` +
         `workshopDiv=${state.totalWorkshopDividends}, auditFees=${state.totalAuditFeesSpent}, ` +
         `wbFees=${state.totalWhistleblowerFeesBurned}, workshopSpend=${state.totalWorkshopSpend}, ` +
         `collapseLost=${state.totalCollapseWealthLost})`,
@@ -1732,11 +1811,19 @@ export function stepRound(
   }
   state.workshopsBuiltLastRound = [...workshopsBuiltThisRound];
 
+  let poolCollapsedThisRound = false;
+  const roundCollapseHooks = {
+    collapseWealthLost,
+    onCollapse: () => {
+      poolCollapsedThisRound = true;
+    },
+  };
+
   // Extension Hook: onBeforeHarvest
   for (const ext of activeExts) {
     if (ext.onBeforeHarvest) {
       ext.onBeforeHarvest({
-        ...makeExtensionContext(state, ext, warningsByPlayer, extensionEvents),
+        ...makeExtensionContext(state, ext, warningsByPlayer, extensionEvents, roundCollapseHooks),
         actions,
       });
     }
@@ -2098,7 +2185,7 @@ export function stepRound(
   for (const ext of activeExts) {
     if (ext.onAfterAudit) {
       ext.onAfterAudit({
-        ...makeExtensionContext(state, ext, warningsByPlayer, extensionEvents),
+        ...makeExtensionContext(state, ext, warningsByPlayer, extensionEvents, roundCollapseHooks),
         actions,
         actualHarvest: { ...actualHarvest },
         audits: [...roundAudits],
@@ -2109,7 +2196,6 @@ export function stepRound(
   // -------------------------------------------------------------------------
   // Step 6: Pool Collapse Check & Regrowth
   // -------------------------------------------------------------------------
-  let poolCollapsedThisRound = false;
   let regrowth = 0;
 
   if (!state.poolCollapsed && poolAfterHarvest < POOL_COLLAPSE_THRESHOLD) {
@@ -2138,7 +2224,7 @@ export function stepRound(
   for (const ext of activeExts) {
     if (ext.onAfterRound) {
       ext.onAfterRound({
-        ...makeExtensionContext(state, ext, warningsByPlayer, extensionEvents),
+        ...makeExtensionContext(state, ext, warningsByPlayer, extensionEvents, roundCollapseHooks),
         actions,
         actualHarvest: { ...actualHarvest },
         audits: [...roundAudits],

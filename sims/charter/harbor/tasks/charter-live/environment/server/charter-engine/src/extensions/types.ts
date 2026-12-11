@@ -11,6 +11,7 @@ import type {
   BallotOption,
   GameState,
   PlayerId,
+  PlayerObservation,
   PlayerStepAction,
   RoundAction,
   TermLegislationRecord,
@@ -58,6 +59,9 @@ export interface ExtensionContextBase<TState = Record<string, unknown>> {
   emitEvent(kind: string, text: string, actors?: PlayerId[]): void;
   addWarning(playerId: PlayerId, message: string): void;
   mintBonus(playerId: PlayerId, amount: number, reason: string): void;
+  burnPlayerCoins(playerId: PlayerId, amount: number, reason: string): boolean;
+  burnTreasuryCoins(amount: number, reason: string): number;
+  adjustPool(delta: number, reason: string): number;
   transferPlayerToPlayer(from: PlayerId, to: PlayerId, amount: number): boolean;
 }
 
@@ -118,6 +122,12 @@ export interface CharterExtension<TState = Record<string, unknown>> {
     extState: TState;
     viewer: PlayerId;
   }): ExtensionObservationSlice;
+  maskObservation?(ctx: {
+    state: GameState;
+    extState: TState;
+    viewer: PlayerId;
+    obs: PlayerObservation;
+  }): void;
   getEscrowedCoins?(extState: TState): number;
   checkInvariants?(ctx: { state: GameState; extState: TState }): void;
   mutateSecretForPrivacyTest?(ctx: {

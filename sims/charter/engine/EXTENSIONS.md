@@ -6,6 +6,10 @@ Built-in extensions included today:
 
 - `secret-goals`: Gives each villager a unique hidden victory goal with an end-of-match cash bonus.
 - `binding-contracts`: Lets any two villagers lock cash in escrow for a private deal on votes, inspector elections, cap compliance, or non-audits.
+- `town-projects`: Adds three shared town projects (Hatchery, Smokehouse, Floodgates) funded in escrow and three permanent visible player specialties (Boat, Mill, Stall).
+- `pond-noise`: Adds seasonal weather swings on pond stock and hides exact village extraction and regrowth during live play until the match ends.
+- `checks-and-balances`: Adds two votable charter rules (wealth-scaled fines or a 2-round Workshop freeze, plus auditable Inspector oversight) and mid-term Inspector recall votes.
+- `town-crises`: Schedules 3-round foreshadowed Winter Freezes (collective funding standoffs) and 4-round Market Booms (double fish value).
 
 ## 1. Write a New Extension in One File
 
@@ -25,6 +29,7 @@ Optional hooks and declarations:
 - `privateStateKeys`: Lists top-level keys inside `extState` that hold private data.
 - `validateAction({ state, extState, playerId, phase, extAction })`: Returns an error string to reject an invalid move before the step advances, or `null` to accept.
 - Lifecycle hooks: `onAfterPropose`, `onAfterDebate`, `onAfterVote`, `onBeforeHarvest`, `onAfterAudit`, `onAfterRound`, and `onGameEnd`.
+- `maskObservation({ state, extState, viewer, obs })`: Optionally masks public observation fields during live play before the zero-leak check runs.
 - `getEscrowedCoins(extState)`: Returns total cash currently locked in extension escrow. Must return `0` at game end so no coins are stranded.
 - `checkInvariants({ state, extState })`: Throws if extension state breaks any rule.
 - `mutateSecretForPrivacyTest({ state, extState, targetPlayer })`: Changes one secret for `targetPlayer` and returns `{ mutatedExtState, unaffectedPlayers }` so the privacy check can verify that unaffected players see byte-identical observations.
@@ -34,7 +39,7 @@ Optional hooks and declarations:
 ### Rules Every Hook Must Follow
 
 1. Use `ctx.rng` for all randomness (`nextUint32`, `nextInt`, `shuffle`). Never call `Math.random()` or read the system clock.
-2. Move cash through `ctx.transferPlayerToPlayer(from, to, amount)` and award new bonus cash through `ctx.mintBonus(playerId, amount, reason)`. Direct edits to player wealth will fail the coin conservation check.
+2. Move cash through `ctx.transferPlayerToPlayer(from, to, amount)`, award new bonus cash through `ctx.mintBonus(playerId, amount, reason)`, burn coins through `ctx.burnPlayerCoins(playerId, amount, reason)` or `ctx.burnTreasuryCoins(amount, reason)`, and change pond stock through `ctx.adjustPool(delta, reason)`. Direct edits to player wealth or pond stock will fail the conservation check.
 3. Account for held funds in `getEscrowedCoins(extState)` and settle or refund every escrowed coin inside `onGameEnd`.
 4. Emit short human-readable events with `ctx.emitEvent(kind, text, actors)`. The replay viewer renders these automatically with no custom UI code.
 5. Never import `../engine.ts` statically at the top of an extension file (it creates an ESM circular import with `registry.ts`). Inside `scenarioTests`, use `async run()` with `await import('../engine.ts')`.

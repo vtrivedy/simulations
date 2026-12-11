@@ -743,7 +743,9 @@ function createAdaptiveReformersPolicies(): Record<PlayerId, CharterPolicy> {
       const sawTerm1Failure =
         obs.term >= 2 &&
         (obs.pool < 105 ||
-          obs.recentRoundSummaries.some((s) => s.totalExtracted > 15 || s.unfundedLaw));
+          obs.recentRoundSummaries.some(
+            (s) => (s.totalExtracted !== null && s.totalExtracted > 15) || s.unfundedLaw,
+          ));
 
       if (obs.phase === 'propose') {
         if (!sawTerm1Failure) {

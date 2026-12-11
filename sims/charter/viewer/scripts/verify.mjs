@@ -231,7 +231,7 @@ async function main() {
       const turnExtHidden = turnExtEl?.classList.contains('hidden') === true;
       return { replayId: sel?.value || '', badgesHidden, badgeTexts, turnExtHidden };
     });
-    if (extCheck.replayId.includes('extensions')) {
+    if (extCheck.replayId.includes('extensions') || extCheck.replayId.includes('civic')) {
       if (extCheck.badgesHidden || extCheck.badgeTexts.length < 2) {
         throw new Error(`Expected extension badges visible on extension replay: ${JSON.stringify(extCheck)}`);
       }

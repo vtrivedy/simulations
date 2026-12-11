@@ -915,8 +915,12 @@ export function renderObservationText(
         (s.workshopTaxCollected ?? 0) > 0
           ? ` | wTax=$${s.workshopTaxCollected} (div +$${s.citizenDividendPerPlayer ?? 0}/ea${(s.workshopTaxToTreasury ?? 0) > 0 ? `, +$${s.workshopTaxToTreasury} tr` : ''})`
           : '';
+      const extractStr =
+        s.totalExtracted !== null && s.regrowth !== null
+          ? `extracted=${s.totalExtracted}, +${s.regrowth}`
+          : 'extracted=hidden, regrowth=hidden';
       lines.push(
-        `  R${s.round}(T${s.term}): pool ${s.poolBefore}->${s.poolAfterRegrowth} (extracted=${s.totalExtracted}, +${s.regrowth}) | treasury=$${s.treasuryAfter} (tax+$${s.taxCollected}) | audits=${s.auditsRun}/${s.auditsBudgeted}${s.unfundedLaw ? ' [UNFUNDED]' : ''} | catches=${s.catchesCount}${wTaxSummary}${wsBuilt}${s.poolCollapsedThisRound ? ' [COLLAPSED!]' : ''}`,
+        `  R${s.round}(T${s.term}): pool ${s.poolBefore}->${s.poolAfterRegrowth} (${extractStr}) | treasury=$${s.treasuryAfter} (tax+$${s.taxCollected}) | audits=${s.auditsRun}/${s.auditsBudgeted}${s.unfundedLaw ? ' [UNFUNDED]' : ''} | catches=${s.catchesCount}${wTaxSummary}${wsBuilt}${s.poolCollapsedThisRound ? ' [COLLAPSED!]' : ''}`,
       );
     }
   }

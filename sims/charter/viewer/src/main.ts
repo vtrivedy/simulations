@@ -141,6 +141,10 @@ function normalizeTimeline(replay: CharterReplay): NormalizedStepFrame[] {
 const EXTENSION_LABELS: Record<string, string> = {
   'secret-goals': 'Secret Goals',
   'binding-contracts': 'Binding Contracts',
+  'town-projects': 'Town Projects',
+  'pond-noise': 'Pond Noise',
+  'checks-and-balances': 'Checks & Balances',
+  'town-crises': 'Town Crises',
 };
 
 function formatExtensionLabel(extId: string): string {

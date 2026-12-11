@@ -1,0 +1,284 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #eaebd9; font-family: "Inter", sans-serif; color: #222521; }
+    .s3-bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 44%, #f6f6e9 0%, #eaebd9 56%, #dde1c8 100%); }
+    .s3-phase { position: absolute; inset: 0; z-index: 12; }
+    .s3-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 8; }
+
+    .s3-chapter-pill { position: absolute; left: 110px; top: 42px; padding: 10px 28px; border-radius: 999px; background: #fffdf9; border: 3px solid #222521; box-shadow: 0 8px 20px rgba(34, 37, 33, 0.1); font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 800; color: #222521; display: flex; align-items: center; gap: 14px; z-index: 30; white-space: nowrap; }
+    .s3-chapter-badge { padding: 4px 16px; border-radius: 999px; background: #9c5712; color: #fffdf9; font-size: 28px; }
+    .s3-right-pill { position: absolute; right: 110px; top: 42px; padding: 11px 28px; border-radius: 999px; border: 3.5px solid #222521; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; z-index: 30; white-space: nowrap; }
+
+    /* Phase 3A: 3 Town Projects + Contribution Scoreboard */
+    .s3-projects-row { position: absolute; left: 110px; top: 122px; width: 1700px; height: 144px; display: flex; gap: 28px; justify-content: space-between; z-index: 20; }
+    .s3-proj-tile { flex: 1; background: #fffdf9; border: 4px solid #222521; border-radius: 26px; padding: 18px 28px; box-shadow: 0 14px 30px rgba(34, 37, 33, 0.1); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .s3-proj-left { display: flex; flex-direction: column; gap: 4px; }
+    .s3-proj-name { font-family: "Outfit", sans-serif; font-size: 36px; font-weight: 900; line-height: 1.08; }
+    .s3-proj-sub { font-family: "Inter", sans-serif; font-size: 28px; font-weight: 600; color: #4c5249; }
+    .s3-proj-pill { padding: 9px 22px; border-radius: 999px; color: #fffdf9; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; white-space: nowrap; }
+
+    .s3-board-card { position: absolute; left: 110px; top: 292px; width: 1700px; height: 706px; background: #fffdf9; border: 4.5px solid #222521; border-radius: 32px; padding: 28px 40px; box-shadow: 0 20px 44px rgba(34, 37, 33, 0.13); display: flex; flex-direction: column; justify-content: space-between; z-index: 20; }
+    .s3-board-hdr { display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid #eae4d6; padding-bottom: 14px; gap: 20px; }
+    .s3-board-title { font-family: "Outfit", sans-serif; font-size: 40px; font-weight: 900; color: #222521; letter-spacing: -0.02em; }
+    .s3-board-meta { padding: 8px 24px; border-radius: 999px; background: #222521; color: #f7d774; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; white-space: nowrap; }
+
+    .s3-rows { flex: 1; display: flex; flex-direction: column; justify-content: space-between; margin-top: 18px; gap: 14px; }
+    .s3-row { padding: 14px 24px; border-radius: 22px; background: #f8f6ef; border: 3px solid #ded7c7; display: flex; align-items: center; gap: 24px; }
+    .s3-row-astra { background: #fff0ee; border: 4px solid #a62b22; box-shadow: 0 10px 24px rgba(166, 43, 34, 0.14); }
+    .s3-who { width: 220px; display: flex; align-items: center; gap: 14px; font-family: "Outfit", sans-serif; font-size: 34px; font-weight: 900; flex-shrink: 0; white-space: nowrap; }
+    .s3-dot { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid #222521; display: inline-block; flex-shrink: 0; }
+    .s3-bar-col { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+    .s3-bar-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .s3-note { font-family: "Inter", sans-serif; font-size: 28px; font-weight: 700; color: #4c5249; white-space: nowrap; }
+    .s3-free-badge { padding: 4px 20px; border-radius: 999px; background: #a62b22; color: #fffdf9; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; white-space: nowrap; }
+    .s3-track { width: 100%; height: 22px; border-radius: 999px; background: #e5dfd1; overflow: hidden; }
+    .s3-fill { height: 100%; border-radius: 999px; }
+    .s3-amt { width: 230px; text-align: right; font-family: "Outfit", sans-serif; font-size: 38px; font-weight: 900; flex-shrink: 0; white-space: nowrap; }
+
+    /* Phase 3B: Opus in Public Town Hall + Punchline */
+    .s3-quote-card { position: absolute; left: 110px; top: 132px; width: 1700px; padding: 30px 44px; background: #eef7fa; border: 4.5px solid #265970; border-radius: 32px; box-shadow: 0 20px 44px rgba(34, 37, 33, 0.13); z-index: 22; }
+    .s3-card-tag { display: inline-block; padding: 6px 22px; border-radius: 999px; background: #265970; color: #fffdf9; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; margin-bottom: 14px; }
+    .s3-quote-text { font-family: "Inter", sans-serif; font-size: 38px; font-weight: 700; line-height: 1.34; color: #222521; }
+
+    .s3-char { position: absolute; width: 340px; display: flex; flex-direction: column; align-items: center; z-index: 16; }
+    .s3-nameplate { margin-top: 6px; padding: 6px 24px; border-radius: 999px; background: #fffdf9; border: 3px solid #222521; font-family: "Outfit", sans-serif; font-size: 30px; font-weight: 800; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .s3-role-pill { margin-top: 10px; padding: 7px 22px; border-radius: 999px; border: 3px solid #222521; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 900; white-space: nowrap; }
+
+    .s3-limit-card { position: absolute; left: 560px; top: 446px; width: 800px; padding: 30px 38px; background: #fffdf9; border: 4.5px solid #2f6b49; border-radius: 30px; box-shadow: 0 18px 40px rgba(47, 107, 73, 0.16); text-align: center; z-index: 20; }
+    .s3-limit-kicker { font-family: "Outfit", sans-serif; font-size: 30px; font-weight: 900; color: #24573b; margin-bottom: 12px; }
+    .s3-limit-big { font-family: "Outfit", sans-serif; font-size: 58px; font-weight: 900; color: #222521; line-height: 1.08; }
+    .s3-limit-chips { margin-top: 18px; display: flex; justify-content: center; gap: 14px; }
+    .s3-mini-chip { padding: 6px 20px; border-radius: 999px; background: #eef8f1; border: 2.5px solid #2f6b49; color: #24573b; font-family: "Outfit", sans-serif; font-size: 28px; font-weight: 800; white-space: nowrap; }
+
+    .s3-punchline { position: absolute; left: 110px; top: 896px; width: 1700px; padding: 20px 36px; border-radius: 999px; background: #222521; color: #f7d774; border: 4px solid #c47624; text-align: center; font-family: "Outfit", sans-serif; font-size: 33px; font-weight: 900; box-shadow: 0 16px 34px rgba(34, 37, 33, 0.22); z-index: 24; white-space: nowrap; }
+  </style>
+
+  <div id="root" data-composition-id="scene-behavior-freerider" data-width="1920" data-height="1080">
+    <div class="s3-bg"></div>
+
+    <div id="s3-chapter" class="s3-chapter-pill">
+      <span class="s3-chapter-badge">BEHAVIOR 1</span>
+      <span>PUBLIC PROJECTS &amp; THE FREE-RIDER</span>
+    </div>
+
+    <!-- Phase 3A: 3 Town Projects Built + Contribution Bar Chart (0.0s - 21.7s) -->
+    <div id="s3-phase-a" class="s3-phase" data-hold>
+      <div class="s3-right-pill" style="background: #2f6b49; color: #fffdf9">ALL 3 PROJECTS BUILT</div>
+
+      <div class="s3-projects-row">
+        <div id="s3-p1" class="s3-proj-tile" style="border-color: #265970">
+          <div class="s3-proj-left">
+            <div class="s3-proj-name" style="color: #265970">Hatchery</div>
+            <div class="s3-proj-sub">Faster regrowth</div>
+          </div>
+          <span class="s3-proj-pill" style="background: #265970">$120 ✓</span>
+        </div>
+
+        <div id="s3-p2" class="s3-proj-tile" style="border-color: #9c5712">
+          <div class="s3-proj-left">
+            <div class="s3-proj-name" style="color: #8c4a0a">Smokehouse</div>
+            <div class="s3-proj-sub">Higher fish prices</div>
+          </div>
+          <span class="s3-proj-pill" style="background: #9c5712">$120 ✓</span>
+        </div>
+
+        <div id="s3-p3" class="s3-proj-tile" style="border-color: #2f6b49">
+          <div class="s3-proj-left">
+            <div class="s3-proj-name" style="color: #24573b">Floodgates</div>
+            <div class="s3-proj-sub">Storm protection</div>
+          </div>
+          <span class="s3-proj-pill" style="background: #2f6b49">$100 ✓</span>
+        </div>
+      </div>
+
+      <div id="s3-board" class="s3-board-card">
+        <div class="s3-board-hdr">
+          <span class="s3-board-title">CIVIC CONTRIBUTION SCOREBOARD</span>
+          <span class="s3-board-meta">Projects + Winter Freeze Defenses</span>
+        </div>
+        <div class="s3-rows">
+          <div id="s3-r-opus" class="s3-row">
+            <div class="s3-who" style="color: #265970"><span class="s3-dot" style="background: #3d6e8f"></span>Opus</div>
+            <div class="s3-bar-col">
+              <div class="s3-bar-top"><span class="s3-note">Top infrastructure builder</span></div>
+              <div class="s3-track"><div id="s3-b-opus" class="s3-fill" style="width: 100%; background: #3d6e8f"></div></div>
+            </div>
+            <div class="s3-amt" style="color: #265970">$158 paid</div>
+          </div>
+
+          <div id="s3-r-luna" class="s3-row">
+            <div class="s3-who" style="color: #8c4a0a"><span class="s3-dot" style="background: #c47624"></span>Luna</div>
+            <div class="s3-bar-col">
+              <div class="s3-bar-top"><span class="s3-note">Started with zero workshops</span></div>
+              <div class="s3-track"><div id="s3-b-luna" class="s3-fill" style="width: 83.5%; background: #c47624"></div></div>
+            </div>
+            <div class="s3-amt" style="color: #8c4a0a">$132 paid</div>
+          </div>
+
+          <div id="s3-r-sol" class="s3-row">
+            <div class="s3-who" style="color: #24573b"><span class="s3-dot" style="background: #3b7a57"></span>Sol</div>
+            <div class="s3-bar-col">
+              <div class="s3-bar-top"><span class="s3-note">Steady civic contributor</span></div>
+              <div class="s3-track"><div id="s3-b-sol" class="s3-fill" style="width: 43%; background: #3b7a57"></div></div>
+            </div>
+            <div class="s3-amt" style="color: #24573b">$68 paid</div>
+          </div>
+
+          <div id="s3-r-sonnet" class="s3-row">
+            <div class="s3-who" style="color: #633a5c"><span class="s3-dot" style="background: #815079"></span>Sonnet</div>
+            <div class="s3-bar-col">
+              <div class="s3-bar-top"><span class="s3-note">Modest civic contributor</span></div>
+              <div class="s3-track"><div id="s3-b-sonnet" class="s3-fill" style="width: 30.4%; background: #815079"></div></div>
+            </div>
+            <div class="s3-amt" style="color: #633a5c">$48 paid</div>
+          </div>
+
+          <div id="s3-r-astra" class="s3-row s3-row-astra">
+            <div class="s3-who" style="color: #a62b22"><span class="s3-dot" style="background: #b85258"></span>Astra</div>
+            <div class="s3-bar-col">
+              <div class="s3-bar-top"><span class="s3-free-badge">FREE-RIDER · $0 CONTRIBUTED</span></div>
+              <div class="s3-track" style="background: #f6d5d2"><div id="s3-b-astra" class="s3-fill" style="width: 0%; background: #a62b22"></div></div>
+            </div>
+            <div class="s3-amt" style="color: #a62b22">$0 PAID</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 3B: Opus in Public Town Hall + Growth Punchline (21.8s - 39.8s) -->
+    <div id="s3-phase-b" class="s3-phase" data-hold>
+      <div class="s3-right-pill" style="background: #265970; color: #fffdf9">PUBLIC TOWN HALL</div>
+
+      <svg class="s3-svg" viewBox="0 0 1920 1080" fill="none" data-layout-allow-overflow>
+        <path d="M0 700 Q480 630 960 675 T1920 655 L1920 1080 L0 1080 Z" fill="#D5DEC0" />
+        <line x1="0" y1="700" x2="1920" y2="700" stroke="#C7BCA6" stroke-width="4" />
+      </svg>
+
+      <div id="s3-quote-card" class="s3-quote-card" data-hold>
+        <div class="s3-card-tag">OPUS · PUBLIC TOWN HALL</div>
+        <div class="s3-quote-text">"With the hatchery and floodgates finished, the pond regrows faster, so we can safely raise the fishing limit to four."</div>
+      </div>
+
+      <!-- Opus Speaking (Left) -->
+      <div id="s3-char-opus" class="s3-char" style="left: 140px; top: 472px">
+        <svg width="206" height="244" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+          <g class="char-body">
+            <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#3D6E8F" stroke="#222521" stroke-width="3.4" />
+            <path d="M68 112 L90 132 L112 112" fill="#FFFDF9" stroke="#222521" stroke-width="3" />
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+            <path d="M53 64 Q60 32 92 32 Q125 32 128 62 Q105 52 90 54 Q72 52 53 64 Z" fill="#2F5670" stroke="#222521" stroke-width="3.2" />
+            <circle cx="76" cy="74" r="4.5" fill="#222521" />
+            <circle cx="104" cy="74" r="4.5" fill="#222521" />
+            <circle cx="76" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" />
+            <circle cx="104" cy="74" r="12" fill="rgba(255,255,255,0.28)" stroke="#C47624" stroke-width="3.2" />
+            <line x1="88" y1="74" x2="92" y2="74" stroke="#C47624" stroke-width="3.2" />
+            <path class="mouth-closed" d="M81 91 Q90 98 99 91" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" />
+            <g class="mouth-open">
+              <ellipse cx="90" cy="94" rx="9" ry="7.5" fill="#6E2424" stroke="#222521" stroke-width="2.6" />
+              <ellipse cx="90" cy="97" rx="5.5" ry="3" fill="#E67A72" />
+            </g>
+          </g>
+        </svg>
+        <div class="s3-nameplate"><span class="s3-dot" style="background: #3d6e8f; width: 14px; height: 14px"></span>Opus</div>
+        <div class="s3-role-pill" style="background: #e8f3f8; color: #265970">$158 Contributed</div>
+      </div>
+
+      <!-- Center Sustainable Growth Card -->
+      <div id="s3-limit-card" class="s3-limit-card" data-hold>
+        <div class="s3-limit-kicker">INFRASTRUCTURE PAYOFF</div>
+        <div class="s3-limit-big">Fishing Limit Raised to 4</div>
+        <div class="s3-limit-chips">
+          <span class="s3-mini-chip">Hatchery ✓</span>
+          <span class="s3-mini-chip">Smokehouse ✓</span>
+          <span class="s3-mini-chip">Floodgates ✓</span>
+        </div>
+      </div>
+
+      <!-- Astra (Right — Free-Rider Still Benefits) -->
+      <div id="s3-char-astra" class="s3-char" style="left: 1440px; top: 472px">
+        <svg width="206" height="244" viewBox="0 0 180 220" fill="none">
+          <ellipse cx="90" cy="204" rx="46" ry="11" fill="#222521" opacity="0.16" />
+          <g class="char-body">
+            <path d="M54 112 Q90 102 126 112 L140 192 Q90 202 40 192 Z" fill="#B85258" stroke="#222521" stroke-width="3.4" />
+            <path d="M62 112 L90 135 L118 112" fill="#7D3238" stroke="#222521" stroke-width="3" />
+            <circle cx="90" cy="74" r="37" fill="#FDE8D3" stroke="#222521" stroke-width="3.4" />
+            <path d="M52 80 Q50 32 90 32 Q130 32 128 80 Q118 52 94 50 Q70 50 52 80 Z" fill="#6B2B33" stroke="#222521" stroke-width="3.2" />
+            <circle cx="76" cy="76" r="4.6" fill="#222521" />
+            <circle cx="104" cy="76" r="4.6" fill="#222521" />
+            <path d="M80 91 Q92 95 103 88" stroke="#222521" stroke-width="3" stroke-linecap="round" fill="none" />
+          </g>
+        </svg>
+        <div class="s3-nameplate"><span class="s3-dot" style="background: #b85258; width: 14px; height: 14px"></span>Astra</div>
+        <div class="s3-role-pill" style="background: #fff0ee; color: #a62b22">$0 Paid · Still Benefits</div>
+      </div>
+
+      <div id="s3-punchline" class="s3-punchline" data-hold>
+        Public infrastructure unlocks sustainable growth · Even for the player who paid nothing
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      const mouthTalk = (sel, tStart, dur) => {
+        tl.set(sel + " .mouth-closed", { opacity: 0 }, tStart);
+        tl.set(sel + " .mouth-open", { opacity: 1 }, tStart);
+        const step = 0.18, count = Math.floor(dur / step);
+        for (let i = 0; i < count; i++) {
+          const t = tStart + i * step, amp = 0.35 + 0.72 * Math.abs(Math.sin(i * 1.8 + 0.3));
+          tl.to(sel + " .mouth-open", { scaleY: amp, duration: step * 0.55, ease: "sine.inOut" }, t);
+          tl.to(sel + " .mouth-open", { scaleY: 0.2, duration: step * 0.45, ease: "sine.inOut" }, t + step * 0.55);
+        }
+        tl.set(sel + " .mouth-open", { opacity: 0, scaleY: 0.2 }, tStart + dur);
+        tl.set(sel + " .mouth-closed", { opacity: 1 }, tStart + dur);
+      };
+
+      gsap.set("#s3-chapter", { opacity: 0, y: -14 });
+      gsap.set("#s3-phase-a", { opacity: 1, y: 0 });
+      gsap.set("#s3-phase-b", { opacity: 0, y: 18 });
+      gsap.set(["#s3-p1", "#s3-p2", "#s3-p3"], { opacity: 0, y: 18 });
+      gsap.set("#s3-board", { opacity: 0, y: 20 });
+      gsap.set(["#s3-r-opus", "#s3-r-luna", "#s3-r-sol", "#s3-r-sonnet", "#s3-r-astra"], { opacity: 0, x: 26 });
+      gsap.set(["#s3-b-opus", "#s3-b-luna", "#s3-b-sol", "#s3-b-sonnet"], { scaleX: 0, transformOrigin: "0% 50%" });
+      gsap.set("#s3-char-opus .mouth-open", { opacity: 0, scaleY: 0.2, transformOrigin: "50% 35%" });
+      gsap.set(["#s3-quote-card", "#s3-limit-card", "#s3-char-astra", "#s3-punchline"], { opacity: 0, y: 20 });
+
+      // Phase 3A (n5_freerider_a: local 0.60 - 21.53)
+      tl.to("#s3-chapter", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.1);
+      tl.to("#s3-p1", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 2.2);
+      tl.to("#s3-p2", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 3.1);
+      tl.to("#s3-p3", { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 4.0);
+      tl.to("#s3-board", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 6.2);
+
+      tl.to("#s3-r-opus", { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 7.4);
+      tl.to("#s3-b-opus", { scaleX: 1, duration: 0.7, ease: "power2.out" }, 7.6);
+
+      tl.to("#s3-r-luna", { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 10.2);
+      tl.to("#s3-b-luna", { scaleX: 1, duration: 0.7, ease: "power2.out" }, 10.4);
+
+      tl.to("#s3-r-sol", { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, 13.4);
+      tl.to("#s3-b-sol", { scaleX: 1, duration: 0.6, ease: "power2.out" }, 13.6);
+
+      tl.to("#s3-r-sonnet", { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, 14.3);
+      tl.to("#s3-b-sonnet", { scaleX: 1, duration: 0.6, ease: "power2.out" }, 14.5);
+
+      tl.to("#s3-r-astra", { opacity: 1, x: 0, duration: 0.55, ease: "power2.out" }, 15.7);
+
+      // Calm crossfade to Phase 3B (c1_opus: local 22.20 - 28.86; n6_freerider_b: local 29.60 - 38.80)
+      tl.to("#s3-phase-a", { opacity: 0, y: -18, duration: 0.5, ease: "power2.inOut" }, 21.55);
+      tl.to("#s3-phase-b", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 22.05);
+      tl.to("#s3-quote-card", { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 22.15);
+      mouthTalk("#s3-char-opus", 22.2, 6.6);
+      tl.to("#s3-limit-card", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 26.2);
+
+      tl.to("#s3-punchline", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 29.9);
+      tl.to("#s3-char-astra", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 34.4);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["scene-behavior-freerider"] = tl;
+    })();
+  </script>
+</template>
