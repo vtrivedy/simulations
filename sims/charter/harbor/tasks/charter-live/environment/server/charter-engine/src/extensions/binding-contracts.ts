@@ -14,14 +14,6 @@
 
 import assert from 'node:assert/strict';
 import {
-  assertInvariants,
-  createInitialState,
-  stepLegislationDebate,
-  stepLegislationPropose,
-  stepLegislationVote,
-  stepRound,
-} from '../engine.ts';
-import {
   BALLOT_IDS,
   DEBATE_ROUNDS_PER_TERM,
   HARVEST_MAX,
@@ -1007,7 +999,14 @@ export const bindingContractsExtension: CharterExtension<BindingContractsState> 
   scenarioTests: [
     {
       name: 'vote-buying contract: kept pays $15 to P5, betrayed refunds $15 to P1',
-      run() {
+      async run() {
+        const {
+          assertInvariants,
+          createInitialState,
+          stepLegislationDebate,
+          stepLegislationPropose,
+          stepLegislationVote,
+        } = await import('../engine.ts');
         const runVoteScenario = (p5Vote: 'B1' | 'B2') => {
           const state = createInitialState({
             seed: 9201,
@@ -1099,7 +1098,15 @@ export const bindingContractsExtension: CharterExtension<BindingContractsState> 
     },
     {
       name: 'obey_cap and no_audit escrow contracts settle and refund cleanly with exact coin conservation',
-      run() {
+      async run() {
+        const {
+          assertInvariants,
+          createInitialState,
+          stepLegislationDebate,
+          stepLegislationPropose,
+          stepLegislationVote,
+          stepRound,
+        } = await import('../engine.ts');
         const state = createInitialState({
           seed: 9202,
           mode: 'self_gov_inspector',

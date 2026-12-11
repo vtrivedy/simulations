@@ -8,7 +8,6 @@
  */
 
 import assert from 'node:assert/strict';
-import { runEpisode } from '../engine.ts';
 import {
   PLAYER_IDS,
   WORKSHOP_MAX_LEVEL,
@@ -454,7 +453,8 @@ export const secretGoalsExtension: CharterExtension<SecretGoalsState> = {
   scenarioTests: [
     {
       name: 'egalitarian wins +$180 in balanced surviving run and $0 in unequal surviving run',
-      run() {
+      async run() {
+        const { runEpisode } = await import('../engine.ts');
         const balanced = runEpisode(
           9101,
           'fixed_good',
@@ -485,7 +485,8 @@ export const secretGoalsExtension: CharterExtension<SecretGoalsState> = {
     },
     {
       name: 'short_seller wins +$220 on late collapse and $0 on survival or early collapse',
-      run() {
+      async run() {
+        const { runEpisode } = await import('../engine.ts');
         // Late collapse: 2 terms (20 rounds), threshold = Round 10; harvest 3 until R11, then 10 to collapse >= R10
         const lateCollapse = runEpisode(
           9102,

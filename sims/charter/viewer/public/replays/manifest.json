@@ -1,5 +1,21 @@
 [
   {
+    "id": "live-v21-allstar-30r-extensions-s9002",
+    "file": "live-v21-allstar-30r-extensions-s9002.json",
+    "label": "Live v2.1 · Extensions: Grants, $70 Escrow Vote-Buy & $155 Kingmaker (All-Star) · S9002",
+    "mode": "self_gov_open",
+    "seed": 9002,
+    "summary": "30 rds · 103 Whispers · 6 Contracts · Opus $43 Grants · Sonnet $70 Tax-Hawk Vote-Buy · Sol $155 Kingmaker Transfer · Luna Caught 5x"
+  },
+  {
+    "id": "live-v21-allstar-30r-extensions-s9001",
+    "file": "live-v21-allstar-30r-extensions-s9001.json",
+    "label": "Live v2.1 · Extensions: Secret Goals + Binding Contracts (All-Star) · S9001",
+    "mode": "self_gov_inspector",
+    "seed": 9001,
+    "summary": "30 rds · Unequal Start · Secret Goals + Binding Contracts · Opus Short-Seller $30 vs Sol $31 Escrow Vote War"
+  },
+  {
     "id": "live-v21-allstar-50r-unequal-s8001",
     "file": "live-v21-allstar-50r-unequal-s8001.json",
     "label": "Live v2.1 · 50-Round Unequal + Workshop Tax + Sheriff (All-Star) · S8001",

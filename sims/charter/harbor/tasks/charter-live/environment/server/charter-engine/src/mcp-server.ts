@@ -1610,6 +1610,7 @@ export class CharterBarrierCoordinator {
         mode: this.cfg.mode,
         enableWorkshopTax: this.state.enableWorkshopTax,
         startingProfile: this.state.startingProfile,
+        ...(this.state.extensionIds.length > 0 ? { extensions: [...this.state.extensionIds] } : {}),
         finished: this.finished,
         round: this.state.round,
         step: this.state.step,

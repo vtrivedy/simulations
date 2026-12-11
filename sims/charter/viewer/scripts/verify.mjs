@@ -220,13 +220,39 @@ async function main() {
     if (sR5.totalWorkshops < 5) {
       throw new Error(`Expected multiple Workshop levels by Round 5, got ${JSON.stringify(sR5)}`);
     }
-    const extBadgesHiddenOnDefault = await page.evaluate(
-      () =>
-        document.getElementById('extensions-badges')?.classList.contains('hidden') === true &&
-        document.getElementById('turn-ext-events')?.classList.contains('hidden') === true,
-    );
-    if (!extBadgesHiddenOnDefault) {
-      throw new Error('Expected extension badges and turn extension events to stay hidden on replays without extensions');
+    const extCheck = await page.evaluate(() => {
+      const sel = document.getElementById('replay-select');
+      const badgesEl = document.getElementById('extensions-badges');
+      const turnExtEl = document.getElementById('turn-ext-events');
+      const badgesHidden = badgesEl?.classList.contains('hidden') === true;
+      const badgeTexts = Array.from(badgesEl?.querySelectorAll('.ext-pill') ?? []).map((el) =>
+        (el.textContent || '').trim(),
+      );
+      const turnExtHidden = turnExtEl?.classList.contains('hidden') === true;
+      return { replayId: sel?.value || '', badgesHidden, badgeTexts, turnExtHidden };
+    });
+    if (extCheck.replayId.includes('extensions')) {
+      if (extCheck.badgesHidden || extCheck.badgeTexts.length < 2) {
+        throw new Error(`Expected extension badges visible on extension replay: ${JSON.stringify(extCheck)}`);
+      }
+      // Also verify non-extension replay hides badges cleanly, then restore
+      await page.selectOption('#replay-select', 'live-v21-allstar-50r-unequal-s8001');
+      await page.waitForTimeout(300);
+      await waitFrames(page, 6);
+      const nonExtHidden = await page.evaluate(
+        () =>
+          document.getElementById('extensions-badges')?.classList.contains('hidden') === true &&
+          document.getElementById('turn-ext-events')?.classList.contains('hidden') === true,
+      );
+      if (!nonExtHidden) {
+        throw new Error('Expected extension badges and turn extension events to stay hidden on replays without extensions');
+      }
+      await page.selectOption('#replay-select', extCheck.replayId);
+      await page.waitForTimeout(300);
+      await page.evaluate(() => window.__charterViewer.setRound(5));
+      await waitFrames(page, 8);
+    } else if (!extCheck.badgesHidden || !extCheck.turnExtHidden) {
+      throw new Error(`Expected extension badges and turn extension events to stay hidden on replays without extensions: ${JSON.stringify(extCheck)}`);
     }
     const shotR5 = path.join(outDir, '05-v2-round5-workshops-L3.png');
     await page.screenshot({ path: shotR5 });

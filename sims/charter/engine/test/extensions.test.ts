@@ -780,3 +780,19 @@ test('run-charter-study CLI --extensions and buildSeatPrompt integration', () =>
   assert.ok(extPrompt.includes('BINDING CONTRACTS:'));
   assert.equal(/think out loud|chain of thought|reasoning out loud/i.test(extPrompt), false);
 });
+
+test('no circular ESM initialization errors regardless of entry-point import order', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const entrypoints = [
+    './sims/charter/engine/src/run-charter-study.ts',
+    './sims/charter/engine/src/mcp-server.ts',
+    './sims/charter/engine/src/engine.ts',
+    './sims/charter/engine/src/extensions/index.ts',
+  ];
+  for (const ep of entrypoints) {
+    execFileSync(process.execPath, ['-e', `import(${JSON.stringify(ep)})`], {
+      cwd: process.cwd(),
+      stdio: 'pipe',
+    });
+  }
+});

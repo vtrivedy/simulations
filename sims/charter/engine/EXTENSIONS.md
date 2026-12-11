@@ -37,6 +37,7 @@ Optional hooks and declarations:
 2. Move cash through `ctx.transferPlayerToPlayer(from, to, amount)` and award new bonus cash through `ctx.mintBonus(playerId, amount, reason)`. Direct edits to player wealth will fail the coin conservation check.
 3. Account for held funds in `getEscrowedCoins(extState)` and settle or refund every escrowed coin inside `onGameEnd`.
 4. Emit short human-readable events with `ctx.emitEvent(kind, text, actors)`. The replay viewer renders these automatically with no custom UI code.
+5. Never import `../engine.ts` statically at the top of an extension file (it creates an ESM circular import with `registry.ts`). Inside `scenarioTests`, use `async run()` with `await import('../engine.ts')`.
 
 ## 2. Register and Certify Your Extension
 
